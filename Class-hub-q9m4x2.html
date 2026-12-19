@@ -133,6 +133,14 @@ html[data-theme=dark] #m1 .vp img,html[data-theme=dark] #m1 .pg img,html[data-th
 
 #thm{min-width:38px}#bar select{font:inherit;background:transparent;color:var(--barfg);border:1px solid var(--barmut);border-radius:8px;padding:4px 8px}#bar select option{color:#111;background:#fff}
 #m1 #tabs{gap:6px}#m1 .ovg{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}#m1 .ovs{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}#m1 .ovs.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}#m1 .ovs h3{font-size:15px;margin:0 0 6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}#m1 .ovs td{word-break:break-word;white-space:pre-wrap}
+#epd{position:fixed;top:44px;right:0;bottom:0;width:min(460px,100vw);background:var(--surf);color:var(--ink);border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(0,0,0,.14);z-index:8;overflow:auto;padding:10px 14px 30px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}#epd[hidden]{display:none}@media(min-width:1000px){body.epo #m1{margin-right:min(460px,100vw)}}
+#epd button,#epa button,#epd select{font:inherit;border:1px solid var(--acc);background:var(--surf);color:var(--acc);border-radius:8px;padding:4px 10px;cursor:pointer}#epd button.p,#epa button.p{background:var(--acc);color:var(--onacc)}
+#epd .eph{display:flex;align-items:center;justify-content:space-between;font-size:17px;margin-bottom:6px}#epd .epv{background:var(--vi);border-radius:8px;padding:8px 10px;font-size:14px;margin-bottom:8px}
+#epd .eps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}#epd .epnow{margin:6px 0}#epd .pill,#epa .pill{font-size:13px;border-radius:99px;padding:2px 9px;background:var(--chip);color:var(--mut);white-space:nowrap}#epd .pill.on,#epa .pill.on{background:var(--okbg);color:var(--ink)}#epd .mut,#epa .mut{color:var(--mut);font-size:14px}
+#epd .epq{border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden}#epd .epqh{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;cursor:pointer;background:var(--chip)}#epd .epqh .mut{grid-column:1/-1;font-size:13px}#epd .epl{display:none;padding:6px 10px}#epd .epq.op .epl{display:block}
+#epd .epr{display:grid;grid-template-columns:96px 1fr auto auto;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}#epd .epk{font-size:12px;color:var(--mut);text-transform:uppercase}#epd .epm .ept{font-style:italic}
+#epd .epf{border:1px dashed var(--line2);border-radius:10px;padding:6px 10px;margin:8px 0}#epd .epf summary{cursor:pointer;font-weight:700}#epd .epf input[type=text],#epd .epf textarea{display:block;width:100%;box-sizing:border-box;margin:5px 0;font:inherit;border:1px solid var(--line2);border-radius:8px;padding:5px 8px;background:var(--surf);color:var(--ink)}#epd .epf textarea{min-height:70px}#epd .row{display:flex;gap:8px;align-items:center;margin-top:4px}
+#epa{position:fixed;left:50%;top:64px;transform:translateX(-50%);width:min(780px,94vw);z-index:9;background:var(--surf);color:var(--ink);border:2px solid var(--acc);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:12px 18px 14px;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}#epa .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#epa .epaq{font-size:clamp(22px,3.4vw,34px);font-weight:700;margin:8px 0 12px;white-space:pre-wrap}
 </style></head><body>
 <div id="bar"><b>Class hub</b><button data-m="rl">Reading and Listening</button><button data-m="sw">Speaking and Writing</button><span>Một đề gồm Reading, Listening, Writing, Speaking. Học sinh tự chọn part.</span><span style="margin-left:auto"></span><select id="pal" aria-label="Colour palette" title="Colour palette"><option value="a">Sage</option><option value="b">Blue (older students)</option><option value="c">Coral (relaxed)</option><option value="d">Pastel (young learners)</option></select><button id="thm"></button></div>
 <div id="m1"></div><div id="m2"></div>
@@ -224,6 +232,9 @@ function hintFor(it,x){const t=x.tries;
 let UI=J('rl_ui_v1')||{dark:0,fs:100,w:55},ZM=J('rl_zoom_v1')||{z:100,one:0},CUR=null;
 const uiSave=()=>W('rl_ui_v1',UI);
 const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+/* typing vs pasting, per answer box: k = characters typed, p = number of pastes, pc = characters pasted */
+const typSus=(o,len)=>!!o&&o.pc>=20&&o.pc>=.3*Math.max(len||0,1);
+const typTxt=(o,len)=>o?`Gõ ${o.k||0} ký tự${o.p?`, dán ${o.p} lần (${o.pc} ký tự)`:', không dán'}`:'';
 function timerTxt(){if(!CTL.tmin)return '';if(!CTL.tend)return fmtT(CTL.tmin*60);const l=(CTL.tend-Date.now())/1000;return l>0?fmtT(l):'Time is up'}
 function secStats(x){const A=STU.ans[SK(x)]||{},it=x.items;return{done:it.filter(i=>(A[i.n]||'')!=='').length,tot:it.length}}
 function palHTML(s){const A=STU.ans[SK(s)]||{},S=STU.sent[SK(s)]||{},F=(STU.flag||{})[SK(s)]||{};
@@ -295,6 +306,11 @@ function renderStudent(){const s=SEC();
   tb.querySelectorAll('select').forEach(sl=>sl.onchange=()=>{ed.focus();document.execCommand(sl.dataset.cmd,false,sl.value);ed.oninput()})});
  rp.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const it=s.items.find(i=>String(i.n)===b.dataset.r);if(RREC&&RREC.k===RK(s,it.n))recStop();else recStart(s,it)});
  rp.querySelectorAll('[data-pl]').forEach(async a=>{const o=await RDB2.get(a.dataset.pl).catch(()=>null);if(o)a.src=URL.createObjectURL(o.blob)});
+ const typ=(el,f)=>{const c=el&&el.closest&&el.closest('.qc');if(!c||!(el.closest('.rte')||/^(TEXTAREA|INPUT)$/.test(el.tagName)))return;STU.typ=STU.typ||{};const k=RK(s,c.dataset.n),o=STU.typ[k]=STU.typ[k]||{k:0,p:0,pc:0,big:0};f(o);stuSave()};
+ rp.addEventListener('beforeinput',e=>{const t=e.inputType||'';if(t==='insertText')typ(e.target,o=>o.k+=(e.data||'').length||1);else if(t==='insertLineBreak'||t==='insertParagraph')typ(e.target,o=>o.k++)});
+ rp.addEventListener('compositionend',e=>typ(e.target,o=>o.k+=(e.data||'').length));
+ const pasted=(e,dt)=>{const n=((dt&&dt.getData('text'))||'').length;typ(e.target,o=>{o.p++;o.pc+=n;o.big=Math.max(o.big||0,n)})};
+ rp.addEventListener('paste',e=>pasted(e,e.clipboardData));rp.addEventListener('drop',e=>pasted(e,e.dataTransfer));
  rp.addEventListener('focusin',e=>{const c=e.target.closest('.qc');if(c&&String(CUR)!==c.dataset.n){CUR=c.dataset.n;refresh()}});
  rp.addEventListener('click',e=>{const f=e.target.closest('.fl');if(!f)return;const k=SK(s);STU.flag=STU.flag||{};const m=STU.flag[k]=STU.flag[k]||{};m[f.dataset.n]=m[f.dataset.n]?0:1;f.classList.toggle('on',!!m[f.dataset.n]);stuSave();refresh()});
  pal.onclick=e=>{const b=e.target.closest('.pn');if(!b)return;CUR=b.dataset.n;const c=[...rp.querySelectorAll('.qc')].find(x=>x.dataset.n===b.dataset.n);
@@ -316,26 +332,28 @@ function ovList(){const f=TSEC(),l=TS();return [f,...SKO.flatMap(k=>l.filter(x=>
 function ovHTML(){return ovList().map(x=>{const t=stats(x),cur=x.id===TSEC().id;return `<div class="ovs${cur?' cur':''}"><h3>${cur?'<span class="pill on">Đang làm</span> ':''}${esc(SKN[skillOf(x)])} - ${esc(partShort(x))} <span class="pill ${t.r+t.w?'on':''}">${t.r+t.w?t.r+' / '+t.tot+' right':'not submitted'}</span> <span class="pill">live ${t.lvw} correct of ${t.lv} answered</span>${x.kind==='listening'?` <span class="pill">plays ${STU.plays[SK(x)]||0}</span>`:''} <span class="mut">${status(t)==='-'?'':status(t)}</span></h3><table><tr><th>Q</th><th>Key</th><th>Student (live)</th><th>Submitted</th></tr>${secTable(x)}</table></div>`}).join('')}
 function status(st){if(!st.tot||st.r+st.w===0)return '-';const p=st.r/st.tot;return p>=.85?'Secure':p>=.65?'Mostly secure':p>=.4?'Needs support':'Re-teach'}
 function secTable(s){const S=STU.sent[SK(s)]||{},A=STU.ans[SK(s)]||{};return s.items.map(it=>{const x=S[it.n],cur=A[it.n]==null?'':A[it.n];
- const hh=(STU.html||{})[RK(s,it.n)],live=it.type==='essay'?(cur===''?'<span class="mut">-</span>':`<div class="essay">${hh!=null?cleanHTML(hh):txt2html(cur)}</div><span class="mut">${wcount(cur)} words</span>`):it.type==='speak'?((STU.rec||{})[RK(s,it.n)]?`<button data-play="${esc(RK(s,it.n))}">&#9654; ${esc(cur)}</button>`:cur?esc(cur):'<span class="mut">-</span>'):it.type==='self'?(cur===''?'<span class="mut">-</span>':esc(cur)+' <span class="mut">(teacher checks)</span>'):cur===''?'<span class="mut">-</span>':isOK(it,cur)?`<span class="okc">${esc(cur)}</span>`:`<span class="badc">${esc(cur)}</span>`;
+ const hh=(STU.html||{})[RK(s,it.n)],ty=(STU.typ||{})[RK(s,it.n)],tyh=ty?` <span class="${typSus(ty,cur.length)?'badc':'mut'}" title="Số ký tự học sinh gõ và dán vào ô này">${esc(typTxt(ty))}</span>`:'',live=it.type==='essay'?(cur===''?'<span class="mut">-</span>':`<div class="essay">${hh!=null?cleanHTML(hh):txt2html(cur)}</div><span class="mut">${wcount(cur)} words.</span>${tyh}`):it.type==='speak'?((STU.rec||{})[RK(s,it.n)]?`<button data-play="${esc(RK(s,it.n))}">&#9654; ${esc(cur)}</button>`:cur?esc(cur):'<span class="mut">-</span>'):it.type==='self'?(cur===''?'<span class="mut">-</span>':esc(cur)+' <span class="mut">(teacher checks)</span>'+(ty&&ty.p?tyh:'')):cur===''?'<span class="mut">-</span>':(isOK(it,cur)?`<span class="okc">${esc(cur)}</span>`:`<span class="badc">${esc(cur)}</span>`)+(ty&&ty.p?tyh:'');
  const res=(it.type==='essay'||it.type==='speak')?(x?'<span class="okc">submitted</span>':'<span class="mut">not submitted</span>'):it.type==='self'?'-':x?(x.ok?'<span class="okc">✓</span>':'<span class="badc">✗</span>')+' x'+x.tries:'<span class="mut">not submitted</span>';
  return `<tr><td class="n">${it.n}</td><td><b>${manual(it)&&it.key==null?'<span class="mut">-</span>':esc(Array.isArray(it.key)?it.key[0]:it.key)}</b></td><td>${live}</td><td>${res}</td></tr>`}).join('')}
 function mdReport(){const d=new Date().toISOString().slice(0,10);let o=`# ${PACK.title} - ${STU.name||'student'} - ${d}\n\nRời trang bài làm: ${fmtAway(awayOf())}\n\n`;
  PACK.sections.forEach(s=>{const st=stats(s),S=STU.sent[SK(s)]||{},A=STU.ans[SK(s)]||{};o+=`## ${s.title}\n\nRight ${st.r} / ${st.tot} (wrong ${st.w}, not submitted ${st.b}, first try ${st.f}) - ${status(st)}${s.kind==='listening'?` - plays: ${STU.plays[SK(s)]||0}`:''}\n\n| Q | Student | Key | Result | Tries |\n|---|---|---|---|---|\n`;
   s.items.forEach(it=>{const x=S[it.n];o+=`| ${it.n} | ${it.type==='essay'?(A[it.n]?wcount(A[it.n])+' words (see below)':''):esc(A[it.n]||'')} | ${it.key==null?'':Array.isArray(it.key)?it.key.join(' / '):it.key} | ${manual(it)?(x?'submitted':'teacher checks'):x?(x.ok?'right':'wrong'):'-'} | ${x?x.tries:''} |\n`});
-  s.items.filter(it=>it.type==='essay'&&A[it.n]).forEach(it=>{o+=`\n**${it.n}. ${it.prompt||'Writing'}**\n\n${A[it.n]}\n`});
+  s.items.filter(it=>it.type==='essay'&&A[it.n]).forEach(it=>{const ty=(STU.typ||{})[RK(s,it.n)];o+=`\n**${it.n}. ${it.prompt||'Writing'}**${ty?` (${typTxt(ty)})`:''}\n\n${A[it.n]}\n`});
   const need=s.items.filter(it=>!manual(it)&&S[it.n]&&(!S[it.n].ok||S[it.n].tries>1)).map(it=>it.n);o+=`\nNeeds support: ${need.join(', ')||'none'}\n\n`});return o}
 const mdName=(lv,nm)=>{const c=x=>String(x||'').replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim(),d=new Date(),p=n=>String(n).padStart(2,'0');return c(lv)+' '+(c(nm)||'student')+' '+p(d.getDate())+p(d.getMonth()+1)+p(d.getFullYear()%100)+'.md'};
 function saveMD(){const b=new Blob([mdReport()],{type:'text/markdown'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=mdName((PACK.exam||'')+' '+(PACK.title||'').replace(/\(.*?\)/g,''),STU.name);document.body.appendChild(a);a.click();a.remove()}
-function flash(m){let f=$('fl');if(!f){f=document.createElement('div');f.id='fl';f.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--bar);color:var(--barfg);padding:8px 16px;border-radius:99px;z-index:9';root.appendChild(f)}f.textContent=m;f.style.display='block';setTimeout(()=>f.style.display='none',2200)}
-async function loadFiles(files){for(const f of files){try{const p=JSON.parse(await f.text());if(!p.id||!p.sections)throw 0;await DB.put(p);flash('Loaded: '+p.title)}catch(e){flash('Not a valid test pack: '+f.name)}}
+function flash(m){let f=document.getElementById("fl");if(!f){f=document.createElement('div');f.id='fl';f.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--bar);color:var(--barfg);padding:8px 16px;border-radius:99px;z-index:9';document.body.appendChild(f)}f.textContent=m;f.style.display='block';setTimeout(()=>f.style.display='none',2200)}
+async function loadFiles(files,forceId){for(const f of files){try{const p=JSON.parse(await f.text());if(forceId&&p&&typeof p==='object')p.id=forceId;if(!p.id||!p.sections)throw 0;const old=PACKS.some(x=>x.id===p.id);await DB.put(p);window.dispatchEvent(new CustomEvent('rlpack',{detail:{id:p.id}}));if(forceId)CTL.pack=p.id;flash((old?'Đã cập nhật: ':'Loaded: ')+p.title)}catch(e){flash('Not a valid test pack: '+f.name)}}
  PACKS=await DB.all();if(!CTL.pack&&PACKS[0])CTL.pack=PACKS[0].id;await pickPack(CTL.pack);ctlSave();render()}
+async function removePack(id){const p=PACKS.find(x=>x.id===id);if(!p)return;if(!confirm('Gỡ sách "'+bookOf(p)+'" khỏi máy này'+(window.CLOUD_LIB&&window.CLOUD_LIB.on()?' và khỏi hệ thống Lớp online':'')+'?\nBài làm đã lưu của học sinh vẫn giữ nguyên. Muốn dùng lại thì nạp lại file .json.'))return;
+ await DB.del(id);window.dispatchEvent(new CustomEvent('rlpackdel',{detail:{id}}));PACKS=await DB.all();CTL.pack=PACKS[0]?PACKS[0].id:'';await pickPack(CTL.pack);if(PACK){CTL.test=testsOf()[0];CTL.sid=firstOfTest(CTL.test).id}ctlSave();flash('Đã gỡ: '+bookOf(p));render()}
 function normPack(p){if(!p)return p;p.sections.forEach(x=>{const k=skillOf(x);(x.items||[]).forEach(it=>{if(it.type!=='self')return;if(k==='writing'){it.type='essay';it.prompt=it.prompt||it.q||it.text||''}else if(k==='speaking'){it.type='speak';it.q=it.q||it.prompt||it.text||''}})});return p}
 async function pickPack(id){PACK=id?normPack(await DB.get(id)):null;if(PACK&&!PACK.sections.find(s=>s.id===CTL.sid))CTL.sid=PACK.sections[0].id;if(PACK&&!WIN)CTL.test=testOf(SEC())}
 function firstOfTest(t){const l=PACK.sections.filter(x=>testOf(x)===t);return (bySkill(l)[0]||[0,l])[1][0]||l[0]}
 function renderTeacher(){const s=SEC(),live=Date.now()-STU.t<12000;
- app.innerHTML=`<header><h1>Class hub - teacher</h1><span class="pill ${live?'on':''}" id="dot">${live?'Student active':'Student idle'}</span><span class="pill" id="awy" title="Số lần học sinh rời trang bài làm">Rời bài: ${fmtAway(awayOf())}</span><button id="open" class="p">Open student window</button><button id="sv">Student view here</button></header><main>
+ app.innerHTML=`<header><h1>Class hub - teacher</h1><span class="pill ${live?'on':''}" id="dot">${live?'Student active':'Student idle'}</span><span class="pill" id="awy" title="Số lần học sinh rời trang bài làm">Rời bài: ${fmtAway(awayOf())}</span><button id="epb" class="${EPS.open?'p':''}" title="Câu hỏi gợi ý cho phần Speaking">Gợi ý Speaking</button><button id="open" class="p">Open student window</button><button id="sv">Student view here</button></header><main>
  <div class="vi"><b>Cách dùng:</b> (1) Bấm "Load test file" và chọn file đề .json (mỗi đề một file). (2) Chọn Level, Sách, Test, rồi bấm part để học sinh bắt đầu. (3) Bấm "Open student window", kéo sang màn hình học viên. (4) Xem câu trả lời hiện lên, đối chiếu đáp án. (5) Cuối buổi xuất .md.</div>
- <div class="card"><div class="row"><label class="row"><button onclick="document.getElementById('lf').click()">Load test file</button></label><input type="file" id="lf" accept=".json,application/json" multiple style="display:none">
+ <div class="card"><div class="row"><label class="row"><button onclick="document.getElementById('lf').click()">Load test file</button></label><input type="file" id="lf" accept=".json,application/json" multiple style="display:none"><input type="file" id="uf" accept=".json,application/json" style="display:none">${PACK?`<button id="upk" title="Chọn file .json bản mới. Bản mới thay bản cũ của sách đang chọn.">Cập nhật sách này</button><button id="rmk" title="Xoá sách đang chọn khỏi danh sách">Gỡ sách này</button>`:''}
   ${(()=>{const cp=PACKS.find(p=>p.id===CTL.pack),lv=cp?levelOf(cp):'',levels=[...new Set(PACKS.map(levelOf))].sort();
    return PACKS.length?`<label>Level <select id="lv">${levels.map(l=>`<option ${l===lv?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
    <label>Sách <select id="pk">${PACKS.filter(p=>levelOf(p)===lv).map(p=>`<option value="${esc(p.id)}" ${p.id===CTL.pack?'selected':''}>${esc(bookOf(p))}</option>`).join('')}</select></label>
@@ -349,7 +367,7 @@ function renderTeacher(){const s=SEC(),live=Date.now()-STU.t<12000;
  <div class="card"><h2>${esc(curTest())} - ${esc(STU.name||'no name yet')}</h2><table id="tb2"></table>
  <p class="mut" id="pls"></p>
  <div class="row"><button class="p" id="md">Export .md</button><button id="cmd">Copy .md</button><button id="rs">Reset student plays</button><button id="clr">New student (clear answers)</button></div></div></div>`:'<div class="card">Load a test file to begin.</div>'}</main>`;
- $('lf').onchange=e=>loadFiles(e.target.files);
+ $('lf').onchange=e=>loadFiles(e.target.files);$('uf').onchange=e=>{if(PACK&&e.target.files[0])loadFiles([e.target.files[0]],PACK.id)};if($('upk')){$('upk').onclick=()=>$('uf').click();$('rmk').onclick=()=>removePack(CTL.pack)}
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;try{localStorage.setItem('rl_tab',TAB)}catch(e){}render()});
  $('open').onclick=()=>{const w=window.open(location.pathname+'?win=1','rlstu','width=1100,height=850');if(!w)flash('Pop-up blocked. Use "Student view here".')};$('sv').onclick=()=>{location.search='?win=1&here=1'};
  $('pk').onchange=async e=>{CTL.pack=e.target.value;await pickPack(CTL.pack);if(PACK){CTL.sid=firstOfTest(testsOf()[0]).id;CTL.test=testsOf()[0]}ctlSave();render()};
@@ -360,13 +378,14 @@ function renderTeacher(){const s=SEC(),live=Date.now()-STU.t<12000;
  $('tmn').oninput=e=>{CTL.tmin=+e.target.value||0;ctlSave()};$('tms').onclick=()=>{CTL.tend=Date.now()+(CTL.tmin||0)*60000;ctlSave()};$('tmx').onclick=()=>{CTL.tend=0;ctlSave()};$('fr').onchange=e=>{CTL.free=e.target.checked?1:0;ctlSave()};
  if($('md')){$('md').onclick=saveMD;$('cmd').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(mdReport());flash('.md copied')};
   $('rs').onclick=()=>{STU.plays={};stuSave();render()};$('clr').onclick=()=>{if(confirm('Clear this student\'s answers?')){STU={name:'',ans:{},sent:{},plays:{},t:0};stuSave();render()}}}
+ $('epb').onclick=()=>{EPS.open=EPS.open?0:1;epSave();render()};epRender();
  patchTeacher()}
 function sumRows(){const f=TSEC();return '<tr><th>Part</th><th>Right</th><th>First try</th><th>Status</th></tr>'+bySkill(TS()).map(([k,l])=>l.map(x=>{const t=stats(x);return `<tr${x===f?' style="font-weight:700"':''}><td>${esc(SKN[k])} - ${esc(partShort(x))}</td><td>${t.r} / ${t.tot}</td><td>${t.f}</td><td>${status(t)}</td></tr>`}).join('')).join('')}
 function patchTeacher(){const sc=TSEC(),aw=$('awy');if(aw){const a=awayOf();aw.textContent='Rời bài: '+fmtAway(a);aw.className='pill'+(a.n?' warn':'')}if(PACK&&$('ovw')){const h=ovHTML();if(h!==OVS){OVS=h;$('ovw').innerHTML=h}$('tb2').innerHTML=sumRows();const ps=$('pls');if(ps)ps.textContent=''}if(PACK&&sc&&$('tb1')){$('tb1').innerHTML='<tr><th>Q</th><th>Key</th><th>Student (live)</th><th>Submitted</th></tr>'+secTable(sc);$('tb2').innerHTML=sumRows();$('pls').textContent='Listening plays this part: '+(STU.plays[SK(sc)]||0)}const tt=$('tmt');if(tt)tt.textContent=CTL.tend>Date.now()?fmtT((CTL.tend-Date.now())/1000):'';const d=$('dot');if(d){const l=Date.now()-STU.t<12000;d.textContent=l?'Student active':'Student idle';d.className='pill '+(l?'on':'')}const s=SEC(),el=$('st');if(el&&s&&$('ovw')){let a=0,b=0;TS().forEach(x=>{const t=stats(x);a+=t.lvw;b+=t.lv});el.textContent=`live ${a} correct of ${b} answered`}else if(el&&sc){const t=stats(sc);el.textContent=`live ${t.lvw} correct of ${t.lv} answered`}}
 function sig(){return WIN?JSON.stringify([CTL,PACK&&PACK.id,Object.keys(STU.sent).length&&JSON.stringify(STU.sent)]):JSON.stringify([CTL.pack,CTL.sid,STU.name,JSON.stringify(STU.sent),JSON.stringify(STU.ans),JSON.stringify(STU.plays)])}
-function render(){lastSig=sig();(WIN?renderStudent:renderTeacher)()}
+function render(){lastSig=sig();(WIN?renderStudent:renderTeacher)();if(WIN)askUI()}
 async function tick(){const a=J(K_CTL),b=J(K_STU),ae=document.activeElement,typing=ae&&((ae.tagName==='INPUT'&&ae.type==='text')||ae.tagName==='TEXTAREA'||ae.isContentEditable);let ch=false;
- if(WIN){if(a&&JSON.stringify(a)!==JSON.stringify(CTL)){const op=CTL.pack,os=CTL.sid;CTL=a;if(CTL.free===undefined)CTL.free=1;if(os!==CTL.sid)LOC=null;if(op!==CTL.pack||!PACK)await pickPack(CTL.pack);ch=true}
+ if(WIN){if(a&&JSON.stringify(a)!==JSON.stringify(CTL)){const nx=o=>JSON.stringify(Object.assign({},o,{ask:0})),only=nx(a)===nx(CTL)&&!!PACK;const op=CTL.pack,os=CTL.sid;CTL=a;if(CTL.free===undefined)CTL.free=1;if(os!==CTL.sid)LOC=null;if(op!==CTL.pack||!PACK)await pickPack(CTL.pack);if(!only)ch=true;askUI()}
   if(ch&&!typing)render();const tmEl=$('tm');if(tmEl)tmEl.textContent=timerTxt()}
  else{if(b&&JSON.stringify(b)!==JSON.stringify(STU)){const oc=STU.cur;STU=b;if(oc!==STU.cur&&!typing){render();return}const g=sig();const old=lastSig;
    // re-render teacher table only when not typing in a control; table has no inputs except top bar
@@ -375,13 +394,98 @@ window.addEventListener('storage',()=>{if(on)tick()});setInterval(()=>{if(on)tic
 root.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)playRec(b.dataset.play)});
 setInterval(()=>{if(!RREC)return;const el=(Date.now()-RREC.t0)/1000,n=RREC.k.split('#').pop(),t=root.querySelector(`[data-rt="${n}"]`);if(t)t.textContent=fmtT(el);if(el>240)recStop()},500);
 async function boot(){CTL=J(K_CTL)||CTL;if(CTL.free===undefined)CTL.free=1;STU=J(K_STU)||STU;PACKS=await DB.all();if(!CTL.pack&&PACKS[0])CTL.pack=PACKS[0].id;await pickPack(CTL.pack);ctlSave();if(on)render()}
+/* ---------- Speaking prompts for the examiner (teacher drawer + question shown on student screens) ---------- */
+const EPB={
+ YLE:[['Family','Tell me about your family.','Have you got a brother?','Have you got a brother or a sister?','How many people are in your family?','What do you like doing with your family?','There are four people in my family: my mum, my dad, my sister and me. We like playing in the park.'],
+  ['Animals','Tell me about your favourite animal.','Do you like cats?','Do you like cats or dogs?','What is your favourite animal?','Why do you like it?','My favourite animal is the elephant. It is big and very clever.'],
+  ['Food','What do you eat for breakfast?','Do you like apples?','Do you like apples or bananas?','What is your favourite food?','What food don\'t you like?','I eat bread and eggs for breakfast. I drink milk too.'],
+  ['School','Tell me about your school.','Do you like your school?','Do you go to school by bus or by bike?','What is your teacher\'s name?','What is your favourite lesson? Why?','My school is big. I have got lots of friends there. My favourite lesson is English.'],
+  ['Free time','What do you do after school?','Do you play football?','Do you like playing football or watching TV?','What do you do at the weekend?','Who do you play with?','After school I play football with my friends. Then I do my homework.']],
+ KET:[['Daily routine','Tell me about a normal day for you.','Do you get up early?','Do you get up early or late?','What time do you go to school?','What is your favourite part of the day? Why?','I usually get up at six o\'clock. I have breakfast and go to school by motorbike with my dad. In the evening I do my homework.'],
+  ['Hometown','Tell me something about where you live.','Do you live in a city?','Do you live in a city or in the countryside?','What can people do in your town?','What would you like to change in your town?','I live in a small town. There is a big market and some nice cafés. I like it because it is quiet.'],
+  ['Hobbies','Tell me about your hobbies.','Do you like music?','Do you prefer music or sport?','How often do you do your hobby?','Who do you do it with?','I really like drawing. I draw almost every day after school. Sometimes I draw with my best friend.'],
+  ['Holidays','Tell me about your last holiday.','Did you go to the beach?','Did you go to the beach or the mountains?','Where did you go on your last holiday?','What did you enjoy most?','Last summer I went to the beach with my family. We swam in the sea and ate a lot of seafood. It was great.'],
+  ['Shopping','Tell me about a shop you like.','Do you like shopping?','Do you like shopping online or in shops?','What do you usually buy?','Why do you like that shop?','I like a small bookshop near my house. I often buy comics there because they are cheap.'],
+  ['TV and films','Tell me about a TV programme you like.','Do you watch TV every day?','Do you prefer films or cartoons?','What is your favourite programme?','Why do you like it?','I like a cooking programme. The chef makes easy dishes, so I can try them at home.']],
+ PET:[['Phones','How do you usually use your phone in your free time?','Do you use your phone a lot?','Do you use it more for games or for chatting?','Which app do you use most?','Do you think young people use phones too much? Why?','I mostly use my phone to chat with friends and watch short videos. I think I use it a bit too much, so I\'m trying to read more instead.'],
+  ['The future','What would you like to do in the future?','Would you like to go to university?','Would you rather work in a big city or in your hometown?','What job would you like to do?','What do you need to do to get that job?','I\'d like to become a nurse because I enjoy helping people. To do that, I need to study biology hard and improve my English.'],
+  ['Learning English','Why are you learning English?','Do you enjoy learning English?','Is speaking or writing easier for you?','How do you practise English outside class?','What is the most difficult thing about English for you?','I\'m learning English because I want to travel and watch films without subtitles. Speaking is the hardest part, but I\'m getting better.'],
+  ['Health','What do you do to stay healthy?','Do you do any sport?','Do you prefer eating at home or eating out?','How often do you exercise?','What is one healthy habit you would like to start?','I try to stay healthy by cycling to school and eating more vegetables. I\'d like to go to bed earlier, though.'],
+  ['Travel','Tell me about a place you would like to visit.','Have you ever been abroad?','Would you rather visit a big city or a quiet beach?','Where would you like to go?','Who would you go with, and why?','I\'d love to visit Japan because I like the food and the culture. I\'d go with my cousin because she is really organised.'],
+  ['Celebrations','How does your family celebrate Tết?','Do you enjoy Tết?','Do you stay at home or visit relatives?','What do you usually eat at Tết?','How has Tết changed since you were small?','At Tết my family cleans the house, makes bánh chưng and visits our grandparents. I love getting lucky money!']]};
+const EPG=['Why?','Can you tell me more?','Can you give me an example?','How do you feel about that?'];
+let EPS=J('ep_set_v1')||{open:0,src:'',say:0},EPO=J('ep_own_v1')||[],EPC=J('ep_cnt_v1')||{},EPX=0,EPOPEN={};
+const epSave=()=>{W('ep_set_v1',EPS);W('ep_own_v1',EPO);W('ep_cnt_v1',EPC)};
+function say(t,slow){try{const ss=window.speechSynthesis;if(!ss||!t)return;ss.cancel();const u=new SpeechSynthesisUtterance(t),vs=ss.getVoices();u.lang='en-GB';const v=vs.find(x=>/^en-GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;u.rate=slow?.7:.9;ss.speak(u)}catch(e){}}
+const epTup=(a,src)=>({t:a[0],q:a[1],yn:a[2],or:a[3],wh:a[4],f:a[5],m:a[6],src});
+function epTest(){if(!PACK)return [];const f=TSEC(),l=TS().filter(x=>skillOf(x)==='speaking');if(f&&l.includes(f)){l.splice(l.indexOf(f),1);l.unshift(f)}
+ return l.flatMap(x=>x.items.filter(i=>i.type==='speak'&&(i.q||'').trim()).map(i=>({t:partShort(x)+' - '+i.n,q:String(i.q).trim(),yn:i.yn||'',or:i.or||'',wh:i.wh||'',f:i.f||'',m:i.m||i.model||'',src:'test'})))}
+function epList(){const s=EPS.src;return s==='own'?EPO.map(o=>Object.assign({src:'own'},o)):s==='test'?epTest():(EPB[s]||[]).map(a=>epTup(a,s))}
+function epSrcDefault(){if(epTest().length)return 'test';const e=String(PACK&&PACK.exam||'').toUpperCase();return /PET|B1/.test(e)?'PET':/YLE|STARTER|MOVER|FLYER/.test(e)?'YLE':'KET'}
+function epRows(o){const r=[];if(o.yn)r.push(['Yes / No',o.yn]);if(o.or)r.push(['Chọn 1 trong 2',o.or]);if(o.wh)r.push(['Câu hỏi ngắn',o.wh]);r.push(['Câu chính',o.q]);
+ if(o.f)r.push(['Hỏi thêm',o.f]);else if(!o.yn&&!o.or&&!o.wh)EPG.forEach(g=>r.push(['Hỏi thêm',g]));return r}
+function epDrawer(){let d=document.getElementById('epd');if(!d){d=document.createElement('div');d.id='epd';document.body.appendChild(d)}return d}
+function epRender(){const d=epDrawer();d.hidden=!(on&&!WIN&&EPS.open);document.body.classList.toggle('epo',!d.hidden);if(d.hidden)return;if(!EPS.src)EPS.src=epSrcDefault();
+ const was=[...d.querySelectorAll('.epf')].map(x=>x.open),L=epList(),a=CTL.ask,srcs=[['test','Đề đang làm'],['YLE','YLE'],['KET','A2 Key'],['PET','B1 PET'],['own','Câu của tôi ('+EPO.length+')']];
+ d.innerHTML=`<div class="eph"><b>Gợi ý cho giám khảo</b><button data-ep="close" title="Đóng">&times;</button></div>
+ <div class="epv">Hỏi từ dòng trên xuống: câu dễ trước, câu khó sau. Học sinh chưa nói được thì quay lại câu dễ hơn, hoặc đọc câu mẫu cho các em nghe lại. Không cần ép các em trả lời ngay.</div>
+ <div class="eps">${srcs.map(([k,l])=>`<button data-src="${k}" class="${EPS.src===k?'p':''}">${esc(l)}</button>`).join('')}</div>
+ <div class="epnow">${a&&a.q?`<span class="pill on">Đang chiếu</span> ${esc(a.q)} <button data-ep="hide">Ẩn trên máy học sinh</button>`:'<span class="mut">Chưa chiếu câu nào lên máy học sinh.</span>'}</div>
+ <label class="mut"><input type="checkbox" data-ep="say" ${EPS.say?'checked':''}> Máy học sinh tự đọc to câu được chiếu</label>
+ ${EPS.src==='own'?epOwnForms():''}
+ ${L.length?L.map((o,i)=>{const n=EPC[o.q]||0,k=EPS.src+'|'+o.q,op=k in EPOPEN?EPOPEN[k]:i===0;return `<div class="epq${op?' op':''}"><div class="epqh" data-tg="${i}"><span class="mut">${esc(o.t||'')}</span><b>${esc(o.q)}</b><span class="pill${n?' on':''}">đã hỏi ${n} lần</span></div>
+  <div class="epl">${epRows(o).map(([k,t])=>`<div class="epr"><span class="epk">${esc(k)}</span><span class="ept">${esc(t)}</span><button data-say="${i}" data-t="${esc(t)}" title="Đọc to trên máy này">&#128266;</button><button class="p" data-show="${i}" data-t="${esc(t)}" data-k="${esc(k)}">Chiếu</button></div>`).join('')}
+  ${o.m?`<div class="epr epm"><span class="epk">Câu mẫu</span><span class="ept">${esc(o.m)}</span><button data-say="${i}" data-t="${esc(o.m)}" title="Đọc to trên máy này">&#128266;</button><button class="p" data-show="${i}" data-t="${esc(o.m)}" data-k="Model answer">Chiếu</button></div>`:''}
+  ${o.src==='own'?`<div class="row" style="justify-content:flex-end"><button data-del="${i}">Xoá câu này</button></div>`:''}</div></div>`}).join('')
+  :`<p class="mut">${EPS.src==='test'?'Đề đang chọn chưa có câu Speaking. Chọn bộ câu YLE, A2 Key hoặc B1 PET ở trên.':EPS.src==='own'?'Chưa có câu nào. Thêm ở trên.':''}</p>`}`;
+ if(EPS.src==='own')d.querySelectorAll('.epf').forEach((x,i)=>{if(was[i])x.open=true});
+ epBind(d,L)}
+function epOwnForms(){return `<details class="epf"><summary>Thêm câu hỏi của tôi</summary>
+ <input type="text" data-f="t" placeholder="Chủ đề, ví dụ: tên chương trình đang xem"><input type="text" data-f="q" placeholder="Câu chính (bắt buộc), ví dụ: What happened to the dog?">
+ <input type="text" data-f="yn" placeholder="Câu Yes / No (không bắt buộc)"><input type="text" data-f="or" placeholder="Câu chọn 1 trong 2 (không bắt buộc)"><input type="text" data-f="wh" placeholder="Câu hỏi ngắn What/Where/Who (không bắt buộc)">
+ <input type="text" data-f="f" placeholder="Câu hỏi thêm (không bắt buộc)"><textarea data-f="m" placeholder="Câu trả lời mẫu (không bắt buộc)"></textarea><button class="p" data-ep="add">Thêm</button><span class="mut" data-msg="add"></span></details>
+ <details class="epf"><summary>Soạn nhanh bằng AI (Claude, ChatGPT...)</summary>
+ <div class="mut">(1) Gõ tên chương trình, tóm tắt hoặc dán lời thoại. (2) Bấm "Copy lệnh cho AI", dán vào Claude. (3) Copy toàn bộ câu trả lời của AI, dán vào ô dưới, bấm "Thêm vào danh sách".</div>
+ <label>Trình độ <select data-f="lv"><option>YLE</option><option selected>A2 Key</option><option>B1 PET</option></select></label> <label>Số câu <input type="text" data-f="n" value="8" style="width:50px"></label>
+ <textarea data-f="notes" placeholder="Tên chương trình, tóm tắt nội dung, hoặc lời thoại"></textarea><button data-ep="copy">Copy lệnh cho AI</button>
+ <textarea data-f="paste" placeholder="Dán câu trả lời của AI vào đây"></textarea><button class="p" data-ep="import">Thêm vào danh sách</button><span class="mut" data-msg="ai"></span></details>`}
+function epPrompt(lv,n,notes){return `You are helping an English teacher run a speaking activity for ${lv} learners. The class is watching or has just watched this:\n\n${notes||'(no notes given)'}\n\nWrite ${n} speaking questions about it in simple English for ${lv} learners. For each question, give a ladder from easy to hard so shy learners can answer step by step: a yes/no question, an either/or question, a short wh- question, the main open question, a follow-up question, and a short model answer (1-3 sentences) at ${lv} level.\n\nReturn ONLY a JSON array, with no other text, in this shape:\n[{"topic":"...","yn":"...","or":"...","wh":"...","q":"main open question","f":"follow-up question","m":"model answer"}]`}
+function epParse(txt){const a=txt.indexOf('['),b=txt.lastIndexOf(']');if(a<0||b<a)throw 0;const arr=JSON.parse(txt.slice(a,b+1));if(!Array.isArray(arr))throw 0;
+ const c=v=>typeof v==='string'?v.trim().slice(0,400):'';return arr.map(o=>o&&typeof o==='object'?{t:c(o.topic||o.t),q:c(o.q||o.question),yn:c(o.yn),or:c(o.or),wh:c(o.wh),f:c(o.f||o.followup),m:c(o.m||o.model)}:null).filter(o=>o&&o.q)}
+function epBind(d,L){const f=k=>d.querySelector(`[data-f="${k}"]`),msg=(k,t)=>{const e=d.querySelector(`[data-msg="${k}"]`);if(e)e.textContent=t};
+ d.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{EPS.src=b.dataset.src;epSave();epRender()});
+ d.querySelectorAll('[data-tg]').forEach(h=>h.onclick=()=>{const o=L[+h.dataset.tg],k=EPS.src+'|'+o.q;EPOPEN[k]=!h.parentNode.classList.contains('op');h.parentNode.classList.toggle('op',EPOPEN[k])});
+ const cnt=i=>{const q=L[+i].q;EPC[q]=(EPC[q]||0)+1;epSave()};
+ d.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{say(b.dataset.t);cnt(b.dataset.say);epRender()});
+ d.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{CTL.ask={t:Date.now(),q:b.dataset.t,k:b.dataset.k,say:EPS.say?1:0};ctlSave();cnt(b.dataset.show);epRender()});
+ d.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const o=L[+b.dataset.del];EPO=EPO.filter(x=>x.q!==o.q);epSave();epRender()});
+ d.querySelectorAll('[data-ep]').forEach(el=>{const k=el.dataset.ep;
+  if(k==='close')el.onclick=()=>{EPS.open=0;epSave();epRender();render()};
+  if(k==='hide')el.onclick=()=>{CTL.ask=null;ctlSave();epRender()};
+  if(k==='say')el.onchange=()=>{EPS.say=el.checked?1:0;epSave()};
+  if(k==='add')el.onclick=()=>{const o={t:f('t').value.trim(),q:f('q').value.trim(),yn:f('yn').value.trim(),or:f('or').value.trim(),wh:f('wh').value.trim(),f:f('f').value.trim(),m:f('m').value.trim()};
+   if(!o.q){msg('add','Cần gõ câu chính.');return}EPO=EPO.filter(x=>x.q!==o.q);EPO.unshift(o);epSave();epRender()};
+  if(k==='copy')el.onclick=()=>{const t=epPrompt(f('lv').value,Math.max(1,Math.min(20,+f('n').value||8)),f('notes').value.trim());if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>msg('ai','Đã copy lệnh. Dán vào Claude.'),()=>msg('ai','Không copy được, hãy thử lại.'));else msg('ai','Trình duyệt không cho copy.')};
+  if(k==='import')el.onclick=()=>{let l;try{l=epParse(f('paste').value)}catch(e){msg('ai','Không đọc được. Hãy copy toàn bộ câu trả lời của AI, có cả dấu [ và ].');return}
+   if(!l.length){msg('ai','Không tìm thấy câu hỏi nào.');return}const qs=new Set(l.map(o=>o.q));EPO=l.concat(EPO.filter(x=>!qs.has(x.q)));epSave();epRender();msg('ai','Đã thêm '+l.length+' câu.')}})}
+/* student side: the question the teacher shows */
+let EPD=+(J('ep_dis_v1')||0),EPLAST=0;
+function askUI(){let e=document.getElementById('epa');const a=CTL.ask,show=on&&WIN&&a&&a.q&&a.t!==EPD;
+ if(!show){if(e)e.remove();EPLAST=0;return}
+ if(!e){e=document.createElement('div');e.id='epa';document.body.appendChild(e)}
+ if(EPLAST===a.t)return;EPLAST=a.t;
+ e.innerHTML=`<div class="row"><span class="pill on">${a.k==='Model answer'?'Listen to this answer':'Your teacher asks'}</span><span style="flex:1"></span><button data-a="x" title="Close">&times;</button></div><div class="epaq">${esc(a.q)}</div>
+ <div class="row"><button class="p" data-a="s">&#128266; Listen</button><button data-a="l">&#128034; Slowly</button><span class="mut">${a.k==='Model answer'?'Listen as many times as you like.':'Take your time. Listen again, think, then answer when you are ready.'}</span></div>`;
+ e.querySelector('[data-a="s"]').onclick=()=>say(a.q);e.querySelector('[data-a="l"]').onclick=()=>say(a.q,true);
+ e.querySelector('[data-a="x"]').onclick=()=>{EPD=a.t;W('ep_dis_v1',EPD);askUI()};
+ if(a.say)say(a.q)}
 /* hooks for the online classroom layer (cloud script below) */
-const ext={cleanHTML,getRec:k=>RDB2.get(k),listPacks:()=>DB.all(),getStu:()=>STU,setStu(x){STU=x;stuSave();if(on)render()},pack:()=>PACK,putPack:p=>DB.put(p),getPack:id=>DB.get(id),
+const ext={cleanHTML,typSus,typTxt,getRec:k=>RDB2.get(k),listPacks:()=>DB.all(),async reload(){PACKS=await DB.all();if(CTL.pack&&!PACKS.some(x=>x.id===CTL.pack))CTL.pack=PACKS[0]?PACKS[0].id:'';await pickPack(CTL.pack);if(on)render()},getStu:()=>STU,setStu(x){STU=x;stuSave();if(on)render()},pack:()=>PACK,putPack:p=>DB.put(p),getPack:id=>DB.get(id),
  async openPack(id){PACKS=await DB.all();CTL.pack=id;await pickPack(id);ctlSave();if(on)render()},
  summary(){if(!PACK)return null;let right=0,total=0,answered=0;const essays=[],speaks=[];const sections=PACK.sections.map(x=>{const t=stats(x),A=STU.ans[SK(x)]||{},S=STU.sent[SK(x)]||{};right+=t.r;total+=t.tot;answered+=t.lv;
- x.items.forEach(it=>{if(it.type==='essay'&&A[it.n])essays.push({sec:x.title,n:it.n,prompt:it.prompt||'',text:A[it.n],html:(STU.html||{})[RK(x,it.n)]||'',words:wcount(A[it.n]),sent:!!S[it.n]});const rc=(STU.rec||{})[RK(x,it.n)];if(it.type==='speak'&&rc)speaks.push({sec:x.title,n:it.n,q:it.q||'',key:RK(x,it.n),dur:rc.dur,sent:!!S[it.n]})});
+ x.items.forEach(it=>{if(it.type==='essay'&&A[it.n])essays.push({sec:x.title,n:it.n,prompt:it.prompt||'',text:A[it.n],html:(STU.html||{})[RK(x,it.n)]||'',words:wcount(A[it.n]),sent:!!S[it.n],typ:(STU.typ||{})[RK(x,it.n)]||null});const rc=(STU.rec||{})[RK(x,it.n)];if(it.type==='speak'&&rc)speaks.push({sec:x.title,n:it.n,q:it.q||'',key:RK(x,it.n),dur:rc.dur,sent:!!S[it.n]})});
  return{id:x.id,title:x.title,kind:x.kind||'',r:t.r,w:t.w,b:t.b,f:t.f,lv:t.lv,lvw:t.lvw,tot:t.tot,status:status(t)}});const aw=awayOf();return{right,total,answered,sections,essays,speaks,away:{n:aw.n||0,ms:aw.ms||0}}}};
-return{show(){on=true;boot()},hide(){on=false;root.innerHTML=''},ext};
+return{show(){on=true;boot()},hide(){on=false;root.innerHTML='';epRender();askUI()},ext};
 
 })();
 const SW=(function(){
@@ -781,15 +885,16 @@ const D=(...p)=>F.fs.doc(F.db,...p);
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)}
 const CH=300000;
 async function uploadPack(p,prog){const str=JSON.stringify(p),ver=str.length+'-'+hash(str);
- const m=await F.fs.getDoc(D('packs',p.id));if(m.exists()&&m.data().ver===ver)return;
+ const m=await F.fs.getDoc(D('packs',p.id));if(m.exists()&&m.data().ver===ver)return ver;const on0=m.exists()?+m.data().n||0:0;
  const n=Math.ceil(str.length/CH);for(let i=0;i<n;i++){prog&&prog(i+1,n);await F.fs.setDoc(D('packs',p.id,'chunks',String(i).padStart(4,'0')),{i,d:str.slice(i*CH,(i+1)*CH)})}
- await F.fs.setDoc(D('packs',p.id),{title:p.title||p.id,exam:p.exam||'',level:p.level||p.exam||'',book:p.book||p.title||p.id,ver,n,size:str.length,updatedAt:Date.now()})}
+ for(let i=n;i<on0;i++)await F.fs.deleteDoc(D('packs',p.id,'chunks',String(i).padStart(4,'0'))).catch(()=>{});
+ await F.fs.setDoc(D('packs',p.id),{title:p.title||p.id,exam:p.exam||'',level:p.level||p.exam||'',book:p.book||p.title||p.id,ver,n,size:str.length,updatedAt:Date.now()});return ver}
 async function downloadPack(id){const m=await F.fs.getDoc(D('packs',id));if(!m.exists())throw new Error('Đề chưa được tải lên.');const meta=m.data(),pv=LS.get(K_PV)||{};
  if(pv[id]===meta.ver&&await RL.ext.getPack(id))return;
- const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs',id,'chunks'));const parts=[];qs.forEach(d=>{const x=d.data();parts[x.i]=x.d});
+ const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs',id,'chunks'));let parts=[];qs.forEach(d=>{const x=d.data();parts[x.i]=x.d});parts=parts.slice(0,meta.n);
  if(parts.filter(x=>x!=null).length!==meta.n)throw new Error('Đề tải về chưa đủ, thử lại.');
  await RL.ext.putPack(JSON.parse(parts.join('')));pv[id]=meta.ver;LS.set(K_PV,pv)}
-const part=(s,pid)=>{const o={allSent:s.allSent||0,cur:s.cur||''};['ans','sent','plays','flag','rec','html','away'].forEach(k=>{o[k]={};Object.keys(s[k]||{}).forEach(x=>{if(x.startsWith(pid+'|'))o[k][x]=s[k][x]})});return o};
+const part=(s,pid)=>{const o={allSent:s.allSent||0,cur:s.cur||''};['ans','sent','plays','flag','rec','html','away','typ'].forEach(k=>{o[k]={};Object.keys(s[k]||{}).forEach(x=>{if(x.startsWith(pid+'|'))o[k][x]=s[k][x]})});return o};
 
 /* speaking recordings in Firestore: audio/{uid}__{packId}__{hash(key)} + chunks (Spark plan has no file storage) */
 const audioId=(uid,k)=>uid+'__'+k.split('|')[0]+'__'+hash(k);
@@ -828,12 +933,14 @@ if(STUDENT){
   catch(e){setSt('Chưa lưu được: '+errVi(e))}finally{busy=false}}
  setInterval(()=>flush(false),1500);
  addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush(true)});
- async function openTest(d){if(d.packId!==CUR){setSt('Đang tải đề...');await downloadPack(d.packId);
+ async function openTest(d){if(d.packId===CUR&&d.ver&&(LS.get(K_PV)||{})[CUR]!==d.ver){setSt('Thầy cô vừa cập nhật đề, đang tải bản mới...');await downloadPack(CUR);await RL.ext.reload();setSt('Đã tải bản mới của đề')}
+  if(d.packId!==CUR){setSt('Đang tải đề...');await downloadPack(d.packId);
    const a=await F.fs.getDoc(D('attempts',ME.uid+'__'+d.packId)),x=a.exists()?a.data():null,s=x?x.stu:{};
    STARTED=x&&x.startedAt?x.startedAt:Date.now();LAST=x?JSON.stringify(s):'';LASTALL=s.allSent||0;
-   RL.ext.setStu({name:ME.name,uid:ME.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});CUR=d.packId;setSt(LASTALL?'Bài này đã nộp':'Sẵn sàng làm bài')}
+   RL.ext.setStu({name:ME.name,uid:ME.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},typ:s.typ||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});CUR=d.packId;setSt(LASTALL?'Bài này đã nộp':'Sẵn sàng làm bài')}
   LS.set('rl_ctl_v1',d.ctl)}
  function listen(){unsub=F.fs.onSnapshot(D('sessions','live'),snap=>{const d=snap.data();
+   if(d&&d.on&&!d.packId&&d.ctl){LS.set('rl_ctl_v1',d.ctl);setSt('Thầy cô đang hỏi cả lớp');return}
    if(!d||!d.packId||(!d.on&&!CUR)){setSt('Chờ thầy cô giao bài...');return}
    if(!d.on){setSt('Thầy cô đã dừng phát bài. Bài làm vẫn được lưu.');return}
    chain=chain.then(()=>openTest(d)).catch(e=>setSt('Lỗi tải đề: '+errVi(e)))},e=>setSt(errVi(e)))}
@@ -924,9 +1031,9 @@ function render(){if(box.hidden)return;let h=head;
    <div class="row" style="margin-top:8px"><span>Link học sinh:</span><code style="flex:1">${esc(link)}</code><button id="c_lkc">Sao chép link</button></div></div>
   <div class="card"><div class="row"><h2 style="flex:1">Đề trên hệ thống</h2><button id="c_lib">${LIB?'Làm mới':'Xem danh sách đề'}</button><button id="c_libup">Đưa các đề trên máy này lên</button></div>
    <p class="mut" style="margin:0">Nạp file .json một lần ở bất kỳ máy nào, đề được lưu lên hệ thống. Máy khác chỉ cần bấm "Mở", không phải nạp lại.</p><div id="c_libm" class="okt"></div>
-   ${LIB?`<table><tr><th>Sách</th><th>Level</th><th>Dung lượng</th><th>Cập nhật</th><th></th></tr>${LIB.map((x,i)=>`<tr><td>${esc(x.book||x.title)}</td><td>${esc(x.level||x.exam)}</td><td>${(x.size/1048576).toFixed(1)} MB</td><td>${tm(x.updatedAt)}</td><td><button data-op="${i}">Mở</button></td></tr>`).join('')||'<tr><td colspan="5" class="mut">Chưa có đề nào trên hệ thống.</td></tr>'}</table>`:''}</div>
+   ${LIB?`<table><tr><th>Sách</th><th>Level</th><th>Dung lượng</th><th>Cập nhật</th><th></th></tr>${LIB.map((x,i)=>`<tr><td>${esc(x.book||x.title)}</td><td>${esc(x.level||x.exam)}</td><td>${(x.size/1048576).toFixed(1)} MB</td><td>${tm(x.updatedAt)}</td><td><button data-op="${i}">Mở</button> <button data-rm="${i}" title="Xoá sách này khỏi hệ thống">Gỡ</button></td></tr>`).join('')||'<tr><td colspan="5" class="mut">Chưa có đề nào trên hệ thống.</td></tr>'}</table>`:''}</div>
   <div class="card"><div class="row"><h2 style="flex:1">Kết quả theo ngày</h2><input type="date" id="c_day" value="${esc(DAY)}"><button id="c_rr">${RES?'Làm mới':'Tải kết quả'}</button>${RES&&RES.length?'<button id="c_rep">Xuất báo cáo ngày (.md)</button>':''}</div>
-   ${RES?`<table><tr><th>Học sinh</th><th>Lớp</th><th>Đề</th><th>Reading/Listening</th><th>Writing</th><th>Speaking</th><th>Rời bài</th><th>Nộp hết</th><th></th></tr>${RES.map((r,i)=>{const s=r.summary||{},es=s.essays||[],sp=s.speaks||[];return `<tr><td>${esc(r.name)}<div class="mut">${esc(r.username)}</div></td><td>${esc(r.className)}</td><td>${esc(r.packTitle)}</td><td>${s.total?s.right+' / '+s.total+' đúng':'-'}${(s.sections||[]).filter(x=>x.tot&&(x.lv||x.r+x.w)).map(x=>`<div class="mut">${esc(x.title)}: ${x.r}/${x.tot}</div>`).join('')}</td><td>${es.length?es.map(e=>`<div>${esc(e.n)}: ${e.words} từ${e.sent?'':' <span class="mut">(chưa nộp)</span>'}</div>`).join(''):'-'}</td><td>${sp.length?sp.length+' bản ghi':'-'}</td><td>${(s.away||{}).n?`<span class="err">${s.away.n} lần</span><div class="mut">${s.away.ms<60000?Math.round(s.away.ms/1000)+' giây':Math.round(s.away.ms/60000)+' phút'}</div>`:'0'}</td><td>${r.submittedAt?tm(r.submittedAt):'<span class="mut">chưa</span>'}</td><td><button data-v="${i}">Xem chi tiết</button></td></tr>${es.length||sp.length?`<tr><td colspan="9"><details><summary>Bài viết và ghi âm của ${esc(r.name)}</summary>${es.map(e=>`<div style="margin:8px 0"><b>${esc(e.sec)} - ${esc(e.n)}</b>${e.prompt?`<div class="mut">${esc(e.prompt)}</div>`:''}<div style="${e.html?'':'white-space:pre-wrap;'}background:var(--chip);border-radius:8px;padding:8px">${e.html?RL.ext.cleanHTML(e.html):esc(e.text)}</div></div>`).join('')}${sp.map(x=>`<div class="row" style="margin:6px 0"><b>${esc(x.sec)} - ${esc(x.n)}</b><span class="mut">${esc(x.q)}</span><button data-au="${i}|${esc(x.key)}">&#9654; Nghe (${Math.floor(x.dur/60)}:${String(x.dur%60).padStart(2,'0')})</button><span data-aus="${i}|${esc(x.key)}"></span></div>`).join('')}</details></td></tr>`:''}`}).join('')||'<tr><td colspan="9" class="mut">Không có bài làm nào trong ngày này.</td></tr>'}</table><p class="mut">"Xem chi tiết" mở bài của học sinh trên màn hình chính (bảng đáp án, Export .md như cũ).</p>`:'<p class="mut">Chọn ngày rồi bấm "Tải kết quả".</p>'}</div>`}
+   ${RES?`<table><tr><th>Học sinh</th><th>Lớp</th><th>Đề</th><th>Reading/Listening</th><th>Writing</th><th>Speaking</th><th>Rời bài</th><th>Nộp hết</th><th></th></tr>${RES.map((r,i)=>{const s=r.summary||{},es=s.essays||[],sp=s.speaks||[];return `<tr><td>${esc(r.name)}<div class="mut">${esc(r.username)}</div></td><td>${esc(r.className)}</td><td>${esc(r.packTitle)}</td><td>${s.total?s.right+' / '+s.total+' đúng':'-'}${(s.sections||[]).filter(x=>x.tot&&(x.lv||x.r+x.w)).map(x=>`<div class="mut">${esc(x.title)}: ${x.r}/${x.tot}</div>`).join('')}</td><td>${es.length?es.map(e=>`<div>${esc(e.n)}: ${e.words} từ${e.sent?'':' <span class="mut">(chưa nộp)</span>'}${e.typ&&e.typ.p?` <span class="${RL.ext.typSus(e.typ,(e.text||'').length)?'err':'mut'}">dán ${e.typ.p} lần</span>`:''}</div>`).join(''):'-'}</td><td>${sp.length?sp.length+' bản ghi':'-'}</td><td>${(s.away||{}).n?`<span class="err">${s.away.n} lần</span><div class="mut">${s.away.ms<60000?Math.round(s.away.ms/1000)+' giây':Math.round(s.away.ms/60000)+' phút'}</div>`:'0'}</td><td>${r.submittedAt?tm(r.submittedAt):'<span class="mut">chưa</span>'}</td><td><button data-v="${i}">Xem chi tiết</button></td></tr>${es.length||sp.length?`<tr><td colspan="9"><details><summary>Bài viết và ghi âm của ${esc(r.name)}</summary>${es.map(e=>`<div style="margin:8px 0"><b>${esc(e.sec)} - ${esc(e.n)}</b>${e.prompt?`<div class="mut">${esc(e.prompt)}</div>`:''}<div style="${e.html?'':'white-space:pre-wrap;'}background:var(--chip);border-radius:8px;padding:8px">${e.html?RL.ext.cleanHTML(e.html):esc(e.text)}</div></div>`).join('')}${sp.map(x=>`<div class="row" style="margin:6px 0"><b>${esc(x.sec)} - ${esc(x.n)}</b><span class="mut">${esc(x.q)}</span><button data-au="${i}|${esc(x.key)}">&#9654; Nghe (${Math.floor(x.dur/60)}:${String(x.dur%60).padStart(2,'0')})</button><span data-aus="${i}|${esc(x.key)}"></span></div>`).join('')}</details></td></tr>`:''}`}).join('')||'<tr><td colspan="9" class="mut">Không có bài làm nào trong ngày này.</td></tr>'}</table><p class="mut">"Xem chi tiết" mở bài của học sinh trên màn hình chính (bảng đáp án, Export .md như cũ).</p>`:'<p class="mut">Chọn ngày rồi bấm "Tải kết quả".</p>'}</div>`}
  const keep={},fid=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:'';
  if(!CLEAR)box.querySelectorAll('input[id],textarea[id]:not([readonly])').forEach(e=>{if(e.value)keep[e.id]=e.value});CLEAR=false;
  box.innerHTML='<div class="box">'+h+'</div>';Object.keys(keep).forEach(k=>{const e=$(k);if(e)e.value=keep[k]});if(fid&&$(fid))$(fid).focus();bind()}
@@ -946,6 +1053,8 @@ function bind(){$('c_clx').onclick=()=>box.hidden=true;
  if($('c_rep'))$('c_rep').onclick=dayReport;
  $('c_lib').onclick=loadLib;$('c_libup').onclick=uploadLocal;
  box.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>openLib(LIB[+b.dataset.op]));
+ box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{const x=LIB[+b.dataset.rm];if(!x||!confirm('Gỡ sách "'+(x.book||x.title)+'" khỏi hệ thống Lớp online?\nBài làm đã lưu của học sinh vẫn giữ nguyên. Muốn dùng lại thì nạp lại file .json.'))return;
+  try{$('c_libm').textContent='Đang gỡ...';await delCloudPack(x.id);LIB=LIB.filter(y=>y.id!==x.id);$('c_libm').textContent='Đã gỡ: '+(x.book||x.title);render()}catch(e){$('c_libm').textContent=errVi(e)}});
  box.querySelectorAll('[data-au]').forEach(b=>b.onclick=async()=>{const [i,k]=[b.dataset.au.split('|')[0],b.dataset.au.slice(b.dataset.au.indexOf('|')+1)],r=RES[+i],sp=box.querySelector(`[data-aus="${CSS.escape(b.dataset.au)}"]`);
   sp.textContent='Đang tải...';try{const u=await audioURL(r.uid,k),nm=(r.username+'-'+k.split('|').pop().replace('#','-q')).replace(/[^A-Za-z0-9._-]/g,'');sp.innerHTML=`<audio controls autoplay src="${u}"></audio> <a href="${u}" download="${esc(nm)}.webm">Tải file</a>`}catch(e){sp.textContent='Chưa có bản ghi trên hệ thống.'}});
  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>viewAttempt(RES[+b.dataset.v]))}
@@ -966,12 +1075,12 @@ async function changePw(s){if(!s)return;const np=prompt('Mật khẩu mới cho 
  try{const sa=await secAuth(),c=await F.au.signInWithEmailAndPassword(sa,mail(s.username),s.pw);await F.au.updatePassword(c.user,np);await F.au.signOut(sa);await F.fs.updateDoc(D('students',s.uid),{pw:np});await loadStudents()}catch(e){alert(errVi(e))}}
 /* mirror the teacher's Reading and Listening controls to Firestore while broadcasting */
 const setBcMsg=(t,ok)=>{bcMsg=t;const e=$('c_bcm');if(e){e.textContent=t;e.className=ok?'okt':'err'}};
-async function bcTick(){if(!BC||!USER||bcBusy)return;const ctl=LS.get('rl_ctl_v1');if(!ctl||!ctl.pack){setBcMsg('Chưa chọn đề ở màn hình Reading and Listening.',false);return}
- bcBusy=true;try{if(UPPED!==ctl.pack){const p=await RL.ext.getPack(ctl.pack);if(!p)throw new Error('Không tìm thấy đề trên máy này.');setBcMsg('Đang tải đề lên mạng...',true);
-   await uploadPack(p,(i,n)=>setBcMsg('Đang tải đề lên mạng '+i+'/'+n+'...',true));UPPED=ctl.pack;LASTCTL='';setBcMsg('Đang phát: '+(p.title||p.id),true)}
-  const s=JSON.stringify(ctl);if(s!==LASTCTL){const p=RL.ext.pack();await F.fs.setDoc(D('sessions','live'),{on:true,packId:ctl.pack,packTitle:p&&p.id===ctl.pack?p.title||'':'',ctl,updatedAt:Date.now()});LASTCTL=s}}
+async function bcTick(){if(!BC||!USER||bcBusy)return;const ctl=LS.get('rl_ctl_v1');if(!ctl||(!ctl.pack&&!ctl.ask)){setBcMsg('Chưa chọn đề ở màn hình Reading and Listening.',false);return}
+ bcBusy=true;try{if(ctl.pack&&UPPED!==ctl.pack){const p=await RL.ext.getPack(ctl.pack);if(!p)throw new Error('Không tìm thấy đề trên máy này.');setBcMsg('Đang tải đề lên mạng...',true);
+   UPVER=await uploadPack(p,(i,n)=>setBcMsg('Đang tải đề lên mạng '+i+'/'+n+'...',true));UPPED=ctl.pack;LASTCTL='';setBcMsg('Đang phát: '+(p.title||p.id),true)}
+  const s=JSON.stringify(ctl);if(s!==LASTCTL){const p=RL.ext.pack();await F.fs.setDoc(D('sessions','live'),{on:true,packId:ctl.pack,packTitle:p&&p.id===ctl.pack?p.title||'':'',ver:ctl.pack?UPVER||'':'',ctl,updatedAt:Date.now()});LASTCTL=s}}
  catch(e){setBcMsg(errVi(e),false)}finally{bcBusy=false}}
-let bcT=null;function bcLoop(){if(!bcT)bcT=setInterval(bcTick,1000);bcTick()}
+let UPVER='';let bcT=null;function bcLoop(){if(!bcT)bcT=setInterval(bcTick,1000);bcTick()}
 async function stopBc(){clearInterval(bcT);bcT=null;bcMsg='';try{await F.fs.setDoc(D('sessions','live'),{on:false,updatedAt:Date.now()},{merge:true})}catch(e){alert(errVi(e))}}
 async function loadResults(){const a=new Date(DAY+'T00:00:00').getTime(),b=a+86400000;
  try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'attempts'),F.fs.where('updatedAt','>=',a),F.fs.where('updatedAt','<',b),F.fs.orderBy('updatedAt','desc'),F.fs.limit(500)));RES=[];qs.forEach(d=>RES.push(d.data()));
@@ -979,7 +1088,7 @@ async function loadResults(){const a=new Date(DAY+'T00:00:00').getTime(),b=a+864
 function dayReport(){let o=`# Báo cáo ngày ${DAY}\n\n| Học sinh | Lớp | Đề | Reading/Listening | Writing | Speaking | Rời bài | Nộp hết |\n|---|---|---|---|---|---|---|---|\n`;
  RES.forEach(r=>{const s=r.summary||{};o+=`| ${r.name} | ${r.className||''} | ${r.packTitle} | ${s.total?s.right+'/'+s.total:'-'} | ${(s.essays||[]).map(e=>e.words+' từ').join(', ')||'-'} | ${(s.speaks||[]).length||'-'} | ${(s.away||{}).n||0} lần | ${r.submittedAt?tm(r.submittedAt):'chưa'} |\n`});
  RES.forEach(r=>{const s=r.summary||{};o+=`\n## ${r.name} (${r.username}) - ${r.packTitle}\n\n`;(s.sections||[]).forEach(x=>{o+=`- ${x.title}: ${x.tot?x.r+'/'+x.tot+' đúng, '+x.status:'(chấm tay)'}\n`});
-  (s.essays||[]).forEach(e=>{o+=`\n**Writing ${e.n}** ${e.prompt?'- '+e.prompt:''} (${e.words} từ${e.sent?'':', chưa nộp'})\n\n${e.text}\n`});
+  (s.essays||[]).forEach(e=>{o+=`\n**Writing ${e.n}** ${e.prompt?'- '+e.prompt:''} (${e.words} từ${e.sent?'':', chưa nộp'}${e.typ?', '+RL.ext.typTxt(e.typ).toLowerCase():''})\n\n${e.text}\n`});
   (s.speaks||[]).forEach(x=>{o+=`\n- Speaking ${x.n}: ${x.q} - ghi âm ${Math.floor(x.dur/60)}:${String(x.dur%60).padStart(2,'0')} (nghe/tải trong Lớp online)`});o+='\n'});
  const bl=new Blob([o],{type:'text/markdown'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Bao cao '+DAY+'.md';document.body.appendChild(a);a.click();a.remove()}
 async function probeRules(){try{await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'audio'),F.fs.limit(1)));RULESOLD=false}catch(e){RULESOLD=e.code==='permission-denied'}render()}
@@ -989,8 +1098,14 @@ async function uploadLocal(){const m=$('c_libm'),list=await RL.ext.listPacks();i
 async function openLib(x){const m=$('c_libm');try{m.textContent='Đang mở '+x.title+'...';await downloadPack(x.id);await RL.ext.openPack(x.id);box.hidden=true}catch(e){m.textContent=errVi(e)}}
 async function viewAttempt(r){if(!r||!confirm('Mở bài của '+r.name+' trên màn hình Reading and Listening? Câu trả lời đang hiện trên màn hình giáo viên sẽ được thay bằng bài này.'))return;
  try{if(!await RL.ext.getPack(r.packId))await downloadPack(r.packId);await RL.ext.openPack(r.packId);const s=r.stu||{};
-  RL.ext.setStu({name:r.name,uid:r.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});
+  RL.ext.setStu({name:r.name,uid:r.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},typ:s.typ||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});
   try{localStorage.setItem('hub_mod_v1','rl')}catch(e){}const b=document.querySelector('#bar button[data-m="rl"]');if(b)b.click();box.hidden=true}catch(e){alert(errVi(e))}}
+/* book updated or removed on the teacher screen: re-upload the new version, or remove it from the library */
+async function delCloudPack(id){const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs',id,'chunks'));for(const d of qs.docs)await F.fs.deleteDoc(d.ref);await F.fs.deleteDoc(D('packs',id));
+ const done=LS.get('cloud_libup_v1')||{};delete done[CFG.projectId+'|'+id];LS.set('cloud_libup_v1',done);const pv=LS.get(K_PV)||{};delete pv[id];LS.set(K_PV,pv);if(UPPED===id)UPPED=null}
+window.CLOUD_LIB={on:()=>!!(USER&&F&&CFG)};
+addEventListener('rlpack',e=>{const id=e.detail.id,done=LS.get('cloud_libup_v1')||{};Object.keys(done).forEach(k=>{if(k.endsWith('|'+id))delete done[k]});LS.set('cloud_libup_v1',done);if(UPPED===id)UPPED=null});
+addEventListener('rlpackdel',e=>{const id=e.detail.id;if(USER&&F&&CFG)delCloudPack(id).catch(err=>alert('Chưa gỡ được sách trên hệ thống: '+errVi(err)));else{const done=LS.get('cloud_libup_v1')||{};Object.keys(done).forEach(k=>{if(k.endsWith('|'+id))delete done[k]});LS.set('cloud_libup_v1',done)}});
 /* packs loaded from a .json file on this computer go to the online library automatically */
 let libBusy=false;setInterval(async()=>{if(!USER||libBusy||!F)return;libBusy=true;try{const done=LS.get('cloud_libup_v1')||{},list=await RL.ext.listPacks();
  for(const x of list){if(done[CFG.projectId+'|'+x.id])continue;await uploadPack(await RL.ext.getPack(x.id));done[CFG.projectId+'|'+x.id]=1;LS.set('cloud_libup_v1',done)}}catch(e){}finally{libBusy=false}},8000);
