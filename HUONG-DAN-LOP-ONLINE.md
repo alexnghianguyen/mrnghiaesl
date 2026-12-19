@@ -105,6 +105,7 @@ Bấm **Gợi ý Speaking** ở dòng Speaking, cạnh các nút part. Nếu Tes
 Trong **Kết quả theo ngày**, mở "Bài viết và ghi âm của ...". Dưới mỗi bài viết và mỗi bản ghi có ô **Chấm theo rubric**:
 
 - Chọn kỳ thi:
+  - Pre A1 Starters, A1 Movers, A2 Flyers: Speaking chấm 3 tiêu chí (Vocabulary and Grammar, Pronunciation, Interaction), thang 0-5 mỗi tiêu chí. Writing chấm chung theo phần có viết: Starters Part 5 (0-5), Movers Part 6 (0-10), Flyers Part 7 viết truyện (0-5).
   - A2 Key, B1 Preliminary, B2 First: thang 0-5 cho mỗi tiêu chí.
   - IELTS: band 0-9 cho mỗi tiêu chí. Điểm chung là trung bình, làm tròn tới 0,5.
   - Aptis, TOEIC: chọn phần (ví dụ TOEIC Q11, Aptis Part 4) rồi cho một điểm chung theo thang của phần đó.
