@@ -106,6 +106,9 @@ body.t{--hb:44px}
 #m1 .pn{flex:0 0 auto;min-width:34px;height:34px;border-radius:50%!important;border:1px solid transparent!important;background:transparent!important;color:var(--tx)!important;padding:0!important}
 #m1 .pn.an{background:var(--ansbg)!important;color:var(--ink)!important}#m1 .pn.sf{opacity:.55}
 #m1 .sv textarea.tx{width:100%;box-sizing:border-box;min-height:62px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--cd);color:var(--tx);font:inherit;font-size:calc(15px*var(--fs,100)/100);resize:vertical}
+#m1 .pgrid{display:grid;gap:6px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}#m1 .pgrid button{padding:4px 10px}
+#m1 .rtb{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}#m1 .rtb button,#m1 .rtb select{padding:3px 9px;font-size:14px;border-radius:6px}#m1 .rte{min-height:280px;max-height:60vh;overflow:auto;border:1px solid var(--ln);border-radius:8px;background:var(--cd);color:var(--tx);padding:10px 12px;font-size:calc(16px*var(--fs,100)/100);line-height:1.6;outline:none}#m1 .rte:focus{border-color:var(--acc)}#m1 .rte:empty:before{content:attr(data-ph);color:var(--mut)}#m1 .essay ul,#m1 .essay ol{margin:4px 0;padding-left:22px}
+#m1 .pill.warn{background:var(--badbg);color:var(--bad)}
 #m1 .qc.wide{grid-column:1/-1}#m1 .spq{font-size:calc(16px*var(--fs,100)/100);margin:2px 0 8px;white-space:pre-wrap}#m1 .sv textarea.es{min-height:260px;line-height:1.6}#m1 .rb.on{background:var(--rec);border-color:var(--rec);color:var(--recfg)}#m1 .rs.nop{grid-template-columns:minmax(0,1fr)!important}#m1 .rs.nop .lp,#m1 .rs.nop .dv{display:none}
 #m1 .qc .sfn{font-size:12px;color:var(--mt,#6b7487);margin-top:4px}
 #m1 .pn.cu{background:var(--bl)!important;color:var(--onacc)!important}
@@ -144,7 +147,7 @@ const K_CTL='rl_ctl_v1',K_STU='rl_stu_v1';
 const DB={open(){return new Promise((res,rej)=>{const r=indexedDB.open('rl_packs',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
  async put(p){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('p','readwrite');t.objectStore('p').put(p);t.oncomplete=res;t.onerror=()=>rej(t.error)})},
  async get(id){const d=await this.open();return new Promise((res,rej)=>{const r=d.transaction('p').objectStore('p').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
- async all(){const d=await this.open();return new Promise((res,rej)=>{const r=d.transaction('p').objectStore('p').getAll();r.onsuccess=()=>res(r.result.map(x=>({id:x.id,title:x.title,exam:x.exam})));r.onerror=()=>rej(r.error)})},
+ async all(){const d=await this.open();return new Promise((res,rej)=>{const r=d.transaction('p').objectStore('p').getAll();r.onsuccess=()=>res(r.result.map(x=>({id:x.id,title:x.title,exam:x.exam,level:x.level,book:x.book})));r.onerror=()=>rej(r.error)})},
  async del(id){const d=await this.open();return new Promise(res=>{const t=d.transaction('p','readwrite');t.objectStore('p').delete(id);t.oncomplete=res})}};
 let CTL=J(K_CTL)||{pack:'',sid:'',reveal:0,plays:2,free:1},STU=J(K_STU)||{name:'',ans:{},sent:{},plays:{},t:0};
 let PACK=null,PACKS=[],lastSig='';
@@ -154,12 +157,37 @@ const norm=s=>String(s==null?'':s).toLowerCase().replace(/[’']/g,"'").replace(
 const key=s=>norm(s).replace(/[ .]/g,'');
 const SK=s=>(PACK?PACK.id:'')+'|'+s.id;
 let LOC=null;const SEC=()=>PACK&&(PACK.sections.find(s=>s.id===((WIN&&LOC)||CTL.sid))||PACK.sections[0]);
+/* book structure: Level > Book (pack) > Test/Training > Skill > Part. Read from pack.level/book and section.test/skill, else guessed from titles. */
+const SKO=['reading','listening','writing','speaking'],SKN={reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking'};
+const TRE=/^\s*((?:test|training|practice|unit|mock|đề)\s*[\w.]+)\s*[-–:,.]?\s*/i;
+function skillOf(x){if(x.skill)return String(x.skill).toLowerCase();const k=String(x.kind||'').toLowerCase(),t=String(x.title||'').toLowerCase(),it=x.items||[];
+ if(it.some(i=>i.type==='speak')||k==='speaking'||/speaking/.test(t))return 'speaking';if(it.some(i=>i.type==='essay')||k==='writing')return 'writing';if(k==='listening'||/listening/.test(t))return 'listening';
+ if(/writing/.test(t)&&(!/reading/.test(t)||it.some(i=>i.type==='self')))return 'writing';return 'reading'}
+function testOf(x){if(x.test)return String(x.test);const m=String(x.title||'').match(TRE);return m?m[1].replace(/\s+/g,' ').replace(/^./,c=>c.toUpperCase()):'Bài khác'}
+const partOf=x=>String(x.title||'').replace(TRE,'')||x.title;
+const partShort=x=>{const p=partOf(x),k=SKN[skillOf(x)];return p.toLowerCase().startsWith(k.toLowerCase())?p.slice(k.length).replace(/^\s*[-–:]?\s*/,'')||p:p};
+const levelOf=p=>p.level||p.exam||'Khác',bookOf=p=>p.book||p.title||p.id;
+const testsOf=()=>PACK?[...new Set(PACK.sections.map(testOf))]:[];
+const curTest=()=>{const t=testsOf();return t.includes(CTL.test)?CTL.test:(SEC()?testOf(SEC()):t[0])};
+const TS=()=>PACK?PACK.sections.filter(x=>testOf(x)===curTest()):[];
+const bySkill=l=>SKO.map(k=>[k,l.filter(x=>skillOf(x)===k)]).filter(g=>g[1].length);
+const TSEC=()=>{const c=PACK&&STU.cur&&TS().find(x=>x.id===STU.cur);return c||SEC()};
 function accepted(it){return (Array.isArray(it.key)?it.key:[it.key]).map(key)}
 function isOK(it,v){if(it.type==='self')return null;if(v===''||v==null)return false;if(it.type==='choice')return String(v).toUpperCase()===String(it.key).toUpperCase();
  const k=key(v);return accepted(it).includes(k)}
 const manual=it=>it.type==='self'||it.type==='essay'||it.type==='speak';
 const wcount=t=>(String(t||'').trim().match(/[A-Za-z0-9\u00C0-\u024F'’-]+/g)||[]).length;
 const RK=(s,n)=>SK(s)+'#'+n;
+/* formatted writing: only safe tags and a few attributes are kept */
+function cleanHTML(h){const d=new DOMParser().parseFromString('<div>'+String(h||'')+'</div>','text/html'),root0=d.body.firstChild,OK={B:1,STRONG:1,I:1,EM:1,U:1,BR:1,P:1,DIV:1,UL:1,OL:1,LI:1,SPAN:1,FONT:1};
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1){c.remove();return}
+  if(!OK[c.tagName]){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|svg|SVG|MATH|TEMPLATE)$/.test(c.tagName)){c.remove();return}walk(c);c.replaceWith(...c.childNodes);return}
+  const face=c.tagName==='FONT'?(c.getAttribute('face')||'').replace(/[^\w ,'-]/g,''):'',size=c.tagName==='FONT'&&/^[1-7]$/.test(c.getAttribute('size')||'')?c.getAttribute('size'):'',al=(c.style&&c.style.textAlign)||'';
+  [...c.attributes].forEach(a=>c.removeAttribute(a.name));if(face)c.setAttribute('face',face);if(size)c.setAttribute('size',size);if(/^(left|center|right|justify)$/.test(al))c.style.textAlign=al;walk(c)})};
+ walk(root0);return root0.innerHTML}
+const txt2html=t=>esc(t).replace(/\n/g,'<br>');
+const FONTS=['Arial','Times New Roman','Georgia','Verdana','Courier New','Comic Sans MS'];
+const toolbar=n=>`<div class="rtb" data-tb="${esc(n)}"><select data-cmd="fontName" title="Phông chữ">${FONTS.map(f=>`<option value="${f}" style="font-family:'${f}'">${f}</option>`).join('')}</select><select data-cmd="fontSize" title="Cỡ chữ"><option value="3">Cỡ vừa</option><option value="2">Nhỏ</option><option value="4">Lớn</option><option value="5">Rất lớn</option></select><button data-cmd="bold" title="Đậm"><b>B</b></button><button data-cmd="italic" title="Nghiêng"><i>I</i></button><button data-cmd="underline" title="Gạch chân"><u>U</u></button><button data-cmd="insertUnorderedList" title="Danh sách">&#8226; List</button><button data-cmd="insertOrderedList" title="Danh sách số">1. List</button><button data-cmd="justifyLeft" title="Căn trái">&#8676;</button><button data-cmd="justifyCenter" title="Căn giữa">&#8596;</button><button data-cmd="justifyRight" title="Căn phải">&#8677;</button><button data-cmd="undo" title="Hoàn tác">&#8630;</button><button data-cmd="redo" title="Làm lại">&#8631;</button></div>`;
 /* speaking recordings: IndexedDB 'rl_rec', metadata in STU.rec */
 const RDB2={open(){return new Promise((res,rej)=>{const r=indexedDB.open('rl_rec',1);r.onupgradeneeded=()=>r.result.createObjectStore('r',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
  async put(x){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('r','readwrite');t.objectStore('r').put(x);t.oncomplete=res;t.onerror=()=>rej(t.error)})},
@@ -177,6 +205,13 @@ let PLAYER=null;async function playRec(k){let src='';const o=await RDB2.get(k).c
  if(!src){flash('Recording is not available here.');return}if(!PLAYER){PLAYER=document.createElement('div');PLAYER.style.cssText='position:fixed;right:16px;bottom:16px;z-index:30;background:var(--surf);border:1px solid var(--line2);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center';document.body.appendChild(PLAYER)}
  PLAYER.innerHTML=`<audio controls autoplay src="${src}"></audio><a download="${esc((STU.name||'student')+'-'+k.split('|').pop().replace(/#/,'-q'))}.${/mp4/.test(o&&o.mime||'')?'m4a':'webm'}" href="${src}">Download</a><button style="border:0;background:none;cursor:pointer;font-size:18px" title="Close">&times;</button>`;PLAYER.querySelector('button').onclick=()=>{PLAYER.remove();PLAYER=null}}
 function stuSave(){STU.t=Date.now();W(K_STU,STU)}
+/* leaving the test page (other tab, other app, minimised): counted per test while it is not fully submitted */
+const AWK=()=>PACK?PACK.id+'|':'',awayOf=()=>((STU.away||{})[AWK()])||{n:0,ms:0,log:[]};
+const fmtDur=ms=>ms<60000?Math.round(ms/1000)+' giây':Math.round(ms/60000)+' phút',fmtAway=a=>a&&a.n?`${a.n} lần, ${fmtDur(a.ms)}`:'0 lần';
+let AWT=0;function awayStart(){if(!WIN||!on||!PACK||STU.allSent||AWT)return;AWT=Date.now()}
+function awayEnd(){if(!AWT)return;const d=Date.now()-AWT;AWT=0;if(!PACK||d<1000)return;STU.away=STU.away||{};const a=STU.away[AWK()]=awayOf();
+ a.n++;a.ms+=d;a.log=(a.log||[]).concat({t:Date.now()-d,sec:Math.round(d/1000),part:(SEC()||{}).id||''}).slice(-50);stuSave();flash(`Bạn vừa rời trang bài làm ${Math.round(d/1000)} giây (lần ${a.n}). Thầy cô sẽ thấy số lần này.`)}
+if(WIN){document.addEventListener('visibilitychange',()=>document.hidden?awayStart():awayEnd());window.addEventListener('blur',awayStart);window.addEventListener('focus',awayEnd)}
 function ctlSave(){W(K_CTL,CTL)}
 function near(a,b){a=key(a);b=key(b);if(a===b)return true;if(Math.abs(a.length-b.length)>1||a.length<4)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{e++;if(e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return e+(a.length-i)+(b.length-j)<=1}
 function hintFor(it,x){const t=x.tries;
@@ -196,12 +231,13 @@ function palHTML(s){const A=STU.ans[SK(s)]||{},S=STU.sent[SK(s)]||{},F=(STU.flag
   if(x&&!manual(it)&&norm(x.a)===norm(v))c+=x.ok?' ok':' bad';if(F[it.n])c+=' fg';if(String(CUR)===String(it.n))c+=' cu';
   return `<button class="pn ${c}" data-n="${esc(it.n)}">${esc(it.n)}</button>`}).join('')}
 function renderStudent(){const s=SEC();
+ if(s&&STU.cur!==s.id){STU.cur=s.id;stuSave()}
  if(!PACK||!s){app.innerHTML='<header><h1>Reading and Listening</h1></header><main><div class="card">Waiting for your teacher to open a test...</div></main>';return}
  if(!CTL.free)LOC=null;
  if(CUR==null||!s.items.some(i=>String(i.n)===String(CUR)))CUR=s.items[0]?s.items[0].n:null;
  const A=STU.ans[SK(s)]||{},rev=CTL.reveal,F=(STU.flag||{})[SK(s)]||{},S=STU.sent[SK(s)]||{},st=secStats(s);
  const cards=s.items.map(it=>{const x=S[it.n],v=A[it.n]==null?'':A[it.n];let inp='',fb='',cls='';
-  if(it.type==='essay'){cls=' wide';inp=`${it.prompt?`<div class="spq">${esc(it.prompt)}</div>`:''}<textarea class="tx es" data-n="${it.n}" placeholder="Write here..." autocomplete="off" spellcheck="false">${esc(v)}</textarea><div class="sfn"><span data-wc="${esc(it.n)}">${wcount(v)}</span> words${it.min?' (write '+it.min+' or more)':''}</div>`}
+  if(it.type==='essay'){cls=' wide';inp=`${it.prompt?`<div class="spq">${esc(it.prompt)}</div>`:''}${toolbar(it.n)}<div class="rte" contenteditable="true" data-n="${esc(it.n)}" spellcheck="false" data-ph="Write here...">${(STU.html||{})[RK(s,it.n)]!=null?cleanHTML(STU.html[RK(s,it.n)]):txt2html(v)}</div><div class="sfn"><span data-wc="${esc(it.n)}">${wcount(v)}</span> words${it.min?' (write '+it.min+' or more)':''}</div>`}
   else if(it.type==='speak'){cls=' wide';const rk=RK(s,it.n),rec=(STU.rec||{})[rk],live=RREC&&RREC.k===rk;inp=`<div class="spq">${esc(it.q||'')}</div><div class="row"><button class="red rb${live?' on':''}" data-r="${esc(it.n)}" ${RREC&&!live?'disabled':''}>${live?'&#9632; Stop':rec?'&#9679; Record again':'&#9679; Record'}</button><span class="pill" data-rt="${esc(it.n)}">${live?'0:00':rec?fmtT(rec.dur):''}</span></div>${rec&&!live?`<audio controls data-pl="${esc(rk)}" style="width:100%;margin-top:6px"></audio>`:''}`}
   else if(it.type==='self')inp=`<textarea class="tx" data-n="${it.n}" rows="2" placeholder="Type your answer here..." autocomplete="off" spellcheck="false">${esc(v)}</textarea><div class="sfn">Your teacher will check this answer.</div>`;
   else if(it.type==='choice')inp=`<span class="opt">`+(s.opts||'ABC').split('').map(L=>`<label><input type="radio" name="q${it.n}" data-n="${it.n}" value="${L}" ${v===L?'checked':''}><span>${L}</span></label>`).join('')+`</span>`;
@@ -210,10 +246,10 @@ function renderStudent(){const s=SEC();
   if(x&&norm(x.a)===norm(v)&&!manual(it)){cls=x.ok?' ok':' bad';fb=x.ok?'<span class="okc">✓</span>':'<span class="badc">✗</span>';
    if(!x.ok)fb+=`<div class="hint">${esc(hintFor(it,x))}</div>`;if(rev&&!x.ok)fb+=`<div class="hint">Key: <b>${esc(Array.isArray(it.key)?it.key[0]:it.key)}</b></div>`}
   return `<div class="qc${cls}" data-n="${esc(it.n)}"><div class="qh"><b class="qn">${esc(it.n)}.</b><button class="fl ${F[it.n]?'on':''}" data-n="${esc(it.n)}" title="Flag to review later">&#9873;</button></div>${inp}${fb}</div>`}).join('');
- const pl=STU.plays[SK(s)]||0,max=CTL.plays,idx=PACK.sections.findIndex(x=>x.id===s.id);
+ const pl=STU.plays[SK(s)]||0,max=CTL.plays,TL=TS().includes(s)?TS():PACK.sections,idx=TL.findIndex(x=>x.id===s.id);
  const audio=s.kind==='listening'?`<div class="card" style="margin-bottom:10px"><h2>Audio</h2>${s.audio?`<audio id="au" controls controlsList="nodownload noplaybackrate" src="${s.audio}"></audio><div class="mut" id="plc">Played ${pl} of ${max} times.</div>`:'<span class="mut">No audio for this part.</span>'}</div>`:'';
  const first=s.items[0]?s.items[0].n:'',last=s.items.length?s.items[s.items.length-1].n:'';
- const ov=PACK.sections.map(x=>{const q=secStats(x);return `<button class="ovr" data-id="${esc(x.id)}" ${CTL.free?'':'disabled'}>${esc(x.title)} <span class="mut">${q.done} / ${q.tot}</span><i style="width:${q.tot?Math.round(q.done/q.tot*100):0}%"></i></button>`}).join('');
+ const ov=`<b>${esc(curTest())}</b>`+bySkill(TL).map(([k,l])=>`<div class="mut" style="margin:8px 0 2px;font-weight:700">${SKN[k]}</div>`+l.map(x=>{const q=secStats(x);return `<button class="ovr" data-id="${esc(x.id)}" ${CTL.free?'':'disabled'}>${esc(partOf(x))} <span class="mut">${q.done} / ${q.tot}</span><i style="width:${q.tot?Math.round(q.done/q.tot*100):0}%"></i></button>`}).join('')).join('');
  app.innerHTML=`<div class="sv" id="svw">
  <div class="th"><div class="tl"><b>${esc(PACK.title)}</b><span>${esc(s.title)}</span></div><div class="tm" id="tm">${esc(timerTxt())}</div>
   <div class="tr"><span class="pill on">${STU.allSent?'Submitted all - your teacher can see your answers':'Your teacher can see your answers'}</span><button id="aa" title="Text size">Aa</button><button id="dk" title="Dark mode">${UI.dark?'&#9728;':'&#9790;'}</button></div></div>
@@ -223,11 +259,11 @@ function renderStudent(){const s=SEC();
    <div class="vp" id="vp"><div class="pg ${ZM.one||(s.pages||[]).length<2?'one':''}" id="pgs" style="width:${ZM.z}%">${(s.pages||[]).map(p=>`<img src="${p}" alt="test page" draggable="false">`).join('')}</div></div><div class="mut" style="font-size:13px">Drag the page to move it. Ctrl + scroll also zooms.</div></div>
   <div class="dv" id="dv" title="Drag to resize"></div>
   <div class="rp" id="rp" style="--fs:${UI.fs}">
-   <div class="vi" style="margin-bottom:10px"><b>Cách làm:</b> ${s.kind==='writing'?'Đọc đề, viết bài vào ô. Xong bấm <b>Submit</b> để nộp phần này.':s.kind==='speaking'?'Đọc câu hỏi, bấm <b>Record</b>, nói bằng tiếng Anh, rồi bấm <b>Stop</b>. Nghe lại nếu muốn. Xong bấm <b>Submit</b> để nộp phần này.':'Đọc đề bên trái. Trả lời bên phải. Bấm <b>Submit</b> để xem gợi ý. Gợi ý không cho đáp án, bạn tự sửa rồi bấm Submit lại.'} Bấm <b>&#8942;&#8942;&#8942;</b> ở góc dưới để chọn part khác.</div>
+   <div class="vi" style="margin-bottom:10px"><b>Cách làm:</b> ${skillOf(s)==='writing'?'Đọc đề, viết bài vào ô. Xong bấm <b>Submit</b> để nộp phần này.':skillOf(s)==='speaking'?'Đọc câu hỏi, bấm <b>Record</b>, nói bằng tiếng Anh, rồi bấm <b>Stop</b>. Nghe lại nếu muốn. Xong bấm <b>Submit</b> để nộp phần này.':'Đọc đề bên trái. Trả lời bên phải. Bấm <b>Submit</b> để xem gợi ý. Gợi ý không cho đáp án, bạn tự sửa rồi bấm Submit lại.'} Bấm <b>&#8942;&#8942;&#8942;</b> ở góc dưới để chọn part khác.</div>
    ${audio}
    <div class="qh2"><span class="qpill">Question ${esc(first)} - ${esc(last)}</span><input type="text" id="nm" placeholder="Your name" value="${esc(STU.name)}" style="max-width:200px"></div>
    <div class="qg">${cards}</div></div></div>
- <div class="bb"><button id="gr" title="All sections">&#8942;&#8942;&#8942;</button><div class="bl"><b>${esc(s.title)}</b><span id="dn">Done ${st.done} / ${st.tot}</span></div><div class="pal" id="pal">${palHTML(s)}</div><button class="red" id="sub">Submit</button>${CTL.free?(idx>0?'<button class="red o" id="pv">&larr; Back</button>':'')+(idx<PACK.sections.length-1?'<button class="red o" id="nx">Next &rarr;</button>':''):''}<button class="red" id="sa" title="Submit every section">Submit all</button></div>
+ <div class="bb"><button id="gr" title="All sections">&#8942;&#8942;&#8942;</button><div class="bl"><b>${esc(s.title)}</b><span id="dn">Done ${st.done} / ${st.tot}</span></div><div class="pal" id="pal">${palHTML(s)}</div><button class="red" id="sub">Submit</button>${CTL.free?(idx>0?'<button class="red o" id="pv">&larr; Back</button>':'')+(idx<TL.length-1?'<button class="red o" id="nx">Next &rarr;</button>':''):''}<button class="red" id="sa" title="Submit every section">Submit all</button></div>
  <div class="pop ov" id="ovp" hidden>${ov}</div></div>`;
  const rs=$('rs'),rp=$('rp'),vp=$('vp'),pgs=$('pgs'),zr=$('zr'),zl=$('zl'),pal=$('pal');
  const refresh=()=>{pal.innerHTML=palHTML(s);const q=secStats(s);$('dn').textContent=`Done ${q.done} / ${q.tot}`};
@@ -247,12 +283,16 @@ function renderStudent(){const s=SEC();
  $('dk').onclick=()=>hubTheme();hubThemeApply();
  $('gr').onclick=()=>{$('ovp').hidden=!$('ovp').hidden};
  root.querySelectorAll('.ovr').forEach(r=>r.onclick=()=>{if(CTL.free){LOC=r.dataset.id;CUR=null;render()}});
- if($('pv'))$('pv').onclick=()=>{const n=PACK.sections[idx-1];if(n){LOC=n.id;CUR=null;render()}};
- if($('nx'))$('nx').onclick=()=>{const n=PACK.sections[idx+1];if(n){LOC=n.id;CUR=null;render()}};
+ if($('pv'))$('pv').onclick=()=>{const n=TL[idx-1];if(n){LOC=n.id;CUR=null;render()}};
+ if($('nx'))$('nx').onclick=()=>{const n=TL[idx+1];if(n){LOC=n.id;CUR=null;render()}};
  $('nm').oninput=e=>{STU.name=e.target.value;stuSave()};
  const set=(n,v)=>{(STU.ans[SK(s)]=STU.ans[SK(s)]||{})[n]=v;stuSave();refresh()};
  rp.querySelectorAll('input[type=radio]').forEach(el=>el.onchange=()=>set(el.dataset.n,el.value));
  rp.querySelectorAll('.tx').forEach(el=>el.oninput=()=>{set(el.dataset.n,el.value);const w=rp.querySelector(`[data-wc="${el.dataset.n}"]`);if(w)w.textContent=wcount(el.value)});
+ try{document.execCommand('styleWithCSS',false,false)}catch(e){}
+ rp.querySelectorAll('.rte').forEach(el=>el.oninput=()=>{STU.html=STU.html||{};STU.html[RK(s,el.dataset.n)]=cleanHTML(el.innerHTML);const t=el.innerText.replace(/\n{3,}/g,'\n\n').trim();set(el.dataset.n,t);const w=rp.querySelector(`[data-wc="${el.dataset.n}"]`);if(w)w.textContent=wcount(t)});
+ rp.querySelectorAll('.rtb').forEach(tb=>{const ed=rp.querySelector(`.rte[data-n="${tb.dataset.tb}"]`);tb.querySelectorAll('button').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{ed.focus();document.execCommand(b.dataset.cmd,false,null);ed.oninput()}});
+  tb.querySelectorAll('select').forEach(sl=>sl.onchange=()=>{ed.focus();document.execCommand(sl.dataset.cmd,false,sl.value);ed.oninput()})});
  rp.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const it=s.items.find(i=>String(i.n)===b.dataset.r);if(RREC&&RREC.k===RK(s,it.n))recStop();else recStart(s,it)});
  rp.querySelectorAll('[data-pl]').forEach(async a=>{const o=await RDB2.get(a.dataset.pl).catch(()=>null);if(o)a.src=URL.createObjectURL(o.blob)});
  rp.addEventListener('focusin',e=>{const c=e.target.closest('.qc');if(c&&String(CUR)!==c.dataset.n){CUR=c.dataset.n;refresh()}});
@@ -272,13 +312,14 @@ function renderStudent(){const s=SEC();
 function stats(s){const S=STU.sent[SK(s)]||{};let r=0,w=0,b=0,f=0,lv=0,lvw=0;s.items.forEach(it=>{if(manual(it))return;const x=S[it.n],cur=((STU.ans[SK(s)]||{})[it.n]||'');
   if(x){if(x.ok)r++;else w++;if(x.first)f++}else b++;if(cur!==''){lv++;if(isOK(it,cur))lvw++}});return{r,w,b,f,lv,lvw,tot:s.items.filter(i=>!manual(i)).length}}
 let TAB=(()=>{try{return localStorage.getItem('rl_tab')==='all'?'all':'sec'}catch(e){return'sec'}})(),OVS='';
-function ovHTML(){return PACK.sections.map(x=>{const t=stats(x),cur=x.id===CTL.sid;return `<div class="ovs${cur?' cur':''}"><h3>${esc(x.title)} <span class="pill ${t.r+t.w?'on':''}">${t.r+t.w?t.r+' / '+t.tot+' right':'not submitted'}</span> <span class="pill">live ${t.lvw} correct of ${t.lv} answered</span>${x.kind==='listening'?` <span class="pill">plays ${STU.plays[SK(x)]||0}</span>`:''} <span class="mut">${status(t)==='-'?'':status(t)}</span></h3><table><tr><th>Q</th><th>Key</th><th>Student (live)</th><th>Submitted</th></tr>${secTable(x)}</table></div>`}).join('')}
+function ovList(){const f=TSEC(),l=TS();return [f,...SKO.flatMap(k=>l.filter(x=>x!==f&&skillOf(x)===k))].filter(Boolean)}
+function ovHTML(){return ovList().map(x=>{const t=stats(x),cur=x.id===TSEC().id;return `<div class="ovs${cur?' cur':''}"><h3>${cur?'<span class="pill on">Đang làm</span> ':''}${esc(SKN[skillOf(x)])} - ${esc(partShort(x))} <span class="pill ${t.r+t.w?'on':''}">${t.r+t.w?t.r+' / '+t.tot+' right':'not submitted'}</span> <span class="pill">live ${t.lvw} correct of ${t.lv} answered</span>${x.kind==='listening'?` <span class="pill">plays ${STU.plays[SK(x)]||0}</span>`:''} <span class="mut">${status(t)==='-'?'':status(t)}</span></h3><table><tr><th>Q</th><th>Key</th><th>Student (live)</th><th>Submitted</th></tr>${secTable(x)}</table></div>`}).join('')}
 function status(st){if(!st.tot||st.r+st.w===0)return '-';const p=st.r/st.tot;return p>=.85?'Secure':p>=.65?'Mostly secure':p>=.4?'Needs support':'Re-teach'}
 function secTable(s){const S=STU.sent[SK(s)]||{},A=STU.ans[SK(s)]||{};return s.items.map(it=>{const x=S[it.n],cur=A[it.n]==null?'':A[it.n];
- const live=it.type==='essay'?(cur===''?'<span class="mut">-</span>':`<div style="white-space:pre-wrap">${esc(cur)}</div><span class="mut">${wcount(cur)} words</span>`):it.type==='speak'?((STU.rec||{})[RK(s,it.n)]?`<button data-play="${esc(RK(s,it.n))}">&#9654; ${esc(cur)}</button>`:'<span class="mut">-</span>'):it.type==='self'?(cur===''?'<span class="mut">-</span>':esc(cur)+' <span class="mut">(teacher checks)</span>'):cur===''?'<span class="mut">-</span>':isOK(it,cur)?`<span class="okc">${esc(cur)}</span>`:`<span class="badc">${esc(cur)}</span>`;
+ const hh=(STU.html||{})[RK(s,it.n)],live=it.type==='essay'?(cur===''?'<span class="mut">-</span>':`<div class="essay">${hh!=null?cleanHTML(hh):txt2html(cur)}</div><span class="mut">${wcount(cur)} words</span>`):it.type==='speak'?((STU.rec||{})[RK(s,it.n)]?`<button data-play="${esc(RK(s,it.n))}">&#9654; ${esc(cur)}</button>`:cur?esc(cur):'<span class="mut">-</span>'):it.type==='self'?(cur===''?'<span class="mut">-</span>':esc(cur)+' <span class="mut">(teacher checks)</span>'):cur===''?'<span class="mut">-</span>':isOK(it,cur)?`<span class="okc">${esc(cur)}</span>`:`<span class="badc">${esc(cur)}</span>`;
  const res=(it.type==='essay'||it.type==='speak')?(x?'<span class="okc">submitted</span>':'<span class="mut">not submitted</span>'):it.type==='self'?'-':x?(x.ok?'<span class="okc">✓</span>':'<span class="badc">✗</span>')+' x'+x.tries:'<span class="mut">not submitted</span>';
  return `<tr><td class="n">${it.n}</td><td><b>${manual(it)&&it.key==null?'<span class="mut">-</span>':esc(Array.isArray(it.key)?it.key[0]:it.key)}</b></td><td>${live}</td><td>${res}</td></tr>`}).join('')}
-function mdReport(){const d=new Date().toISOString().slice(0,10);let o=`# ${PACK.title} - ${STU.name||'student'} - ${d}\n\n`;
+function mdReport(){const d=new Date().toISOString().slice(0,10);let o=`# ${PACK.title} - ${STU.name||'student'} - ${d}\n\nRời trang bài làm: ${fmtAway(awayOf())}\n\n`;
  PACK.sections.forEach(s=>{const st=stats(s),S=STU.sent[SK(s)]||{},A=STU.ans[SK(s)]||{};o+=`## ${s.title}\n\nRight ${st.r} / ${st.tot} (wrong ${st.w}, not submitted ${st.b}, first try ${st.f}) - ${status(st)}${s.kind==='listening'?` - plays: ${STU.plays[SK(s)]||0}`:''}\n\n| Q | Student | Key | Result | Tries |\n|---|---|---|---|---|\n`;
   s.items.forEach(it=>{const x=S[it.n];o+=`| ${it.n} | ${it.type==='essay'?(A[it.n]?wcount(A[it.n])+' words (see below)':''):esc(A[it.n]||'')} | ${it.key==null?'':Array.isArray(it.key)?it.key.join(' / '):it.key} | ${manual(it)?(x?'submitted':'teacher checks'):x?(x.ok?'right':'wrong'):'-'} | ${x?x.tries:''} |\n`});
   s.items.filter(it=>it.type==='essay'&&A[it.n]).forEach(it=>{o+=`\n**${it.n}. ${it.prompt||'Writing'}**\n\n${A[it.n]}\n`});
@@ -288,39 +329,46 @@ function saveMD(){const b=new Blob([mdReport()],{type:'text/markdown'}),a=docume
 function flash(m){let f=$('fl');if(!f){f=document.createElement('div');f.id='fl';f.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--bar);color:var(--barfg);padding:8px 16px;border-radius:99px;z-index:9';root.appendChild(f)}f.textContent=m;f.style.display='block';setTimeout(()=>f.style.display='none',2200)}
 async function loadFiles(files){for(const f of files){try{const p=JSON.parse(await f.text());if(!p.id||!p.sections)throw 0;await DB.put(p);flash('Loaded: '+p.title)}catch(e){flash('Not a valid test pack: '+f.name)}}
  PACKS=await DB.all();if(!CTL.pack&&PACKS[0])CTL.pack=PACKS[0].id;await pickPack(CTL.pack);ctlSave();render()}
-async function pickPack(id){PACK=id?await DB.get(id):null;if(PACK&&!PACK.sections.find(s=>s.id===CTL.sid))CTL.sid=PACK.sections[0].id}
+function normPack(p){if(!p)return p;p.sections.forEach(x=>{const k=skillOf(x);(x.items||[]).forEach(it=>{if(it.type!=='self')return;if(k==='writing'){it.type='essay';it.prompt=it.prompt||it.q||it.text||''}else if(k==='speaking'){it.type='speak';it.q=it.q||it.prompt||it.text||''}})});return p}
+async function pickPack(id){PACK=id?normPack(await DB.get(id)):null;if(PACK&&!PACK.sections.find(s=>s.id===CTL.sid))CTL.sid=PACK.sections[0].id;if(PACK&&!WIN)CTL.test=testOf(SEC())}
+function firstOfTest(t){const l=PACK.sections.filter(x=>testOf(x)===t);return (bySkill(l)[0]||[0,l])[1][0]||l[0]}
 function renderTeacher(){const s=SEC(),live=Date.now()-STU.t<12000;
- app.innerHTML=`<header><h1>Class hub - teacher</h1><span class="pill ${live?'on':''}" id="dot">${live?'Student active':'Student idle'}</span><button id="open" class="p">Open student window</button><button id="sv">Student view here</button></header><main>
- <div class="vi"><b>Cách dùng:</b> (1) Bấm "Load test file" và chọn file đề .json (mỗi đề một file). (2) Chọn đề và phần thi. (3) Bấm "Open student window", kéo sang màn hình học viên. (4) Xem câu trả lời hiện lên, đối chiếu đáp án. (5) Cuối buổi xuất .md.</div>
+ app.innerHTML=`<header><h1>Class hub - teacher</h1><span class="pill ${live?'on':''}" id="dot">${live?'Student active':'Student idle'}</span><span class="pill" id="awy" title="Số lần học sinh rời trang bài làm">Rời bài: ${fmtAway(awayOf())}</span><button id="open" class="p">Open student window</button><button id="sv">Student view here</button></header><main>
+ <div class="vi"><b>Cách dùng:</b> (1) Bấm "Load test file" và chọn file đề .json (mỗi đề một file). (2) Chọn Level, Sách, Test, rồi bấm part để học sinh bắt đầu. (3) Bấm "Open student window", kéo sang màn hình học viên. (4) Xem câu trả lời hiện lên, đối chiếu đáp án. (5) Cuối buổi xuất .md.</div>
  <div class="card"><div class="row"><label class="row"><button onclick="document.getElementById('lf').click()">Load test file</button></label><input type="file" id="lf" accept=".json,application/json" multiple style="display:none">
-  <select id="pk">${PACKS.length?PACKS.map(p=>`<option value="${esc(p.id)}" ${p.id===CTL.pack?'selected':''}>${esc(p.title)}</option>`).join(''):'<option value="">No test loaded</option>'}</select>
-  <select id="sc">${PACK?PACK.sections.map(x=>`<option value="${esc(x.id)}" ${x.id===CTL.sid?'selected':''}>${esc(x.title)}</option>`).join(''):''}</select>
+  ${(()=>{const cp=PACKS.find(p=>p.id===CTL.pack),lv=cp?levelOf(cp):'',levels=[...new Set(PACKS.map(levelOf))].sort();
+   return PACKS.length?`<label>Level <select id="lv">${levels.map(l=>`<option ${l===lv?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+   <label>Sách <select id="pk">${PACKS.filter(p=>levelOf(p)===lv).map(p=>`<option value="${esc(p.id)}" ${p.id===CTL.pack?'selected':''}>${esc(bookOf(p))}</option>`).join('')}</select></label>
+   <label>Test <select id="ts">${testsOf().map(t=>`<option ${t===curTest()?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`:'<select id="pk"><option value="">No test loaded</option></select>'})()}
   <label>Audio plays <input type="text" id="pl" value="${CTL.plays}" style="width:56px"></label>
   <label><input type="checkbox" id="rv" ${CTL.reveal?'checked':''}> Show key on student screen after Submit</label>
   <label>Timer (min) <input type="text" id="tmn" value="${CTL.tmin||0}" style="width:56px"></label><button id="tms">Start timer</button><button id="tmx">Stop</button><b id="tmt"></b>
-  <label><input type="checkbox" id="fr" ${CTL.free?'checked':''}> Students can move between sections</label></div></div>
- ${PACK&&s?`<div class="row" id="tabs"><button data-t="sec" class="${TAB==='sec'?'p':''}">This section</button><button data-t="all" class="${TAB==='all'?'p':''}">Overall (all sections)</button></div><div class="split">${TAB==='all'?`<div class="card"><h2>Overall - ${esc(PACK.title)} <span class="pill" id="st"></span></h2><div id="ovw" class="ovg">${(OVS=ovHTML())}</div></div>`:`<div class="card"><h2>${esc(s.title)} <span class="pill" id="st"></span></h2><table id="tb1"><tr><th>Q</th><th>Key</th><th>Student (live)</th><th>Submitted</th></tr>${secTable(s)}</table></div>`}
- <div class="card"><h2>All sections - ${esc(STU.name||'no name yet')}</h2><table id="tb2"></table>
+  <label><input type="checkbox" id="fr" ${CTL.free?'checked':''}> Students can move between sections</label></div>
+  ${PACK?`<div class="pgrid">${bySkill(TS()).map(([k,l])=>`<div class="row"><b style="min-width:84px">${SKN[k]}</b>${l.map(x=>`<button data-sid="${esc(x.id)}" class="${x.id===CTL.sid?'p':''}" title="${esc(x.title)}">${esc(partShort(x).slice(0,40))}</button>`).join('')}</div>`).join('')}<div class="mut" style="font-size:14px">Bấm một part để học sinh bắt đầu ở đó. Học sinh tự chuyển giữa các part của ${esc(curTest())}.</div></div>`:''}</div>
+ ${PACK&&s?`<div class="row" id="tabs"><button data-t="sec" class="${TAB==='sec'?'p':''}">Học sinh đang làm</button><button data-t="all" class="${TAB==='all'?'p':''}">Cả ${esc(curTest())}</button></div><div class="split">${TAB==='all'?`<div class="card"><h2>${esc(bookOf(PACK))} - ${esc(curTest())} <span class="pill" id="st"></span></h2><div id="ovw" class="ovg">${(OVS=ovHTML())}</div></div>`:`<div class="card"><h2><span class="pill on">Đang làm</span> ${esc(SKN[skillOf(TSEC())])} - ${esc(partShort(TSEC()))} <span class="pill" id="st"></span></h2><table id="tb1"><tr><th>Q</th><th>Key</th><th>Student (live)</th><th>Submitted</th></tr>${secTable(TSEC())}</table></div>`}
+ <div class="card"><h2>${esc(curTest())} - ${esc(STU.name||'no name yet')}</h2><table id="tb2"></table>
  <p class="mut" id="pls"></p>
  <div class="row"><button class="p" id="md">Export .md</button><button id="cmd">Copy .md</button><button id="rs">Reset student plays</button><button id="clr">New student (clear answers)</button></div></div></div>`:'<div class="card">Load a test file to begin.</div>'}</main>`;
  $('lf').onchange=e=>loadFiles(e.target.files);
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;try{localStorage.setItem('rl_tab',TAB)}catch(e){}render()});
  $('open').onclick=()=>{const w=window.open(location.pathname+'?win=1','rlstu','width=1100,height=850');if(!w)flash('Pop-up blocked. Use "Student view here".')};$('sv').onclick=()=>{location.search='?win=1&here=1'};
- $('pk').onchange=async e=>{CTL.pack=e.target.value;await pickPack(CTL.pack);ctlSave();render()};
- if($('sc'))$('sc').onchange=e=>{CTL.sid=e.target.value;ctlSave();render()};
+ $('pk').onchange=async e=>{CTL.pack=e.target.value;await pickPack(CTL.pack);if(PACK){CTL.sid=firstOfTest(testsOf()[0]).id;CTL.test=testsOf()[0]}ctlSave();render()};
+ if($('lv'))$('lv').onchange=async e=>{const p=PACKS.find(x=>levelOf(x)===e.target.value);if(!p)return;CTL.pack=p.id;await pickPack(p.id);CTL.sid=firstOfTest(testsOf()[0]).id;CTL.test=testsOf()[0];ctlSave();render()};
+ if($('ts'))$('ts').onchange=e=>{CTL.test=e.target.value;CTL.sid=firstOfTest(CTL.test).id;ctlSave();render()};
+ root.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>{CTL.sid=b.dataset.sid;ctlSave();render()});
  $('pl').oninput=e=>{CTL.plays=+e.target.value||2;ctlSave()};$('rv').onchange=e=>{CTL.reveal=e.target.checked?1:0;ctlSave()};
  $('tmn').oninput=e=>{CTL.tmin=+e.target.value||0;ctlSave()};$('tms').onclick=()=>{CTL.tend=Date.now()+(CTL.tmin||0)*60000;ctlSave()};$('tmx').onclick=()=>{CTL.tend=0;ctlSave()};$('fr').onchange=e=>{CTL.free=e.target.checked?1:0;ctlSave()};
  if($('md')){$('md').onclick=saveMD;$('cmd').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(mdReport());flash('.md copied')};
   $('rs').onclick=()=>{STU.plays={};stuSave();render()};$('clr').onclick=()=>{if(confirm('Clear this student\'s answers?')){STU={name:'',ans:{},sent:{},plays:{},t:0};stuSave();render()}}}
  patchTeacher()}
-function sumRows(){return '<tr><th>Section</th><th>Right</th><th>First try</th><th>Status</th></tr>'+PACK.sections.map(x=>{const t=stats(x);return `<tr><td>${esc(x.title)}</td><td>${t.r} / ${t.tot}</td><td>${t.f}</td><td>${status(t)}</td></tr>`}).join('')}
-function patchTeacher(){const sc=SEC();if(PACK&&$('ovw')){const h=ovHTML();if(h!==OVS){OVS=h;$('ovw').innerHTML=h}$('tb2').innerHTML=sumRows();const ps=$('pls');if(ps)ps.textContent=''}if(PACK&&sc&&$('tb1')){$('tb1').innerHTML='<tr><th>Q</th><th>Key</th><th>Student (live)</th><th>Submitted</th></tr>'+secTable(sc);$('tb2').innerHTML=sumRows();$('pls').textContent='Listening plays this part: '+(STU.plays[SK(sc)]||0)}const tt=$('tmt');if(tt)tt.textContent=CTL.tend>Date.now()?fmtT((CTL.tend-Date.now())/1000):'';const d=$('dot');if(d){const l=Date.now()-STU.t<12000;d.textContent=l?'Student active':'Student idle';d.className='pill '+(l?'on':'')}const s=SEC(),el=$('st');if(el&&s&&$('ovw')){let a=0,b=0;PACK.sections.forEach(x=>{const t=stats(x);a+=t.lvw;b+=t.lv});el.textContent=`live ${a} correct of ${b} answered`}else if(el&&s){const t=stats(s);el.textContent=`live ${t.lvw} correct of ${t.lv} answered`}}
+function sumRows(){const f=TSEC();return '<tr><th>Part</th><th>Right</th><th>First try</th><th>Status</th></tr>'+bySkill(TS()).map(([k,l])=>l.map(x=>{const t=stats(x);return `<tr${x===f?' style="font-weight:700"':''}><td>${esc(SKN[k])} - ${esc(partShort(x))}</td><td>${t.r} / ${t.tot}</td><td>${t.f}</td><td>${status(t)}</td></tr>`}).join('')).join('')}
+function patchTeacher(){const sc=TSEC(),aw=$('awy');if(aw){const a=awayOf();aw.textContent='Rời bài: '+fmtAway(a);aw.className='pill'+(a.n?' warn':'')}if(PACK&&$('ovw')){const h=ovHTML();if(h!==OVS){OVS=h;$('ovw').innerHTML=h}$('tb2').innerHTML=sumRows();const ps=$('pls');if(ps)ps.textContent=''}if(PACK&&sc&&$('tb1')){$('tb1').innerHTML='<tr><th>Q</th><th>Key</th><th>Student (live)</th><th>Submitted</th></tr>'+secTable(sc);$('tb2').innerHTML=sumRows();$('pls').textContent='Listening plays this part: '+(STU.plays[SK(sc)]||0)}const tt=$('tmt');if(tt)tt.textContent=CTL.tend>Date.now()?fmtT((CTL.tend-Date.now())/1000):'';const d=$('dot');if(d){const l=Date.now()-STU.t<12000;d.textContent=l?'Student active':'Student idle';d.className='pill '+(l?'on':'')}const s=SEC(),el=$('st');if(el&&s&&$('ovw')){let a=0,b=0;TS().forEach(x=>{const t=stats(x);a+=t.lvw;b+=t.lv});el.textContent=`live ${a} correct of ${b} answered`}else if(el&&sc){const t=stats(sc);el.textContent=`live ${t.lvw} correct of ${t.lv} answered`}}
 function sig(){return WIN?JSON.stringify([CTL,PACK&&PACK.id,Object.keys(STU.sent).length&&JSON.stringify(STU.sent)]):JSON.stringify([CTL.pack,CTL.sid,STU.name,JSON.stringify(STU.sent),JSON.stringify(STU.ans),JSON.stringify(STU.plays)])}
 function render(){lastSig=sig();(WIN?renderStudent:renderTeacher)()}
-async function tick(){const a=J(K_CTL),b=J(K_STU),ae=document.activeElement,typing=ae&&ae.tagName==='INPUT'&&ae.type==='text';let ch=false;
+async function tick(){const a=J(K_CTL),b=J(K_STU),ae=document.activeElement,typing=ae&&((ae.tagName==='INPUT'&&ae.type==='text')||ae.tagName==='TEXTAREA'||ae.isContentEditable);let ch=false;
  if(WIN){if(a&&JSON.stringify(a)!==JSON.stringify(CTL)){const op=CTL.pack,os=CTL.sid;CTL=a;if(CTL.free===undefined)CTL.free=1;if(os!==CTL.sid)LOC=null;if(op!==CTL.pack||!PACK)await pickPack(CTL.pack);ch=true}
   if(ch&&!typing)render();const tmEl=$('tm');if(tmEl)tmEl.textContent=timerTxt()}
- else{if(b&&JSON.stringify(b)!==JSON.stringify(STU)){STU=b;const g=sig();const old=lastSig;
+ else{if(b&&JSON.stringify(b)!==JSON.stringify(STU)){const oc=STU.cur;STU=b;if(oc!==STU.cur&&!typing){render();return}const g=sig();const old=lastSig;
    // re-render teacher table only when not typing in a control; table has no inputs except top bar
    patchTeacher()}else patchTeacher()}}
 window.addEventListener('storage',()=>{if(on)tick()});setInterval(()=>{if(on)tick()},500);
@@ -328,11 +376,11 @@ root.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)p
 setInterval(()=>{if(!RREC)return;const el=(Date.now()-RREC.t0)/1000,n=RREC.k.split('#').pop(),t=root.querySelector(`[data-rt="${n}"]`);if(t)t.textContent=fmtT(el);if(el>240)recStop()},500);
 async function boot(){CTL=J(K_CTL)||CTL;if(CTL.free===undefined)CTL.free=1;STU=J(K_STU)||STU;PACKS=await DB.all();if(!CTL.pack&&PACKS[0])CTL.pack=PACKS[0].id;await pickPack(CTL.pack);ctlSave();if(on)render()}
 /* hooks for the online classroom layer (cloud script below) */
-const ext={getRec:k=>RDB2.get(k),listPacks:()=>DB.all(),getStu:()=>STU,setStu(x){STU=x;stuSave();if(on)render()},pack:()=>PACK,putPack:p=>DB.put(p),getPack:id=>DB.get(id),
+const ext={cleanHTML,getRec:k=>RDB2.get(k),listPacks:()=>DB.all(),getStu:()=>STU,setStu(x){STU=x;stuSave();if(on)render()},pack:()=>PACK,putPack:p=>DB.put(p),getPack:id=>DB.get(id),
  async openPack(id){PACKS=await DB.all();CTL.pack=id;await pickPack(id);ctlSave();if(on)render()},
  summary(){if(!PACK)return null;let right=0,total=0,answered=0;const essays=[],speaks=[];const sections=PACK.sections.map(x=>{const t=stats(x),A=STU.ans[SK(x)]||{},S=STU.sent[SK(x)]||{};right+=t.r;total+=t.tot;answered+=t.lv;
- x.items.forEach(it=>{if(it.type==='essay'&&A[it.n])essays.push({sec:x.title,n:it.n,prompt:it.prompt||'',text:A[it.n],words:wcount(A[it.n]),sent:!!S[it.n]});const rc=(STU.rec||{})[RK(x,it.n)];if(it.type==='speak'&&rc)speaks.push({sec:x.title,n:it.n,q:it.q||'',key:RK(x,it.n),dur:rc.dur,sent:!!S[it.n]})});
- return{id:x.id,title:x.title,kind:x.kind||'',r:t.r,w:t.w,b:t.b,f:t.f,lv:t.lv,lvw:t.lvw,tot:t.tot,status:status(t)}});return{right,total,answered,sections,essays,speaks}}};
+ x.items.forEach(it=>{if(it.type==='essay'&&A[it.n])essays.push({sec:x.title,n:it.n,prompt:it.prompt||'',text:A[it.n],html:(STU.html||{})[RK(x,it.n)]||'',words:wcount(A[it.n]),sent:!!S[it.n]});const rc=(STU.rec||{})[RK(x,it.n)];if(it.type==='speak'&&rc)speaks.push({sec:x.title,n:it.n,q:it.q||'',key:RK(x,it.n),dur:rc.dur,sent:!!S[it.n]})});
+ return{id:x.id,title:x.title,kind:x.kind||'',r:t.r,w:t.w,b:t.b,f:t.f,lv:t.lv,lvw:t.lvw,tot:t.tot,status:status(t)}});const aw=awayOf();return{right,total,answered,sections,essays,speaks,away:{n:aw.n||0,ms:aw.ms||0}}}};
 return{show(){on=true;boot()},hide(){on=false;root.innerHTML=''},ext};
 
 })();
@@ -735,13 +783,13 @@ const CH=300000;
 async function uploadPack(p,prog){const str=JSON.stringify(p),ver=str.length+'-'+hash(str);
  const m=await F.fs.getDoc(D('packs',p.id));if(m.exists()&&m.data().ver===ver)return;
  const n=Math.ceil(str.length/CH);for(let i=0;i<n;i++){prog&&prog(i+1,n);await F.fs.setDoc(D('packs',p.id,'chunks',String(i).padStart(4,'0')),{i,d:str.slice(i*CH,(i+1)*CH)})}
- await F.fs.setDoc(D('packs',p.id),{title:p.title||p.id,exam:p.exam||'',ver,n,size:str.length,updatedAt:Date.now()})}
+ await F.fs.setDoc(D('packs',p.id),{title:p.title||p.id,exam:p.exam||'',level:p.level||p.exam||'',book:p.book||p.title||p.id,ver,n,size:str.length,updatedAt:Date.now()})}
 async function downloadPack(id){const m=await F.fs.getDoc(D('packs',id));if(!m.exists())throw new Error('Đề chưa được tải lên.');const meta=m.data(),pv=LS.get(K_PV)||{};
  if(pv[id]===meta.ver&&await RL.ext.getPack(id))return;
  const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs',id,'chunks'));const parts=[];qs.forEach(d=>{const x=d.data();parts[x.i]=x.d});
  if(parts.filter(x=>x!=null).length!==meta.n)throw new Error('Đề tải về chưa đủ, thử lại.');
  await RL.ext.putPack(JSON.parse(parts.join('')));pv[id]=meta.ver;LS.set(K_PV,pv)}
-const part=(s,pid)=>{const o={allSent:s.allSent||0};['ans','sent','plays','flag','rec'].forEach(k=>{o[k]={};Object.keys(s[k]||{}).forEach(x=>{if(x.startsWith(pid+'|'))o[k][x]=s[k][x]})});return o};
+const part=(s,pid)=>{const o={allSent:s.allSent||0,cur:s.cur||''};['ans','sent','plays','flag','rec','html','away'].forEach(k=>{o[k]={};Object.keys(s[k]||{}).forEach(x=>{if(x.startsWith(pid+'|'))o[k][x]=s[k][x]})});return o};
 
 /* speaking recordings in Firestore: audio/{uid}__{packId}__{hash(key)} + chunks (Spark plan has no file storage) */
 const audioId=(uid,k)=>uid+'__'+k.split('|')[0]+'__'+hash(k);
@@ -783,7 +831,7 @@ if(STUDENT){
  async function openTest(d){if(d.packId!==CUR){setSt('Đang tải đề...');await downloadPack(d.packId);
    const a=await F.fs.getDoc(D('attempts',ME.uid+'__'+d.packId)),x=a.exists()?a.data():null,s=x?x.stu:{};
    STARTED=x&&x.startedAt?x.startedAt:Date.now();LAST=x?JSON.stringify(s):'';LASTALL=s.allSent||0;
-   RL.ext.setStu({name:ME.name,uid:ME.uid,ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});CUR=d.packId;setSt(LASTALL?'Bài này đã nộp':'Sẵn sàng làm bài')}
+   RL.ext.setStu({name:ME.name,uid:ME.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});CUR=d.packId;setSt(LASTALL?'Bài này đã nộp':'Sẵn sàng làm bài')}
   LS.set('rl_ctl_v1',d.ctl)}
  function listen(){unsub=F.fs.onSnapshot(D('sessions','live'),snap=>{const d=snap.data();
    if(!d||!d.packId||(!d.on&&!CUR)){setSt('Chờ thầy cô giao bài...');return}
@@ -876,9 +924,9 @@ function render(){if(box.hidden)return;let h=head;
    <div class="row" style="margin-top:8px"><span>Link học sinh:</span><code style="flex:1">${esc(link)}</code><button id="c_lkc">Sao chép link</button></div></div>
   <div class="card"><div class="row"><h2 style="flex:1">Đề trên hệ thống</h2><button id="c_lib">${LIB?'Làm mới':'Xem danh sách đề'}</button><button id="c_libup">Đưa các đề trên máy này lên</button></div>
    <p class="mut" style="margin:0">Nạp file .json một lần ở bất kỳ máy nào, đề được lưu lên hệ thống. Máy khác chỉ cần bấm "Mở", không phải nạp lại.</p><div id="c_libm" class="okt"></div>
-   ${LIB?`<table><tr><th>Đề</th><th>Kỳ thi</th><th>Dung lượng</th><th>Cập nhật</th><th></th></tr>${LIB.map((x,i)=>`<tr><td>${esc(x.title)}</td><td>${esc(x.exam)}</td><td>${(x.size/1048576).toFixed(1)} MB</td><td>${tm(x.updatedAt)}</td><td><button data-op="${i}">Mở</button></td></tr>`).join('')||'<tr><td colspan="5" class="mut">Chưa có đề nào trên hệ thống.</td></tr>'}</table>`:''}</div>
+   ${LIB?`<table><tr><th>Sách</th><th>Level</th><th>Dung lượng</th><th>Cập nhật</th><th></th></tr>${LIB.map((x,i)=>`<tr><td>${esc(x.book||x.title)}</td><td>${esc(x.level||x.exam)}</td><td>${(x.size/1048576).toFixed(1)} MB</td><td>${tm(x.updatedAt)}</td><td><button data-op="${i}">Mở</button></td></tr>`).join('')||'<tr><td colspan="5" class="mut">Chưa có đề nào trên hệ thống.</td></tr>'}</table>`:''}</div>
   <div class="card"><div class="row"><h2 style="flex:1">Kết quả theo ngày</h2><input type="date" id="c_day" value="${esc(DAY)}"><button id="c_rr">${RES?'Làm mới':'Tải kết quả'}</button>${RES&&RES.length?'<button id="c_rep">Xuất báo cáo ngày (.md)</button>':''}</div>
-   ${RES?`<table><tr><th>Học sinh</th><th>Lớp</th><th>Đề</th><th>Reading/Listening</th><th>Writing</th><th>Speaking</th><th>Nộp hết</th><th></th></tr>${RES.map((r,i)=>{const s=r.summary||{},es=s.essays||[],sp=s.speaks||[];return `<tr><td>${esc(r.name)}<div class="mut">${esc(r.username)}</div></td><td>${esc(r.className)}</td><td>${esc(r.packTitle)}</td><td>${s.total?s.right+' / '+s.total+' đúng':'-'}${(s.sections||[]).filter(x=>x.tot).map(x=>`<div class="mut">${esc(x.title)}: ${x.r}/${x.tot}</div>`).join('')}</td><td>${es.length?es.map(e=>`<div>${esc(e.n)}: ${e.words} từ${e.sent?'':' <span class="mut">(chưa nộp)</span>'}</div>`).join(''):'-'}</td><td>${sp.length?sp.length+' bản ghi':'-'}</td><td>${r.submittedAt?tm(r.submittedAt):'<span class="mut">chưa</span>'}</td><td><button data-v="${i}">Xem chi tiết</button></td></tr>${es.length||sp.length?`<tr><td colspan="8"><details><summary>Bài viết và ghi âm của ${esc(r.name)}</summary>${es.map(e=>`<div style="margin:8px 0"><b>${esc(e.sec)} - ${esc(e.n)}</b>${e.prompt?`<div class="mut">${esc(e.prompt)}</div>`:''}<div style="white-space:pre-wrap;background:var(--chip);border-radius:8px;padding:8px">${esc(e.text)}</div></div>`).join('')}${sp.map(x=>`<div class="row" style="margin:6px 0"><b>${esc(x.sec)} - ${esc(x.n)}</b><span class="mut">${esc(x.q)}</span><button data-au="${i}|${esc(x.key)}">&#9654; Nghe (${Math.floor(x.dur/60)}:${String(x.dur%60).padStart(2,'0')})</button><span data-aus="${i}|${esc(x.key)}"></span></div>`).join('')}</details></td></tr>`:''}`}).join('')||'<tr><td colspan="8" class="mut">Không có bài làm nào trong ngày này.</td></tr>'}</table><p class="mut">"Xem chi tiết" mở bài của học sinh trên màn hình chính (bảng đáp án, Export .md như cũ).</p>`:'<p class="mut">Chọn ngày rồi bấm "Tải kết quả".</p>'}</div>`}
+   ${RES?`<table><tr><th>Học sinh</th><th>Lớp</th><th>Đề</th><th>Reading/Listening</th><th>Writing</th><th>Speaking</th><th>Rời bài</th><th>Nộp hết</th><th></th></tr>${RES.map((r,i)=>{const s=r.summary||{},es=s.essays||[],sp=s.speaks||[];return `<tr><td>${esc(r.name)}<div class="mut">${esc(r.username)}</div></td><td>${esc(r.className)}</td><td>${esc(r.packTitle)}</td><td>${s.total?s.right+' / '+s.total+' đúng':'-'}${(s.sections||[]).filter(x=>x.tot&&(x.lv||x.r+x.w)).map(x=>`<div class="mut">${esc(x.title)}: ${x.r}/${x.tot}</div>`).join('')}</td><td>${es.length?es.map(e=>`<div>${esc(e.n)}: ${e.words} từ${e.sent?'':' <span class="mut">(chưa nộp)</span>'}</div>`).join(''):'-'}</td><td>${sp.length?sp.length+' bản ghi':'-'}</td><td>${(s.away||{}).n?`<span class="err">${s.away.n} lần</span><div class="mut">${s.away.ms<60000?Math.round(s.away.ms/1000)+' giây':Math.round(s.away.ms/60000)+' phút'}</div>`:'0'}</td><td>${r.submittedAt?tm(r.submittedAt):'<span class="mut">chưa</span>'}</td><td><button data-v="${i}">Xem chi tiết</button></td></tr>${es.length||sp.length?`<tr><td colspan="9"><details><summary>Bài viết và ghi âm của ${esc(r.name)}</summary>${es.map(e=>`<div style="margin:8px 0"><b>${esc(e.sec)} - ${esc(e.n)}</b>${e.prompt?`<div class="mut">${esc(e.prompt)}</div>`:''}<div style="${e.html?'':'white-space:pre-wrap;'}background:var(--chip);border-radius:8px;padding:8px">${e.html?RL.ext.cleanHTML(e.html):esc(e.text)}</div></div>`).join('')}${sp.map(x=>`<div class="row" style="margin:6px 0"><b>${esc(x.sec)} - ${esc(x.n)}</b><span class="mut">${esc(x.q)}</span><button data-au="${i}|${esc(x.key)}">&#9654; Nghe (${Math.floor(x.dur/60)}:${String(x.dur%60).padStart(2,'0')})</button><span data-aus="${i}|${esc(x.key)}"></span></div>`).join('')}</details></td></tr>`:''}`}).join('')||'<tr><td colspan="9" class="mut">Không có bài làm nào trong ngày này.</td></tr>'}</table><p class="mut">"Xem chi tiết" mở bài của học sinh trên màn hình chính (bảng đáp án, Export .md như cũ).</p>`:'<p class="mut">Chọn ngày rồi bấm "Tải kết quả".</p>'}</div>`}
  const keep={},fid=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:'';
  if(!CLEAR)box.querySelectorAll('input[id],textarea[id]:not([readonly])').forEach(e=>{if(e.value)keep[e.id]=e.value});CLEAR=false;
  box.innerHTML='<div class="box">'+h+'</div>';Object.keys(keep).forEach(k=>{const e=$(k);if(e)e.value=keep[k]});if(fid&&$(fid))$(fid).focus();bind()}
@@ -928,20 +976,20 @@ async function stopBc(){clearInterval(bcT);bcT=null;bcMsg='';try{await F.fs.setD
 async function loadResults(){const a=new Date(DAY+'T00:00:00').getTime(),b=a+86400000;
  try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'attempts'),F.fs.where('updatedAt','>=',a),F.fs.where('updatedAt','<',b),F.fs.orderBy('updatedAt','desc'),F.fs.limit(500)));RES=[];qs.forEach(d=>RES.push(d.data()));
   RES.sort((x,y)=>(x.className||'').localeCompare(y.className||'')||(x.name||'').localeCompare(y.name||'','vi'))}catch(e){alert(errVi(e));return}render()}
-function dayReport(){let o=`# Báo cáo ngày ${DAY}\n\n| Học sinh | Lớp | Đề | Reading/Listening | Writing | Speaking | Nộp hết |\n|---|---|---|---|---|---|---|\n`;
- RES.forEach(r=>{const s=r.summary||{};o+=`| ${r.name} | ${r.className||''} | ${r.packTitle} | ${s.total?s.right+'/'+s.total:'-'} | ${(s.essays||[]).map(e=>e.words+' từ').join(', ')||'-'} | ${(s.speaks||[]).length||'-'} | ${r.submittedAt?tm(r.submittedAt):'chưa'} |\n`});
+function dayReport(){let o=`# Báo cáo ngày ${DAY}\n\n| Học sinh | Lớp | Đề | Reading/Listening | Writing | Speaking | Rời bài | Nộp hết |\n|---|---|---|---|---|---|---|---|\n`;
+ RES.forEach(r=>{const s=r.summary||{};o+=`| ${r.name} | ${r.className||''} | ${r.packTitle} | ${s.total?s.right+'/'+s.total:'-'} | ${(s.essays||[]).map(e=>e.words+' từ').join(', ')||'-'} | ${(s.speaks||[]).length||'-'} | ${(s.away||{}).n||0} lần | ${r.submittedAt?tm(r.submittedAt):'chưa'} |\n`});
  RES.forEach(r=>{const s=r.summary||{};o+=`\n## ${r.name} (${r.username}) - ${r.packTitle}\n\n`;(s.sections||[]).forEach(x=>{o+=`- ${x.title}: ${x.tot?x.r+'/'+x.tot+' đúng, '+x.status:'(chấm tay)'}\n`});
   (s.essays||[]).forEach(e=>{o+=`\n**Writing ${e.n}** ${e.prompt?'- '+e.prompt:''} (${e.words} từ${e.sent?'':', chưa nộp'})\n\n${e.text}\n`});
   (s.speaks||[]).forEach(x=>{o+=`\n- Speaking ${x.n}: ${x.q} - ghi âm ${Math.floor(x.dur/60)}:${String(x.dur%60).padStart(2,'0')} (nghe/tải trong Lớp online)`});o+='\n'});
  const bl=new Blob([o],{type:'text/markdown'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Bao cao '+DAY+'.md';document.body.appendChild(a);a.click();a.remove()}
 async function probeRules(){try{await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'audio'),F.fs.limit(1)));RULESOLD=false}catch(e){RULESOLD=e.code==='permission-denied'}render()}
-async function loadLib(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs'));LIB=[];qs.forEach(d=>LIB.push(Object.assign({id:d.id},d.data())));LIB.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))}catch(e){alert(errVi(e));return}render()}
+async function loadLib(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs'));LIB=[];qs.forEach(d=>LIB.push(Object.assign({id:d.id},d.data())));LIB.sort((a,b)=>String(a.level||a.exam||'').localeCompare(String(b.level||b.exam||''))||String(a.book||a.title).localeCompare(String(b.book||b.title)))}catch(e){alert(errVi(e));return}render()}
 async function uploadLocal(){const m=$('c_libm'),list=await RL.ext.listPacks();if(!list.length){m.textContent='Máy này chưa có đề nào.';return}
  try{for(let i=0;i<list.length;i++){m.textContent='Đang đưa đề lên '+(i+1)+'/'+list.length+': '+list[i].title;await uploadPack(await RL.ext.getPack(list[i].id),(a,b)=>m.textContent='Đang đưa đề lên '+(i+1)+'/'+list.length+' ('+a+'/'+b+')')}m.textContent='Xong: '+list.length+' đề đã có trên hệ thống.';await loadLib()}catch(e){m.textContent=errVi(e)}}
 async function openLib(x){const m=$('c_libm');try{m.textContent='Đang mở '+x.title+'...';await downloadPack(x.id);await RL.ext.openPack(x.id);box.hidden=true}catch(e){m.textContent=errVi(e)}}
 async function viewAttempt(r){if(!r||!confirm('Mở bài của '+r.name+' trên màn hình Reading and Listening? Câu trả lời đang hiện trên màn hình giáo viên sẽ được thay bằng bài này.'))return;
  try{if(!await RL.ext.getPack(r.packId))await downloadPack(r.packId);await RL.ext.openPack(r.packId);const s=r.stu||{};
-  RL.ext.setStu({name:r.name,uid:r.uid,ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});
+  RL.ext.setStu({name:r.name,uid:r.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});
   try{localStorage.setItem('hub_mod_v1','rl')}catch(e){}const b=document.querySelector('#bar button[data-m="rl"]');if(b)b.click();box.hidden=true}catch(e){alert(errVi(e))}}
 /* packs loaded from a .json file on this computer go to the online library automatically */
 let libBusy=false;setInterval(async()=>{if(!USER||libBusy||!F)return;libBusy=true;try{const done=LS.get('cloud_libup_v1')||{},list=await RL.ext.listPacks();
