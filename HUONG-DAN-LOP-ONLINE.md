@@ -35,6 +35,16 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
 
 Khung **Học sinh đang làm** luôn hiện part mà học sinh đang mở. Khung **Cả Test** hiện các part của Test đó, part đang làm nằm trên cùng.
 
+## Âm thanh cho Listening
+
+Chọn một part Listening ở màn hình giáo viên. Bên dưới các nút part có dòng **Âm thanh**:
+
+- Dán **link YouTube** hoặc link file mp3 (bắt đầu bằng https://) rồi bấm **Lưu link**.
+- Hoặc bấm **Gắn file audio** và chọn file mp3 trên máy (tối đa 15 MB).
+- **Bỏ âm thanh** để xoá âm thanh của part đó.
+
+Âm thanh được lưu vào sách và tự đưa lên hệ thống. Với YouTube, học sinh thấy một khung video nhỏ và nút Play riêng. Số lần nghe vẫn bị giới hạn theo ô "Audio plays". Luật của YouTube không cho ẩn khung video hay tách lấy âm thanh, nên khung video vẫn hiện. Muốn học sinh chỉ nghe thì chọn video có hình tĩnh. Trong file .json có thể ghi `"youtube":"link"`, và thêm `"ytStart"`, `"ytEnd"` (số giây) nếu chỉ phát một đoạn.
+
 ## Cập nhật hoặc gỡ sách
 
 - **Cập nhật sách này**: chọn sách cần sửa, bấm nút này rồi chọn file .json bản mới. Bản mới thay hẳn bản cũ, kể cả khi file mới có `id` khác, nên danh sách không bị trùng sách. Nếu đang bật Lớp online, bản mới tự được đưa lên hệ thống. Máy học sinh đang làm bài sẽ tự tải bản mới, câu trả lời đã làm vẫn giữ nguyên.
