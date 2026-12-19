@@ -95,7 +95,7 @@ body.t{--hb:44px}
 #m1 .qpill{background:var(--badbg);color:var(--bad);font-weight:700;border-radius:99px;padding:4px 14px;font-size:.9em}
 #m1 .qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 #m1 .qc{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:10px 14px}
-#m1 .qc.ok{border-color:var(--ok)}#m1 .qc.bad{border-color:var(--bad)}
+#m1 .qc.ok{border-color:var(--ok)}#m1 .pn.sb{border-color:var(--acc)!important;font-weight:700}#m1 .qc.bad{border-color:var(--bad)}
 #m1 .qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 #m1 .qn{color:var(--bl);font-size:1.05em}
 #m1 .fl{border:0!important;background:none!important;color:var(--mt)!important;font-size:18px;padding:0 4px}#m1 .fl.on{color:var(--rd)!important}
@@ -246,9 +246,12 @@ const typSus=(o,len)=>!!o&&o.pc>=20&&o.pc>=.3*Math.max(len||0,1);
 const typTxt=(o,len)=>o?`Gõ ${o.k||0} ký tự${o.p?`, dán ${o.p} lần (${o.pc} ký tự)`:', không dán'}`:'';
 function timerTxt(){if(!CTL.tmin)return '';if(!CTL.tend)return fmtT(CTL.tmin*60);const l=(CTL.tend-Date.now())/1000;return l>0?fmtT(l):'Time is up'}
 function secStats(x){const A=STU.ans[SK(x)]||{},it=x.items;return{done:it.filter(i=>(A[i.n]||'')!=='').length,tot:it.length}}
+function thanks(){const d=document.createElement('div');d.className='sadlg';
+ d.innerHTML=`<div class="sab" style="text-align:center"><div style="font-size:48px">🌟</div><h2>Cảm ơn con đã hoàn thành bài!</h2><p>Chúc mừng con đã cố gắng. Bài làm của con đã được ghi nhận.</p><p>Bây giờ con có thể nghỉ ngơi rồi.</p><p><b>Have a good day!</b></p><button class="red" id="tyok">OK</button></div>`;
+ document.body.appendChild(d);d.querySelector('#tyok').onclick=()=>d.remove()}
 function palHTML(s){const A=STU.ans[SK(s)]||{},S=STU.sent[SK(s)]||{},F=(STU.flag||{})[SK(s)]||{};
  return s.items.map(it=>{const v=A[it.n]==null?'':A[it.n],x=S[it.n];let c='';if(v!=='')c='an';
-  if(x&&!manual(it)&&norm(x.a)===norm(v))c+=x.ok?' ok':' bad';if(F[it.n])c+=' fg';if(String(CUR)===String(it.n))c+=' cu';
+  if(x&&norm(x.a)===norm(v))c+=' sb';if(F[it.n])c+=' fg';if(String(CUR)===String(it.n))c+=' cu';
   return `<button class="pn ${c}" data-n="${esc(it.n)}">${esc(it.n)}</button>`}).join('')}
 /* listening audio from YouTube: the normal (visible) YouTube player, with our own Play button and the same play limit */
 const ytId=u=>{u=String(u||'').trim();if(!u)return '';const m=u.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:''};
@@ -273,9 +276,8 @@ function renderStudent(){const s=SEC();
   else if(it.type==='choice')inp=Array.isArray(it.opts)?`<span class="opt optl">`+it.opts.map((o,i)=>{const L='ABCD'[i];return `<label><input type="radio" name="q${it.n}" data-n="${it.n}" value="${L}" ${v===L?'checked':''}><span>${L}</span> ${esc(o)}</label>`}).join('')+`</span>`:`<span class="opt">`+(s.opts||'ABC').split('').map(L=>`<label><input type="radio" name="q${it.n}" data-n="${it.n}" value="${L}" ${v===L?'checked':''}><span>${L}</span></label>`).join('')+`</span>`;
   else inp=`<input type="text" class="tx" data-n="${it.n}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
   if(it.q&&it.type!=='speak')inp=`<div class="spq">${esc(it.q)}</div>${it.qv?`<div class="sfn">${esc(it.qv)}</div>`:''}`+inp;if(isStory(s))cls=' wide';
-  if(x&&(it.type==='essay'||it.type==='speak')&&norm(x.a)===norm(v))fb='<div class="sfn"><span class="okc">✓</span> Submitted</div>';
-  if(x&&norm(x.a)===norm(v)&&!manual(it)){cls=x.ok?' ok':' bad';fb=x.ok?'<span class="okc">✓</span>':'<span class="badc">✗</span>';
-   if(!x.ok)fb+=`<div class="hint">${esc(hintFor(it,x))}</div>`;if(rev&&!x.ok)fb+=`<div class="hint">Key: <b>${esc(Array.isArray(it.key)?it.key[0]:it.key)}</b></div>`}
+  /* students never see right/wrong, hints or keys: only that the answer was handed in (owner, 2026-12-19) */
+  if(x&&norm(x.a)===norm(v))fb='<div class="sfn">✓ Submitted</div>';
   return `<div class="qc${cls}" data-n="${esc(it.n)}"><div class="qh"><b class="qn">${esc(it.n)}.</b><button class="fl ${F[it.n]?'on':''}" data-n="${esc(it.n)}" title="Flag to review later">&#9873;</button></div>${inp}${fb}</div>`}).join('');
  const pl=STU.plays[SK(s)]||0,max=CTL.plays,TL=TS().includes(s)?TS():PACK.sections,idx=TL.findIndex(x=>x.id===s.id);
  const yid=ytId(s.youtube);if(YTP){try{YTP.destroy()}catch(e){}YTP=null}
@@ -291,7 +293,7 @@ function renderStudent(){const s=SEC();
    <div class="vp" id="vp"><div class="pg ${ZM.one||(s.pages||[]).length<2?'one':''}" id="pgs" style="width:${ZM.z}%">${(s.pages||[]).map(p=>`<img src="${p}" alt="test page" draggable="false">`).join('')}</div></div><div class="mut" style="font-size:13px">Drag the page to move it. Ctrl + scroll also zooms.</div></div>
   <div class="dv" id="dv" title="Drag to resize"></div>
   <div class="rp" id="rp" style="--fs:${UI.fs}">
-   <div class="vi" style="margin-bottom:10px"><b>Cách làm:</b> ${skillOf(s)==='storylistening'?'Nghe thầy cô kể chuyện. Từ mới sẽ hiện trên màn hình. Sau khi nghe, thầy cô mở câu hỏi, bạn trả lời rồi bấm <b>Submit</b>.':skillOf(s)==='storyreading'?'Đọc truyện, bấm 🔊 nếu muốn nghe. Rồi trả lời câu hỏi và viết một đoạn ngắn. Xong bấm <b>Submit</b>.':skillOf(s)==='writing'?'Đọc đề, viết bài vào ô. Xong bấm <b>Submit</b> để nộp phần này.':skillOf(s)==='speaking'?'Đọc câu hỏi, bấm <b>Record</b>, nói bằng tiếng Anh, rồi bấm <b>Stop</b>. Nghe lại nếu muốn. Xong bấm <b>Submit</b> để nộp phần này.':'Đọc đề bên trái. Trả lời bên phải. Bấm <b>Submit</b> để xem gợi ý. Gợi ý không cho đáp án, bạn tự sửa rồi bấm Submit lại.'} Bấm <b>&#8942;&#8942;&#8942;</b> ở góc dưới để chọn part khác.</div>
+   <div class="vi" style="margin-bottom:10px"><b>Cách làm:</b> ${skillOf(s)==='storylistening'?'Nghe thầy cô kể chuyện. Từ mới sẽ hiện trên màn hình. Sau khi nghe, thầy cô mở câu hỏi, bạn trả lời rồi bấm <b>Submit</b>.':skillOf(s)==='storyreading'?'Đọc truyện, bấm 🔊 nếu muốn nghe. Rồi trả lời câu hỏi và viết một đoạn ngắn. Xong bấm <b>Submit</b>.':skillOf(s)==='writing'?'Đọc đề, viết bài vào ô. Xong bấm <b>Submit</b> để nộp phần này.':skillOf(s)==='speaking'?'Đọc câu hỏi, bấm <b>Record</b>, nói bằng tiếng Anh, rồi bấm <b>Stop</b>. Nghe lại nếu muốn. Xong bấm <b>Submit</b> để nộp phần này.':'Đọc đề bên trái. Trả lời bên phải. Bấm <b>Submit</b> để nộp phần này. Bạn vẫn có thể sửa rồi bấm Submit lại.'} Bấm <b>&#8942;&#8942;&#8942;</b> ở góc dưới để chọn part khác.</div>
    ${isStory(s)?storyStudentCard(s):''}${audio}
    <div class="qh2"><span class="qpill">Question ${esc(first)} - ${esc(last)}</span><input type="text" id="nm" placeholder="Your name" value="${esc(STU.name)}" style="max-width:200px"></div>
    <div class="qg">${skillOf(s)==='storylistening'&&!(CTL.qo||{})[s.id]?'<div class="mut">Listen to the story first. Your teacher will open the questions after the story.</div>':cards}</div></div></div>
@@ -338,10 +340,11 @@ function renderStudent(){const s=SEC();
   if(c){c.scrollIntoView({block:'center',behavior:'smooth'});const i=c.querySelector('input[type=text],textarea');if(i)i.focus({preventScroll:true})}refresh()};
  const subSec=x=>{const S2=STU.sent[SK(x)]=STU.sent[SK(x)]||{};if(RREC)recStop();x.items.forEach(it=>{if(it.type==='self')return;const v=(STU.ans[SK(x)]||{})[it.n]||'';if(v==='')return;const ok=manual(it)?null:isOK(it,v),o=S2[it.n];
    const same=o&&norm(o.a)===norm(v);S2[it.n]={a:v,ok,tries:same?o.tries:(o?o.tries+1:1),first:o?o.first:ok,t:Date.now()}})};
- $('sub').onclick=()=>{const sc=rp.scrollTop;subSec(s);stuSave();render();const r2=$('rp');if(r2)r2.scrollTop=sc};
+ const allIn=()=>ALLS().every(x=>Object.keys(STU.sent[SK(x)]||{}).length);
+ $('sub').onclick=()=>{const was=allIn(),sc=rp.scrollTop;subSec(s);stuSave();render();const r2=$('rp');if(r2)r2.scrollTop=sc;if(!was&&allIn())thanks()};
  $('sa').onclick=()=>{let blank=0,tot=0;const un=[];ALLS().forEach(x=>{const q=secStats(x);tot+=q.tot;if(q.tot-q.done>0){blank+=q.tot-q.done;un.push(x.title+': '+(q.tot-q.done))}});
   const d=document.createElement('div');d.className='sadlg';d.innerHTML=`<div class="sab"><h2>Submit all sections?</h2><p>Are you sure you want to submit all? Please check your answers once more.</p>${blank?`<p class="sau"><b>${blank} of ${tot} questions are still empty:</b><br>${un.map(esc).join('<br>')}</p>`:'<p class="mut">All questions have an answer.</p>'}<div class="row" style="justify-content:flex-end;margin-top:12px"><button id="sac">Go back and check</button><button class="red" id="say">Yes, submit all</button></div></div>`;
-  document.body.appendChild(d);d.querySelector('#sac').onclick=()=>d.remove();d.querySelector('#say').onclick=()=>{ALLS().forEach(subSec);STU.allSent=Date.now();stuSave();d.remove();render()}};
+  document.body.appendChild(d);d.querySelector('#sac').onclick=()=>d.remove();d.querySelector('#say').onclick=()=>{ALLS().forEach(subSec);STU.allSent=Date.now();stuSave();d.remove();render();thanks()}};
  if(yid&&pl<max&&$('ytp'))ytBind(s,yid);storyBind(s);
  const au=$('au');if(au){au.onended=()=>{STU.plays[SK(s)]=(STU.plays[SK(s)]||0)+1;stuSave();$('plc').textContent=`Played ${STU.plays[SK(s)]} of ${CTL.plays} times.`;if(STU.plays[SK(s)]>=CTL.plays){au.removeAttribute('src');au.load();$('plc').textContent+=' No more plays.'}};
   if(pl>=max){au.removeAttribute('src');au.load();$('plc').textContent=`Played ${pl} of ${max} times. No more plays.`}}}
@@ -384,7 +387,6 @@ function renderTeacher(){const s=SEC(),live=Date.now()-STU.t<(STU.remote?25000:1
    <label>Sách <select id="pk">${PACKS.filter(p=>levelOf(p)===lv).map(p=>`<option value="${esc(p.id)}" ${p.id===CTL.pack?'selected':''}>${esc(bookOf(p))}</option>`).join('')}</select></label>
    <label>Test <select id="ts">${testsOf().map(t=>`<option ${t===curTest()?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`:'<select id="pk"><option value="">No test loaded</option></select>'})()}
   <label>Audio plays <input type="text" id="pl" value="${CTL.plays}" style="width:56px"></label>
-  <label><input type="checkbox" id="rv" ${CTL.reveal?'checked':''}> Show key on student screen after Submit</label>
   <label>Timer (min) <input type="text" id="tmn" value="${CTL.tmin||0}" style="width:56px"></label><button id="tms">Start timer</button><button id="tmx">Stop</button><b id="tmt"></b>
   <label><input type="checkbox" id="fr" ${CTL.free?'checked':''}> Students can move between sections</label></div>
   ${PACK?`<div class="pgrid">${bySkill(TS()).map(([k,l])=>`<div class="row"><b style="min-width:84px">${SKN[k]}</b>${l.map(x=>`<button data-sid="${esc(x.id)}" class="${x.id===CTL.sid?'p':''}" title="${esc(x.title)}">${esc(partShort(x).slice(0,40))}</button>`).join('')}${k==='speaking'?`<button id="epb2" class="${EPS.open?'p':''}" title="Câu hỏi gợi ý cho giám khảo">&#128172; Gợi ý Speaking</button>`:''}</div>`).join('')}<div class="mut" style="font-size:14px">Bấm một part để học sinh bắt đầu ở đó. Học sinh tự chuyển giữa các part của ${esc(curTest())}.</div></div>`:''}${PACK&&s&&isStory(s)?storyTeacher(s):''}${PACK&&s&&skillOf(s)==='listening'?`<div class="row aud"><b>Âm thanh ${esc(partShort(s))}:</b><span class="pill ${s.youtube||s.audio?'on':''}">${s.youtube?'YouTube':s.audio?(String(s.audio).startsWith('data:')?'file audio':'link audio'):'chưa có'}</span><input type="text" id="aul" placeholder="Dán link YouTube hoặc link file mp3" style="max-width:340px"><button id="aus">Lưu link</button><button id="auf">Gắn file audio</button><input type="file" id="aufi" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="display:none">${s.youtube||s.audio?'<button id="aux">Bỏ âm thanh</button>':''}</div>`:''}</div>
@@ -402,7 +404,7 @@ function renderTeacher(){const s=SEC(),live=Date.now()-STU.t<(STU.remote?25000:1
  if($('lv'))$('lv').onchange=async e=>{const p=PACKS.find(x=>levelOf(x)===e.target.value);if(!p)return;CTL.pack=p.id;await pickPack(p.id);CTL.sid=firstOfTest(testsOf()[0]).id;CTL.test=testsOf()[0];ctlSave();render()};
  if($('ts'))$('ts').onchange=e=>{CTL.test=e.target.value;CTL.sid=firstOfTest(CTL.test).id;ctlSave();render()};
  root.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>{CTL.sid=b.dataset.sid;ctlSave();render()});
- $('pl').oninput=e=>{CTL.plays=+e.target.value||2;ctlSave()};$('rv').onchange=e=>{CTL.reveal=e.target.checked?1:0;ctlSave()};
+ $('pl').oninput=e=>{CTL.plays=+e.target.value||2;ctlSave()};
  $('tmn').oninput=e=>{CTL.tmin=+e.target.value||0;ctlSave()};$('tms').onclick=()=>{CTL.tend=Date.now()+(CTL.tmin||0)*60000;ctlSave()};$('tmx').onclick=()=>{CTL.tend=0;ctlSave()};$('fr').onchange=e=>{CTL.free=e.target.checked?1:0;ctlSave()};
  if($('md')){$('md').onclick=saveMD;$('cmd').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(mdReport());flash('.md copied')};
   $('rs').onclick=()=>{STU.plays={};stuSave();render()};$('clr').onclick=()=>{if(confirm('Clear this student\'s answers?')){STU={name:'',ans:{},sent:{},plays:{},t:0};stuSave();render()}}}
