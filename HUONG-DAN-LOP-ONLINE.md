@@ -1,31 +1,44 @@
-# Hướng dẫn "Lớp online" (Giai đoạn 1)
+# Hướng dẫn "Lớp online"
 
-"Lớp online" cho phép thầy cô cấp tài khoản riêng cho từng học sinh. Học sinh làm bài Reading and Listening trên máy của mình, và bài làm được lưu lên mạng. Nếu chưa kết nối Firebase, Class hub vẫn chạy như cũ.
+Một đề gồm đủ Reading, Listening, Writing và Speaking. Thầy cô cấp cho mỗi học sinh một tên đăng nhập và mật khẩu (không cần email). Học sinh làm bài trên máy của mình, tự chọn part để làm, và bấm **Submit** cho từng part. Cuối buổi, thầy cô xem được điểm Reading/Listening, bài viết và file ghi âm Speaking trên hệ thống.
 
-Chi phí: 0đ với gói miễn phí Spark của Firebase (20.000 lượt ghi và 50.000 lượt đọc mỗi ngày). Không cần thẻ ngân hàng.
+Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết nối Firebase, Class hub vẫn chạy trên một máy như cũ.
 
-## Cài đặt (làm một lần, khoảng 15 phút)
+## Cài đặt (làm một lần)
 
-1. Mở <https://console.firebase.google.com>, đăng nhập Gmail, bấm **Create a project**. Đặt tên, ví dụ `classhub`. Có thể tắt Google Analytics.
-2. **Build > Authentication > Get started**, chọn **Email/Password**, bật **Enable**, rồi bấm **Save**.
-3. **Build > Firestore Database > Create database**. Chọn bản **Standard**, vị trí **asia-southeast1 (Singapore)**, chế độ **production**.
-4. Bấm bánh răng **Project settings**, kéo xuống **Your apps**, bấm biểu tượng **</>** (Web), đặt tên, rồi bấm **Register app**. Sao chép cả đoạn `firebaseConfig`.
-5. Mở Class hub, bấm nút **Lớp online** trên thanh trên cùng, dán đoạn vừa sao chép, rồi bấm **Lưu kết nối**.
-6. Nhập email và mật khẩu giáo viên, rồi bấm **Tạo tài khoản giáo viên lần đầu**.
-7. Mở mục **Bước 2. Dán Luật bảo mật**, bấm **Sao chép luật**. Vào Firebase: **Firestore Database > Rules**, xoá nội dung cũ, dán luật vào, rồi bấm **Publish**. Bước này bắt buộc: nó cho phép chỉ email của thầy cô quản lý lớp, và mỗi học sinh chỉ xem được bài của mình. (Bản mẫu nằm trong file `firestore.rules`; thay `EMAIL_GIAO_VIEN` bằng email giáo viên.)
+1. Mở <https://console.firebase.google.com>, rồi bấm **Create a project**.
+2. **Build > Authentication > Get started > Sign-in method > Email/Password > Enable > Save**. Bước này chỉ bật cơ chế đăng nhập; thầy cô và học sinh vẫn chỉ dùng tên đăng nhập.
+3. **Build > Firestore Database > Create database**: chọn Standard, vị trí `asia-southeast1`, chế độ production.
+4. **Project settings > Your apps > </> (Web) > Register app**, rồi sao chép đoạn `firebaseConfig`.
+5. Trong Class hub, bấm **Lớp online**, dán đoạn đó vào, rồi bấm **Lưu kết nối**.
+6. Tự đặt **tên đăng nhập giáo viên** (không dấu, ví dụ `thaynghia`) và mật khẩu, rồi bấm **Tạo tài khoản giáo viên lần đầu**.
+7. Mở **Bước 2. Dán Luật bảo mật**, bấm **Sao chép luật**, dán vào **Firestore Database > Rules**, rồi bấm **Publish**.
+   Nếu Class hub hiện dòng đỏ "Cần dán lại Luật bảo mật", hãy làm lại bước này. Bản mới có thêm chỗ lưu ghi âm.
 
 ## Mỗi buổi học
 
-1. **Tạo tài khoản học sinh** (chỉ làm lần đầu): nhập họ tên, tên đăng nhập (không dấu), lớp, rồi bấm **Tạo tài khoản**. Mật khẩu được gợi ý sẵn, và thầy cô có thể đổi.
-2. Ở màn hình **Reading and Listening**, nạp đề và chọn phần thi như trước.
-3. Trong **Lớp online**, bấm **Bắt đầu phát bài**, rồi gửi **Link học sinh** qua Zalo.
-4. Học sinh mở link, đăng nhập, rồi làm bài. Khi thầy cô đổi phần thi, bật hẹn giờ hoặc đổi số lần nghe ở màn hình giáo viên, máy học sinh tự cập nhật.
-5. Bài làm tự lưu vài giây một lần. Nếu học sinh tải lại trang hoặc đăng nhập lại, bài làm vẫn còn.
-6. Xem kết quả: trong **Kết quả đã lưu**, bấm **Tải kết quả**, rồi bấm **Xem chi tiết** để mở bài của từng em trên màn hình giáo viên (bảng đáp án và nút Export .md như cũ).
+1. **Chọn đề**: bấm **Load test file** (file .json) hoặc mở **Đề trên hệ thống** rồi bấm **Mở**. Đề nạp từ file sẽ tự được lưu lên hệ thống, nên lần sau và ở máy khác không cần nạp lại.
+2. Trong **Lớp online**, bấm **Bắt đầu phát bài**, rồi gửi **Link học sinh** qua Zalo.
+3. Học sinh đăng nhập. Học sinh bấm nút **⋮⋮⋮** ở góc dưới để chọn part:
+   - **Reading / Listening**: chọn đáp án, rồi bấm Submit để xem đúng/sai.
+   - **Writing**: viết vào ô (có đếm số từ), rồi bấm Submit.
+   - **Speaking**: bấm **Record**, nói, rồi bấm **Stop**. Học sinh có thể nghe lại hoặc ghi lại, rồi bấm Submit.
+4. Bài làm và file ghi âm tự lưu vài giây một lần.
+5. **Cuối buổi**: trong **Kết quả theo ngày**, chọn ngày rồi bấm **Tải kết quả**. Mỗi học sinh có một dòng điểm Reading/Listening theo từng part, số từ bài Writing và số bản ghi Speaking.
+   - Bấm "Bài viết và ghi âm" để đọc bài viết, bấm **Nghe**, hoặc **Tải file** ghi âm.
+   - Bấm **Xuất báo cáo ngày (.md)** để tải một file tổng hợp cả lớp.
+   - Bấm **Xem chi tiết** để mở bài của một em trên màn hình chính, kèm bảng đáp án và Export .md.
+
+## Viết đề (.json)
+
+File mẫu: `de-mau/PET-demo-4-ky-nang.json`. Mỗi part là một mục trong `sections`:
+
+- Reading: `"kind":"reading"`, `"pages":[ảnh đề]`, câu hỏi dạng `{"n":1,"type":"choice","key":"A"}` hoặc `{"n":3,"type":"text","key":["exam","test"]}`.
+- Listening: giống Reading, thêm `"audio":"<link hoặc file mp3>"`.
+- Writing: `"kind":"writing"`, câu hỏi `{"n":"W1","type":"essay","prompt":"đề bài","min":100}`.
+- Speaking: `"kind":"speaking"`, câu hỏi `{"n":"S1","type":"speak","q":"câu hỏi"}`.
 
 ## Lưu ý
 
-- **Đổi mật khẩu** và **Khoá** tài khoản nằm trong bảng học sinh. Tài khoản bị khoá không đăng nhập được nữa, nhưng bài cũ vẫn được giữ.
-- Mật khẩu học sinh được lưu để thầy cô xem lại khi học sinh quên. Chỉ tài khoản giáo viên đọc được danh sách này.
-- Giai đoạn 1 mới áp dụng cho Reading and Listening. Phần Speaking and Writing vẫn chạy trên một máy như trước.
-- Bảng theo dõi cả lớp cùng lúc, phân tích lỗ hổng và báo cáo tuần/tháng/năm sẽ làm ở các giai đoạn 2–4.
+- Mỗi bản ghi tối đa 4 phút. File ghi âm nằm trong Firestore (gói miễn phí 1 GB, đủ cho khoảng 3.000 bản ghi 1 phút).
+- Tab "Speaking and Writing" cũ (chấm theo rubric, AI) đã được ẩn. Code vẫn còn trong file, có thể bật lại nếu cần.
