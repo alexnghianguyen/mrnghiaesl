@@ -35,6 +35,12 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
 
 Khung **Học sinh đang làm** luôn hiện part mà học sinh đang mở. Khung **Cả Test** hiện các part của Test đó, part đang làm nằm trên cùng.
 
+## Cập nhật hoặc gỡ sách
+
+- **Cập nhật sách này**: chọn sách cần sửa, bấm nút này rồi chọn file .json bản mới. Bản mới thay hẳn bản cũ, kể cả khi file mới có `id` khác, nên danh sách không bị trùng sách. Nếu đang bật Lớp online, bản mới tự được đưa lên hệ thống. Máy học sinh đang làm bài sẽ tự tải bản mới, câu trả lời đã làm vẫn giữ nguyên.
+- **Gỡ sách này**: xoá sách đang chọn khỏi máy này. Nếu đang đăng nhập Lớp online, sách cũng bị xoá khỏi hệ thống. Bài làm đã lưu của học sinh vẫn giữ nguyên. Muốn dùng lại thì nạp lại file .json.
+- Trong Lớp online, mục "Đề trên hệ thống" có nút **Gỡ** cho từng sách, dùng để dọn những sách bị trùng nằm trên hệ thống.
+
 ## Viết đề (.json)
 
 Mỗi file là một cuốn sách. Có thể ghi rõ `"level":"A2"` và `"book":"KET Trainer 1"` ở đầu file. Nếu không ghi, Level lấy theo `exam` và tên sách lấy theo `title`. Test được đọc từ đầu tên mỗi part, ví dụ `"Test 1 - Reading Part 1"` hoặc `"Training 2 - Listening Part 3"`. Cũng có thể ghi rõ `"test":"Test 1"` và `"skill":"reading"` trong từng part.
@@ -46,11 +52,25 @@ File mẫu: `de-mau/PET-demo-4-ky-nang.json`. Mỗi part là một mục trong `
 - Listening: giống Reading, thêm `"audio":"<link hoặc file mp3>"`.
 - Câu hỏi `"type":"self"` nằm trong part Writing sẽ tự hiện ô soạn thảo. Nằm trong part Speaking thì tự hiện nút thu âm.
 - Writing: `"kind":"writing"`, câu hỏi `{"n":"W1","type":"essay","prompt":"đề bài","min":100}`.
-- Speaking: `"kind":"speaking"`, câu hỏi `{"n":"S1","type":"speak","q":"câu hỏi"}`.
+- Speaking: `"kind":"speaking"`, câu hỏi `{"n":"S1","type":"speak","q":"câu hỏi"}`. Có thể thêm thang câu hỏi cho bảng Gợi ý Speaking: `"yn"` (câu Yes/No), `"or"` (câu chọn 1 trong 2), `"wh"` (câu hỏi ngắn), `"f"` (câu hỏi thêm), `"m"` (câu trả lời mẫu).
+
+## Gợi ý Speaking cho giám khảo
+
+Bấm **Gợi ý Speaking** ở góc trên màn hình giáo viên. Bảng gợi ý mở bên phải và dùng được suốt buổi, kể cả lúc cả lớp đang xem chương trình TV.
+
+- Mỗi câu có một thang câu hỏi từ dễ đến khó: Yes/No, chọn 1 trong 2, câu hỏi ngắn, câu chính, rồi câu hỏi thêm, kèm một câu trả lời mẫu. Hỏi từ trên xuống. Học sinh chưa nói được thì quay lại câu dễ hơn, hoặc cho các em nghe câu mẫu.
+- Nguồn câu hỏi: **Đề đang làm** (các câu Speaking của Test đang chọn), bộ câu có sẵn **YLE**, **A2 Key**, **B1 PET**, và **Câu của tôi**.
+- **Câu của tôi**: tự gõ câu, hoặc bấm "Copy lệnh cho AI", dán vào Claude, rồi copy câu trả lời của AI dán lại và bấm "Thêm vào danh sách". Câu được lưu trên máy này để dùng lại.
+- Nút 🔊 đọc to câu trên máy của thầy cô. Nút **Chiếu** đưa câu lên màn hình học sinh, có nút Listen và Slowly để các em nghe lại bao nhiêu lần cũng được. Muốn chiếu lên máy riêng của học sinh thì bật "Phát bài" trong Lớp online. Ô "Máy học sinh tự đọc to" cho máy học sinh tự đọc câu khi câu hiện lên.
+- Mỗi câu có số lần đã hỏi, để thầy cô biết câu nào đã lặp lại đủ.
+
+## Gõ hay dán chữ
+
+Với mỗi ô gõ chữ (bài Writing và các câu trả lời bằng chữ), hệ thống ghi lại số ký tự học sinh tự gõ và số lần dán chữ (paste) cùng số ký tự đã dán. Thầy cô thấy dòng "Gõ ... ký tự, dán ... lần" ngay dưới bài của học sinh. Dòng này chuyển màu cảnh báo khi phần dán chiếm từ 30% bài trở lên. Thông tin cũng có trong Kết quả theo ngày và báo cáo .md. Hệ thống chỉ ghi lại, không chặn và không tự nộp bài.
 
 ## Số lần rời bài
 
-Mỗi lần học sinh rời trang bài làm hơn 1 giây (chuyển tab, mở ứng dụng khác, thu nhỏ cửa sổ, tắt màn hình điện thoại), hệ thống đếm thêm một lần và cộng thời gian rời bài. Học sinh thấy một thông báo nhắc khi quay lại. Thầy cô thấy con số này ở ô "Rời bài" trên màn hình giáo viên, trong cột "Rời bài" của Kết quả theo ngày, và trong báo cáo .md. Sau khi bấm "Submit all", hệ thống ngừng đếm.
+Mỗi lần học sinh rời trang bài làm hơn 1 giây (chuyển tab, mở ứng dụng khác, thu nhỏ cửa sổ, tắt màn hình điện thoại), hệ thống đếm thêm một lần và cộng thời gian rời bài. Học sinh thấy một thông báo nhắc khi quay lại. Thầy cô thấy con số này ở ô "Rời bài" trên màn hình giáo viên, trong cột "Rời bài" của Kết quả theo ngày, và trong báo cáo .md. Sau khi bấm "Submit all", hệ thống ngừng đếm. Hệ thống không tự nộp bài khi học sinh rời nhiều lần. Con số này chỉ để thầy cô đánh giá mức độ nghiêm túc.
 
 ## Lưu ý
 
