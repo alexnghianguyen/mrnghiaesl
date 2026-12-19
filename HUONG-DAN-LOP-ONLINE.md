@@ -136,6 +136,25 @@ Lưu ý:
 - Nếu thầy cô bấm "Bắt đầu phát bài" khi học sinh đang làm bài về nhà, máy học sinh chuyển sang bài trên lớp (bài về nhà vẫn được lưu). Vì vậy nhớ bấm **Dừng phát bài** sau mỗi buổi học.
 - Lần đầu dùng tính năng này: dán lại Luật bảo mật (Lớp online > Bước 2 > Sao chép luật > Firebase > Firestore Database > Rules > Publish).
 
+## Hồ sơ điểm yếu và Kho câu sai
+
+Mở **Lớp online**, trong bảng Học sinh bấm **Hồ sơ** cạnh tên học sinh. Chỉ giáo viên xem được trang này.
+
+**Hồ sơ điểm yếu.** Mỗi lần học sinh nộp một Part (trên lớp hoặc bài về nhà) là một lần ghi nhận. Reading và Listening lấy % câu đúng; Writing và Speaking lấy điểm rubric thầy cô đã chấm trong "Kết quả theo ngày".
+- 🔴 **Yếu lặp lại**: dưới 60% ở 2 trong 3 lần gần nhất. Đây là phần cần tập trung.
+- 🟡 **Cần theo dõi**: có một lần dưới 60%, hoặc đã làm từ 2 lần nhưng chưa vững.
+- 🟢 **Đã vững**: từ 80% trở lên ở cả 3 lần gần nhất. Máy chỉ đề xuất, thầy cô bấm **Xác nhận đã vững** thì mới lưu vào hồ sơ.
+- ⚪ **Chưa đủ dữ liệu**: mới làm 1 lần.
+Thầy cô có thể tự đổi trạng thái và ghi chú (ví dụ "nhầm thì quá khứ"). Hồ sơ được lưu lâu dài, không mất khi học sinh lên trình độ mới. Bảng **Theo nhóm kỹ năng** nối các Part cùng kỹ năng giữa các kỳ thi (ví dụ Flyers và A2 Key), để thấy kỹ năng nào học sinh đã vững từ trình độ trước. Bảng nối hiện là bản nháp, thầy cô kiểm tra ở cuối trang.
+
+**Giao bài luyện.** Cạnh Part 🔴 hoặc 🟡 có nút **Giao bài luyện**: chọn một Test khác trong cùng sách có Part đó (Test học sinh chưa làm xếp lên đầu), bấm **Giao như bài về nhà**. Kết quả tự quay về hồ sơ.
+
+**Kho câu sai.** Ghi lại mọi câu trắc nghiệm và điền từ học sinh làm sai, kể cả bài cũ: đề, câu số mấy, học sinh trả lời gì, đáp án, sai mấy lần. **Xem trang đề** hiện trang sách của câu đó. Lọc theo Part, tick các câu cần ôn, rồi:
+- **Tạo bộ đề ôn câu sai và giao bài**: máy tạo một đề mới dùng lại trang đề gốc, học sinh chỉ làm những câu đã chọn. Đề được giao ngay như bài về nhà. Câu nào làm lại đúng sẽ có nhãn "Đã sửa được".
+- **Sao chép danh sách**: lấy danh sách câu sai dạng chữ để dán vào nơi khác.
+
+Lần đầu dùng: dán lại Luật bảo mật (Lớp online > Bước 2 > Sao chép luật > Firebase > Firestore Database > Rules > Publish).
+
 ## Lưu ý
 
 - Mỗi bản ghi tối đa 4 phút. File ghi âm nằm trong Firestore (gói miễn phí 1 GB, đủ cho khoảng 3.000 bản ghi 1 phút).
