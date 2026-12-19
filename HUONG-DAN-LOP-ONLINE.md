@@ -29,6 +29,16 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
    - Bấm **Xuất báo cáo ngày (.md)** để tải một file tổng hợp cả lớp.
    - Bấm **Xem chi tiết** để mở bài của một em trên màn hình chính, kèm bảng đáp án và Export .md.
 
+## Theo dõi trực tiếp (lớp 1 kèm 1)
+
+Trong Lớp online, khi đang phát bài, chọn học sinh ở ô **Theo dõi trực tiếp**. Nếu chỉ có một học sinh đang hoạt động, app tự chọn em đó. Màn hình chính của thầy cô sẽ hiện bài của học sinh theo thời gian thực, như khi học sinh ngồi cạnh:
+
+- part và câu đang làm (ô trạng thái ở góc trên, ví dụ "Student active · Reading Part 1, câu 3"),
+- câu trả lời, bài viết, bản ghi âm,
+- số lần rời bài, và thông tin gõ hay dán.
+
+Máy học sinh báo "còn kết nối" khoảng 8 giây một lần. Nếu hơn 25 giây không có tín hiệu, ví dụ học sinh tắt trang hoặc mất mạng, ô trạng thái chuyển sang **Mất kết nối hoặc không hoạt động**. Khi thầy cô bấm "Xem chi tiết" bài của học sinh khác, app tạm dừng theo dõi. Bấm **Theo dõi lại** để tiếp tục.
+
 ## Chọn đề
 
 Ở màn hình giáo viên, chọn **Level**, rồi **Sách**, rồi **Test** (hoặc Training). Bên dưới hiện các part, xếp theo kỹ năng. Bấm một part để học sinh bắt đầu ở đó. Học sinh chỉ thấy và tự chuyển giữa các part của Test đang chọn.
