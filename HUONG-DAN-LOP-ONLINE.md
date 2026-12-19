@@ -21,7 +21,7 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
 2. Trong **Lớp online**, bấm **Bắt đầu phát bài**, rồi gửi **Link học sinh** qua Zalo.
 3. Học sinh đăng nhập. Học sinh bấm nút **⋮⋮⋮** ở góc dưới để chọn part:
    - **Reading / Listening**: chọn đáp án, rồi bấm Submit để xem đúng/sai.
-   - **Writing**: viết vào ô (có đếm số từ), rồi bấm Submit.
+   - **Writing**: viết vào ô soạn thảo. Có thể chọn phông chữ, cỡ chữ, chữ đậm, nghiêng, gạch chân, danh sách, căn lề. Số từ được đếm tự động. Viết xong bấm Submit.
    - **Speaking**: bấm **Record**, nói, rồi bấm **Stop**. Học sinh có thể nghe lại hoặc ghi lại, rồi bấm Submit.
 4. Bài làm và file ghi âm tự lưu vài giây một lần.
 5. **Cuối buổi**: trong **Kết quả theo ngày**, chọn ngày rồi bấm **Tải kết quả**. Mỗi học sinh có một dòng điểm Reading/Listening theo từng part, số từ bài Writing và số bản ghi Speaking.
@@ -44,6 +44,7 @@ File mẫu: `de-mau/PET-demo-4-ky-nang.json`. Mỗi part là một mục trong `
 
 - Reading: `"kind":"reading"`, `"pages":[ảnh đề]`, câu hỏi dạng `{"n":1,"type":"choice","key":"A"}` hoặc `{"n":3,"type":"text","key":["exam","test"]}`.
 - Listening: giống Reading, thêm `"audio":"<link hoặc file mp3>"`.
+- Câu hỏi `"type":"self"` nằm trong part Writing sẽ tự hiện ô soạn thảo. Nằm trong part Speaking thì tự hiện nút thu âm.
 - Writing: `"kind":"writing"`, câu hỏi `{"n":"W1","type":"essay","prompt":"đề bài","min":100}`.
 - Speaking: `"kind":"speaking"`, câu hỏi `{"n":"S1","type":"speak","q":"câu hỏi"}`.
 
