@@ -48,6 +48,10 @@ File mẫu: `de-mau/PET-demo-4-ky-nang.json`. Mỗi part là một mục trong `
 - Writing: `"kind":"writing"`, câu hỏi `{"n":"W1","type":"essay","prompt":"đề bài","min":100}`.
 - Speaking: `"kind":"speaking"`, câu hỏi `{"n":"S1","type":"speak","q":"câu hỏi"}`.
 
+## Số lần rời bài
+
+Mỗi lần học sinh rời trang bài làm hơn 1 giây (chuyển tab, mở ứng dụng khác, thu nhỏ cửa sổ, tắt màn hình điện thoại), hệ thống đếm thêm một lần và cộng thời gian rời bài. Học sinh thấy một thông báo nhắc khi quay lại. Thầy cô thấy con số này ở ô "Rời bài" trên màn hình giáo viên, trong cột "Rời bài" của Kết quả theo ngày, và trong báo cáo .md. Sau khi bấm "Submit all", hệ thống ngừng đếm.
+
 ## Lưu ý
 
 - Mỗi bản ghi tối đa 4 phút. File ghi âm nằm trong Firestore (gói miễn phí 1 GB, đủ cho khoảng 3.000 bản ghi 1 phút).
