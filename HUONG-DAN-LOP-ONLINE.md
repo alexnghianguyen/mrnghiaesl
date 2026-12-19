@@ -64,9 +64,25 @@ File mẫu: `de-mau/PET-demo-4-ky-nang.json`. Mỗi part là một mục trong `
 - Writing: `"kind":"writing"`, câu hỏi `{"n":"W1","type":"essay","prompt":"đề bài","min":100}`.
 - Speaking: `"kind":"speaking"`, câu hỏi `{"n":"S1","type":"speak","q":"câu hỏi"}`. Có thể thêm thang câu hỏi cho bảng Gợi ý Speaking: `"yn"` (câu Yes/No), `"or"` (câu chọn 1 trong 2), `"wh"` (câu hỏi ngắn), `"f"` (câu hỏi thêm), `"m"` (câu trả lời mẫu).
 
+## Story Listening và Story Reading
+
+Bấm **Tạo truyện** ở màn hình giáo viên:
+1. Gõ tên truyện và chọn trình độ (Starters đến IELTS).
+2. Dán lời truyện, lời thoại hoặc tóm tắt tập phim. Đừng chỉ ghi tên tập, vì AI có thể bịa tình tiết.
+3. Bấm **Copy lệnh cho AI**, dán vào Claude, rồi copy toàn bộ câu trả lời dán vào ô cuối và bấm **Tạo truyện**.
+
+File JSON truyện theo mẫu "story-session-v1" (mẫu của trang Story Listening cũ) cũng nạp thẳng được bằng nút **Load test file**.
+
+Mỗi truyện thành một sách nằm ở Level **Story**, gồm hai part:
+
+- **Story Listening:** thầy cô kể chuyện. Màn hình giáo viên hiện tóm tắt (tiếng Anh và tiếng Việt), các từ đáng dạy kèm gợi ý vẽ, lời truyện gốc và câu hỏi ý chính để hỏi miệng. Bấm **Chiếu** ở một từ thì từ đó hiện to trên máy học sinh, giống viết lên bảng. Bấm lần nữa để gỡ, hoặc **Xoá bảng từ**. Câu hỏi bị ẩn cho tới khi thầy cô bấm **Mở câu hỏi cho học sinh**.
+- **Story Reading:** học sinh đọc bản kể lại theo trình độ. Các em bấm 🔊 để nghe cả truyện, hoặc bấm một đoạn để nghe đoạn đó. Sau đó các em trả lời câu hỏi hiểu ý và viết một đoạn ngắn trong ô soạn thảo.
+
+Câu hỏi chỉ hỏi về ý: ai, cái gì, vì sao, cảm xúc, ý kiến riêng. Không kiểm tra từ vựng hay ngữ pháp. Câu chọn đáp án được chấm tự động. Câu tự viết thì thầy cô xem, có kèm đáp án gợi ý. Kết quả lưu vào Kết quả theo ngày như các đề khác. Khi đang mở một truyện, bảng Gợi ý Speaking (nguồn "Đề đang làm") hiện các câu hỏi nối truyện với đời sống của học sinh.
+
 ## Gợi ý Speaking cho giám khảo
 
-Bấm **Gợi ý Speaking** ở góc trên màn hình giáo viên. Bảng gợi ý mở bên phải và dùng được suốt buổi, kể cả lúc cả lớp đang xem chương trình TV.
+Bấm **Gợi ý Speaking** ở dòng Speaking, cạnh các nút part. Nếu Test đang chọn không có Speaking, nút nằm ở góc trên màn hình. Bảng gợi ý mở bên phải và dùng được suốt buổi, kể cả lúc cả lớp đang xem chương trình TV.
 
 - Mỗi câu có một thang câu hỏi từ dễ đến khó: Yes/No, chọn 1 trong 2, câu hỏi ngắn, câu chính, rồi câu hỏi thêm, kèm một câu trả lời mẫu. Hỏi từ trên xuống. Học sinh chưa nói được thì quay lại câu dễ hơn, hoặc cho các em nghe câu mẫu.
 - Nguồn câu hỏi: **Đề đang làm** (các câu Speaking của Test đang chọn), bộ câu có sẵn **YLE**, **A2 Key**, **B1 PET**, và **Câu của tôi**.
