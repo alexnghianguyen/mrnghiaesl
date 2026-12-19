@@ -100,6 +100,19 @@ Bấm **Gợi ý Speaking** ở dòng Speaking, cạnh các nút part. Nếu Tes
 - Nút 🔊 đọc to câu trên máy của thầy cô. Nút **Chiếu** đưa câu lên màn hình học sinh, có nút Listen và Slowly để các em nghe lại bao nhiêu lần cũng được. Muốn chiếu lên máy riêng của học sinh thì bật "Phát bài" trong Lớp online. Ô "Máy học sinh tự đọc to" cho máy học sinh tự đọc câu khi câu hiện lên.
 - Mỗi câu có số lần đã hỏi, để thầy cô biết câu nào đã lặp lại đủ.
 
+## Chấm theo rubric
+
+Trong **Kết quả theo ngày**, mở "Bài viết và ghi âm của ...". Dưới mỗi bài viết và mỗi bản ghi có ô **Chấm theo rubric**:
+
+- Chọn kỳ thi:
+  - A2 Key, B1 Preliminary, B2 First: thang 0-5 cho mỗi tiêu chí.
+  - IELTS: band 0-9 cho mỗi tiêu chí. Điểm chung là trung bình, làm tròn tới 0,5.
+  - Aptis, TOEIC: chọn phần (ví dụ TOEIC Q11, Aptis Part 4) rồi cho một điểm chung theo thang của phần đó.
+- App tự đoán kỳ thi theo tên đề. Nếu đoán sai, thầy cô chọn lại.
+- Có thể gõ nhận xét cho học sinh.
+- Với bài viết, có thể chấm nhanh bằng AI. Bấm "Copy lệnh cho AI", dán vào Claude, dán câu trả lời của AI lại và bấm "Điền điểm". Thầy cô xem lại trước khi bấm **Lưu điểm**.
+- Điểm được lưu cùng bài làm. Điểm hiện ở cột Writing và Speaking, và có trong báo cáo ngày (.md). Học sinh làm tiếp bài thì điểm vẫn giữ nguyên.
+
 ## Gõ hay dán chữ
 
 Với mỗi ô gõ chữ (bài Writing và các câu trả lời bằng chữ), hệ thống ghi lại số ký tự học sinh tự gõ và số lần dán chữ (paste) cùng số ký tự đã dán. Thầy cô thấy dòng "Gõ ... ký tự, dán ... lần" ngay dưới bài của học sinh. Dòng này chuyển màu cảnh báo khi phần dán chiếm từ 30% bài trở lên. Thông tin cũng có trong Kết quả theo ngày và báo cáo .md. Hệ thống chỉ ghi lại, không chặn và không tự nộp bài.
