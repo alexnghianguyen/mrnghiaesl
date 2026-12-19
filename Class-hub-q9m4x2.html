@@ -147,6 +147,7 @@ html[data-theme=dark] #m1 .vp img,html[data-theme=dark] #m1 .pg img,html[data-th
 #m1 .stc{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);display:grid;gap:6px}#m1 .sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}#m1 .sw{border:1px solid var(--line);border-radius:8px;padding:6px 8px}#m1 .sw button{margin-top:4px}#m1 .stt{max-height:320px;overflow:auto;white-space:normal}#m1 .stc summary{cursor:pointer;font-weight:700}
 #stm{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:10;display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;overflow:auto;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}#stm[hidden]{display:none}#stm .stb{background:var(--surf);color:var(--ink);border-radius:14px;padding:16px 18px;width:min(760px,100%);display:grid;gap:10px}
 #stm textarea,#stm input,#stm select{font:inherit;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;background:var(--surf);color:var(--ink)}#stm textarea{min-height:130px;width:100%;box-sizing:border-box}#stm button{font:inherit;border:1px solid var(--acc);background:var(--surf);color:var(--acc);border-radius:8px;padding:5px 12px;cursor:pointer}#stm button.p{background:var(--acc);color:var(--onacc)}#stm .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#stm .mut{color:var(--mut);font-size:14px}
+#cl .pc{display:inline-block;padding:0 6px;border-radius:6px;margin:1px 2px;font-size:13px;background:var(--chip);white-space:nowrap}#cl .pc.lo{color:var(--bad);font-weight:600}#cl .pc.hi{color:var(--ok);font-weight:600}#cl .pgs img{max-width:100%;display:block;margin:4px 0;border:1px solid var(--line)}
 #cl .grd{margin:4px 0 10px;border:1px dashed var(--line2);border-radius:8px;padding:4px 8px}#cl .grd summary{cursor:pointer}#cl .grd table td{vertical-align:top}#cl .grd textarea{width:100%;box-sizing:border-box;min-height:60px;margin:6px 0;font:inherit}
 </style></head><body>
 <div id="bar"><b>Class hub</b><button data-m="rl">Reading and Listening</button><button data-m="sw">Speaking and Writing</button><span>Một đề gồm Reading, Listening, Writing, Speaking. Học sinh tự chọn part.</span><span style="margin-left:auto"></span><select id="pal" aria-label="Colour palette" title="Colour palette"><option value="a">Sage</option><option value="b">Blue (older students)</option><option value="c">Coral (relaxed)</option><option value="d">Pastel (young learners)</option></select><button id="thm"></button></div>
@@ -589,7 +590,7 @@ const ext={cleanHTML,typSus,typTxt,mirrorStu(x){const oc=STU.cur;STU=x;W(K_STU,S
  async openPack(id){PACKS=await DB.all();CTL.pack=id;await pickPack(id);ctlSave();if(on)render()},
  summary(){if(!PACK)return null;let right=0,total=0,answered=0;const essays=[],speaks=[];const sections=ALLS().map(x=>{const t=stats(x),A=STU.ans[SK(x)]||{},S=STU.sent[SK(x)]||{};right+=t.r;total+=t.tot;answered+=t.lv;
  x.items.forEach(it=>{if(it.type==='essay'&&A[it.n])essays.push({sec:x.title,key:RK(x,it.n),n:it.n,prompt:it.prompt||'',text:A[it.n],html:(STU.html||{})[RK(x,it.n)]||'',words:wcount(A[it.n]),sent:!!S[it.n],typ:(STU.typ||{})[RK(x,it.n)]||null});const rc=(STU.rec||{})[RK(x,it.n)];if(it.type==='speak'&&rc)speaks.push({sec:x.title,n:it.n,q:it.q||'',key:RK(x,it.n),dur:rc.dur,sent:!!S[it.n]})});
- return{id:x.id,title:x.title,kind:x.kind||'',r:t.r,w:t.w,b:t.b,f:t.f,lv:t.lv,lvw:t.lvw,tot:t.tot,status:status(t)}});const aw=awayOf();return{right,total,answered,sections,essays,speaks,away:{n:aw.n||0,ms:aw.ms||0}}}};
+ return{id:x.id,title:x.title,kind:x.kind||'',skill:skillOf(x),r:t.r,w:t.w,b:t.b,f:t.f,lv:t.lv,lvw:t.lvw,tot:t.tot,status:status(t)}});const aw=awayOf();return{right,total,answered,sections,essays,speaks,away:{n:aw.n||0,ms:aw.ms||0}}}};
 return{show(){on=true;boot()},hide(){on=false;root.innerHTML='';epRender();askUI()},ext};
 
 })();
@@ -1143,6 +1144,9 @@ service cloud.firestore {
       allow read: if isTeacher() || (isStudent() && resource.data.uid == request.auth.uid);
       allow write: if isTeacher();
     }
+    match /profiles/{uid} {
+      allow read, write: if isTeacher();
+    }
   }
 }`;
 const studentLink=()=>location.origin+location.pathname+'?win=1&hs='+encodeURIComponent(CFG.projectId)+'~'+encodeURIComponent(CFG.apiKey);
@@ -1165,11 +1169,12 @@ function render(){if(box.hidden)return;let h=head;
   <div class="row" style="margin-top:8px"><input id="c_te" placeholder="Tên đăng nhập giáo viên" autocomplete="username" autocapitalize="off"><input id="c_tp" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password"><button class="p" id="c_tin">Đăng nhập</button><button id="c_tnew">Tạo tài khoản giáo viên lần đầu</button></div>
   <div id="c_tm" class="err"></div><p class="mut">Lần đầu: tự đặt tên đăng nhập (không dấu, ví dụ <i>thaynghia</i>) và mật khẩu, bấm "Tạo tài khoản giáo viên lần đầu". Những lần sau chỉ cần bấm "Đăng nhập".</p>
   <button id="c_cfgr">Đổi dự án Firebase khác</button></div>`}
+ else if(PROF){h+=profView()}
  else{const link=studentLink();
-  h+=(RULESOLD?`<div class="card err">Cần dán lại Luật bảo mật (bản mới có thêm Bài về nhà). Mở "Bước 2" bên dưới, sao chép và Publish lại trong Firebase.</div>`:'')+`<div class="card"><div class="row"><span>Giáo viên: <b>${esc(USER.email.endsWith('@'+CFG.projectId+'.firebaseapp.com')?USER.email.split('@')[0]:USER.email)}</b></span><span class="mut">Dự án <code>${esc(CFG.projectId)}</code></span><span style="flex:1"></span><button id="c_tout">Đăng xuất</button></div>
+  h+=(RULESOLD?`<div class="card err">Cần dán lại Luật bảo mật (bản mới có thêm Hồ sơ học sinh). Mở "Bước 2" bên dưới, sao chép và Publish lại trong Firebase.</div>`:'')+`<div class="card"><div class="row"><span>Giáo viên: <b>${esc(USER.email.endsWith('@'+CFG.projectId+'.firebaseapp.com')?USER.email.split('@')[0]:USER.email)}</b></span><span class="mut">Dự án <code>${esc(CFG.projectId)}</code></span><span style="flex:1"></span><button id="c_tout">Đăng xuất</button></div>
   <details style="margin-top:8px"><summary><b>Bước 2. Dán Luật bảo mật (bắt buộc, làm một lần)</b></summary><div class="vi" style="margin:8px 0">Vào Firebase: <b>Firestore Database &gt; Rules</b>, xoá hết nội dung cũ, dán đoạn dưới, bấm <b>Publish</b>. Luật này cho phép chỉ tài khoản giáo viên của bạn quản lý lớp, và mỗi học sinh chỉ thấy bài của mình.</div><textarea readonly id="c_rul" style="min-height:160px">${esc(rulesText(USER.email))}</textarea><button id="c_rulc">Sao chép luật</button></details></div>
   <div class="card"><h2>Học sinh</h2><div class="row"><input id="c_sn" placeholder="Họ tên"><input id="c_su" placeholder="Tên đăng nhập (vd: an.nguyen)" autocapitalize="off"><input id="c_sc" placeholder="Lớp (vd: PET-T7)" style="width:130px"><input id="c_sp" placeholder="Mật khẩu" value="${genPw()}" style="width:120px"><button class="p" id="c_sadd">Tạo tài khoản</button></div><div id="c_sm" class="err"></div>
-   <table style="margin-top:8px"><tr><th>Họ tên</th><th>Tên đăng nhập</th><th>Lớp</th><th>Mật khẩu</th><th>Trạng thái</th><th></th></tr>${STUDS.map(s=>`<tr><td>${esc(s.name)}</td><td><code>${esc(s.username)}</code></td><td>${esc(s.className)}</td><td><code>${esc(s.pw||'')}</code></td><td>${s.active===false?'<span class="err">Đã khoá</span>':'<span class="okt">Đang dùng</span>'}</td><td class="row"><button data-pw="${esc(s.uid)}">Đổi mật khẩu</button><button data-lk="${esc(s.uid)}">${s.active===false?'Mở khoá':'Khoá'}</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">Chưa có học sinh.</td></tr>'}</table></div>
+   <table style="margin-top:8px"><tr><th>Họ tên</th><th>Tên đăng nhập</th><th>Lớp</th><th>Mật khẩu</th><th>Trạng thái</th><th></th></tr>${STUDS.map(s=>`<tr><td>${esc(s.name)}</td><td><code>${esc(s.username)}</code></td><td>${esc(s.className)}</td><td><code>${esc(s.pw||'')}</code></td><td>${s.active===false?'<span class="err">Đã khoá</span>':'<span class="okt">Đang dùng</span>'}</td><td class="row"><button class="p" data-pf="${esc(s.uid)}">Hồ sơ</button><button data-pw="${esc(s.uid)}">Đổi mật khẩu</button><button data-lk="${esc(s.uid)}">${s.active===false?'Mở khoá':'Khoá'}</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">Chưa có học sinh.</td></tr>'}</table></div>
   <div class="card"><h2>Phát bài lên máy học sinh</h2><div class="vi">(1) Chọn đề ở màn hình chính (bấm "Load test file" hoặc "Mở" trong Đề trên hệ thống). (2) Bấm "Bắt đầu phát bài". (3) Gửi link dưới đây cho học sinh qua Zalo. Học sinh mở link, đăng nhập, rồi làm bài trên máy mình. Học sinh tự chọn part để làm (Reading, Listening, Writing, Speaking). Hẹn giờ, số lần nghe và part bắt đầu bạn chỉnh ở màn hình giáo viên sẽ tự cập nhật sang máy học sinh. Bài làm tự lưu vài giây một lần.</div>
    <div class="row" style="margin-top:8px"><button class="p" id="c_bc">${BC?'Dừng phát bài':'Bắt đầu phát bài'}</button><b id="c_bcm" class="${BC?'okt':'mut'}">${esc(bcMsg||(BC?'Đang phát':'Chưa phát'))}</b></div>
    <div class="row" style="margin-top:8px"><label>Theo dõi trực tiếp <select id="c_wu"><option value="">${STUDS.filter(x=>x.active!==false).length===1?'Tự chọn (lớp có 1 học sinh)':'Chọn học sinh'}</option>${STUDS.filter(x=>x.active!==false).map(x=>`<option value="${esc(x.uid)}" ${x.uid===WUID?'selected':''}>${esc(x.name)} (${esc(x.username)})</option>`).join('')}</select></label>${WOFF?'<button id="c_wr">Theo dõi lại</button>':''}<span class="mut" id="c_wm">${esc(wMsg())}</span></div>
@@ -1190,9 +1195,11 @@ function bind(){$('c_clx').onclick=()=>box.hidden=true;
  const tauth=async create=>{const raw=$('c_te').value.trim(),u=cleanUser(raw),e=raw.includes('@')?raw:mail(u),p=$('c_tp').value;if(!raw.includes('@')&&!okUser(u)){$('c_tm').textContent='Tên đăng nhập 3-30 ký tự: chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.';return}$('c_tm').textContent='';try{if(create)await F.au.createUserWithEmailAndPassword(F.auth,e,p);else await F.au.signInWithEmailAndPassword(F.auth,e,p)}catch(x){$('c_tm').textContent=errVi(x)}};
  if($('c_tin')){$('c_tin').onclick=()=>tauth(false);$('c_tnew').onclick=()=>tauth(true);$('c_tp').onkeydown=e=>{if(e.key==='Enter')tauth(false)}}
  if(!USER)return;
+ if(PROF){profBind();return}
  $('c_tout').onclick=async()=>{if(BC&&!confirm('Đang phát bài. Đăng xuất sẽ dừng cập nhật sang máy học sinh. Tiếp tục?'))return;await F.au.signOut(F.auth)};
  $('c_rulc').onclick=e=>copy($('c_rul').value,e.target);$('c_lkc').onclick=e=>copy(studentLink(),e.target);
  $('c_sadd').onclick=addStudent;
+ box.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>profOpen(b.dataset.pf));
  box.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>changePw(STUDS.find(s=>s.uid===b.dataset.pw)));
  box.querySelectorAll('[data-lk]').forEach(b=>b.onclick=async()=>{const s=STUDS.find(x=>x.uid===b.dataset.lk);try{await F.fs.updateDoc(D('students',s.uid),{active:s.active===false});await loadStudents()}catch(e){alert(errVi(e))}});
  $('c_bc').onclick=()=>{BC=!BC;LS.set(K_BC,BC);if(BC){LASTCTL='';UPPED='';bcLoop()}else stopBc();render()};
@@ -1339,7 +1346,135 @@ async function assignHW(){const m=$('c_hwm'),t=RL.ext.testSecs(),act=STUDS.filte
  catch(e){m.className='err';m.textContent=errVi(e);const b=$('c_hwa');if(b)b.disabled=false}}
 async function loadHWT(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'homework'));const l=[];qs.forEach(d=>l.push(Object.assign({id:d.id},d.data())));l.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  await Promise.all(l.map(async h=>{const a=await F.fs.getDoc(D('attempts',hwKey(h.uid,h)));h.att=a.exists()?a.data():null}));HWT=l}catch(e){alert(errVi(e));return}render()}
-async function probeRules(){try{await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'homework'),F.fs.limit(1)));RULESOLD=false}catch(e){RULESOLD=e.code==='permission-denied'}render()}
+/* ---------- Hồ sơ điểm yếu + Kho câu sai (one student). Reads the saved attempts as they are; the teacher's decisions go to profiles/{uid} (teacher only).
+   A part is weak when it scores under 60% in 2 of the last 3 times, and looks mastered at 80%+ in each of the last 3 times (the teacher confirms). ---------- */
+let PROF=null;
+const EXN={STARTERS:'Pre A1 Starters',MOVERS:'A1 Movers',FLYERS:'A2 Flyers',KET:'A2 Key',PET:'B1 Preliminary',FCE:'B2 First',IELTS:'IELTS',APTIS:'Aptis',TOEIC:'TOEIC'};
+const SKV={reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',storylistening:'Story Listening',storyreading:'Story Reading'};
+const TRX=/^\s*((?:test|training|practice|unit|mock|đề)\s*[\w.]+)\s*[-–:,.]?\s*/i;
+const exOf=a=>{const t=String((a.exam||'')+' '+(a.packTitle||'')).toUpperCase();return /STARTER|PRE.?A1/.test(t)?'STARTERS':/MOVER/.test(t)?'MOVERS':/FLYER/.test(t)?'FLYERS':/IELTS/.test(t)?'IELTS':/APTIS/.test(t)?'APTIS':/TOEIC/.test(t)?'TOEIC':/FCE|FIRST|\bB2\b/.test(t)?'FCE':/PET|PRELIM|\bB1\b/.test(t)?'PET':/KET|\bKEY\b|\bA2\b/.test(t)?'KET':(String(a.exam||'').trim().toUpperCase()||'KHÁC')};
+function skOf(x){if(x.skill)return String(x.skill).toLowerCase();const k=String(x.kind||'').toLowerCase(),t=String(x.title||'').toLowerCase(),it=x.items||[];
+ if(k==='storylistening'||/story ?listening/.test(t))return 'storylistening';if(k==='storyreading'||/story ?reading/.test(t))return 'storyreading';
+ if(it.some(i=>i.type==='speak')||k==='speaking'||/speaking/.test(t))return 'speaking';if(it.some(i=>i.type==='essay')||k==='writing')return 'writing';if(k==='listening'||/listening/.test(t))return 'listening';
+ if(/writing/.test(t)&&!/reading/.test(t))return 'writing';return 'reading'}
+const ptOf=x=>{const t=String(x.title||''),m=t.match(/part\s*(\d+)/i);return m?'Part '+m[1]:(t.replace(TRX,'').trim()||'Khác')};
+const testOfX=x=>x.test||((String(x.title||'').match(TRX)||[])[1])||'Bài luyện';
+/* a practice set made from wrong answers keeps the original book and part in its section id: src:<packId>><sectionId> */
+const srcOf=(pid,sid)=>{sid=String(sid);if(sid.startsWith('src:')){const v=sid.slice(4),i=v.lastIndexOf('>');return{pid:v.slice(0,i),sid:v.slice(i+1)}}return{pid,sid}};
+const keyLbl=k=>{const [e,s,p]=k.split('|');return (EXN[e]||e)+' · '+(SKV[s]||s)+' · '+p};
+/* skill groups that link parts across exams, so what a student mastered in Flyers shows up when they move to A2 Key. Draft for the teacher to check. */
+const AREAS=[['Từ vựng: hiểu nghĩa của từ',['FLYERS|reading|Part 1','KET|reading|Part 4','PET|reading|Part 5']],
+ ['Ngữ pháp: điền từ vào đoạn văn',['FLYERS|reading|Part 4','FLYERS|reading|Part 6','KET|reading|Part 5','PET|reading|Part 6']],
+ ['Đọc hiểu câu chuyện, đoạn văn dài',['FLYERS|reading|Part 3','FLYERS|reading|Part 5','KET|reading|Part 3','PET|reading|Part 3']],
+ ['Đọc biển báo, tin nhắn ngắn',['KET|reading|Part 1','PET|reading|Part 1']],
+ ['Đọc và nối thông tin',['KET|reading|Part 2','PET|reading|Part 2']],
+ ['Nghe và ghi thông tin',['FLYERS|listening|Part 2','KET|listening|Part 2','PET|listening|Part 3']],
+ ['Nghe và chọn tranh, chọn đáp án ngắn',['FLYERS|listening|Part 4','KET|listening|Part 1','KET|listening|Part 4','PET|listening|Part 1','PET|listening|Part 2']],
+ ['Nghe hội thoại, bài nói dài',['KET|listening|Part 3','PET|listening|Part 4']],
+ ['Nghe và nối',['FLYERS|listening|Part 1','FLYERS|listening|Part 3','KET|listening|Part 5']]];
+const PST={weak:['🔴','Yếu lặp lại'],watch:['🟡','Cần theo dõi'],good:['🟢','Đạt 80% trở lên 3 lần, chờ thầy xác nhận'],mastered:['🟢','Đã vững'],new:['⚪','Chưa đủ dữ liệu']},PORD={weak:0,watch:1,good:2,new:3,mastered:4};
+function autoSt(occ){const l3=occ.slice(-3),low=l3.filter(x=>x.pct<60).length;if(low>=2)return 'weak';if(occ.length>=3&&l3.every(x=>x.pct>=80))return 'good';if(low||occ.length>=2)return 'watch';return 'new'}
+function profData(atts){const P={},add=(k,o)=>{(P[k]=P[k]||{key:k,occ:[]}).occ.push(o)};
+ atts.forEach(a=>{const ex=exOf(a),t=a.updatedAt||0,s=a.summary||{},from=(a.packTitle||a.packId||'')+(a.hw?' (bài về nhà)':'');
+  (s.sections||[]).forEach(x=>{const n=(x.r||0)+(x.w||0);if(!x.tot||n<2)return;const o=srcOf(a.packId,x.id);add(ex+'|'+skOf(x)+'|'+ptOf(x),{t,pct:x.r/n*100,txt:x.r+'/'+n+' câu',from,title:x.title,pid:o.pid,sid:o.sid})});
+  Object.values(a.grades||{}).forEach(g=>{const G=GR[g.exam],sc=(g&&g.sc)||{};if(!G)return;const sk=g.kind==='S'?'speaking':'writing';
+   if(G.hol){const tk=(G[g.kind]||[]).find(x=>x[0]===sc.task);if(tk&&sc.score!==''&&sc.score!=null&&!isNaN(sc.score))add(g.exam+'|'+sk+'|'+tk[1].split(' - ')[0],{t:g.at||t,pct:sc.score/tk[2]*100,txt:sc.score+'/'+tk[2],from,title:tk[1]})}
+   else(G[g.kind]||[]).forEach(c=>{const v=sc[c[0]];if(v===''||v==null||isNaN(v))return;add(g.exam+'|'+sk+'|'+c[1],{t:g.at||t,pct:v/G.max*100,txt:v+'/'+G.max,from,title:c[1]})})})});
+ return Object.values(P).map(p=>{p.occ.sort((a,b)=>a.t-b.t);p.auto=autoSt(p.occ);return p})}
+const pOver=k=>((PROF.doc.parts||{})[k])||{},pFin=p=>pOver(p.key).st||p.auto;
+function wrongList(atts){const M={};atts.slice().sort((a,b)=>(a.updatedAt||0)-(b.updatedAt||0)).forEach(a=>{const ex=exOf(a),sent=(a.stu||{}).sent||{},ans=(a.stu||{}).ans||{},secs=(a.summary||{}).sections||[];
+ Object.keys(sent).forEach(sk=>{const i=sk.indexOf('|'),sid0=sk.slice(i+1),o=srcOf(sk.slice(0,i),sid0),sec=secs.find(x=>x.id===sid0)||{title:o.sid};
+  Object.entries(sent[sk]||{}).forEach(([n,r])=>{if(!r||typeof r.ok!=='boolean')return;const id=o.pid+'|'+o.sid+'#'+n,w=M[id]=M[id]||{id,pid:o.pid,sid:o.sid,n,ex,title:sec.title||o.sid,pk:ex+'|'+skOf(sec)+'|'+ptOf(sec),book:'',wrong:0,right:0};
+   if(!w.book&&o.pid===sk.slice(0,i))w.book=a.packTitle||'';if(!r.ok||r.first===false){w.wrong++;w.lastA=r.ok?((ans[sk]||{})[n]||r.a):r.a;w.lastT=r.t||a.updatedAt}if(r.ok)w.right++;w.ok=r.ok;w.t=r.t||a.updatedAt})})});
+ return Object.values(M).filter(w=>w.wrong).sort((a,b)=>(a.ok-b.ok)||(b.wrong-a.wrong)||((b.lastT||0)-(a.lastT||0)))}
+const pmsg=(t,bad)=>{if(!PROF)return;PROF.msg=t;PROF.err=!!bad;const e=$('pf_m');if(e){e.textContent=t;e.className=bad?'err':'okt'}};
+async function profOpen(uid,tab){PROF={uid,tab:tab||'p',atts:null,doc:{parts:{}},packs:{},sel:new Set(),hide:true,filt:'',msg:'',err:false,drill:null,pg:''};render();
+ try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'attempts'),F.fs.where('uid','==',uid),F.fs.limit(500)));const l=[];qs.forEach(d=>l.push(Object.assign({_id:d.id},d.data())));if(!PROF||PROF.uid!==uid)return;PROF.atts=l}
+ catch(e){if(PROF){PROF.atts=[];pmsg(errVi(e),1)}}
+ try{const d=await F.fs.getDoc(D('profiles',uid));if(PROF&&PROF.uid===uid)PROF.doc=d.exists()?Object.assign({parts:{}},d.data()):{parts:{}}}
+ catch(e){if(PROF){RULESOLD=e.code==='permission-denied';pmsg(RULESOLD?'Cần dán lại Luật bảo mật để lưu hồ sơ (Lớp online > Bước 2). Vẫn xem được dữ liệu nhưng chưa lưu được ghi chú.':errVi(e),1)}}
+ render();if(PROF&&PROF.tab==='w')wPacks()}
+async function wPacks(){if(!PROF||!PROF.atts)return;const ids=[...new Set(wrongList(PROF.atts).map(w=>w.pid))].filter(id=>!(id in PROF.packs));if(!ids.length)return;
+ for(let i=0;i<ids.length;i++){const id=ids[i];try{let p=await RL.ext.getPack(id);if(!p){pmsg('Đang tải đề gốc '+(i+1)+'/'+ids.length+' để lấy đáp án và trang đề...');await downloadPack(id);p=await RL.ext.getPack(id)}PROF.packs[id]=p||null}catch(e){PROF.packs[id]=null}}
+ if(PROF.msg.startsWith('Đang tải đề gốc'))PROF.msg='';render()}
+async function pfSave(k,patch){const v=Object.assign({},pOver(k),patch,{at:Date.now()});PROF.doc.parts=Object.assign({},PROF.doc.parts,{[k]:v});render();
+ try{await F.fs.setDoc(D('profiles',PROF.uid),{parts:{[k]:v},updatedAt:Date.now()},{merge:true});pmsg('Đã lưu vào hồ sơ: '+keyLbl(k))}catch(e){pmsg(errVi(e)+(e.code==='permission-denied'?' Cần dán lại Luật bảo mật (Lớp online > Bước 2).':''),1)}}
+function profView(){const s=STUDS.find(x=>x.uid===PROF.uid)||{name:'',username:''};
+ const h=`<div class="card"><div class="row"><h2 style="flex:1;margin:0">Hồ sơ: ${esc(s.name)} <span class="mut">(${esc(s.username)})</span></h2><button id="pf_back">Quay lại Lớp online</button><button id="pf_re">Làm mới</button></div>
+  <div class="row" style="margin-top:8px"><button data-pft="p" class="${PROF.tab==='p'?'p':''}">Hồ sơ điểm yếu</button><button data-pft="w" class="${PROF.tab==='w'?'p':''}">Kho câu sai</button></div><div id="pf_m" class="${PROF.err?'err':'okt'}">${esc(PROF.msg)}</div></div>`;
+ if(!PROF.atts)return h+'<div class="card mut">Đang tải bài làm...</div>';return h+(PROF.tab==='w'?wrongView():partsView())}
+const pchip=o=>`<span class="pc ${o.pct<60?'lo':o.pct>=80?'hi':''}" title="${esc(tm(o.t)+' · '+o.from+' · '+o.title+' · '+o.txt)}">${String(new Date(o.t).getDate()).padStart(2,'0')}/${String(new Date(o.t).getMonth()+1).padStart(2,'0')} ${Math.round(o.pct)}%</span>`;
+function partsView(){const L=profData(PROF.atts);
+ if(!L.length)return '<div class="card mut">Chưa có bài nào được chấm. Hồ sơ tự có dữ liệu khi học sinh nộp bài trên lớp hoặc bài về nhà (Reading, Listening tự chấm; Writing, Speaking lấy từ điểm rubric).</div>';
+ const cnt={};L.forEach(p=>{const f=pFin(p);cnt[f]=(cnt[f]||0)+1});const last=p=>p.occ[p.occ.length-1].t;
+ const exs=[...new Set(L.slice().sort((a,b)=>last(b)-last(a)).map(p=>p.key.split('|')[0]))];
+ let h=`<div class="card"><div class="row" style="gap:16px"><b>🔴 Yếu lặp lại: ${cnt.weak||0}</b><b>🟡 Cần theo dõi: ${cnt.watch||0}</b><b>🟢 Đã vững: ${cnt.mastered||0}</b>${cnt.good?`<b>🟢 Chờ xác nhận: ${cnt.good}</b>`:''}<span class="mut">⚪ Chưa đủ dữ liệu: ${cnt.new||0}</span></div>
+  <div class="mut" style="font-size:14px;margin-top:6px">Mỗi lần làm một Part (trên lớp hoặc bài về nhà) là một lần ghi nhận. 🔴 khi dưới 60% ở 2 trong 3 lần gần nhất. 🟢 khi từ 80% trở lên ở cả 3 lần gần nhất, và thầy bấm xác nhận. Thầy có thể tự đổi trạng thái và ghi chú; máy vẫn ghi nhận các lần làm tiếp theo.</div></div>`;
+ exs.forEach(ex=>{const rows=L.filter(p=>p.key.split('|')[0]===ex).sort((a,b)=>PORD[pFin(a)]-PORD[pFin(b)]||a.key.localeCompare(b.key));
+  h+=`<div class="card"><h2>${esc(EXN[ex]||ex)}</h2><table><tr><th>Phần</th><th>Trạng thái</th><th>Các lần gần nhất</th><th>Ghi chú của thầy</th><th></th></tr>${rows.map(p=>{const k=p.key,[,sk,pt]=k.split('|'),f=pFin(p),ov=pOver(k),ar=AREAS.find(a=>a[1].includes(k)),
+   rel=ar?L.filter(q=>q.key!==k&&ar[1].includes(q.key)&&q.key.split('|')[0]!==ex).map(q=>`${esc(EXN[q.key.split('|')[0]]||q.key.split('|')[0])} ${esc(q.key.split('|')[2])}: ${PST[pFin(q)][0]} ${esc(PST[pFin(q)][1])}`):[],
+   canD=p.occ.some(o=>o.pid)&&(f==='weak'||f==='watch');
+   return `<tr><td><b>${esc(SKV[sk]||sk)} · ${esc(pt)}</b>${ar?`<div class="mut" style="font-size:13px">${esc(ar[0])}</div>`:''}${rel.length?`<div class="mut" style="font-size:13px">Liên quan: ${rel.join('; ')}</div>`:''}</td>
+    <td>${PST[f][0]} ${esc(PST[f][1])}${ov.st&&ov.st!==p.auto?`<div class="mut" style="font-size:13px">Thầy đặt. Máy gợi ý: ${PST[p.auto][0]} ${esc(PST[p.auto][1])}</div>`:''}
+     <div><select data-pfs="${esc(k)}"><option value="">Tự động</option>${['watch','weak','mastered'].map(x=>`<option value="${x}" ${ov.st===x?'selected':''}>${PST[x][1]}</option>`).join('')}</select></div></td>
+    <td>${p.occ.slice(-5).map(pchip).join('')}<div class="mut" style="font-size:13px">${p.occ.length} lần</div></td>
+    <td><input data-pfn="${esc(k)}" value="${esc(ov.note||'')}" placeholder="vd: nhầm thì quá khứ" style="width:100%;box-sizing:border-box"></td>
+    <td>${f==='good'&&!ov.st?`<button class="p" data-pfok="${esc(k)}">Xác nhận đã vững</button>`:''}${canD?`<button data-pfd="${esc(k)}">Giao bài luyện</button>`:''}</td></tr>${PROF.drill&&PROF.drill.key===k?drillRow():''}`}).join('')}</table></div>`});
+ const ar=AREAS.map(a=>[a,a[1].map(k=>L.find(p=>p.key===k)).filter(Boolean)]).filter(x=>x[1].length);
+ if(ar.length)h+=`<div class="card"><h2>Theo nhóm kỹ năng (nối giữa các kỳ thi)</h2><div class="mut" style="font-size:14px">Khi học sinh lên trình độ mới, bảng này cho thấy kỹ năng nào đã vững từ kỳ thi trước để dựa vào đó dạy tiếp.</div>
+  <table><tr><th>Nhóm kỹ năng</th><th>Kết quả</th></tr>${ar.map(([a,ps])=>`<tr><td>${esc(a[0])}</td><td>${ps.map(p=>`${PST[pFin(p)][0]} ${esc(EXN[p.key.split('|')[0]]||p.key.split('|')[0])} ${esc(p.key.split('|')[2])} <span class="mut">(${Math.round(p.occ[p.occ.length-1].pct)}% lần cuối)</span>`).join('<br>')}</td></tr>`).join('')}</table></div>`;
+ h+=`<details class="card"><summary><b>Bảng nối Part giữa các kỳ thi (bản nháp, thầy kiểm tra giúp)</b></summary><table><tr><th>Nhóm kỹ năng</th><th>Các Part</th></tr>${AREAS.map(a=>`<tr><td>${esc(a[0])}</td><td>${a[1].map(k=>esc(keyLbl(k))).join('<br>')}</td></tr>`).join('')}</table></details>`;
+ return h}
+function drillRow(){const d=PROF.drill;return `<tr><td colspan="5"><div class="vi"><b>Giao bài luyện: ${esc(keyLbl(d.key))}</b>${d.msg?`<div class="mut">${esc(d.msg)}</div>`:''}
+ ${d.c&&d.c.length?`<div class="row" style="margin-top:6px"><span>Sách ${esc(d.book)}:</span><select id="pf_dsel">${d.c.map(x=>`<option value="${esc(x.id)}">${esc(x.title)}${x.done?' (đã làm)':''}</option>`).join('')}</select><button class="p" id="pf_dgo">Giao như bài về nhà</button><button id="pf_dx">Huỷ</button></div>`:`<div class="row"><button id="pf_dx">Đóng</button></div>`}</div></td></tr>`}
+async function drillOpen(k){const p=profData(PROF.atts).find(x=>x.key===k),last=p&&p.occ.filter(o=>o.pid).slice(-1)[0];if(!last)return;PROF.drill={key:k,c:[],msg:'Đang tìm đề có cùng Part...'};render();
+ try{let pk=await RL.ext.getPack(last.pid);if(!pk){await downloadPack(last.pid);pk=await RL.ext.getPack(last.pid)}if(!pk)throw new Error('Không tìm thấy sách gốc (có thể đã bị gỡ).');
+  const os=pk.sections.find(x=>x.id===last.sid)||{title:last.title},sk=skOf(os),pt=ptOf(os),done=new Set();
+  PROF.atts.forEach(a=>{const st=(a.stu||{}).sent||{};Object.keys(st).forEach(x=>{const i=x.indexOf('|'),o=srcOf(x.slice(0,i),x.slice(i+1));if(Object.keys(st[x]||{}).length)done.add(o.pid+'|'+o.sid)})});
+  const c=pk.sections.filter(x=>skOf(x)===sk&&ptOf(x)===pt).map(x=>({id:x.id,title:x.title,done:done.has(pk.id+'|'+x.id)})).sort((a,b)=>a.done-b.done);
+  PROF.drill={key:k,pid:pk.id,book:pk.book||pk.title||pk.id,c,msg:c.some(x=>!x.done)?'Các đề học sinh chưa làm được xếp lên đầu.':'Học sinh đã làm hết các đề có phần này trong sách. Thầy vẫn có thể giao lại một đề cũ, hoặc dùng Kho câu sai.'}}
+ catch(e){PROF.drill={key:k,c:[],msg:errVi(e)}}render()}
+async function drillGo(){const d=PROF.drill,id=$('pf_dsel').value,s=STUDS.find(x=>x.uid===PROF.uid);$('pf_dgo').disabled=true;
+ try{const pk=await RL.ext.getPack(d.pid),sec=pk&&pk.sections.find(x=>x.id===id);if(!sec)throw new Error('Không tìm thấy phần này trong sách.');await uploadPack(pk,(i,n)=>pmsg('Đang tải đề lên mạng '+i+'/'+n+'...'));
+  await F.fs.addDoc(F.fs.collection(F.db,'homework'),{uid:s.uid,name:s.name,username:s.username,packId:pk.id,packTitle:d.book,test:testOfX(sec),parts:[id],partNames:[SKV[skOf(sec)]+' - '+ptOf(sec)],due:null,note:'Luyện thêm '+keyLbl(d.key),plays:2,createdAt:Date.now()});
+  PROF.drill=null;render();pmsg('Đã giao "'+sec.title+'" cho '+s.name+' như bài về nhà. Kết quả sẽ tự vào hồ sơ.')}catch(e){pmsg(errVi(e),1);const b=$('pf_dgo');if(b)b.disabled=false}}
+function wItem(w){const p=PROF.packs[w.pid],sec=p&&p.sections.find(x=>x.id===w.sid),it=sec&&sec.items.find(i=>String(i.n)===String(w.n));return{p,sec,it,key:it?(Array.isArray(it.key)?it.key.join(' / '):String(it.key==null?'':it.key)):(p===null?'(đề đã gỡ)':'...')}}
+function wrongView(){const all=wrongList(PROF.atts);if(!all.length)return '<div class="card mut">Chưa có câu sai nào. Kho này ghi lại mọi câu trắc nghiệm và điền từ mà học sinh làm sai, trên lớp hay ở nhà.</div>';
+ const parts=[...new Set(all.map(w=>w.pk))].sort(),L=all.filter(w=>(!PROF.filt||w.pk===PROF.filt)&&(!PROF.hide||!w.ok)),nsel=all.filter(w=>PROF.sel.has(w.id)).length;
+ return `<div class="card"><div class="row"><label>Phần <select id="pf_filt"><option value="">Tất cả (${all.length} câu)</option>${parts.map(k=>`<option value="${esc(k)}" ${k===PROF.filt?'selected':''}>${esc(keyLbl(k))} (${all.filter(w=>w.pk===k).length})</option>`).join('')}</select></label>
+  <label><input type="checkbox" id="pf_hide" ${PROF.hide?'checked':''}> Ẩn câu đã sửa được</label></div>
+  <div class="row" style="margin-top:8px"><button id="pf_all">Chọn tất cả câu đang hiện</button><button id="pf_none">Bỏ chọn</button><b>${nsel} câu đã chọn</b><button class="p" id="pf_make" ${nsel?'':'disabled'}>Tạo bộ đề ôn câu sai và giao bài</button><button id="pf_copy" ${nsel?'':'disabled'}>Sao chép danh sách</button></div>
+  <div class="mut" style="font-size:14px;margin-top:6px">Bộ đề ôn câu sai dùng lại trang đề gốc, học sinh chỉ làm những câu đã chọn. Bộ đề được giao như bài về nhà, và kết quả tự quay về hồ sơ cùng Part gốc.</div>
+  <table style="margin-top:8px"><tr><th></th><th>Đề · Phần</th><th>Câu</th><th>HS trả lời</th><th>Đáp án</th><th>Số lần sai</th><th>Lần sai gần nhất</th><th></th></tr>${L.map(w=>{const x=wItem(w),pg=PROF.pg===w.id;
+   return `<tr><td><input type="checkbox" data-pfw="${esc(w.id)}" ${PROF.sel.has(w.id)?'checked':''}></td><td>${esc(w.book||(x.p&&(x.p.book||x.p.title))||w.pid)}<div class="mut">${esc(w.title)}</div></td><td>${esc(w.n)}${x.it&&x.it.q?`<div class="mut" style="font-size:13px">${esc(x.it.q)}</div>`:''}</td><td class="err">${esc(w.lastA||'')}</td><td class="okt">${esc(x.key)}</td>
+    <td>${w.wrong}${w.ok?'<div class="okt" style="font-size:13px">Đã sửa được</div>':''}</td><td>${esc(tm(w.lastT))}</td><td>${x.sec&&(x.sec.pages||[]).length?`<button data-pfpg="${esc(w.id)}">${pg?'Ẩn trang':'Xem trang đề'}</button>`:''}</td></tr>
+    ${pg&&x.sec?`<tr><td colspan="8"><div class="pgs">${(x.sec.pages||[]).map(u=>`<img src="${esc(u)}" alt="trang đề">`).join('')}</div></td></tr>`:''}`}).join('')||'<tr><td colspan="8" class="mut">Không có câu nào trong bộ lọc này.</td></tr>'}</table></div>`}
+async function makeDrill(){const s=STUDS.find(x=>x.uid===PROF.uid),W=wrongList(PROF.atts).filter(w=>PROF.sel.has(w.id));if(!W.length)return;$('pf_make').disabled=true;
+ try{await wPacks();const G={};W.forEach(w=>{const g=G[w.pid+'|'+w.sid]=G[w.pid+'|'+w.sid]||{pid:w.pid,sid:w.sid,ns:new Set()};g.ns.add(String(w.n))});
+  const secs=[],exs={};let n=0;for(const g of Object.values(G)){const p=PROF.packs[g.pid],os=p&&p.sections.find(x=>x.id===g.sid);if(!os)continue;
+   const sec=JSON.parse(JSON.stringify(os));sec.id='src:'+g.pid+'>'+g.sid;sec.test='Ôn câu sai';sec.skill=skOf(os);sec.items=os.items.filter(it=>g.ns.has(String(it.n)));if(!sec.items.length)continue;secs.push(sec);n+=sec.items.length;exs[p.exam||'']=(exs[p.exam||'']||0)+sec.items.length}
+  if(!secs.length)throw new Error('Không tìm thấy đề gốc của các câu đã chọn (sách có thể đã bị gỡ).');
+  const ds=new Date().toLocaleDateString('vi-VN'),ex=Object.keys(exs).sort((a,b)=>exs[b]-exs[a])[0];
+  const pk={id:'oncausai-'+s.username+'-'+Date.now().toString(36),title:'Ôn câu sai - '+s.name+' - '+ds,book:'Ôn câu sai - '+s.name+' - '+ds,level:'Ôn câu sai',exam:ex,sections:secs};
+  pmsg('Đang tạo bộ đề...');await RL.ext.putPack(pk);await uploadPack(pk,(i,m)=>pmsg('Đang tải bộ đề lên mạng '+i+'/'+m+'...'));
+  await F.fs.addDoc(F.fs.collection(F.db,'homework'),{uid:s.uid,name:s.name,username:s.username,packId:pk.id,packTitle:pk.book,test:'Ôn câu sai',parts:secs.map(x=>x.id),partNames:secs.map(x=>x.title+' ('+x.items.length+' câu)'),due:null,note:'Ôn lại những câu đã làm sai',plays:2,createdAt:Date.now()});
+  RL.ext.reload().catch(()=>{});PROF.sel.clear();render();pmsg('Đã tạo "'+pk.title+'" ('+n+' câu) và giao cho '+s.name+' như bài về nhà. Học sinh mở link, đăng nhập, bấm "Bài về nhà".')}
+ catch(e){pmsg(errVi(e),1);const b=$('pf_make');if(b)b.disabled=false}}
+function copyWrong(el){const s=STUDS.find(x=>x.uid===PROF.uid)||{},W=wrongList(PROF.atts).filter(w=>PROF.sel.has(w.id));
+ copy(`Câu sai của ${s.name||''}\n`+W.map(w=>{const x=wItem(w);return `- ${w.book||w.pid} · ${w.title} · câu ${w.n}${x.it&&x.it.q?' ('+x.it.q+')':''}: HS trả lời "${w.lastA||''}", đáp án ${x.key} (sai ${w.wrong} lần)${w.ok?', đã sửa được':''}`}).join('\n'),el)}
+function profBind(){$('pf_back').onclick=()=>{PROF=null;render()};$('pf_re').onclick=()=>profOpen(PROF.uid,PROF.tab);
+ box.querySelectorAll('[data-pft]').forEach(b=>b.onclick=()=>{PROF.tab=b.dataset.pft;render();if(PROF.tab==='w')wPacks()});
+ box.querySelectorAll('[data-pfs]').forEach(e=>e.onchange=()=>pfSave(e.dataset.pfs,{st:e.value}));
+ box.querySelectorAll('[data-pfn]').forEach(e=>e.onchange=()=>pfSave(e.dataset.pfn,{note:e.value.trim()}));
+ box.querySelectorAll('[data-pfok]').forEach(b=>b.onclick=()=>pfSave(b.dataset.pfok,{st:'mastered'}));
+ box.querySelectorAll('[data-pfd]').forEach(b=>b.onclick=()=>drillOpen(b.dataset.pfd));
+ if($('pf_dx'))$('pf_dx').onclick=()=>{PROF.drill=null;render()};if($('pf_dgo'))$('pf_dgo').onclick=drillGo;
+ if($('pf_filt'))$('pf_filt').onchange=e=>{PROF.filt=e.target.value;render()};if($('pf_hide'))$('pf_hide').onchange=e=>{PROF.hide=e.target.checked;render()};
+ box.querySelectorAll('[data-pfw]').forEach(c=>c.onchange=()=>{if(c.checked)PROF.sel.add(c.dataset.pfw);else PROF.sel.delete(c.dataset.pfw);render()});
+ if($('pf_all'))$('pf_all').onclick=()=>{box.querySelectorAll('[data-pfw]').forEach(c=>PROF.sel.add(c.dataset.pfw));render()};if($('pf_none'))$('pf_none').onclick=()=>{PROF.sel.clear();render()};
+ if($('pf_make'))$('pf_make').onclick=makeDrill;if($('pf_copy'))$('pf_copy').onclick=e=>copyWrong(e.target);
+ box.querySelectorAll('[data-pfpg]').forEach(b=>b.onclick=()=>{PROF.pg=PROF.pg===b.dataset.pfpg?'':b.dataset.pfpg;render()})}
+async function probeRules(){try{await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'profiles'),F.fs.limit(1)));RULESOLD=false}catch(e){RULESOLD=e.code==='permission-denied'}render()}
 async function loadLib(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs'));LIB=[];qs.forEach(d=>LIB.push(Object.assign({id:d.id},d.data())));LIB.sort((a,b)=>String(a.level||a.exam||'').localeCompare(String(b.level||b.exam||''))||String(a.book||a.title).localeCompare(String(b.book||b.title)))}catch(e){alert(errVi(e));return}render()}
 async function uploadLocal(){const m=$('c_libm'),list=await RL.ext.listPacks();if(!list.length){m.textContent='Máy này chưa có đề nào.';return}
  try{for(let i=0;i<list.length;i++){m.textContent='Đang đưa đề lên '+(i+1)+'/'+list.length+': '+list[i].title;await uploadPack(await RL.ext.getPack(list[i].id),(a,b)=>m.textContent='Đang đưa đề lên '+(i+1)+'/'+list.length+' ('+a+'/'+b+')')}m.textContent='Xong: '+list.length+' đề đã có trên hệ thống.';await loadLib()}catch(e){m.textContent=errVi(e)}}

@@ -43,5 +43,8 @@ service cloud.firestore {
       allow read: if isTeacher() || (isStudent() && resource.data.uid == request.auth.uid);
       allow write: if isTeacher();
     }
+    match /profiles/{uid} {
+      allow read, write: if isTeacher();
+    }
   }
 }
