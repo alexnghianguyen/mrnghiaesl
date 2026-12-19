@@ -121,6 +121,21 @@ Với mỗi ô gõ chữ (bài Writing và các câu trả lời bằng chữ), 
 
 Mỗi lần học sinh rời trang bài làm hơn 1 giây (chuyển tab, mở ứng dụng khác, thu nhỏ cửa sổ, tắt màn hình điện thoại), hệ thống đếm thêm một lần và cộng thời gian rời bài. Học sinh thấy một thông báo nhắc khi quay lại. Thầy cô thấy con số này ở ô "Rời bài" trên màn hình giáo viên, trong cột "Rời bài" của Kết quả theo ngày, và trong báo cáo .md. Sau khi bấm "Submit all", hệ thống ngừng đếm. Hệ thống không tự nộp bài khi học sinh rời nhiều lần. Con số này chỉ để thầy cô đánh giá mức độ nghiêm túc.
 
+## Giao bài về nhà
+
+Học sinh làm bài ở nhà bằng cùng link và tài khoản. Thầy cô không cần phát bài.
+
+1. Ở màn hình chính, chọn sách và Test (giống khi phát bài).
+2. Mở **Lớp online > Giao bài về nhà**. Tick các phần cần làm, chọn học sinh, chọn hạn nộp nếu muốn, ghi lời dặn nếu muốn, bấm **Giao bài**.
+3. Học sinh mở link, đăng nhập. Danh sách **Bài về nhà** tự hiện ra (hoặc bấm nút "Bài về nhà" ở góc dưới). Học sinh bấm "Làm bài". Bài làm tự lưu, tắt máy rồi mở lại vẫn làm tiếp được.
+4. Bấm **Xem bài đã giao** để thấy trạng thái: Chưa làm, Đang làm (bao nhiêu phần đã nộp), Đã nộp, Nộp muộn. "Xem bài" mở bài trên màn hình chính. "Đổi hạn" và "Xoá" dùng khi cần.
+
+Lưu ý:
+- Bài về nhà lưu riêng với bài làm trên lớp (kể cả khi cùng đề). Trong "Kết quả theo ngày" bài về nhà có nhãn **BTVN**.
+- Quá hạn học sinh vẫn nộp được, hệ thống chỉ ghi "Nộp muộn". Không giới hạn thời gian làm bài.
+- Nếu thầy cô bấm "Bắt đầu phát bài" khi học sinh đang làm bài về nhà, máy học sinh chuyển sang bài trên lớp (bài về nhà vẫn được lưu). Vì vậy nhớ bấm **Dừng phát bài** sau mỗi buổi học.
+- Lần đầu dùng tính năng này: dán lại Luật bảo mật (Lớp online > Bước 2 > Sao chép luật > Firebase > Firestore Database > Rules > Publish).
+
 ## Lưu ý
 
 - Mỗi bản ghi tối đa 4 phút. File ghi âm nằm trong Firestore (gói miễn phí 1 GB, đủ cho khoảng 3.000 bản ghi 1 phút).
