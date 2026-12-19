@@ -299,7 +299,11 @@ async function tick(){const a=J(K_CTL),b=J(K_STU),ae=document.activeElement,typi
    patchTeacher()}else patchTeacher()}}
 window.addEventListener('storage',()=>{if(on)tick()});setInterval(()=>{if(on)tick()},500);
 async function boot(){CTL=J(K_CTL)||CTL;if(CTL.free===undefined)CTL.free=1;STU=J(K_STU)||STU;PACKS=await DB.all();if(!CTL.pack&&PACKS[0])CTL.pack=PACKS[0].id;await pickPack(CTL.pack);ctlSave();if(on)render()}
-return{show(){on=true;boot()},hide(){on=false;root.innerHTML=''}};
+/* hooks for the online classroom layer (cloud script below) */
+const ext={getStu:()=>STU,setStu(x){STU=x;stuSave();if(on)render()},pack:()=>PACK,putPack:p=>DB.put(p),getPack:id=>DB.get(id),
+ async openPack(id){PACKS=await DB.all();CTL.pack=id;await pickPack(id);ctlSave();if(on)render()},
+ summary(){if(!PACK)return null;let right=0,total=0,answered=0;const sections=PACK.sections.map(x=>{const t=stats(x);right+=t.r;total+=t.tot;answered+=t.lv;return{id:x.id,title:x.title,kind:x.kind||'',r:t.r,w:t.w,b:t.b,f:t.f,lv:t.lv,lvw:t.lvw,tot:t.tot,status:status(t)}});return{right,total,answered,sections}}};
+return{show(){on=true;boot()},hide(){on=false;root.innerHTML=''},ext};
 
 })();
 const SW=(function(){
@@ -646,4 +650,219 @@ else{document.body.classList.add('t');
  document.getElementById('thm').onclick=()=>hubTheme();document.getElementById('pal').onchange=e=>hubPal(e.target.value);hubThemeApply();document.querySelectorAll('#bar button[data-m]').forEach(b=>b.onclick=()=>{try{localStorage.setItem(K,b.dataset.m)}catch(e){};setMod(b.dataset.m)})}
 setMod(get());
 })();
-</script></body></html>
+</script>
+<style>
+#cl{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:24px 12px;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+#cl[hidden]{display:none}#cl.stu{background:var(--paper)}
+#cl .box{background:var(--paper);border-radius:14px;max-width:1000px;width:100%;padding:16px 18px;display:grid;gap:12px}#cl.stu .box{max-width:420px;margin-top:8vh;border:1px solid var(--line)}
+#cl .card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+#cl h1{margin:0;font-size:19px;flex:1}#cl h2{margin:0 0 8px;font-size:17px}
+#cl .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#cl input,#cl textarea,#cl select{font:inherit;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--surf);color:var(--ink)}
+#cl textarea{width:100%;min-height:96px;font:13px/1.4 ui-monospace,Consolas,monospace}
+#cl button{font:inherit;border:1px solid var(--acc);background:var(--surf);color:var(--acc);border-radius:8px;padding:6px 12px;cursor:pointer}
+#cl button.p{background:var(--acc);color:var(--onacc)}#cl button:disabled{opacity:.45;cursor:default}
+#cl table{width:100%;border-collapse:collapse;font-size:14px}#cl th,#cl td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+#cl .mut{color:var(--mut)}#cl .vi{background:var(--vi);border-radius:8px;padding:10px 12px}#cl .err{color:var(--bad);font-weight:600}#cl .okt{color:var(--ok);font-weight:600}
+#cl ol{margin:4px 0;padding-left:22px}#cl code{background:var(--chip);padding:1px 5px;border-radius:5px;word-break:break-all}
+#cl .stack{display:grid;gap:8px}#cl .stack input{width:100%}
+#clbadge{position:fixed;bottom:74px;right:10px;z-index:40;background:var(--surf);color:var(--ink);border:1px solid var(--line2);border-radius:99px;padding:4px 12px;font:13px system-ui,sans-serif;display:flex;gap:8px;align-items:center;opacity:.92}
+#clbadge button{font:inherit;border:0;background:none;color:var(--acc);text-decoration:underline;cursor:pointer;padding:0}
+</style>
+<div id="cl" hidden></div>
+<script>
+/* ===== Online classroom (Firebase): teacher-issued student accounts, tests on students' own devices, saved results =====
+   Works only when the teacher has connected a Firebase project. Without it, Class hub behaves exactly as before. */
+(function(){
+const Q=new URLSearchParams(location.search),WIN=Q.get('win')==='1',EMU=Q.get('emu')==='1';
+const CDN='https://www.gstatic.com/firebasejs/13.5.1/';
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const K_CFG='cloud_cfg_v1',K_BC='cloud_bc_v1',K_PV='cloud_pv_v1';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=document.getElementById('cl'),$=id=>box.querySelector('#'+id);
+const tm=t=>t?new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
+let CFG=LS.get(K_CFG);const hs=Q.get('hs');
+if(hs&&hs.includes('~')){const i=hs.indexOf('~');CFG={projectId:hs.slice(0,i),apiKey:hs.slice(i+1)};LS.set(K_CFG,CFG)}
+const STUDENT=WIN&&!!hs;
+if(WIN&&!STUDENT)return; /* the in-room student window keeps working as before */
+const mail=u=>u+'@'+CFG.projectId+'.firebaseapp.com';
+const cleanUser=u=>String(u||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s+/g,'');
+const okUser=u=>/^[a-z0-9._-]{3,30}$/.test(u);
+const errVi=e=>{const c=(e&&e.code)||'';return({'auth/invalid-credential':'Sai tên đăng nhập hoặc mật khẩu.','auth/wrong-password':'Sai mật khẩu.','auth/user-not-found':'Không tìm thấy tài khoản.','auth/invalid-email':'Tên đăng nhập hoặc email không hợp lệ.','auth/email-already-in-use':'Tên đăng nhập hoặc email này đã có tài khoản.','auth/weak-password':'Mật khẩu cần ít nhất 6 ký tự.','auth/network-request-failed':'Mất kết nối mạng. Kiểm tra Wi-Fi rồi thử lại.','auth/too-many-requests':'Thử sai quá nhiều lần. Đợi vài phút rồi thử lại.','auth/operation-not-allowed':'Chưa bật đăng nhập Email/Password trong Firebase (Authentication > Sign-in method).','auth/api-key-not-valid.-please-pass-a-valid-api-key.':'Mã cấu hình Firebase không đúng. Dán lại đoạn firebaseConfig.','permission-denied':'Firebase từ chối quyền. Kiểm tra đã dán Luật bảo mật (Rules) chưa.','unavailable':'Mất kết nối mạng. Kiểm tra Wi-Fi rồi thử lại.'})[c]||('Lỗi: '+((e&&e.message)||e))};
+let F=null;
+async function fb(){if(F)return F;
+ const [a,au,fs]=await Promise.all([import(CDN+'firebase-app.js'),import(CDN+'firebase-auth.js'),import(CDN+'firebase-firestore.js')]);
+ const conf={apiKey:CFG.apiKey,authDomain:CFG.projectId+'.firebaseapp.com',projectId:CFG.projectId};
+ const app=a.initializeApp(conf),auth=au.getAuth(app),db=fs.getFirestore(app);
+ if(EMU){au.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});fs.connectFirestoreEmulator(db,'127.0.0.1',8080)}
+ F={a,au,fs,app,auth,db,conf};return F}
+const D=(...p)=>F.fs.doc(F.db,...p);
+
+/* ---------- test packs in Firestore (split into chunks, a document holds at most 1 MB) ---------- */
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)}
+const CH=300000;
+async function uploadPack(p,prog){const str=JSON.stringify(p),ver=str.length+'-'+hash(str);
+ const m=await F.fs.getDoc(D('packs',p.id));if(m.exists()&&m.data().ver===ver)return;
+ const n=Math.ceil(str.length/CH);for(let i=0;i<n;i++){prog&&prog(i+1,n);await F.fs.setDoc(D('packs',p.id,'chunks',String(i).padStart(4,'0')),{i,d:str.slice(i*CH,(i+1)*CH)})}
+ await F.fs.setDoc(D('packs',p.id),{title:p.title||p.id,exam:p.exam||'',ver,n,size:str.length,updatedAt:Date.now()})}
+async function downloadPack(id){const m=await F.fs.getDoc(D('packs',id));if(!m.exists())throw new Error('Đề chưa được tải lên.');const meta=m.data(),pv=LS.get(K_PV)||{};
+ if(pv[id]===meta.ver&&await RL.ext.getPack(id))return;
+ const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs',id,'chunks'));const parts=[];qs.forEach(d=>{const x=d.data();parts[x.i]=x.d});
+ if(parts.filter(x=>x!=null).length!==meta.n)throw new Error('Đề tải về chưa đủ, thử lại.');
+ await RL.ext.putPack(JSON.parse(parts.join('')));pv[id]=meta.ver;LS.set(K_PV,pv)}
+const part=(s,pid)=>{const o={allSent:s.allSent||0};['ans','sent','plays','flag'].forEach(k=>{o[k]={};Object.keys(s[k]||{}).forEach(x=>{if(x.startsWith(pid+'|'))o[k][x]=s[k][x]})});return o};
+
+/* =================== STUDENT (own device, link with ?win=1&hs=...) =================== */
+if(STUDENT){
+ try{localStorage.setItem('hub_mod_v1','rl')}catch(e){}
+ box.className='stu';
+ let ME=null,CUR=null,LAST='',LASTW=0,LASTALL=0,STARTED=0,chain=Promise.resolve(),busy=false,unsub=null;
+ const badge=document.createElement('div');badge.id='clbadge';badge.hidden=true;document.body.appendChild(badge);
+ const setBadge=st=>{badge.hidden=false;badge.innerHTML=`<b>${esc(ME?ME.name:'')}</b><span id="clst">${esc(st)}</span><button id="clout">Đăng xuất</button>`;badge.querySelector('#clout').onclick=logout};
+ const setSt=t=>{const e=document.getElementById('clst');if(e)e.textContent=t;else setBadge(t)};
+ function showLogin(msg){box.hidden=false;badge.hidden=true;
+  box.innerHTML=`<div class="box"><h1>Đăng nhập</h1><div class="mut">Dùng tên đăng nhập và mật khẩu thầy cô đã cấp.</div>
+  <div class="stack"><input id="c_lu" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="off"><input id="c_lp" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button class="p" id="c_lgo">Đăng nhập</button><div id="c_lm" class="err">${esc(msg||'')}</div></div></div>`;
+  const go=async()=>{const u=cleanUser($('c_lu').value),p=$('c_lp').value;if(!okUser(u)||!p){$('c_lm').textContent='Nhập tên đăng nhập và mật khẩu.';return}
+   $('c_lgo').disabled=true;$('c_lm').textContent='';try{await fb();await F.au.signInWithEmailAndPassword(F.auth,mail(u),p)}catch(e){$('c_lm').textContent=errVi(e);$('c_lgo').disabled=false}};
+  $('c_lgo').onclick=go;$('c_lp').onkeydown=e=>{if(e.key==='Enter')go()}}
+ async function flush(force){if(!ME||!CUR||busy)return;const pk=RL.ext.pack();if(!pk||pk.id!==CUR)return;
+  const p=part(RL.ext.getStu(),CUR),str=JSON.stringify(p);if(str===LAST)return;
+  if(!force&&Date.now()-LASTW<4000&&p.allSent===LASTALL)return;
+  busy=true;setSt('Đang lưu...');
+  try{await F.fs.setDoc(D('attempts',ME.uid+'__'+CUR),{uid:ME.uid,username:ME.username,name:ME.name,className:ME.className||'',packId:CUR,packTitle:pk.title||CUR,exam:pk.exam||'',stu:JSON.parse(str),summary:RL.ext.summary(),startedAt:STARTED,updatedAt:Date.now(),submittedAt:p.allSent||null,ts:F.fs.serverTimestamp()});
+   LAST=str;LASTW=Date.now();LASTALL=p.allSent;setSt(p.allSent?'Đã nộp bài, kết quả đã lưu':'Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}))}
+  catch(e){setSt('Chưa lưu được: '+errVi(e))}finally{busy=false}}
+ setInterval(()=>flush(false),1500);
+ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush(true)});
+ async function openTest(d){if(d.packId!==CUR){setSt('Đang tải đề...');await downloadPack(d.packId);
+   const a=await F.fs.getDoc(D('attempts',ME.uid+'__'+d.packId)),x=a.exists()?a.data():null,s=x?x.stu:{};
+   STARTED=x&&x.startedAt?x.startedAt:Date.now();LAST=x?JSON.stringify(s):'';LASTALL=s.allSent||0;
+   RL.ext.setStu({name:ME.name,ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},allSent:s.allSent||0,t:0});CUR=d.packId;setSt(LASTALL?'Bài này đã nộp':'Sẵn sàng làm bài')}
+  LS.set('rl_ctl_v1',d.ctl)}
+ function listen(){unsub=F.fs.onSnapshot(D('sessions','live'),snap=>{const d=snap.data();
+   if(!d||!d.packId||(!d.on&&!CUR)){setSt('Chờ thầy cô giao bài...');return}
+   if(!d.on){setSt('Thầy cô đã dừng phát bài. Bài làm vẫn được lưu.');return}
+   chain=chain.then(()=>openTest(d)).catch(e=>setSt('Lỗi tải đề: '+errVi(e)))},e=>setSt(errVi(e)))}
+ async function logout(){await flush(true);if(unsub)unsub();await F.au.signOut(F.auth);
+  RL.ext.setStu({name:'',ans:{},sent:{},plays:{},t:0});try{localStorage.removeItem('rl_ctl_v1')}catch(e){}location.reload()}
+ if(!CFG){showLogin('Đường link chưa đúng. Xin thầy cô gửi lại link.');return}
+ box.hidden=false;box.innerHTML='<div class="box">Đang kết nối...</div>';
+ fb().then(()=>F.au.onAuthStateChanged(F.auth,async u=>{if(!u){ME=null;showLogin();return}
+  try{const sd=await F.fs.getDoc(D('students',u.uid));if(!sd.exists()||sd.data().active===false){await F.au.signOut(F.auth);showLogin('Tài khoản chưa được cấp hoặc đã bị khoá. Hỏi thầy cô.');return}
+   ME=Object.assign({uid:u.uid},sd.data());box.hidden=true;setBadge('Đã đăng nhập');listen()}
+  catch(e){showLogin(errVi(e))}})).catch(e=>showLogin('Không tải được Firebase: '+errVi(e)));
+ return}
+
+/* =================== TEACHER =================== */
+const bar=document.getElementById('bar'),btn=document.createElement('button');btn.textContent='Lớp online';btn.title='Tài khoản học sinh, phát bài lên máy học sinh, kết quả đã lưu';
+bar.insertBefore(btn,bar.querySelector('span[style]'));
+let CLEAR=false,USER=null,STUDS=[],RES=null,BC=!!LS.get(K_BC),UPPED='',LASTCTL='',bcBusy=false,bcMsg='',authInit=false;
+const rulesText=email=>`rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isTeacher() { return signedIn() && request.auth.token.email == '${email}'; }
+    function isStudent() {
+      return signedIn() && exists(/databases/$(db)/documents/students/$(request.auth.uid))
+        && get(/databases/$(db)/documents/students/$(request.auth.uid)).data.active == true;
+    }
+    match /students/{uid} {
+      allow read: if isTeacher() || (signedIn() && request.auth.uid == uid);
+      allow write: if isTeacher();
+    }
+    match /sessions/{id} {
+      allow read: if isTeacher() || isStudent();
+      allow write: if isTeacher();
+    }
+    match /packs/{id} {
+      allow read: if isTeacher() || isStudent();
+      allow write: if isTeacher();
+      match /chunks/{c} {
+        allow read: if isTeacher() || isStudent();
+        allow write: if isTeacher();
+      }
+    }
+    match /attempts/{id} {
+      allow read: if isTeacher() || (signedIn() && id.matches(request.auth.uid + '__.*'));
+      allow create, update: if isTeacher() || (isStudent() && id.matches(request.auth.uid + '__.*')
+        && request.resource.data.uid == request.auth.uid);
+      allow delete: if isTeacher();
+    }
+  }
+}`;
+const studentLink=()=>location.origin+location.pathname+'?win=1&hs='+encodeURIComponent(CFG.projectId)+'~'+encodeURIComponent(CFG.apiKey);
+const copy=(t,el)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()});if(el){const o=el.textContent;el.textContent='Đã sao chép';setTimeout(()=>el.textContent=o,1500)}};
+const genPw=()=>{const w='abcdefghjkmnpqrstuvwxyz',d='23456789';let s='';for(let i=0;i<4;i++)s+=w[Math.floor(Math.random()*w.length)];for(let i=0;i<4;i++)s+=d[Math.floor(Math.random()*d.length)];return s};
+function parseCfg(t){const g=k=>{const m=String(t).match(new RegExp('["\']?'+k+'["\']?\\s*:\\s*["\']([^"\']+)["\']'));return m?m[1]:''};const c={apiKey:g('apiKey'),projectId:g('projectId')};return c.apiKey&&c.projectId?c:null}
+function open(){box.hidden=false;render();if(CFG&&!authInit){authInit=true;box.querySelector('.box').insertAdjacentHTML('beforeend','<div class="mut">Đang kết nối Firebase...</div>');
+  fb().then(()=>F.au.onAuthStateChanged(F.auth,u=>{USER=u;if(u){loadStudents();if(BC)bcLoop()}render()})).catch(e=>{authInit=false;alert('Không tải được Firebase: '+errVi(e))})}}
+btn.onclick=open;
+box.addEventListener('click',e=>{if(e.target===box)box.hidden=true});
+const head=`<div class="row"><h1>Lớp online</h1><button id="c_clx">Đóng</button></div>`;
+function render(){if(box.hidden)return;let h=head;
+ if(!CFG){h+=`<div class="card"><h2>Bước 1. Kết nối Firebase (làm một lần, khoảng 15 phút)</h2><div class="vi"><ol>
+  <li>Mở <b>console.firebase.google.com</b>, đăng nhập Gmail, bấm <b>Create a project</b>. Đặt tên (ví dụ <i>classhub</i>), có thể tắt Google Analytics.</li>
+  <li>Trong dự án: <b>Build &gt; Authentication &gt; Get started</b>, chọn <b>Email/Password</b>, bật <b>Enable</b>, bấm Save.</li>
+  <li><b>Build &gt; Firestore Database &gt; Create database</b>. Chọn bản Standard, vị trí <b>asia-southeast1 (Singapore)</b>, chế độ <b>production</b>.</li>
+  <li>Bấm bánh răng <b>Project settings</b>, kéo xuống <b>Your apps</b>, bấm biểu tượng <b>&lt;/&gt;</b> (Web), đặt tên rồi bấm Register. Sao chép cả đoạn <code>firebaseConfig</code> và dán vào ô dưới.</li></ol></div>
+  <textarea id="c_cfg" placeholder="const firebaseConfig = { apiKey: ..., projectId: ... }"></textarea><div class="row"><button class="p" id="c_cfgs">Lưu kết nối</button><span id="c_cfgm" class="err"></span></div></div>`}
+ else if(!USER){h+=`<div class="card"><h2>Đăng nhập giáo viên</h2><div class="mut">Dự án Firebase: <code>${esc(CFG.projectId)}</code></div>
+  <div class="row" style="margin-top:8px"><input id="c_te" type="email" placeholder="Email giáo viên" autocomplete="username"><input id="c_tp" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password"><button class="p" id="c_tin">Đăng nhập</button><button id="c_tnew">Tạo tài khoản giáo viên lần đầu</button></div>
+  <div id="c_tm" class="err"></div><p class="mut">Lần đầu: nhập email và mật khẩu bạn muốn dùng, bấm "Tạo tài khoản giáo viên lần đầu". Những lần sau chỉ cần bấm "Đăng nhập".</p>
+  <button id="c_cfgr">Đổi dự án Firebase khác</button></div>`}
+ else{const link=studentLink();
+  h+=`<div class="card"><div class="row"><span>Giáo viên: <b>${esc(USER.email)}</b></span><span class="mut">Dự án <code>${esc(CFG.projectId)}</code></span><span style="flex:1"></span><button id="c_tout">Đăng xuất</button></div>
+  <details style="margin-top:8px"><summary><b>Bước 2. Dán Luật bảo mật (bắt buộc, làm một lần)</b></summary><div class="vi" style="margin:8px 0">Vào Firebase: <b>Firestore Database &gt; Rules</b>, xoá hết nội dung cũ, dán đoạn dưới, bấm <b>Publish</b>. Luật này cho phép chỉ email của bạn quản lý lớp, và mỗi học sinh chỉ thấy bài của mình.</div><textarea readonly id="c_rul" style="min-height:160px">${esc(rulesText(USER.email))}</textarea><button id="c_rulc">Sao chép luật</button></details></div>
+  <div class="card"><h2>Học sinh</h2><div class="row"><input id="c_sn" placeholder="Họ tên"><input id="c_su" placeholder="Tên đăng nhập (vd: an.nguyen)" autocapitalize="off"><input id="c_sc" placeholder="Lớp (vd: PET-T7)" style="width:130px"><input id="c_sp" placeholder="Mật khẩu" value="${genPw()}" style="width:120px"><button class="p" id="c_sadd">Tạo tài khoản</button></div><div id="c_sm" class="err"></div>
+   <table style="margin-top:8px"><tr><th>Họ tên</th><th>Tên đăng nhập</th><th>Lớp</th><th>Mật khẩu</th><th>Trạng thái</th><th></th></tr>${STUDS.map(s=>`<tr><td>${esc(s.name)}</td><td><code>${esc(s.username)}</code></td><td>${esc(s.className)}</td><td><code>${esc(s.pw||'')}</code></td><td>${s.active===false?'<span class="err">Đã khoá</span>':'<span class="okt">Đang dùng</span>'}</td><td class="row"><button data-pw="${esc(s.uid)}">Đổi mật khẩu</button><button data-lk="${esc(s.uid)}">${s.active===false?'Mở khoá':'Khoá'}</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">Chưa có học sinh.</td></tr>'}</table></div>
+  <div class="card"><h2>Phát bài lên máy học sinh</h2><div class="vi">(1) Chọn đề và phần thi ở màn hình Reading and Listening như thường lệ. (2) Bấm "Bắt đầu phát bài". (3) Gửi link dưới đây cho học sinh qua Zalo. Học sinh mở link, đăng nhập, rồi làm bài trên máy mình. Phần thi, hẹn giờ, số lần nghe bạn chỉnh ở màn hình giáo viên sẽ tự cập nhật sang máy học sinh. Bài làm tự lưu vài giây một lần.</div>
+   <div class="row" style="margin-top:8px"><button class="p" id="c_bc">${BC?'Dừng phát bài':'Bắt đầu phát bài'}</button><b id="c_bcm" class="${BC?'okt':'mut'}">${esc(bcMsg||(BC?'Đang phát':'Chưa phát'))}</b></div>
+   <div class="row" style="margin-top:8px"><span>Link học sinh:</span><code style="flex:1">${esc(link)}</code><button id="c_lkc">Sao chép link</button></div></div>
+  <div class="card"><div class="row"><h2 style="flex:1">Kết quả đã lưu</h2><button id="c_rr">${RES?'Làm mới':'Tải kết quả'}</button></div>
+   ${RES?`<table><tr><th>Học sinh</th><th>Lớp</th><th>Đề</th><th>Đúng</th><th>Đã trả lời</th><th>Nộp hết</th><th>Cập nhật</th><th></th></tr>${RES.map((r,i)=>{const s=r.summary||{};return `<tr><td>${esc(r.name)}<div class="mut">${esc(r.username)}</div></td><td>${esc(r.className)}</td><td>${esc(r.packTitle)}</td><td>${s.total?s.right+' / '+s.total:'-'}</td><td>${s.total?s.answered+' / '+s.total:'-'}</td><td>${r.submittedAt?tm(r.submittedAt):'<span class="mut">chưa</span>'}</td><td>${tm(r.updatedAt)}</td><td><button data-v="${i}">Xem chi tiết</button></td></tr>`}).join('')||'<tr><td colspan="8" class="mut">Chưa có bài làm nào.</td></tr>'}</table><p class="mut">"Xem chi tiết" mở bài của học sinh trên màn hình Reading and Listening (bảng đáp án, Export .md như cũ).</p>`:'<p class="mut">Bấm "Tải kết quả" để xem bài làm của học sinh.</p>'}</div>`}
+ const keep={},fid=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:'';
+ if(!CLEAR)box.querySelectorAll('input[id],textarea[id]:not([readonly])').forEach(e=>{if(e.value)keep[e.id]=e.value});CLEAR=false;
+ box.innerHTML='<div class="box">'+h+'</div>';Object.keys(keep).forEach(k=>{const e=$(k);if(e)e.value=keep[k]});if(fid&&$(fid))$(fid).focus();bind()}
+function bind(){$('c_clx').onclick=()=>box.hidden=true;
+ if($('c_cfgs'))$('c_cfgs').onclick=()=>{const c=parseCfg($('c_cfg').value);if(!c){$('c_cfgm').textContent='Không đọc được apiKey và projectId. Dán cả đoạn firebaseConfig.';return}CFG=c;LS.set(K_CFG,c);location.reload()};
+ if($('c_cfgr'))$('c_cfgr').onclick=()=>{if(confirm('Đổi sang dự án Firebase khác? Trang sẽ tải lại.')){try{localStorage.removeItem(K_CFG)}catch(e){}location.reload()}};
+ const tauth=async create=>{const e=$('c_te').value.trim(),p=$('c_tp').value;$('c_tm').textContent='';try{if(create)await F.au.createUserWithEmailAndPassword(F.auth,e,p);else await F.au.signInWithEmailAndPassword(F.auth,e,p)}catch(x){$('c_tm').textContent=errVi(x)}};
+ if($('c_tin')){$('c_tin').onclick=()=>tauth(false);$('c_tnew').onclick=()=>tauth(true);$('c_tp').onkeydown=e=>{if(e.key==='Enter')tauth(false)}}
+ if(!USER)return;
+ $('c_tout').onclick=async()=>{if(BC&&!confirm('Đang phát bài. Đăng xuất sẽ dừng cập nhật sang máy học sinh. Tiếp tục?'))return;await F.au.signOut(F.auth)};
+ $('c_rulc').onclick=e=>copy($('c_rul').value,e.target);$('c_lkc').onclick=e=>copy(studentLink(),e.target);
+ $('c_sadd').onclick=addStudent;
+ box.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>changePw(STUDS.find(s=>s.uid===b.dataset.pw)));
+ box.querySelectorAll('[data-lk]').forEach(b=>b.onclick=async()=>{const s=STUDS.find(x=>x.uid===b.dataset.lk);try{await F.fs.updateDoc(D('students',s.uid),{active:s.active===false});await loadStudents()}catch(e){alert(errVi(e))}});
+ $('c_bc').onclick=()=>{BC=!BC;LS.set(K_BC,BC);if(BC){LASTCTL='';UPPED='';bcLoop()}else stopBc();render()};
+ $('c_rr').onclick=loadResults;
+ box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>viewAttempt(RES[+b.dataset.v]))}
+async function secAuth(){const n='classhub-admin';let a=F.a.getApps().find(x=>x.name===n);if(a)return F.au.getAuth(a);
+ a=F.a.initializeApp(F.conf,n);const au=F.au.initializeAuth(a,{persistence:F.au.inMemoryPersistence});if(EMU)F.au.connectAuthEmulator(au,'http://127.0.0.1:9099',{disableWarnings:true});return au}
+async function loadStudents(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'students'));STUDS=[];qs.forEach(d=>STUDS.push(Object.assign({uid:d.id},d.data())));
+ STUDS.sort((a,b)=>(a.className||'').localeCompare(b.className||'')||(a.name||'').localeCompare(b.name||'','vi'))}catch(e){STUDS=[];setTimeout(()=>{const m=$('c_sm');if(m)m.textContent=errVi(e)},0)}render()}
+async function addStudent(){const name=$('c_sn').value.trim(),u=cleanUser($('c_su').value),cls=$('c_sc').value.trim(),pw=$('c_sp').value.trim(),m=$('c_sm');
+ if(!name){m.textContent='Nhập họ tên.';return}if(!okUser(u)){m.textContent='Tên đăng nhập 3-30 ký tự, chỉ chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.';return}if(pw.length<6){m.textContent='Mật khẩu cần ít nhất 6 ký tự.';return}
+ $('c_sadd').disabled=true;m.textContent='';try{const sa=await secAuth(),c=await F.au.createUserWithEmailAndPassword(sa,mail(u),pw);const uid=c.user.uid;await F.au.signOut(sa);
+  await F.fs.setDoc(D('students',uid),{username:u,name,className:cls,pw,active:true,createdAt:Date.now()});CLEAR=true;await loadStudents()}catch(e){m.textContent=errVi(e);$('c_sadd').disabled=false}}
+async function changePw(s){if(!s)return;const np=prompt('Mật khẩu mới cho '+s.name+' (ít nhất 6 ký tự):',genPw());if(!np)return;if(np.length<6){alert('Mật khẩu cần ít nhất 6 ký tự.');return}
+ try{const sa=await secAuth(),c=await F.au.signInWithEmailAndPassword(sa,mail(s.username),s.pw);await F.au.updatePassword(c.user,np);await F.au.signOut(sa);await F.fs.updateDoc(D('students',s.uid),{pw:np});await loadStudents()}catch(e){alert(errVi(e))}}
+/* mirror the teacher's Reading and Listening controls to Firestore while broadcasting */
+const setBcMsg=(t,ok)=>{bcMsg=t;const e=$('c_bcm');if(e){e.textContent=t;e.className=ok?'okt':'err'}};
+async function bcTick(){if(!BC||!USER||bcBusy)return;const ctl=LS.get('rl_ctl_v1');if(!ctl||!ctl.pack){setBcMsg('Chưa chọn đề ở màn hình Reading and Listening.',false);return}
+ bcBusy=true;try{if(UPPED!==ctl.pack){const p=await RL.ext.getPack(ctl.pack);if(!p)throw new Error('Không tìm thấy đề trên máy này.');setBcMsg('Đang tải đề lên mạng...',true);
+   await uploadPack(p,(i,n)=>setBcMsg('Đang tải đề lên mạng '+i+'/'+n+'...',true));UPPED=ctl.pack;LASTCTL='';setBcMsg('Đang phát: '+(p.title||p.id),true)}
+  const s=JSON.stringify(ctl);if(s!==LASTCTL){const p=RL.ext.pack();await F.fs.setDoc(D('sessions','live'),{on:true,packId:ctl.pack,packTitle:p&&p.id===ctl.pack?p.title||'':'',ctl,updatedAt:Date.now()});LASTCTL=s}}
+ catch(e){setBcMsg(errVi(e),false)}finally{bcBusy=false}}
+let bcT=null;function bcLoop(){if(!bcT)bcT=setInterval(bcTick,1000);bcTick()}
+async function stopBc(){clearInterval(bcT);bcT=null;bcMsg='';try{await F.fs.setDoc(D('sessions','live'),{on:false,updatedAt:Date.now()},{merge:true})}catch(e){alert(errVi(e))}}
+async function loadResults(){try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'attempts'),F.fs.orderBy('updatedAt','desc'),F.fs.limit(300)));RES=[];qs.forEach(d=>RES.push(d.data()))}catch(e){alert(errVi(e));return}render()}
+async function viewAttempt(r){if(!r||!confirm('Mở bài của '+r.name+' trên màn hình Reading and Listening? Câu trả lời đang hiện trên màn hình giáo viên sẽ được thay bằng bài này.'))return;
+ try{if(!await RL.ext.getPack(r.packId))await downloadPack(r.packId);await RL.ext.openPack(r.packId);const s=r.stu||{};
+  RL.ext.setStu({name:r.name,ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},allSent:s.allSent||0,t:0});
+  try{localStorage.setItem('hub_mod_v1','rl')}catch(e){}const b=document.querySelector('#bar button[data-m="rl"]');if(b)b.click();box.hidden=true}catch(e){alert(errVi(e))}}
+if(CFG&&BC){authInit=true;fb().then(()=>F.au.onAuthStateChanged(F.auth,u=>{USER=u;if(u){loadStudents();bcLoop()}render()}))}
+})();
+</script>
+</body></html>
