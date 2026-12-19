@@ -1,0 +1,10 @@
+{"format":"story-session-v1","title":"The Lost Kite","level":"ket",
+"text":"Mai had a red kite. One windy day she went to the hill with her little brother Tom.\nThe wind was very strong and the kite flew away into a tall tree.\nTom started to cry. Mai climbed the tree slowly and carefully.\nShe got the kite, but her new dress was torn. Mum laughed and said, 'A kite is more fun than a dress!'",
+"retell":"Mai has a red kite. She goes to the hill with her brother Tom.\n\nThe wind is strong. The kite flies into a tall tree! Tom cries.\n\nMai climbs the tree. She gets the kite, but her dress is torn. Mum laughs.",
+"text_level":"A2","summary_en":"Mai's kite gets stuck in a tree. She climbs up and gets it back.","summary_vi":"Diều của Mai mắc trên cây. Mai trèo lên lấy lại.",
+"idea":"Mai saves her kite.","ideaVi":"Mai cứu chiếc diều.",
+"words":[{"word":"kite","meaning_en":"a toy that flies in the wind","meaning_vi":"cái diều","draw":"diamond with a long tail"},{"word":"windy","meaning_en":"with a lot of wind","meaning_vi":"có gió","draw":"wavy lines"},{"word":"torn","meaning_en":"broken cloth","meaning_vi":"bị rách","draw":"a shirt with a hole"}],
+"ai":{"topics":["Hobbies and Leisure"],"story_links":[{"topic":"Hobbies and Leisure","question_en":"Have you ever flown a kite?","why":"own life"}],"gist_questions":["What happened to the kite?"],"retell_prompts":["Tell the story from Tom's side."]},
+"checks":[{"type":"yn","skill":"gist","q":"Did the kite fly into a tree?","q_vi":"Diều bay vào cây phải không?","opts":[],"key":"Yes"},{"type":"choice","skill":"feeling","q":"How did Tom feel?","q_vi":"","opts":["happy","sad","angry"],"key":"B"},{"type":"order","skill":"sequence","q":"Put the events in order.","opts":["Mai climbed the tree","They went to the hill","The kite flew away"],"key":"3,1,2"},{"type":"open","skill":"personal","q":"What would you do?","opts":[],"key":""}],
+"reading_checks":[{"type":"short","skill":"gist","q":"Who climbs the tree?","opts":[],"key":"Mai"},{"type":"open","skill":"personal","q":"Do you like windy days? Why?","opts":[],"key":""}],
+"writing":{"prompt":"Write about a toy you love.","min":35}}
