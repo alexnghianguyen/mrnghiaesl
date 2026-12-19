@@ -29,7 +29,16 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
    - Bấm **Xuất báo cáo ngày (.md)** để tải một file tổng hợp cả lớp.
    - Bấm **Xem chi tiết** để mở bài của một em trên màn hình chính, kèm bảng đáp án và Export .md.
 
+## Chọn đề
+
+Ở màn hình giáo viên, chọn **Level**, rồi **Sách**, rồi **Test** (hoặc Training). Bên dưới hiện các part, xếp theo kỹ năng. Bấm một part để học sinh bắt đầu ở đó. Học sinh chỉ thấy và tự chuyển giữa các part của Test đang chọn.
+
+Khung **Học sinh đang làm** luôn hiện part mà học sinh đang mở. Khung **Cả Test** hiện các part của Test đó, part đang làm nằm trên cùng.
+
 ## Viết đề (.json)
+
+Mỗi file là một cuốn sách. Có thể ghi rõ `"level":"A2"` và `"book":"KET Trainer 1"` ở đầu file. Nếu không ghi, Level lấy theo `exam` và tên sách lấy theo `title`. Test được đọc từ đầu tên mỗi part, ví dụ `"Test 1 - Reading Part 1"` hoặc `"Training 2 - Listening Part 3"`. Cũng có thể ghi rõ `"test":"Test 1"` và `"skill":"reading"` trong từng part.
+
 
 File mẫu: `de-mau/PET-demo-4-ky-nang.json`. Mỗi part là một mục trong `sections`:
 
