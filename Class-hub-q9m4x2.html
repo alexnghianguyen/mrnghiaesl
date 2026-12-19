@@ -954,6 +954,10 @@ setMod(get());
 #cl .mut{color:var(--mut)}#cl .vi{background:var(--vi);border-radius:8px;padding:10px 12px}#cl .err{color:var(--bad);font-weight:600}#cl .okt{color:var(--ok);font-weight:600}
 #cl ol{margin:4px 0;padding-left:22px}#cl code{background:var(--chip);padding:1px 5px;border-radius:5px;word-break:break-all}
 #cl .stack{display:grid;gap:8px}#cl .stack input{width:100%}
+#cl.stu .box.login{max-width:480px;font-size:18px;padding:24px}#cl.stu .login h1{font-size:26px}#cl.stu .login input,#cl.stu .login button{font-size:19px;padding:12px 14px}
+#cl.stu .box.home{max-width:1100px;margin-top:2vh;font-size:17px;padding:20px 22px}#cl .home h1{font-size:24px}#cl .home h2{font-size:21px}
+#cl .hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}#cl .hsec{display:grid;gap:10px;align-content:start;min-height:180px}
+#cl .home button.big{font-size:18px;padding:10px 20px}#cl .hwi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 #clbadge{position:fixed;bottom:74px;right:10px;z-index:40;background:var(--surf);color:var(--ink);border:1px solid var(--line2);border-radius:99px;padding:4px 12px;font:13px system-ui,sans-serif;display:flex;gap:8px;align-items:center;opacity:.92}
 #clbadge button{font:inherit;border:0;background:none;color:var(--acc);text-decoration:underline;cursor:pointer;padding:0}
 </style>
@@ -1023,12 +1027,12 @@ window.CLOUD_AUDIO=async(uid,k)=>{if(!uid||!F)throw new Error('no cloud');return
 if(STUDENT){
  try{localStorage.setItem('hub_mod_v1','rl')}catch(e){}
  box.className='stu';
- let ME=null,CUR=null,CURK='',HW=null,HWS=[],HWA={},LIVE=false,hwUnsub=null,hwShown=false,LAST='',LASTW=0,LASTALL=0,STARTED=0,HAS=false,SEEN=0,chain=Promise.resolve(),busy=false,unsub=null;
+ let ME=null,CUR=null,CURK='',HW=null,HWS=[],HWA={},LIVE=false,LIVED=null,hwUnsub=null,LAST='',LASTW=0,LASTALL=0,STARTED=0,HAS=false,SEEN=0,chain=Promise.resolve(),busy=false,unsub=null;
  const badge=document.createElement('div');badge.id='clbadge';badge.hidden=true;document.body.appendChild(badge);
- const setBadge=st=>{badge.hidden=false;badge.innerHTML=`<b>${esc(ME?ME.name:'')}</b><span id="clst">${esc(st)}</span><button id="clhw">Bài về nhà${HWS.length?' ('+HWS.length+')':''}</button><button id="clout">Đăng xuất</button>`;badge.querySelector('#clout').onclick=logout;badge.querySelector('#clhw').onclick=showHW};
+ const setBadge=st=>{badge.hidden=false;badge.innerHTML=`<b>${esc(ME?ME.name:'')}</b><span id="clst">${esc(st)}</span><button id="clhw">Trang chủ</button><button id="clout">Đăng xuất</button>`;badge.querySelector('#clout').onclick=logout;badge.querySelector('#clhw').onclick=showHome};
  const setSt=t=>{const e=document.getElementById('clst');if(e)e.textContent=t;else setBadge(t)};
  function showLogin(msg){box.hidden=false;badge.hidden=true;
-  box.innerHTML=`<div class="box"><h1>Đăng nhập</h1><div class="mut">Dùng tên đăng nhập và mật khẩu thầy cô đã cấp.</div>
+  box.innerHTML=`<div class="box login"><h1>Đăng nhập</h1><div class="mut">Dùng tên đăng nhập và mật khẩu thầy cô đã cấp.</div>
   <div class="stack"><input id="c_lu" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="off"><input id="c_lp" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button class="p" id="c_lgo">Đăng nhập</button><div id="c_lm" class="err">${esc(msg||'')}</div></div></div>`;
   const go=async()=>{const u=cleanUser($('c_lu').value),p=$('c_lp').value;if(!okUser(u)||!p){$('c_lm').textContent='Nhập tên đăng nhập và mật khẩu.';return}
    $('c_lgo').disabled=true;$('c_lm').textContent='';try{await fb();await F.au.signInWithEmailAndPassword(F.auth,mail(u),p)}catch(e){$('c_lm').textContent=errVi(e);$('c_lgo').disabled=false}};
@@ -1046,7 +1050,7 @@ if(STUDENT){
  setInterval(()=>flush(false),1500);
  addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush(true)});
  async function openTest(d){if(d.packId===CUR&&d.ver&&(LS.get(K_PV)||{})[CUR]!==d.ver){setSt('Thầy cô vừa cập nhật đề, đang tải bản mới...');await downloadPack(CUR);await RL.ext.reload();setSt('Đã tải bản mới của đề')}
-  if(d.packId!==CUR||HW){if(HW)await flush(true);box.hidden=true;setSt('Đang tải đề...');await downloadPack(d.packId);await useAttempt(ME.uid+'__'+d.packId,d.packId,null);setSt(LASTALL?'Bài này đã nộp':'Sẵn sàng làm bài')}
+  if(d.packId!==CUR||HW){if(HW)await flush(true);box.hidden=true;box.dataset.v='';setSt('Đang tải đề...');await downloadPack(d.packId);await useAttempt(ME.uid+'__'+d.packId,d.packId,null);setSt(LASTALL?'Bài này đã nộp':'Sẵn sàng làm bài')}
   LS.set('rl_ctl_v1',d.ctl)}
  async function useAttempt(k,pid,h){const a=await F.fs.getDoc(D('attempts',k)),x=a.exists()?a.data():null,s=x?x.stu:{};
   STARTED=x&&x.startedAt?x.startedAt:Date.now();HAS=!!x;LAST=x?JSON.stringify(s):'';LASTALL=s.allSent||0;
@@ -1056,24 +1060,28 @@ if(STUDENT){
    HWS.sort((a,b)=>(a.due||9e15)-(b.due||9e15)||(b.createdAt||0)-(a.createdAt||0));
    await Promise.all(HWS.map(async h=>{if(HWA[h.id]&&HW&&HW.id===h.id)return;try{const a=await F.fs.getDoc(D('attempts',hwKey(ME.uid,h)));HWA[h.id]=a.exists()?a.data():null}catch(e){HWA[h.id]=null}}));
    if(HW&&!HWS.some(h=>h.id===HW.id))setSt('Thầy cô đã xoá bài về nhà này. Bài làm vẫn được lưu.');
-   const b=document.getElementById('clhw');if(b)b.textContent='Bài về nhà'+(HWS.length?' ('+HWS.length+')':'');
-   if(!box.hidden&&box.dataset.v==='hw')showHW();else if(!hwShown&&!LIVE&&!CUR&&HWS.some(h=>hwState(h,HWA[h.id]).k!=='done')){hwShown=true;showHW()}},e=>setSt(errVi(e)))}
- function showHW(){box.hidden=false;box.dataset.v='hw';
-  box.innerHTML=`<div class="box" style="max-width:560px"><div class="row"><h1>Bài về nhà</h1><button id="c_hwx">Đóng</button></div>
-   ${LIVE?'<div class="card okt">Thầy cô đang phát bài trên lớp. Bấm "Đóng" để làm bài trên lớp.</div>':''}
-   ${HWS.length?HWS.map((h,i)=>{const st=hwState(h,HWA[h.id]),late=h.due&&Date.now()>h.due&&st.k!=='done',cur=HW&&HW.id===h.id;return `<div class="card"><div class="row"><b style="flex:1">${esc(h.packTitle)} · ${esc(h.test)}</b><span class="${st.k==='done'?'okt':late?'err':'mut'}">${esc(st.t)}</span></div>
+   if(!box.hidden&&box.dataset.v==='home')showHome()},e=>setSt(errVi(e)))}
+ /* home screen after login: two sections, the live class test and homework */
+ function showHome(){box.hidden=false;box.dataset.v='home';const inCls=CUR&&!HW,ct=LIVED&&LIVED.ctl&&LIVED.ctl.test;
+  const cls=LIVE?`<div class="okt">Thầy cô đang phát bài</div><div><b>${esc(LIVED.packTitle||'')}</b>${ct?' · '+esc(ct):''}</div><div><button class="p big" id="c_gocls">${inCls?'Quay lại bài trên lớp':'Vào làm bài'}</button></div>`
+   :inCls?`<div class="mut">Thầy cô đã dừng phát bài. Bài làm của em đã được lưu.</div><div><button class="big" id="c_gocls">Xem lại bài vừa làm</button></div>`
+   :`<div class="mut">Chưa có bài. Khi thầy cô bắt đầu phát bài, bài sẽ tự mở ra.</div>`;
+  const hw=HWS.length?HWS.map((h,i)=>{const st=hwState(h,HWA[h.id]),late=h.due&&Date.now()>h.due&&st.k!=='done',cur=HW&&HW.id===h.id;return `<div class="hwi"><b>${esc(h.packTitle)} · ${esc(h.test)}</b><div class="${st.k==='done'?'okt':late?'err':'mut'}">${esc(st.t)}</div>
     <div class="mut">${(h.partNames||[]).map(esc).join(', ')}</div>${h.due?`<div class="${late?'err':''}">Hạn nộp: ${esc(dueTxt(h.due))}</div>`:''}${h.note?`<div style="white-space:pre-wrap;margin-top:4px">${esc(h.note)}</div>`:''}
-    <div class="row" style="margin-top:8px"><button class="p" data-hw="${i}">${cur?'Quay lại bài đang làm':st.k==='new'?'Làm bài':st.k==='done'?'Xem lại / sửa bài':'Làm tiếp'}</button></div></div>`}).join(''):'<div class="card mut">Hiện chưa có bài về nhà.</div>'}</div>`;
-  $('c_hwx').onclick=()=>{box.hidden=true;box.dataset.v=''};
+    <div class="row" style="margin-top:8px"><button class="p big" data-hw="${i}">${cur?'Quay lại bài đang làm':st.k==='new'?'Làm bài':st.k==='done'?'Xem lại / sửa bài':'Làm tiếp'}</button></div></div>`}).join(''):'<div class="mut">Hiện chưa có bài về nhà.</div>';
+  box.innerHTML=`<div class="box home"><div class="row"><h1>Chào ${esc(ME?ME.name:'')}</h1>${CUR?'<button id="c_hmx">Đóng</button>':''}<button id="c_hmo">Đăng xuất</button></div>
+   <div class="hgrid"><div class="card hsec"><h2>📝 Bài trên lớp</h2>${cls}</div><div class="card hsec"><h2>🏠 Bài về nhà${HWS.length?' ('+HWS.length+')':''}</h2>${hw}</div></div></div>`;
+  $('c_hmo').onclick=logout;if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
+  if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||CUR===LIVED.packId&&!HW){box.hidden=true;box.dataset.v='';return}const d=LIVED;chain=chain.then(()=>openTest(d)).catch(e=>setSt('Lỗi tải đề: '+errVi(e)))};
   box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const h=HWS[+b.dataset.hw];chain=chain.then(()=>openHW(h)).catch(e=>setSt('Lỗi tải bài: '+errVi(e)))})}
  async function openHW(h){box.hidden=true;box.dataset.v='';if(HW&&HW.id===h.id)return;await flush(true);setSt('Đang tải bài về nhà...');
   await downloadPack(h.packId);await useAttempt(hwKey(ME.uid,h),h.packId,h);
   LS.set('rl_ctl_v1',{pack:h.packId,test:h.test,sid:(h.parts||[])[0]||'',parts:h.parts||null,free:1,plays:h.plays||2,reveal:0,pv:Date.now()});
   setSt('Bài về nhà: '+h.test+(h.due?' · hạn '+dueTxt(h.due):''))}
- function listen(){unsub=F.fs.onSnapshot(D('sessions','live'),snap=>{const d=snap.data();LIVE=!!(d&&d.on&&d.packId);if(!box.hidden&&box.dataset.v==='hw')showHW();
+ function listen(){unsub=F.fs.onSnapshot(D('sessions','live'),snap=>{const d=snap.data();LIVE=!!(d&&d.on&&d.packId);LIVED=LIVE?d:null;if(!box.hidden&&box.dataset.v==='home')showHome();
    if(HW&&!LIVE)return;
-   if(d&&d.on&&!d.packId&&d.ctl){LS.set('rl_ctl_v1',d.ctl);setSt('Thầy cô đang hỏi cả lớp');return}
-   if(!d||!d.packId||(!d.on&&!CUR)){setSt(HWS.length?'Bấm "Bài về nhà" để làm bài ở nhà':'Chờ thầy cô giao bài...');return}
+   if(d&&d.on&&!d.packId&&d.ctl){LS.set('rl_ctl_v1',d.ctl);if(box.dataset.v==='home'){box.hidden=true;box.dataset.v=''}setSt('Thầy cô đang hỏi cả lớp');return}
+   if(!d||!d.packId||(!d.on&&!CUR)){setSt('Chờ thầy cô giao bài...');return}
    if(!d.on){setSt('Thầy cô đã dừng phát bài. Bài làm vẫn được lưu.');return}
    chain=chain.then(()=>openTest(d)).catch(e=>setSt('Lỗi tải đề: '+errVi(e)))},e=>setSt(errVi(e)))}
  async function logout(){await flush(true);if(unsub)unsub();if(hwUnsub)hwUnsub();await F.au.signOut(F.auth);
@@ -1082,7 +1090,7 @@ if(STUDENT){
  box.hidden=false;box.innerHTML='<div class="box">Đang kết nối...</div>';
  fb().then(()=>F.au.onAuthStateChanged(F.auth,async u=>{if(!u){ME=null;showLogin();return}
   try{const sd=await F.fs.getDoc(D('students',u.uid));if(!sd.exists()||sd.data().active===false){await F.au.signOut(F.auth);showLogin('Tài khoản chưa được cấp hoặc đã bị khoá. Hỏi thầy cô.');return}
-   ME=Object.assign({uid:u.uid},sd.data());box.hidden=true;setBadge('Đã đăng nhập');listen();listenHW()}
+   ME=Object.assign({uid:u.uid},sd.data());setBadge('Đã đăng nhập');showHome();listen();listenHW()}
   catch(e){showLogin(errVi(e))}})).catch(e=>showLogin('Không tải được Firebase: '+errVi(e)));
  return}
 
@@ -1299,7 +1307,7 @@ function dayReport(){let o=`# Báo cáo ngày ${DAY}\n\n| Học sinh | Lớp | �
 function hwCard(){const t=RL.ext.testSecs(),act=STUDS.filter(x=>x.active!==false);
  if(t){const k=t.id+'|'+t.test;if(k!==HWSK){HWSK=k;HWSEL=new Set(t.secs.map(x=>x.id))}}
  return `<div class="card"><div class="row"><h2 style="flex:1">Giao bài về nhà</h2><button id="c_hwl">${HWT?'Làm mới':'Xem bài đã giao'}</button></div>
-  <div class="vi">(1) Chọn sách và Test ở màn hình chính, giống khi phát bài. (2) Tick các phần cần làm, chọn học sinh, hạn nộp (không bắt buộc), bấm "Giao bài". Học sinh mở cùng link, đăng nhập, bấm <b>Bài về nhà</b> để làm. Thầy cô không cần phát bài.</div>
+  <div class="vi">(1) Chọn sách và Test ở màn hình chính, giống khi phát bài. (2) Tick các phần cần làm, chọn học sinh, hạn nộp (không bắt buộc), bấm "Giao bài". Học sinh mở cùng link, đăng nhập là thấy bài trong phần <b>Bài về nhà</b>. Thầy cô không cần phát bài.</div>
   ${t?`<div style="margin-top:8px"><b>${esc(t.book)} · ${esc(t.test)}</b></div><div class="row" style="margin-top:4px">${t.secs.map(x=>`<label style="white-space:nowrap"><input type="checkbox" data-hwp="${esc(x.id)}" ${HWSEL.has(x.id)?'checked':''}> ${esc(x.name)}</label>`).join('')}</div>
   <div class="row" style="margin-top:8px"><select id="c_hwu">${act.length===1?'':'<option value="">Chọn học sinh</option>'}${act.map(x=>`<option value="${esc(x.uid)}" ${x.uid===HWU?'selected':''}>${esc(x.name)} (${esc(x.username)})</option>`).join('')}</select>
    <label>Hạn nộp <input type="date" id="c_hwd"></label><input id="c_hwn" placeholder="Lời dặn (không bắt buộc)" style="flex:1;min-width:180px"><button class="p" id="c_hwa">Giao bài</button></div>`:'<p class="mut">Chưa chọn đề ở màn hình chính.</p>'}
@@ -1320,7 +1328,7 @@ async function assignHW(){const m=$('c_hwm'),t=RL.ext.testSecs(),act=STUDS.filte
  $('c_hwa').disabled=true;m.className='okt';
  try{const p=await RL.ext.getPack(t.id);if(!p)throw new Error('Không tìm thấy đề trên máy này.');await uploadPack(p,(i,n)=>m.textContent='Đang tải đề lên mạng '+i+'/'+n+'...');
   await F.fs.addDoc(F.fs.collection(F.db,'homework'),{uid,name:st.name,username:st.username,packId:t.id,packTitle:t.book,test:t.test,parts:secs.map(x=>x.id),partNames:secs.map(x=>x.name),due:dv?new Date(dv+'T23:59:59').getTime():null,note:$('c_hwn').value.trim(),plays:t.plays,createdAt:Date.now()});
-  ['c_hwn','c_hwd'].forEach(id=>{const e=$(id);if(e)e.value=''});await loadHWT();const m2=$('c_hwm');if(m2){m2.className='okt';m2.textContent='Đã giao bài cho '+st.name+'. Học sinh mở link, đăng nhập, bấm "Bài về nhà".'}}
+  ['c_hwn','c_hwd'].forEach(id=>{const e=$(id);if(e)e.value=''});await loadHWT();const m2=$('c_hwm');if(m2){m2.className='okt';m2.textContent='Đã giao bài cho '+st.name+'. Học sinh mở link, đăng nhập là thấy bài.'}}
  catch(e){m.className='err';m.textContent=errVi(e);const b=$('c_hwa');if(b)b.disabled=false}}
 async function loadHWT(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'homework'));const l=[];qs.forEach(d=>l.push(Object.assign({id:d.id},d.data())));l.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  await Promise.all(l.map(async h=>{const a=await F.fs.getDoc(D('attempts',hwKey(h.uid,h)));h.att=a.exists()?a.data():null}));HWT=l}catch(e){alert(errVi(e));return}render()}
