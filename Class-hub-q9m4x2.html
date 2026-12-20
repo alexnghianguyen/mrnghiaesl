@@ -161,14 +161,14 @@ const RL=(function(){
 const WIN=new URLSearchParams(location.search).get('win')==='1';
 const J=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const K_CTL='rl_ctl_v1',K_STU='rl_stu_v1';
+const K_CTL='rl_ctl_v1',K_STU='rl_stu_v1',K_PUB='rl_pub_v1',K_MY=WIN?K_PUB:K_CTL;/* K_CTL = what the teacher's screen shows; K_PUB = what student screens get (local window and broadcast) */
 /* ---------- IndexedDB for test packs ---------- */
 const DB={open(){return new Promise((res,rej)=>{const r=indexedDB.open('rl_packs',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
  async put(p){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('p','readwrite');t.objectStore('p').put(p);t.oncomplete=res;t.onerror=()=>rej(t.error)})},
  async get(id){const d=await this.open();return new Promise((res,rej)=>{const r=d.transaction('p').objectStore('p').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
  async all(){const d=await this.open();return new Promise((res,rej)=>{const r=d.transaction('p').objectStore('p').getAll();r.onsuccess=()=>res(r.result.map(x=>({id:x.id,title:x.title,exam:x.exam,level:x.level,book:x.book})));r.onerror=()=>rej(r.error)})},
  async del(id){const d=await this.open();return new Promise(res=>{const t=d.transaction('p','readwrite');t.objectStore('p').delete(id);t.oncomplete=res})}};
-let CTL=J(K_CTL)||{pack:'',sid:'',reveal:0,plays:2,free:1},STU=J(K_STU)||{name:'',ans:{},sent:{},plays:{},t:0};
+let CTL=J(K_MY)||{pack:'',sid:'',reveal:0,plays:2,free:1},STU=J(K_STU)||{name:'',ans:{},sent:{},plays:{},t:0};
 let PACK=null,PACKS=[],lastSig='';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const root=document.getElementById('m1'),$=id=>root.querySelector('#'+id),app=root;let on=false;
@@ -236,7 +236,17 @@ let AWT=0;function awayStart(){if(!WIN||!on||!PACK||STU.allSent||AWT)return;AWT=
 function awayEnd(){if(!AWT)return;const d=Date.now()-AWT;AWT=0;if(!PACK||d<1000)return;STU.away=STU.away||{};const a=STU.away[AWK()]=awayOf();
  a.n++;a.ms+=d;a.log=(a.log||[]).concat({t:Date.now()-d,sec:Math.round(d/1000),part:(SEC()||{}).id||''}).slice(-50);stuSave();flash(`Bạn vừa rời trang bài làm ${Math.round(d/1000)} giây (lần ${a.n}). Thầy cô sẽ thấy số lần này.`)}
 if(WIN){document.addEventListener('visibilitychange',()=>document.hidden?awayStart():awayEnd());window.addEventListener('blur',awayStart);window.addEventListener('focus',awayEnd)}
-function ctlSave(){W(K_CTL,CTL)}
+function ctlSave(){W(K_MY,CTL);if(!WIN)publish()}
+/* Link to student screens. Off (default): book, Test and part on student screens stay as they were, so the teacher can browse or check other tests freely;
+   student-facing tools (Chiếu questions, board words, timer, plays, book updates) still go through. On: students follow the teacher's book, Test and part.
+   force=true sends the teacher's current book/Test/part now (link turned on, broadcast started, student window opened). */
+const NAV=['pack','test','sid','parts'];
+function publish(force){if(WIN)return;const o=J(K_PUB)||{},had='pack' in o;
+ if(CTL.link&&!force&&had&&o.pack&&CTL.pack!==o.pack){CTL.link=0;W(K_CTL,CTL);setTimeout(()=>dispatchEvent(new Event('rllink')));flash('Đã tắt 🔗 liên kết vì thầy cô mở đề khác. Máy học sinh vẫn giữ bài cũ.')}
+ const p=Object.assign({},CTL);
+ if(!CTL.link&&!force&&had){NAV.forEach(k=>{if(k in o)p[k]=o[k];else delete p[k]});if(CTL.pack!==o.pack)p.pv=o.pv;}
+ p.free=1;p.go=force?Date.now():o.go;W(K_PUB,p)}
+function setLink(v){CTL.link=v?1:0;W(K_CTL,CTL);publish(!!v);if(on)render();dispatchEvent(new Event('rllink'))}
 function near(a,b){a=key(a);b=key(b);if(a===b)return true;if(Math.abs(a.length-b.length)>1||a.length<4)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{e++;if(e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return e+(a.length-i)+(b.length-j)<=1}
 function hintFor(it,x){const t=x.tries;
  if(it.h&&it.h[Math.min(t,it.h.length)-1])return it.h[Math.min(t,it.h.length)-1];
@@ -293,7 +303,7 @@ function renderStudent(){const s=SEC();
  const ov=`<b>${esc(curTest())}</b>`+bySkill(TL).map(([k,l])=>`<div class="mut" style="margin:8px 0 2px;font-weight:700">${SKN[k]}</div>`+l.map(x=>{const q=secStats(x);return `<button class="ovr" data-id="${esc(x.id)}" ${CTL.free?'':'disabled'}>${esc(partOf(x))} <span class="mut">${q.done} / ${q.tot}</span><i style="width:${q.tot?Math.round(q.done/q.tot*100):0}%"></i></button>`}).join('')).join('');
  app.innerHTML=`<div class="sv" id="svw">
  <div class="th"><div class="tl"><b>${esc(PACK.title)}</b><span>${esc(s.title)}</span></div><div class="tm" id="tm">${esc(timerTxt())}</div>
-  <div class="tr"><span class="pill on">${STU.allSent?'Submitted all - your teacher can see your answers':'Your teacher can see your answers'}</span><button id="aa" title="Text size">Aa</button><button id="dk" title="Dark mode">${UI.dark?'&#9728;':'&#9790;'}</button></div></div>
+  <div class="tr">${CTL.link?'<span class="pill on" title="Your teacher chooses the part">&#128279; Following your teacher</span>':''}<span class="pill on">${STU.allSent?'Submitted all - your teacher can see your answers':'Your teacher can see your answers'}</span><button id="aa" title="Text size">Aa</button><button id="dk" title="Dark mode">${UI.dark?'&#9728;':'&#9790;'}</button></div></div>
  <div class="pop" id="aap" hidden><b>Text size</b> <span class="mut">(questions and answers)</span><div class="row" style="margin-top:8px"><input type="range" id="fs" min="80" max="160" step="5" value="${UI.fs}" style="flex:1"><b id="fsl">${UI.fs}%</b></div></div>
  <div class="rs${(s.pages||[]).length?'':' nop'}" id="rs" style="grid-template-columns:${UI.w}% 10px minmax(0,1fr)">
   <div class="lp"><div class="row zb"><button id="zo" title="Zoom out">-</button><input type="range" id="zr" min="50" max="300" step="5" value="${ZM.z}" style="flex:1;min-width:90px"><button id="zi" title="Zoom in">+</button><b id="zl" style="min-width:46px">${ZM.z}%</b><button id="z1">100%</button><button id="zm">${ZM.one?'1 page per row':'2 pages per row'}</button></div>
@@ -395,8 +405,8 @@ function renderTeacher(){const s=SEC(),live=Date.now()-STU.t<(STU.remote?25000:1
    <label>Test <select id="ts">${testsOf().map(t=>`<option ${t===curTest()?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`:'<select id="pk"><option value="">No test loaded</option></select>'})()}
   <label>Audio plays <input type="text" id="pl" value="${CTL.plays}" style="width:56px"></label>
   <label>Timer (min) <input type="text" id="tmn" value="${CTL.tmin||0}" style="width:56px"></label><button id="tms">Start timer</button><button id="tmx">Stop</button><b id="tmt"></b>
-  <label><input type="checkbox" id="fr" ${CTL.free?'checked':''}> Students can move between sections</label></div>
-  ${PACK?`<div class="pgrid">${bySkill(TS()).map(([k,l])=>`<div class="row"><b style="min-width:84px">${SKN[k]}</b>${l.map(x=>`<button data-sid="${esc(x.id)}" class="${x.id===CTL.sid?'p':''}" title="${esc(x.title)}">${esc(partShort(x).slice(0,40))}</button>`).join('')}${k==='speaking'?`<button id="epb2" class="${EPS.open?'p':''}" title="Câu hỏi gợi ý cho giám khảo">&#128172; Gợi ý Speaking</button>`:''}</div>`).join('')}<div class="mut" style="font-size:14px">Bấm một part để học sinh bắt đầu ở đó. Học sinh tự chuyển giữa các part của ${esc(curTest())}.</div></div>`:''}${PACK&&s&&isStory(s)?storyTeacher(s):''}${PACK&&s&&skillOf(s)==='listening'?`<div class="row aud"><b>Âm thanh ${esc(partShort(s))}:</b><span class="pill ${s.youtube||s.audio?'on':''}">${s.youtube?'YouTube':s.audio?(String(s.audio).startsWith('data:')?'file audio':'link audio'):'chưa có'}</span><input type="text" id="aul" placeholder="Dán link YouTube hoặc link file mp3" style="max-width:340px"><button id="aus">Lưu link</button><button id="auf">Gắn file audio</button><input type="file" id="aufi" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="display:none">${s.youtube||s.audio?'<button id="aux">Bỏ âm thanh</button>':''}</div>`:''}</div>
+  <button id="lnk" class="${CTL.link?'p':''}" title="Bật: máy học sinh theo part thầy cô đang mở. Tắt: học sinh tự làm, thầy cô xem đề nào cũng không ảnh hưởng.">&#128279; Liên kết màn hình học sinh: <b>${CTL.link?'BẬT':'TẮT'}</b></button>${(()=>{const o=J(K_PUB)||{};if(CTL.link||!o.pack||o.pack===CTL.pack&&o.test===curTest())return '';const b=PACKS.find(x=>x.id===o.pack);return `<span class="mut">Máy học sinh đang ở: ${esc(b?bookOf(b):o.pack)}${o.test?' · '+esc(o.test):''}</span>`})()}</div>
+  ${PACK?`<div class="pgrid">${bySkill(TS()).map(([k,l])=>`<div class="row"><b style="min-width:84px">${SKN[k]}</b>${l.map(x=>`<button data-sid="${esc(x.id)}" class="${x.id===CTL.sid?'p':''}" title="${esc(x.title)}">${esc(partShort(x).slice(0,40))}</button>`).join('')}${k==='speaking'?`<button id="epb2" class="${EPS.open?'p':''}" title="Câu hỏi gợi ý cho giám khảo">&#128172; Gợi ý Speaking</button>`:''}</div>`).join('')}<div class="mut" style="font-size:14px">${CTL.link?'&#128279; Đang liên kết: học sinh chuyển theo part thầy cô bấm.':'Không liên kết: thầy cô xem part hay đề khác thì máy học sinh không đổi, học sinh tự chuyển giữa các part. Bật &#128279; Liên kết khi muốn cả lớp làm cùng một part.'}</div></div>`:''}${PACK&&s&&isStory(s)?storyTeacher(s):''}${PACK&&s&&skillOf(s)==='listening'?`<div class="row aud"><b>Âm thanh ${esc(partShort(s))}:</b><span class="pill ${s.youtube||s.audio?'on':''}">${s.youtube?'YouTube':s.audio?(String(s.audio).startsWith('data:')?'file audio':'link audio'):'chưa có'}</span><input type="text" id="aul" placeholder="Dán link YouTube hoặc link file mp3" style="max-width:340px"><button id="aus">Lưu link</button><button id="auf">Gắn file audio</button><input type="file" id="aufi" accept="audio/*,.mp3,.m4a,.wav,.ogg" style="display:none">${s.youtube||s.audio?'<button id="aux">Bỏ âm thanh</button>':''}</div>`:''}</div>
  ${PACK&&s?`<div class="row" id="tabs"><button data-t="sec" class="${TAB==='sec'?'p':''}">Học sinh đang làm</button><button data-t="all" class="${TAB==='all'?'p':''}">Cả ${esc(curTest())}</button></div><div class="split">${TAB==='all'?`<div class="card"><h2>${esc(bookOf(PACK))} - ${esc(curTest())} <span class="pill" id="st"></span></h2><div id="ovw" class="ovg">${(OVS=ovHTML())}</div></div>`:`<div class="card"><h2><span class="pill on">Đang làm</span> ${esc(SKN[skillOf(TSEC())])} - ${esc(partShort(TSEC()))} <span class="pill" id="st"></span></h2><table id="tb1"><tr><th>Q</th><th>Key</th><th>Student (live)</th><th>Submitted</th></tr>${secTable(TSEC())}</table></div>`}
  <div class="card"><h2>${esc(curTest())} - ${esc(STU.name||'no name yet')}</h2><table id="tb2"></table>
  <p class="mut" id="pls"></p>
@@ -406,13 +416,13 @@ function renderTeacher(){const s=SEC(),live=Date.now()-STU.t<(STU.remote?25000:1
   if($('aux'))$('aux').onclick=()=>{if(confirm('Bỏ âm thanh của part này?'))setAudio(sid,{})}}
  $('lf').onchange=e=>loadFiles(e.target.files);$('uf').onchange=e=>{if(PACK&&e.target.files[0])loadFiles([e.target.files[0]],PACK.id)};if($('upk')){$('upk').onclick=()=>$('uf').click();$('rmk').onclick=()=>removePack(CTL.pack)}
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;try{localStorage.setItem('rl_tab',TAB)}catch(e){}render()});
- $('open').onclick=()=>{const w=window.open(location.pathname+'?win=1','rlstu','width=1100,height=850');if(!w)flash('Pop-up blocked. Use "Student view here".')};$('sv').onclick=()=>{location.search='?win=1&here=1'};
+ $('open').onclick=()=>{publish(true);const w=window.open(location.pathname+'?win=1','rlstu','width=1100,height=850');if(!w)flash('Pop-up blocked. Use "Student view here".')};$('sv').onclick=()=>{publish(true);location.search='?win=1&here=1'};
  $('pk').onchange=async e=>{CTL.pack=e.target.value;await pickPack(CTL.pack);if(PACK){CTL.sid=firstOfTest(testsOf()[0]).id;CTL.test=testsOf()[0]}ctlSave();render()};
  if($('lv'))$('lv').onchange=async e=>{const p=PACKS.find(x=>levelOf(x)===e.target.value);if(!p)return;CTL.pack=p.id;await pickPack(p.id);CTL.sid=firstOfTest(testsOf()[0]).id;CTL.test=testsOf()[0];ctlSave();render()};
  if($('ts'))$('ts').onchange=e=>{CTL.test=e.target.value;CTL.sid=firstOfTest(CTL.test).id;ctlSave();render()};
  root.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>{CTL.sid=b.dataset.sid;ctlSave();render()});
  $('pl').oninput=e=>{CTL.plays=+e.target.value||2;ctlSave()};
- $('tmn').oninput=e=>{CTL.tmin=+e.target.value||0;ctlSave()};$('tms').onclick=()=>{CTL.tend=Date.now()+(CTL.tmin||0)*60000;ctlSave()};$('tmx').onclick=()=>{CTL.tend=0;ctlSave()};$('fr').onchange=e=>{CTL.free=e.target.checked?1:0;ctlSave()};
+ $('tmn').oninput=e=>{CTL.tmin=+e.target.value||0;ctlSave()};$('tms').onclick=()=>{CTL.tend=Date.now()+(CTL.tmin||0)*60000;ctlSave()};$('tmx').onclick=()=>{CTL.tend=0;ctlSave()};$('lnk').onclick=()=>setLink(!CTL.link);
  if($('md')){$('md').onclick=saveMD;$('cmd').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(mdReport());flash('.md copied')};
   $('rs').onclick=()=>{STU.plays={};stuSave();render()};$('clr').onclick=()=>{if(confirm('Clear this student\'s answers?')){STU={name:'',ans:{},sent:{},plays:{},t:0};stuSave();render()}}}
  ['epb','epb2'].forEach(k=>{if($(k))$(k).onclick=()=>{EPS.open=EPS.open?0:1;epSave();render()}});epRender();if(PACK&&s&&isStory(s))storyTeacherBind(s);$('stn').onclick=stModal;
@@ -421,8 +431,8 @@ function sumRows(){const f=TSEC();return '<tr><th>Part</th><th>Right</th><th>Fir
 function patchTeacher(){epBkUpd();const sc=TSEC(),aw=$('awy');if(aw){const a=awayOf();aw.textContent='Rời bài: '+fmtAway(a);aw.className='pill'+(a.n?' warn':'')}if(PACK&&$('ovw')){const h=ovHTML();if(h!==OVS){OVS=h;$('ovw').innerHTML=h}$('tb2').innerHTML=sumRows();const ps=$('pls');if(ps)ps.textContent=''}if(PACK&&sc&&$('tb1')){$('tb1').innerHTML='<tr><th>Q</th><th>Key</th><th>Student (live)</th><th>Submitted</th></tr>'+secTable(sc);$('tb2').innerHTML=sumRows();$('pls').textContent='Listening plays this part: '+(STU.plays[SK(sc)]||0)}const tt=$('tmt');if(tt)tt.textContent=CTL.tend>Date.now()?fmtT((CTL.tend-Date.now())/1000):'';const d=$('dot');if(d){const l=Date.now()-STU.t<(STU.remote?25000:12000);d.textContent=(l?'Student active':STU.remote?'Mất kết nối hoặc không hoạt động':'Student idle')+(STU.q&&STU.cur&&PACK&&PACK.sections.some(x=>x.id===STU.cur)?(()=>{const x=PACK.sections.find(y=>y.id===STU.cur);return ' · '+SKN[skillOf(x)]+' '+partShort(x)+', câu '+STU.q})():'');d.className='pill '+(l?'on':STU.remote?'warn':'')}const s=SEC(),el=$('st');if(el&&s&&$('ovw')){let a=0,b=0;TS().forEach(x=>{const t=stats(x);a+=t.lvw;b+=t.lv});el.textContent=`live ${a} correct of ${b} answered`}else if(el&&sc){const t=stats(sc);el.textContent=`live ${t.lvw} correct of ${t.lv} answered`}}
 function sig(){return WIN?JSON.stringify([CTL,PACK&&PACK.id,Object.keys(STU.sent).length&&JSON.stringify(STU.sent)]):JSON.stringify([CTL.pack,CTL.sid,STU.name,JSON.stringify(STU.sent),JSON.stringify(STU.ans),JSON.stringify(STU.plays)])}
 function render(){lastSig=sig();(WIN?renderStudent:renderTeacher)();if(WIN){askUI();backUI()}}
-async function tick(){const a=J(K_CTL),b=J(K_STU),ae=document.activeElement,typing=ae&&((ae.tagName==='INPUT'&&ae.type==='text')||ae.tagName==='TEXTAREA'||ae.isContentEditable);let ch=false;
- if(WIN){if(a&&JSON.stringify(a)!==JSON.stringify(CTL)){const nx=o=>JSON.stringify(Object.assign({},o,{ask:0,back:0})),only=nx(a)===nx(CTL)&&!!PACK;const op=CTL.pack,os=CTL.sid,opv=CTL.pv;CTL=a;if(CTL.free===undefined)CTL.free=1;if(os!==CTL.sid)LOC=null;if(op!==CTL.pack||!PACK||opv!==CTL.pv)await pickPack(CTL.pack);if(!only)ch=true;askUI();backUI()}
+async function tick(){const a=J(K_MY),b=J(K_STU),ae=document.activeElement,typing=ae&&((ae.tagName==='INPUT'&&ae.type==='text')||ae.tagName==='TEXTAREA'||ae.isContentEditable);let ch=false;
+ if(WIN){if(a&&JSON.stringify(a)!==JSON.stringify(CTL)){const nx=o=>JSON.stringify(Object.assign({},o,{ask:0,back:0})),only=nx(a)===nx(CTL)&&!!PACK;const op=CTL.pack,os=CTL.sid,opv=CTL.pv,og=CTL.go;CTL=a;if(CTL.free===undefined)CTL.free=1;if(os!==CTL.sid||og!==CTL.go)LOC=null;if(op!==CTL.pack||!PACK||opv!==CTL.pv)await pickPack(CTL.pack);if(!only)ch=true;askUI();backUI()}
   if(ch&&!typing)render();const tmEl=$('tm');if(tmEl)tmEl.textContent=timerTxt()}
  else{if(b&&JSON.stringify(b)!==JSON.stringify(STU)){const oc=STU.cur;STU=b;if(oc!==STU.cur&&!typing){render();return}const g=sig();const old=lastSig;
    // re-render teacher table only when not typing in a control; table has no inputs except top bar
@@ -430,7 +440,7 @@ async function tick(){const a=J(K_CTL),b=J(K_STU),ae=document.activeElement,typi
 window.addEventListener('storage',()=>{if(on)tick()});setInterval(()=>{if(on)tick()},500);
 root.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)playRec(b.dataset.play)});
 setInterval(()=>{if(!RREC)return;const el=(Date.now()-RREC.t0)/1000,n=RREC.k.split('#').pop(),t=root.querySelector(`[data-rt="${n}"]`);if(t)t.textContent=fmtT(el);if(el>240)recStop()},500);
-async function boot(){CTL=J(K_CTL)||CTL;if(CTL.free===undefined)CTL.free=1;STU=J(K_STU)||STU;PACKS=await DB.all();if(!CTL.pack&&PACKS[0])CTL.pack=PACKS[0].id;await pickPack(CTL.pack);ctlSave();if(on)render()}
+async function boot(){CTL=J(K_MY)||CTL;if(CTL.free===undefined)CTL.free=1;STU=J(K_STU)||STU;PACKS=await DB.all();if(!CTL.pack&&PACKS[0])CTL.pack=PACKS[0].id;await pickPack(CTL.pack);ctlSave();if(on)render()}
 /* ---------- Stories: a story-session JSON (or the AI's answer) becomes a book with two parts, Story Listening and Story Reading ---------- */
 const STLV={starters:'Starters',movers:'Movers',flyers:'Flyers',ket:'A2 Key',pet:'B1 PET',fce:'B2 First',ielts:'IELTS'},STMIN={starters:10,movers:20,flyers:30,ket:35,pet:80,fce:120,ielts:120};
 const isStory=x=>/^story/.test(skillOf(x||{}));
@@ -770,7 +780,7 @@ function backUI(){let e=document.getElementById('epk');const b=CTL.back,show=on&
   e.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const q=b.l[+x.dataset.q];say(q);const o=STU.bk&&STU.bk.a===b.t?STU.bk.l.filter(y=>y!==q):[];STU.bk={a:b.t,l:o.concat([q]).slice(-12)};stuSave();backUI()})}
  e.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('p',done.includes(b.l[+x.dataset.q])))}
 /* hooks for the online classroom layer (cloud script below) */
-const ext={cleanHTML,typSus,typTxt,mirrorStu(x){const oc=STU.cur;STU=x;W(K_STU,STU);if(!on||WIN)return;if(oc!==STU.cur)render();else patchTeacher()},getRec:k=>RDB2.get(k),listPacks:()=>DB.all(),async reload(){PACKS=await DB.all();if(CTL.pack&&!PACKS.some(x=>x.id===CTL.pack))CTL.pack=PACKS[0]?PACKS[0].id:'';await pickPack(CTL.pack);if(on)render()},getStu:()=>STU,setStu(x){STU=x;stuSave();if(on)render()},pack:()=>PACK,testSecs:()=>PACK?{id:PACK.id,book:bookOf(PACK),test:curTest(),plays:CTL.plays||2,secs:PACK.sections.filter(x=>testOf(x)===curTest()).map(x=>({id:x.id,name:SKN[skillOf(x)]+' - '+partShort(x)}))}:null,putPack:p=>DB.put(p),getPack:id=>DB.get(id),
+const ext={cleanHTML,publish,setLink,linked:()=>!!CTL.link,typSus,typTxt,mirrorStu(x){const oc=STU.cur;STU=x;W(K_STU,STU);if(!on||WIN)return;if(oc!==STU.cur)render();else patchTeacher()},getRec:k=>RDB2.get(k),listPacks:()=>DB.all(),async reload(){PACKS=await DB.all();if(CTL.pack&&!PACKS.some(x=>x.id===CTL.pack))CTL.pack=PACKS[0]?PACKS[0].id:'';await pickPack(CTL.pack);if(on)render()},getStu:()=>STU,setStu(x){STU=x;stuSave();if(on)render()},pack:()=>PACK,testSecs:()=>PACK?{id:PACK.id,book:bookOf(PACK),test:curTest(),plays:CTL.plays||2,secs:PACK.sections.filter(x=>testOf(x)===curTest()).map(x=>({id:x.id,name:SKN[skillOf(x)]+' - '+partShort(x)}))}:null,putPack:p=>DB.put(p),getPack:id=>DB.get(id),
  async openPack(id){PACKS=await DB.all();CTL.pack=id;await pickPack(id);ctlSave();if(on)render()},
  summary(){if(!PACK)return null;let right=0,total=0,answered=0;const essays=[],speaks=[];const sections=ALLS().map(x=>{const t=stats(x),A=STU.ans[SK(x)]||{},S=STU.sent[SK(x)]||{};right+=t.r;total+=t.tot;answered+=t.lv;
  x.items.forEach(it=>{if(it.type==='essay'&&A[it.n])essays.push({sec:x.title,key:RK(x,it.n),n:it.n,prompt:it.prompt||'',text:A[it.n],html:(STU.html||{})[RK(x,it.n)]||'',words:wcount(A[it.n]),sent:!!S[it.n],typ:(STU.typ||{})[RK(x,it.n)]||null});const rc=(STU.rec||{})[RK(x,it.n)];if(it.type==='speak'&&rc)speaks.push({sec:x.title,n:it.n,q:it.q||'',key:RK(x,it.n),dur:rc.dur,sent:!!S[it.n]})});
@@ -1239,7 +1249,7 @@ if(STUDENT){
  addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush(true)});
  async function openTest(d){if(d.packId===CUR&&d.ver&&(LS.get(K_PV)||{})[CUR]!==d.ver){setSt('Thầy cô vừa cập nhật đề, đang tải bản mới...');await downloadPack(CUR);await RL.ext.reload();setSt('Đã tải bản mới của đề')}
   if(d.packId!==CUR||HW){if(HW)await flush(true);box.hidden=true;box.dataset.v='';setSt('Đang tải đề...');await downloadPack(d.packId);await useAttempt(ME.uid+'__'+d.packId,d.packId,null);setSt(LASTALL?'Bài này đã nộp':'Sẵn sàng làm bài')}
-  LS.set('rl_ctl_v1',d.ctl)}
+  LS.set('rl_pub_v1',d.ctl)}
  async function useAttempt(k,pid,h){const a=await F.fs.getDoc(D('attempts',k)),x=a.exists()?a.data():null,s=x?x.stu:{};
   STARTED=x&&x.startedAt?x.startedAt:Date.now();HAS=!!x;LAST=x?JSON.stringify(s):'';LASTALL=s.allSent||0;
   RL.ext.setStu({name:ME.name,uid:ME.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},typ:s.typ||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});CUR=pid;CURK=k;HW=h}
@@ -1264,16 +1274,16 @@ if(STUDENT){
   box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const h=HWS[+b.dataset.hw];chain=chain.then(()=>openHW(h)).catch(e=>setSt('Lỗi tải bài: '+errVi(e)))})}
  async function openHW(h){box.hidden=true;box.dataset.v='';if(HW&&HW.id===h.id)return;await flush(true);setSt('Đang tải bài về nhà...');
   await downloadPack(h.packId);await useAttempt(hwKey(ME.uid,h),h.packId,h);
-  LS.set('rl_ctl_v1',{pack:h.packId,test:h.test,sid:(h.parts||[])[0]||'',parts:h.parts||null,free:1,plays:h.plays||2,reveal:0,pv:Date.now()});
+  LS.set('rl_pub_v1',{pack:h.packId,test:h.test,sid:(h.parts||[])[0]||'',parts:h.parts||null,free:1,plays:h.plays||2,reveal:0,pv:Date.now()});
   setSt('Bài về nhà: '+h.test+(h.due?' · hạn '+dueTxt(h.due):''))}
  function listen(){unsub=F.fs.onSnapshot(D('sessions','live'),snap=>{const d=snap.data();LIVE=!!(d&&d.on&&d.packId);LIVED=LIVE?d:null;if(!box.hidden&&box.dataset.v==='home')showHome();
-   if(HW&&!LIVE)return;
-   if(d&&d.on&&!d.packId&&d.ctl){LS.set('rl_ctl_v1',d.ctl);if(box.dataset.v==='home'){box.hidden=true;box.dataset.v=''}setSt('Thầy cô đang hỏi cả lớp');return}
+   if(HW&&!(LIVE&&d.ctl&&d.ctl.link))return;/* homework is never interrupted unless the teacher turns the link on */
+   if(d&&d.on&&!d.packId&&d.ctl){LS.set('rl_pub_v1',d.ctl);if(box.dataset.v==='home'){box.hidden=true;box.dataset.v=''}setSt('Thầy cô đang hỏi cả lớp');return}
    if(!d||!d.packId||(!d.on&&!CUR)){setSt('Chờ thầy cô giao bài...');return}
    if(!d.on){setSt('Thầy cô đã dừng phát bài. Bài làm vẫn được lưu.');return}
    chain=chain.then(()=>openTest(d)).catch(e=>setSt('Lỗi tải đề: '+errVi(e)))},e=>setSt(errVi(e)))}
  async function logout(){await flush(true);if(unsub)unsub();if(hwUnsub)hwUnsub();await F.au.signOut(F.auth);
-  RL.ext.setStu({name:'',ans:{},sent:{},plays:{},t:0});try{localStorage.removeItem('rl_ctl_v1')}catch(e){}location.reload()}
+  RL.ext.setStu({name:'',ans:{},sent:{},plays:{},t:0});try{localStorage.removeItem('rl_pub_v1')}catch(e){}location.reload()}
  if(!CFG){showLogin('Đường link chưa đúng. Xin thầy cô gửi lại link.');return}
  box.hidden=false;box.innerHTML='<div class="box">Đang kết nối...</div>';
  fb().then(()=>F.au.onAuthStateChanged(F.auth,async u=>{if(!u){ME=null;showLogin();return}
@@ -1342,7 +1352,7 @@ const genPw=()=>{const w='abcdefghjkmnpqrstuvwxyz',d='23456789';let s='';for(let
 function parseCfg(t){const g=k=>{const m=String(t).match(new RegExp('["\']?'+k+'["\']?\\s*:\\s*["\']([^"\']+)["\']'));return m?m[1]:''};const c={apiKey:g('apiKey'),projectId:g('projectId')};return c.apiKey&&c.projectId?c:null}
 function open(){box.hidden=false;render();if(CFG&&!authInit){authInit=true;box.querySelector('.box').insertAdjacentHTML('beforeend','<div class="mut">Đang kết nối Firebase...</div>');
   fb().then(()=>F.au.onAuthStateChanged(F.auth,u=>{USER=u;if(u){loadStudents();probeRules();if(BC)bcLoop()}render()})).catch(e=>{authInit=false;alert('Không tải được Firebase: '+errVi(e))})}}
-btn.onclick=open;
+btn.onclick=open;window.addEventListener('rllink',()=>{if(!box.hidden&&USER&&$('c_lk'))render()});
 box.addEventListener('click',e=>{if(e.target===box)box.hidden=true});
 const head=`<div class="row"><h1>Lớp online</h1><button id="c_clx">Đóng</button></div>`;
 function render(){if(box.hidden)return;let h=head;
@@ -1362,8 +1372,8 @@ function render(){if(box.hidden)return;let h=head;
   <details style="margin-top:8px"><summary><b>Bước 2. Dán Luật bảo mật (bắt buộc, làm một lần)</b></summary><div class="vi" style="margin:8px 0">Vào Firebase: <b>Firestore Database &gt; Rules</b>, xoá hết nội dung cũ, dán đoạn dưới, bấm <b>Publish</b>. Luật này cho phép chỉ tài khoản giáo viên của bạn quản lý lớp, và mỗi học sinh chỉ thấy bài của mình.</div><textarea readonly id="c_rul" style="min-height:160px">${esc(rulesText(USER.email))}</textarea><button id="c_rulc">Sao chép luật</button></details></div>
   <div class="card"><h2>Học sinh</h2><div class="row"><input id="c_sn" placeholder="Họ tên"><input id="c_su" placeholder="Tên đăng nhập (vd: an.nguyen)" autocapitalize="off"><input id="c_sc" placeholder="Lớp (vd: PET-T7)" style="width:130px"><input id="c_sp" placeholder="Mật khẩu" value="${genPw()}" style="width:120px"><button class="p" id="c_sadd">Tạo tài khoản</button></div><div id="c_sm" class="err"></div>
    <table style="margin-top:8px"><tr><th>Họ tên</th><th>Tên đăng nhập</th><th>Lớp</th><th>Mật khẩu</th><th>Trạng thái</th><th></th></tr>${STUDS.filter(s=>!s.archived).map(s=>`<tr><td>${esc(s.name)}</td><td><code>${esc(s.username)}</code></td><td>${esc(s.className)}</td><td><code>${esc(s.pw||'')}</code></td><td>${s.active===false?'<span class="err">Đã khoá</span>':'<span class="okt">Đang dùng</span>'}</td><td class="row"><button class="p" data-pf="${esc(s.uid)}">Hồ sơ</button><button data-pw="${esc(s.uid)}">Đổi mật khẩu</button><button data-lk="${esc(s.uid)}">${s.active===false?'Mở khoá':'Khoá'}</button><button data-ed="${esc(s.uid)}">Sửa thông tin</button><button data-ar="${esc(s.uid)}">Gỡ khỏi lớp</button><button class="err" data-dl="${esc(s.uid)}">Xoá hẳn</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">Chưa có học sinh.</td></tr>'}</table>${STUDS.some(s=>s.archived)?`<details style="margin-top:8px"><summary><b>Học sinh đã gỡ (${STUDS.filter(s=>s.archived).length})</b></summary><table style="margin-top:6px">${STUDS.filter(s=>s.archived).map(s=>`<tr><td>${esc(s.name)}</td><td><code>${esc(s.username)}</code></td><td>${esc(s.className)}</td><td class="row"><button class="p" data-pf="${esc(s.uid)}">Hồ sơ</button><button data-un="${esc(s.uid)}">Khôi phục</button><button data-ed="${esc(s.uid)}">Sửa thông tin</button><button class="err" data-dl="${esc(s.uid)}">Xoá hẳn</button></td></tr>`).join('')}</table><div class="mut">Học sinh đã gỡ không đăng nhập được; mọi bài làm và hồ sơ vẫn được giữ.</div></details>`:''}</div>
-  <div class="card"><h2>Phát bài lên máy học sinh</h2><div class="vi">(1) Chọn đề ở màn hình chính (bấm "Load test file" hoặc "Mở" trong Đề trên hệ thống). (2) Bấm "Bắt đầu phát bài". (3) Gửi link dưới đây cho học sinh qua Zalo. Học sinh mở link, đăng nhập, rồi làm bài trên máy mình. Học sinh tự chọn part để làm (Reading, Listening, Writing, Speaking). Hẹn giờ, số lần nghe và part bắt đầu bạn chỉnh ở màn hình giáo viên sẽ tự cập nhật sang máy học sinh. Bài làm tự lưu vài giây một lần.</div>
-   <div class="row" style="margin-top:8px"><button class="p" id="c_bc">${BC?'Dừng phát bài':'Bắt đầu phát bài'}</button><b id="c_bcm" class="${BC?'okt':'mut'}">${esc(bcMsg||(BC?'Đang phát':'Chưa phát'))}</b></div>
+  <div class="card"><h2>Phát bài lên máy học sinh</h2><div class="vi">(1) Chọn đề ở màn hình chính (bấm "Load test file" hoặc "Mở" trong Đề trên hệ thống). (2) Bấm "Bắt đầu phát bài". (3) Gửi link dưới đây cho học sinh qua Zalo. Học sinh mở link, đăng nhập, rồi làm bài trên máy mình. Học sinh tự chọn part để làm (Reading, Listening, Writing, Speaking). Khi bắt đầu phát, học sinh nhận đề và Test đang mở trên màn hình giáo viên. Sau đó thầy cô xem part hay đề khác thì máy học sinh không đổi; chỉ khi bật <b>&#128279; Liên kết</b>, máy học sinh mới chuyển theo part thầy cô bấm. Mở bài của học sinh hoặc đổi sang đề khác sẽ tự tắt liên kết. Hẹn giờ, số lần nghe và câu hỏi Chiếu vẫn tự cập nhật sang máy học sinh. Đang làm bài về nhà thì học sinh không bị kéo sang bài trên lớp, trừ khi thầy cô bật liên kết. Bài làm tự lưu vài giây một lần.</div>
+   <div class="row" style="margin-top:8px"><button class="p" id="c_bc">${BC?'Dừng phát bài':'Bắt đầu phát bài'}</button><b id="c_bcm" class="${BC?'okt':'mut'}">${esc(bcMsg||(BC?'Đang phát':'Chưa phát'))}</b><button id="c_lk" class="${RL.ext.linked()?'p':''}">&#128279; Liên kết màn hình học sinh: <b>${RL.ext.linked()?'BẬT':'TẮT'}</b></button></div>
    <div class="row" style="margin-top:8px"><label>Theo dõi trực tiếp <select id="c_wu"><option value="">${STUDS.filter(x=>x.active!==false).length===1?'Tự chọn (lớp có 1 học sinh)':'Chọn học sinh'}</option>${STUDS.filter(x=>x.active!==false).map(x=>`<option value="${esc(x.uid)}" ${x.uid===WUID?'selected':''}>${esc(x.name)} (${esc(x.username)})</option>`).join('')}</select></label>${WOFF?'<button id="c_wr">Theo dõi lại</button>':''}<span class="mut" id="c_wm">${esc(wMsg())}</span></div>
    <div class="mut" style="font-size:14px">Khi đang phát bài, màn hình chính của thầy cô hiện bài làm của học sinh này theo thời gian thực: part và câu đang làm, câu trả lời, bài viết, ghi âm, số lần rời bài, gõ hay dán. Nếu máy học sinh mất kết nối, ô trạng thái chuyển sang "Mất kết nối".</div>
    <div class="row" style="margin-top:8px"><span>Link học sinh:</span><code style="flex:1">${esc(link)}</code><button id="c_lkc">Sao chép link</button></div></div>
@@ -1393,7 +1403,8 @@ function bind(){$('c_clx').onclick=()=>box.hidden=true;
  box.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editStudent(STUDS.find(x=>x.uid===b.dataset.ed)));
  box.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>delStudent(STUDS.find(x=>x.uid===b.dataset.dl)));
  box.querySelectorAll('[data-un]').forEach(b=>b.onclick=async()=>{const s=STUDS.find(x=>x.uid===b.dataset.un);if(!s)return;try{await F.fs.updateDoc(D('students',s.uid),{archived:false,active:true});await loadStudents()}catch(e){alert(errVi(e))}});
- $('c_bc').onclick=()=>{BC=!BC;LS.set(K_BC,BC);if(BC){LASTCTL='';UPPED='';bcLoop()}else stopBc();render()};
+ if($('c_lk'))$('c_lk').onclick=()=>RL.ext.setLink(!RL.ext.linked());
+  $('c_bc').onclick=()=>{BC=!BC;LS.set(K_BC,BC);if(BC){RL.ext.publish(true);LASTCTL='';UPPED='';bcLoop()}else stopBc();render()};
  $('c_wu').onchange=e=>{WUID=e.target.value;LS.set('cloud_watch_v1',WUID);WOFF=false;watchTick(true);render()};if($('c_wr'))$('c_wr').onclick=()=>{WOFF=false;watchTick(true);render()};
  hwBind();
  $('c_rr').onclick=()=>{DAY=$('c_day').value||DAY;loadResults()};$('c_day').onchange=()=>{DAY=$('c_day').value||DAY;loadResults()};
@@ -1438,7 +1449,7 @@ async function changePw(s){if(!s)return;const np=prompt('Mật khẩu mới cho 
  try{const sa=await secAuth(),c=await F.au.signInWithEmailAndPassword(sa,mail(s.username),s.pw);await F.au.updatePassword(c.user,np);await F.au.signOut(sa);await F.fs.updateDoc(D('students',s.uid),{pw:np});await loadStudents()}catch(e){alert(errVi(e))}}
 /* mirror the teacher's Reading and Listening controls to Firestore while broadcasting */
 const setBcMsg=(t,ok)=>{bcMsg=t;const e=$('c_bcm');if(e){e.textContent=t;e.className=ok?'okt':'err'}};
-async function bcTick(){if(!BC||!USER||bcBusy)return;const ctl=LS.get('rl_ctl_v1');if(!ctl||(!ctl.pack&&!ctl.ask&&!ctl.back)){setBcMsg('Chưa chọn đề ở màn hình Reading and Listening.',false);return}
+async function bcTick(){if(!BC||!USER||bcBusy)return;const ctl=LS.get('rl_pub_v1');if(!ctl||(!ctl.pack&&!ctl.ask&&!ctl.back)){setBcMsg('Chưa chọn đề ở màn hình Reading and Listening.',false);return}
  bcBusy=true;try{if(ctl.pack&&UPPED!==ctl.pack){const p=await RL.ext.getPack(ctl.pack);if(!p)throw new Error('Không tìm thấy đề trên máy này.');setBcMsg('Đang tải đề lên mạng...',true);
    UPVER=await uploadPack(p,(i,n)=>setBcMsg('Đang tải đề lên mạng '+i+'/'+n+'...',true));UPPED=ctl.pack;LASTCTL='';setBcMsg('Đang phát: '+(p.title||p.id),true)}
   const s=JSON.stringify(ctl);if(s!==LASTCTL){const p=RL.ext.pack();await F.fs.setDoc(D('sessions','live'),{on:true,packId:ctl.pack,packTitle:p&&p.id===ctl.pack?p.title||'':'',ver:ctl.pack?UPVER||'':'',ctl,updatedAt:Date.now()});LASTCTL=s}}
@@ -1448,7 +1459,7 @@ let WUID=LS.get('cloud_watch_v1')||'',WOFF=false,wUnsub=null,wKey='',wSeen=0,wNa
 const wUid=()=>{if(WUID)return WUID;const a=STUDS.filter(x=>x.active!==false);return a.length===1?a[0].uid:''};
 function wMsg(){if(!BC)return 'Bắt đầu phát bài để theo dõi.';if(WOFF)return 'Đang xem bài khác, đã tạm dừng theo dõi.';if(!wKey)return wUid()?'Đang chờ đề...':'Chọn học sinh cần theo dõi.';return wSeen?'Đang theo dõi '+wName+'. Lần cuối thấy lúc '+new Date(wSeen).toLocaleTimeString('vi-VN'):'Đang chờ '+(wName||'học sinh')+' mở bài...'}
 function watchStop(){if(wUnsub)wUnsub();wUnsub=null;wKey='';wSeen=0}
-function watchTick(force){const ctl=LS.get('rl_ctl_v1')||{},uid=wUid(),key=BC&&!WOFF&&uid&&ctl.pack?uid+'__'+ctl.pack:'';if(key===wKey&&!force)return;watchStop();if(!key||!F)return;wKey=key;
+function watchTick(force){const ctl=LS.get('rl_pub_v1')||{},uid=wUid(),key=BC&&!WOFF&&uid&&ctl.pack?uid+'__'+ctl.pack:'';if(key===wKey&&!force)return;watchStop();if(!key||!F)return;wKey=key;
  const st=STUDS.find(x=>x.uid===uid);wName=st?st.name:'';
  wUnsub=F.fs.onSnapshot(D('attempts',key),snap=>{if(!snap.exists()||wKey!==key)return;const x=snap.data();wSeen=x.seen||x.updatedAt||0;
   RL.ext.mirrorStu(Object.assign({ans:{},sent:{},plays:{}},x.stu||{},{name:x.name,uid:x.uid,t:wSeen,remote:1}));const m=$('c_wm');if(m)m.textContent=wMsg()},e=>{const m=$('c_wm');if(m)m.textContent=errVi(e)})}
@@ -1685,7 +1696,7 @@ async function loadLib(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'p
 async function uploadLocal(){const m=$('c_libm'),list=await RL.ext.listPacks();if(!list.length){m.textContent='Máy này chưa có đề nào.';return}
  try{for(let i=0;i<list.length;i++){m.textContent='Đang đưa đề lên '+(i+1)+'/'+list.length+': '+list[i].title;await uploadPack(await RL.ext.getPack(list[i].id),(a,b)=>m.textContent='Đang đưa đề lên '+(i+1)+'/'+list.length+' ('+a+'/'+b+')')}m.textContent='Xong: '+list.length+' đề đã có trên hệ thống.';await loadLib()}catch(e){m.textContent=errVi(e)}}
 async function openLib(x){const m=$('c_libm');try{m.textContent='Đang mở '+x.title+'...';await downloadPack(x.id);await RL.ext.openPack(x.id);box.hidden=true}catch(e){m.textContent=errVi(e)}}
-async function viewAttempt(r){if(!r||!confirm('Mở bài của '+r.name+' trên màn hình Reading and Listening? Câu trả lời đang hiện trên màn hình giáo viên sẽ được thay bằng bài này.'))return;if(wKey&&wKey!==r.uid+'__'+r.packId){WOFF=true;watchStop()}
+async function viewAttempt(r){if(!r||!confirm('Mở bài của '+r.name+' trên màn hình Reading and Listening? Câu trả lời đang hiện trên màn hình giáo viên sẽ được thay bằng bài này.'))return;if(wKey&&wKey!==r.uid+'__'+r.packId){WOFF=true;watchStop()}if(RL.ext.linked()){RL.ext.setLink(false);alert('Đã tắt 🔗 liên kết để thầy cô xem bài mà không đổi máy học sinh.')}
  try{if(!await RL.ext.getPack(r.packId))await downloadPack(r.packId);await RL.ext.openPack(r.packId);const s=r.stu||{};
   RL.ext.setStu({name:r.name,uid:r.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},typ:s.typ||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});
   try{localStorage.setItem('hub_mod_v1','rl')}catch(e){}const b=document.querySelector('#bar button[data-m="rl"]');if(b)b.click();box.hidden=true}catch(e){alert(errVi(e))}}
