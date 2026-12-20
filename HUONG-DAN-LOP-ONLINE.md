@@ -95,8 +95,11 @@ Câu hỏi chỉ hỏi về ý: ai, cái gì, vì sao, cảm xúc, ý kiến ri�
 Bấm **Gợi ý Speaking** ở dòng Speaking, cạnh các nút part. Nếu Test đang chọn không có Speaking, nút nằm ở góc trên màn hình. Bảng gợi ý mở bên phải và dùng được suốt buổi, kể cả lúc cả lớp đang xem chương trình TV.
 
 - Mỗi câu có một thang câu hỏi từ dễ đến khó: Yes/No, chọn 1 trong 2, câu hỏi ngắn, câu chính, rồi câu hỏi thêm, kèm một câu trả lời mẫu. Hỏi từ trên xuống. Học sinh chưa nói được thì quay lại câu dễ hơn, hoặc cho các em nghe câu mẫu.
-- Nguồn câu hỏi: **Đề đang làm** (các câu Speaking của Test đang chọn), bộ câu có sẵn **YLE**, **A2 Key**, **B1 PET**, và **Câu của tôi**.
-- **Câu của tôi**: tự gõ câu, hoặc bấm "Copy lệnh cho AI", dán vào Claude, rồi copy câu trả lời của AI dán lại và bấm "Thêm vào danh sách". Câu được lưu trên máy này để dùng lại.
+- Nguồn câu hỏi: **Đề đang làm** (các câu Speaking của Test đang chọn), bộ câu có sẵn theo kỳ thi (**Starters**, **Movers**, **Flyers**, **A2 Key**, **B1 PET**, **B2 First**, **IELTS**, **Aptis**), và **Câu của tôi**.
+- Bộ câu có sẵn chia theo **Part**, đúng số Part của kỳ thi (Starters, Movers, Flyers, PET, FCE, Aptis 4 part; IELTS 3 part; A2 Key 2 part). Mỗi Part có một dòng tiếng Việt nói giám khảo làm gì ở Part đó. Part cần tranh thì bộ câu chỉ là câu hỏi chung, tranh vẫn lấy từ đề.
+- Khi thầy cô bấm một part Speaking của đề, bảng gợi ý tự chọn đúng kỳ thi và Part (đoán từ tên sách hoặc trường "exam" và chữ "Part 2" trong tên part).
+- **Câu hỏi ngược**: mỗi Part có danh sách câu để học sinh hỏi lại thầy cô, như một bạn cùng thi. Bấm **Chiếu câu hỏi ngược**, máy học sinh hiện thẻ "Now ask your teacher". Học sinh bấm câu nào thì máy đọc to câu đó, và bảng của thầy cô hiện "Học sinh vừa hỏi: ...". Trên máy riêng của học sinh, việc này cần đang mở một đề (để lưu được câu đã chọn).
+- **Câu của tôi**: có thể gắn câu vào một Part và thêm câu hỏi ngược (mỗi dòng một câu). Tự gõ câu, hoặc bấm "Copy lệnh cho AI", dán vào Claude, rồi copy câu trả lời của AI dán lại và bấm "Thêm vào danh sách". Câu được lưu trên máy này để dùng lại.
 - Nút 🔊 đọc to câu trên máy của thầy cô. Nút **Chiếu** đưa câu lên màn hình học sinh, có nút Listen và Slowly để các em nghe lại bao nhiêu lần cũng được. Muốn chiếu lên máy riêng của học sinh thì bật "Phát bài" trong Lớp online. Ô "Máy học sinh tự đọc to" cho máy học sinh tự đọc câu khi câu hiện lên.
 - Mỗi câu có số lần đã hỏi, để thầy cô biết câu nào đã lặp lại đủ.
 
