@@ -210,17 +210,21 @@ const FONTS=['Arial','Times New Roman','Georgia','Verdana','Courier New','Comic 
 const toolbar=n=>`<div class="rtb" data-tb="${esc(n)}"><select data-cmd="fontName" title="Phông chữ">${FONTS.map(f=>`<option value="${f}" style="font-family:'${f}'">${f}</option>`).join('')}</select><select data-cmd="fontSize" title="Cỡ chữ"><option value="3">Cỡ vừa</option><option value="2">Nhỏ</option><option value="4">Lớn</option><option value="5">Rất lớn</option></select><button data-cmd="bold" title="Đậm"><b>B</b></button><button data-cmd="italic" title="Nghiêng"><i>I</i></button><button data-cmd="underline" title="Gạch chân"><u>U</u></button><button data-cmd="insertUnorderedList" title="Danh sách">&#8226; List</button><button data-cmd="insertOrderedList" title="Danh sách số">1. List</button><button data-cmd="justifyLeft" title="Căn trái">&#8676;</button><button data-cmd="justifyCenter" title="Căn giữa">&#8596;</button><button data-cmd="justifyRight" title="Căn phải">&#8677;</button><button data-cmd="undo" title="Hoàn tác">&#8630;</button><button data-cmd="redo" title="Làm lại">&#8631;</button></div>`;
 /* speaking recordings: IndexedDB 'rl_rec', metadata in STU.rec */
 const RDB2={open(){return new Promise((res,rej)=>{const r=indexedDB.open('rl_rec',1);r.onupgradeneeded=()=>r.result.createObjectStore('r',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
- async put(x){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('r','readwrite');t.objectStore('r').put(x);t.oncomplete=res;t.onerror=()=>rej(t.error)})},
- async get(id){const d=await this.open();return new Promise((res,rej)=>{const q=d.transaction('r').objectStore('r').get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}};
+ mem:{},
+ async put(x){this.mem[x.id]=x;const buf=await x.blob.arrayBuffer(),d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('r','readwrite');t.objectStore('r').put({id:x.id,buf,mime:x.mime});t.oncomplete=res;t.onerror=()=>rej(t.error)})},
+ async get(id){if(this.mem[id])return this.mem[id];const d=await this.open();const o=await new Promise((res,rej)=>{const q=d.transaction('r').objectStore('r').get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+  if(o&&!o.blob&&o.buf)o.blob=new Blob([o.buf],{type:o.mime||'audio/webm'});return o}};
 let RREC=null;
 async function recStart(s,it){if(RREC)return;try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
  const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4',''].find(m=>!m||(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)));
  const o={audioBitsPerSecond:32000};if(mime)o.mimeType=mime;const mr=new MediaRecorder(st,o),k=RK(s,it.n),sk=SK(s);RREC={mr,chunks:[],k,t0:Date.now(),st};
  mr.ondataavailable=e=>{if(e.data&&e.data.size)RREC.chunks.push(e.data)};
  mr.onstop=async()=>{const R=RREC;R.st.getTracks().forEach(t=>t.stop());const blob=new Blob(R.chunks,{type:mr.mimeType||mime||'audio/webm'}),dur=Math.round((Date.now()-R.t0)/1000);
-  await RDB2.put({id:k,blob,mime:blob.type});STU.rec=STU.rec||{};STU.rec[k]={t:Date.now(),dur,mime:blob.type,size:blob.size};(STU.ans[sk]=STU.ans[sk]||{})[it.n]='Recorded '+fmtT(dur);RREC=null;stuSave();render()};
+  try{await RDB2.put({id:k,blob,mime:blob.type})}catch(e){console.warn('recording kept in memory only',e)}
+  if(blob.size){STU.rec=STU.rec||{};STU.rec[k]={t:Date.now(),dur,mime:blob.type,size:blob.size};(STU.ans[sk]=STU.ans[sk]||{})[it.n]='Recorded '+fmtT(dur)}else flash('Nothing was recorded. Please try again.');
+  RREC=null;stuSave();(R.done||[]).forEach(f=>f());render()};
  mr.start();render()}catch(e){flash('Microphone is not available on this device.')}}
-function recStop(){if(RREC&&RREC.mr.state!=='inactive')RREC.mr.stop()}
+function recStop(){if(!RREC)return Promise.resolve();const R=RREC;return new Promise(res=>{(R.done=R.done||[]).push(res);if(R.mr.state!=='inactive')R.mr.stop();setTimeout(res,4000)})}
 let PLAYER=null;async function playRec(k){let src='';const o=await RDB2.get(k).catch(()=>null);if(o)src=URL.createObjectURL(o.blob);else if(window.CLOUD_AUDIO)src=await window.CLOUD_AUDIO(STU.uid,k).catch(()=>'');
  if(!src){flash('Recording is not available here.');return}if(!PLAYER){PLAYER=document.createElement('div');PLAYER.style.cssText='position:fixed;right:16px;bottom:16px;z-index:30;background:var(--surf);border:1px solid var(--line2);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center';document.body.appendChild(PLAYER)}
  PLAYER.innerHTML=`<audio controls autoplay src="${src}"></audio><a download="${esc((STU.name||'student')+'-'+k.split('|').pop().replace(/#/,'-q'))}.${/mp4/.test(o&&o.mime||'')?'m4a':'webm'}" href="${src}">Download</a><button style="border:0;background:none;cursor:pointer;font-size:18px" title="Close">&times;</button>`;PLAYER.querySelector('button').onclick=()=>{PLAYER.remove();PLAYER=null}}
@@ -341,13 +345,13 @@ function renderStudent(){const s=SEC();
  rp.addEventListener('click',e=>{const f=e.target.closest('.fl');if(!f)return;const k=SK(s);STU.flag=STU.flag||{};const m=STU.flag[k]=STU.flag[k]||{};m[f.dataset.n]=m[f.dataset.n]?0:1;f.classList.toggle('on',!!m[f.dataset.n]);stuSave();refresh()});
  pal.onclick=e=>{const b=e.target.closest('.pn');if(!b)return;CUR=b.dataset.n;const c=[...rp.querySelectorAll('.qc')].find(x=>x.dataset.n===b.dataset.n);
   if(c){c.scrollIntoView({block:'center',behavior:'smooth'});const i=c.querySelector('input[type=text],textarea');if(i)i.focus({preventScroll:true})}refresh()};
- const subSec=x=>{const S2=STU.sent[SK(x)]=STU.sent[SK(x)]||{};if(RREC)recStop();x.items.forEach(it=>{if(it.type==='self')return;const v=(STU.ans[SK(x)]||{})[it.n]||'';if(v==='')return;const ok=manual(it)?null:isOK(it,v),o=S2[it.n];
+ const subSec=x=>{const S2=STU.sent[SK(x)]=STU.sent[SK(x)]||{};x.items.forEach(it=>{if(it.type==='self')return;const v=(STU.ans[SK(x)]||{})[it.n]||'';if(v==='')return;const ok=manual(it)?null:isOK(it,v),o=S2[it.n];
    const same=o&&norm(o.a)===norm(v);S2[it.n]={a:v,ok,tries:same?o.tries:(o?o.tries+1:1),first:o?o.first:ok,t:Date.now()}})};
  const allIn=()=>ALLS().every(x=>Object.keys(STU.sent[SK(x)]||{}).length);
- $('sub').onclick=()=>{const was=allIn(),sc=rp.scrollTop;subSec(s);stuSave();render();const r2=$('rp');if(r2)r2.scrollTop=sc;if(!was&&allIn())thanks()};
+ $('sub').onclick=async()=>{const sc=rp.scrollTop;if(RREC)await recStop();const was=allIn();subSec(s);stuSave();render();const r2=$('rp');if(r2)r2.scrollTop=sc;if(!was&&allIn())thanks()};
  $('sa').onclick=()=>{let blank=0,tot=0;const un=[];ALLS().forEach(x=>{const q=secStats(x);tot+=q.tot;if(q.tot-q.done>0){blank+=q.tot-q.done;un.push(x.title+': '+(q.tot-q.done))}});
   const d=document.createElement('div');d.className='sadlg';d.innerHTML=`<div class="sab"><h2>Submit all sections?</h2><p>Are you sure you want to submit all? Please check your answers once more.</p>${blank?`<p class="sau"><b>${blank} of ${tot} questions are still empty:</b><br>${un.map(esc).join('<br>')}</p>`:'<p class="mut">All questions have an answer.</p>'}<div class="row" style="justify-content:flex-end;margin-top:12px"><button id="sac">Go back and check</button><button class="red" id="say">Yes, submit all</button></div></div>`;
-  document.body.appendChild(d);d.querySelector('#sac').onclick=()=>d.remove();d.querySelector('#say').onclick=()=>{ALLS().forEach(subSec);STU.allSent=Date.now();stuSave();d.remove();render();thanks()}};
+  document.body.appendChild(d);d.querySelector('#sac').onclick=()=>d.remove();d.querySelector('#say').onclick=async()=>{if(RREC)await recStop();ALLS().forEach(subSec);STU.allSent=Date.now();stuSave();d.remove();render();thanks()}};
  if(yid&&pl<max&&$('ytp'))ytBind(s,yid);storyBind(s);
  const au=$('au');if(au){au.onended=()=>{STU.plays[SK(s)]=(STU.plays[SK(s)]||0)+1;stuSave();$('plc').textContent=`Played ${STU.plays[SK(s)]} of ${CTL.plays} times.`;if(STU.plays[SK(s)]>=CTL.plays){au.removeAttribute('src');au.load();$('plc').textContent+=' No more plays.'}};
   if(pl>=max){au.removeAttribute('src');au.load();$('plc').textContent=`Played ${pl} of ${max} times. No more plays.`}}}
@@ -1220,8 +1224,11 @@ if(STUDENT){
   $('c_lgo').onclick=go;$('c_lp').onkeydown=e=>{if(e.key==='Enter')go()}}
  async function flush(force){if(!ME||!CUR||busy)return;const pk=RL.ext.pack();if(!pk||pk.id!==CUR)return;
   const st=RL.ext.getStu(),up=LS.get('cloud_up_v1')||{};
-  for(const [k,m] of Object.entries(st.rec||{})){const k2=HW?k+'~hw~'+HW.id:k;if(!k.startsWith(CUR+'|')||up[ME.uid+k2]===m.t)continue;busy=true;setSt('Đang tải bản ghi âm lên...');
-   try{const o=await RL.ext.getRec(k);if(o){await uploadAudio(ME.uid,k2,o,m);up[ME.uid+k2]=m.t;LS.set('cloud_up_v1',up)}}catch(e){busy=false;setSt('Chưa tải được bản ghi âm: '+errVi(e));return}busy=false}
+  let aerr='';if(Date.now()>AUDNEXT)for(const [k,m] of Object.entries(st.rec||{})){const k2=HW?k+'~hw~'+HW.id:k;if(!k.startsWith(CUR+'|')||up[ME.uid+k2]===m.t)continue;busy=true;setSt('Đang tải bản ghi âm lên...');
+   try{const o=await RL.ext.getRec(k);if(o){await uploadAudio(ME.uid,k2,o,m);up[ME.uid+k2]=m.t;LS.set('cloud_up_v1',up)}}catch(e){aerr=errVi(e);AUDNEXT=Date.now()+15000;break}finally{busy=false}}
+  if(aerr){await flush2(force,pk,st);setSt('Đã lưu bài, nhưng chưa tải được bản ghi âm (sẽ thử lại): '+aerr);return}
+  return flush2(force,pk,st)}
+ let AUDNEXT=0;async function flush2(force,pk,st){
   const p=part(st,CUR),str=JSON.stringify(p);if(str===LAST){if(HAS&&Date.now()-SEEN>8000&&document.visibilityState==='visible'){SEEN=Date.now();F.fs.updateDoc(D('attempts',CURK),{seen:SEEN}).catch(()=>{})}return}
   if(!force&&Date.now()-LASTW<4000&&p.allSent===LASTALL)return;
   busy=true;setSt('Đang lưu...');
