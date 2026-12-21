@@ -215,15 +215,24 @@ const RDB2={open(){return new Promise((res,rej)=>{const r=indexedDB.open('rl_rec
  async get(id){if(this.mem[id])return this.mem[id];const d=await this.open();const o=await new Promise((res,rej)=>{const q=d.transaction('r').objectStore('r').get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
   if(o&&!o.blob&&o.buf)o.blob=new Blob([o.buf],{type:o.mime||'audio/webm'});return o}};
 let RREC=null;
-async function recStart(s,it){if(RREC)return;try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
- const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4',''].find(m=>!m||(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)));
- const o={audioBitsPerSecond:32000};if(mime)o.mimeType=mime;const mr=new MediaRecorder(st,o),k=RK(s,it.n),sk=SK(s);RREC={mr,chunks:[],k,t0:Date.now(),st};
+function micMsg(e){const n=e&&e.name||'',m=String(e&&e.message||'');
+ if(n==='NoMediaDevices')return 'This browser cannot use the microphone. Open the link in Chrome or Safari (not inside Zalo or Facebook).';
+ if(n==='NoRecorder')return 'This browser cannot record audio. Please update the browser or use Chrome.';
+ if(n==='NotAllowedError'||n==='SecurityError')return /system/i.test(m)?'Your computer is blocking the microphone. On a Mac: System Settings > Privacy & Security > Microphone > turn on your browser, then reload this page.':'The microphone is blocked. Tap the icon at the left of the address bar, allow Microphone, then reload this page.';
+ if(n==='NotFoundError'||n==='OverconstrainedError')return 'No microphone was found. Plug in or turn on a microphone or headset, then try again.';
+ if(n==='NotReadableError'||n==='AbortError')return 'Another app is using the microphone (Zoom, Meet, Zalo...). Close it, then try again.';
+ return 'Recording could not start ('+(n||'error')+'). Reload the page and try again.'}
+async function recStart(s,it){if(RREC||!it)return;let st=null;try{
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'NoMediaDevices'};if(!window.MediaRecorder)throw{name:'NoRecorder'};
+ const k=RK(s,it.n),sk=SK(s);st=await navigator.mediaDevices.getUserMedia({audio:true});
+ const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4',''].find(m=>!m||MediaRecorder.isTypeSupported(m));
+ const o={audioBitsPerSecond:32000};if(mime)o.mimeType=mime;let mr;try{mr=new MediaRecorder(st,o)}catch(e){mr=new MediaRecorder(st)}RREC={mr,chunks:[],k,t0:Date.now(),st};
  mr.ondataavailable=e=>{if(e.data&&e.data.size)RREC.chunks.push(e.data)};
  mr.onstop=async()=>{const R=RREC;R.st.getTracks().forEach(t=>t.stop());const blob=new Blob(R.chunks,{type:mr.mimeType||mime||'audio/webm'}),dur=Math.round((Date.now()-R.t0)/1000);
   try{await RDB2.put({id:k,blob,mime:blob.type})}catch(e){console.warn('recording kept in memory only',e)}
   if(blob.size){STU.rec=STU.rec||{};STU.rec[k]={t:Date.now(),dur,mime:blob.type,size:blob.size};(STU.ans[sk]=STU.ans[sk]||{})[it.n]='Recorded '+fmtT(dur)}else flash('Nothing was recorded. Please try again.');
   RREC=null;stuSave();(R.done||[]).forEach(f=>f());render()};
- mr.start();render()}catch(e){flash('Microphone is not available on this device.')}}
+ mr.start();render()}catch(e){console.warn('recStart failed',e);if(st)st.getTracks().forEach(t=>t.stop());RREC=null;flash(micMsg(e),7000);render()}}
 function recStop(){if(!RREC)return Promise.resolve();const R=RREC;return new Promise(res=>{(R.done=R.done||[]).push(res);if(R.mr.state!=='inactive')R.mr.stop();setTimeout(res,4000)})}
 let PLAYER=null;async function playRec(k){let src='';const o=await RDB2.get(k).catch(()=>null);if(o)src=URL.createObjectURL(o.blob);else if(window.CLOUD_AUDIO)src=await window.CLOUD_AUDIO(STU.uid,k).catch(()=>'');
  if(!src){flash('Recording is not available here.');return}if(!PLAYER){PLAYER=document.createElement('div');PLAYER.style.cssText='position:fixed;right:16px;bottom:16px;z-index:30;background:var(--surf);border:1px solid var(--line2);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center';document.body.appendChild(PLAYER)}
@@ -385,14 +394,14 @@ function mdReport(){const d=new Date().toISOString().slice(0,10);let o=`# ${PACK
   const need=s.items.filter(it=>!manual(it)&&S[it.n]&&(!S[it.n].ok||S[it.n].tries>1)).map(it=>it.n);o+=`\nNeeds support: ${need.join(', ')||'none'}\n\n`});return o}
 const mdName=(lv,nm)=>{const c=x=>String(x||'').replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim(),d=new Date(),p=n=>String(n).padStart(2,'0');return c(lv)+' '+(c(nm)||'student')+' '+p(d.getDate())+p(d.getMonth()+1)+p(d.getFullYear()%100)+'.md'};
 function saveMD(){const b=new Blob([mdReport()],{type:'text/markdown'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=mdName((PACK.exam||'')+' '+(PACK.title||'').replace(/\(.*?\)/g,''),STU.name);document.body.appendChild(a);a.click();a.remove()}
-function flash(m){let f=document.getElementById("fl");if(!f){f=document.createElement('div');f.id='fl';f.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--bar);color:var(--barfg);padding:8px 16px;border-radius:99px;z-index:9';document.body.appendChild(f)}f.textContent=m;f.style.display='block';setTimeout(()=>f.style.display='none',2200)}
+function flash(m,ms){let f=document.getElementById("fl");if(!f){f=document.createElement('div');f.id='fl';f.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--bar);color:var(--barfg);padding:8px 16px;border-radius:99px;z-index:9';document.body.appendChild(f)}f.textContent=m;f.style.display='block';clearTimeout(f._t);f._t=setTimeout(()=>f.style.display='none',ms||2200)}
 async function loadFiles(files,forceId){for(const f of files){try{let p=JSON.parse(await f.text());if(p&&p.format==='story-session-v1')p=storyToPack(p);if(forceId&&p&&typeof p==='object')p.id=forceId;if(!p.id||!p.sections)throw 0;const old=PACKS.some(x=>x.id===p.id);await DB.put(p);window.dispatchEvent(new CustomEvent('rlpack',{detail:{id:p.id}}));if(forceId)CTL.pack=p.id;if(old)CTL.pv=Date.now();flash((old?'Đã cập nhật: ':'Loaded: ')+p.title)}catch(e){flash('Not a valid test pack: '+f.name)}}
  PACKS=await DB.all();if(!CTL.pack&&PACKS[0])CTL.pack=PACKS[0].id;await pickPack(CTL.pack);ctlSave();render()}
 async function setAudio(sid,patch){const p=await DB.get(CTL.pack),x=p&&p.sections.find(y=>y.id===sid);if(!x)return;delete x.audio;delete x.youtube;delete x.ytStart;delete x.ytEnd;Object.assign(x,patch);
  await DB.put(p);window.dispatchEvent(new CustomEvent('rlpack',{detail:{id:p.id}}));CTL.pv=Date.now();ctlSave();await pickPack(CTL.pack);flash(patch.youtube?'Đã gắn YouTube':patch.audio?'Đã gắn âm thanh':'Đã bỏ âm thanh');render()}
 async function removePack(id){const p=PACKS.find(x=>x.id===id);if(!p)return;if(!confirm('Gỡ sách "'+bookOf(p)+'" khỏi máy này'+(window.CLOUD_LIB&&window.CLOUD_LIB.on()?' và khỏi hệ thống Lớp online':'')+'?\nBài làm đã lưu của học sinh vẫn giữ nguyên. Muốn dùng lại thì nạp lại file .json.'))return;
  await DB.del(id);window.dispatchEvent(new CustomEvent('rlpackdel',{detail:{id}}));PACKS=await DB.all();CTL.pack=PACKS[0]?PACKS[0].id:'';await pickPack(CTL.pack);if(PACK){CTL.test=testsOf()[0];CTL.sid=firstOfTest(CTL.test).id}ctlSave();flash('Đã gỡ: '+bookOf(p));render()}
-function normPack(p){if(!p)return p;p.sections.forEach(x=>{const k=skillOf(x);(x.items||[]).forEach(it=>{if(it.type!=='self')return;if(k==='writing'){it.type='essay';it.prompt=it.prompt||it.q||it.text||''}else if(k==='speaking'){it.type='speak';it.q=it.q||it.prompt||it.text||''}})});return p}
+function normPack(p){if(!p)return p;p.sections.forEach(x=>{const k=skillOf(x),used=new Set((x.items||[]).map(i=>String(i.n==null?'':i.n)));(x.items||[]).forEach((it,i)=>{if(it.n==null||it.n===''){let n=i+1;while(used.has(String(n)))n+='+';it.n=n;used.add(String(n))}});(x.items||[]).forEach(it=>{if(it.type!=='self')return;if(k==='writing'){it.type='essay';it.prompt=it.prompt||it.q||it.text||''}else if(k==='speaking'){it.type='speak';it.q=it.q||it.prompt||it.text||''}})});return p}
 async function pickPack(id){PACK=id?normPack(await DB.get(id)):null;if(PACK&&!PACK.sections.find(s=>s.id===CTL.sid))CTL.sid=PACK.sections[0].id;if(PACK&&!WIN)CTL.test=testOf(SEC())}
 function firstOfTest(t){const l=PACK.sections.filter(x=>testOf(x)===t);return (bySkill(l)[0]||[0,l])[1][0]||l[0]}
 function renderTeacher(){const s=SEC(),live=Date.now()-STU.t<(STU.remote?25000:12000);
