@@ -229,12 +229,12 @@ let PLAYER=null;async function playRec(k){let src='';const o=await RDB2.get(k).c
  if(!src){flash('Recording is not available here.');return}if(!PLAYER){PLAYER=document.createElement('div');PLAYER.style.cssText='position:fixed;right:16px;bottom:16px;z-index:30;background:var(--surf);border:1px solid var(--line2);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center';document.body.appendChild(PLAYER)}
  PLAYER.innerHTML=`<audio controls autoplay src="${src}"></audio><a download="${esc((STU.name||'student')+'-'+k.split('|').pop().replace(/#/,'-q'))}.${/mp4/.test(o&&o.mime||'')?'m4a':'webm'}" href="${src}">Download</a><button style="border:0;background:none;cursor:pointer;font-size:18px" title="Close">&times;</button>`;PLAYER.querySelector('button').onclick=()=>{PLAYER.remove();PLAYER=null}}
 function stuSave(){STU.t=Date.now();W(K_STU,STU)}
-/* leaving the test page (other tab, other app, minimised): counted per test while it is not fully submitted */
+/* leaving the test page (other tab, other app, minimised): counted per test while it is not fully submitted; silent on the student screen, only the teacher sees the count */
 const AWK=()=>PACK?PACK.id+'|':'',awayOf=()=>((STU.away||{})[AWK()])||{n:0,ms:0,log:[]};
 const fmtDur=ms=>ms<60000?Math.round(ms/1000)+' giây':Math.round(ms/60000)+' phút',fmtAway=a=>a&&a.n?`${a.n} lần, ${fmtDur(a.ms)}`:'0 lần';
 let AWT=0;function awayStart(){if(!WIN||!on||!PACK||STU.allSent||AWT)return;AWT=Date.now()}
 function awayEnd(){if(!AWT)return;const d=Date.now()-AWT;AWT=0;if(!PACK||d<1000)return;STU.away=STU.away||{};const a=STU.away[AWK()]=awayOf();
- a.n++;a.ms+=d;a.log=(a.log||[]).concat({t:Date.now()-d,sec:Math.round(d/1000),part:(SEC()||{}).id||''}).slice(-50);stuSave();flash(`Bạn vừa rời trang bài làm ${Math.round(d/1000)} giây (lần ${a.n}). Thầy cô sẽ thấy số lần này.`)}
+ a.n++;a.ms+=d;a.log=(a.log||[]).concat({t:Date.now()-d,sec:Math.round(d/1000),part:(SEC()||{}).id||''}).slice(-50);stuSave()}
 if(WIN){document.addEventListener('visibilitychange',()=>document.hidden?awayStart():awayEnd());window.addEventListener('blur',awayStart);window.addEventListener('focus',awayEnd)}
 function ctlSave(){W(K_MY,CTL);if(!WIN)publish()}
 /* Link to student screens. Off (default): book, Test and part on student screens stay as they were, so the teacher can browse or check other tests freely;
