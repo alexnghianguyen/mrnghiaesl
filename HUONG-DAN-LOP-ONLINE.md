@@ -138,6 +138,8 @@ Dùng khi thầy cô muốn gom nhiều bài nhỏ, từ nhiều sách và nhi�
 
 **Khởi động.** Máy tự lấy tối đa 4 câu học sinh đã làm đúng ở cùng kỹ năng với bài đầu tiên. Nếu chưa có thì dùng vài câu chung. Thầy cô có thể đổi câu hoặc bỏ. Phần khởi động không tính vào hồ sơ điểm yếu.
 
+**Gợi ý.** Mỗi câu có nút 💡 **Gợi ý**, tối đa 3 mức, học sinh tự bấm khi cần. Gợi ý chỉ cách làm, không báo đúng sai và không cho đáp án. Máy có sẵn gợi ý chung cho từng dạng bài. Muốn sát từng câu hơn, thầy cô mở **Gợi ý riêng cho từng câu** (có nút sao chép lệnh cho AI); nếu gợi ý chứa đáp án, máy hỏi lại trước khi giao. Bỏ tick **Có gợi ý 3 mức** để tắt. Số gợi ý đã mở hiện ở bảng bài đã giao, Kết quả theo ngày và hồ sơ.
+
 **Kết quả.** Bài lấy từ sách tự quay về đúng Part gốc trong hồ sơ. Bài tự soạn chỉ vào hồ sơ khi thầy cô gắn nó với một Part.
 
 Danh sách đang soạn được giữ khi quay lại Lớp online, nhưng sẽ mất nếu tải lại trang.
