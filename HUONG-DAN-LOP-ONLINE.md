@@ -4,34 +4,46 @@ Một đề gồm đủ Reading, Listening, Writing và Speaking. Thầy cô c�
 
 Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết nối Firebase, Class hub vẫn chạy trên một máy như cũ.
 
+## Menu bên trái
+
+- **Phát bài**: bắt đầu hoặc dừng phát, theo dõi học sinh, link học sinh, đề trên hệ thống. Khi đang phát, nút này chuyển sang màu xanh lá.
+- **Hôm nay**: trang mở đầu tiên, gợi ý tối đa 4 việc nên làm tiếp và danh sách việc cần làm. Nếu đang phát bài, Class hub mở thẳng **Dạy trên lớp**.
+- **Dạy trên lớp**: màn hình chính, nơi chọn đề, bấm part và xem câu trả lời.
+- **Chấm bài**: kết quả theo ngày, bài viết, ghi âm, rubric. Con số bên cạnh là số bài chưa chấm.
+- **Bài về nhà**: giao bài và xem bài đã giao. Con số bên cạnh là số bài quá hạn.
+- **Học sinh**: tài khoản và hồ sơ. Đổi mật khẩu, khoá, gỡ, xoá nằm trong nút **⋯** cạnh tên.
+- **Cài đặt**: sao lưu, trạm AI, luật bảo mật, đăng xuất.
+
+Nút ☰ thu gọn menu. Màu giao diện và chế độ tối nằm ở cuối menu. Màu mặc định là "Gemini".
+
 ## Cài đặt (làm một lần)
 
 1. Mở <https://console.firebase.google.com>, rồi bấm **Create a project**.
 2. **Build > Authentication > Get started > Sign-in method > Email/Password > Enable > Save**. Bước này chỉ bật cơ chế đăng nhập; thầy cô và học sinh vẫn chỉ dùng tên đăng nhập.
 3. **Build > Firestore Database > Create database**: chọn Standard, vị trí `asia-southeast1`, chế độ production.
 4. **Project settings > Your apps > </> (Web) > Register app**, rồi sao chép đoạn `firebaseConfig`.
-5. Trong Class hub, bấm **Lớp online**, dán đoạn đó vào, rồi bấm **Lưu kết nối**.
+5. Trong Class hub, mở **Cài đặt**, dán đoạn đó vào, rồi bấm **Lưu kết nối**.
 6. Tự đặt **tên đăng nhập giáo viên** (không dấu, ví dụ `thaynghia`) và mật khẩu, rồi bấm **Tạo tài khoản giáo viên lần đầu**.
-7. Mở **Bước 2. Dán Luật bảo mật**, bấm **Sao chép luật**, dán vào **Firestore Database > Rules**, rồi bấm **Publish**.
-   Nếu Class hub hiện dòng đỏ "Cần dán lại Luật bảo mật", hãy làm lại bước này. Bản mới có thêm chỗ lưu ghi âm.
+7. Mở **Cài đặt > Luật bảo mật**, bấm **Sao chép luật**, dán vào **Firestore Database > Rules**, rồi bấm **Publish**.
+   Nếu Class hub hiện dòng "Cần dán lại Luật bảo mật", hãy làm lại bước này. Bản mới có thêm chỗ lưu ghi âm.
 
 ## Mỗi buổi học
 
-1. **Chọn đề**: bấm **Load test file** (file .json) hoặc mở **Đề trên hệ thống** rồi bấm **Mở**. Đề nạp từ file sẽ tự được lưu lên hệ thống, nên lần sau và ở máy khác không cần nạp lại.
-2. Trong **Lớp online**, bấm **Bắt đầu phát bài**, rồi gửi **Link học sinh** qua Zalo.
+1. **Chọn đề**: ở **Dạy trên lớp**, bấm **⋯ > Nạp file đề** (file .json), hoặc ở **Phát bài**, mục **Đề trên hệ thống**, bấm **Mở**. Đề nạp từ file sẽ tự được lưu lên hệ thống, nên lần sau và ở máy khác không cần nạp lại.
+2. Mở **Phát bài**, bấm **Bắt đầu phát bài**, rồi bấm **Sao chép link cho học sinh** và gửi qua Zalo. Link không đổi, chỉ cần gửi một lần.
 3. Học sinh đăng nhập. Học sinh bấm nút **⋮⋮⋮** ở góc dưới để chọn part:
-   - **Reading / Listening**: chọn đáp án, rồi bấm Submit để nộp. Học sinh chỉ thấy chữ "Submitted", không thấy đúng/sai hay điểm. Kết quả chỉ thầy cô xem được.
+   - **Reading / Listening**: chọn đáp án, rồi bấm Submit để nộp. Trên điện thoại, bấm **Đề bài** hoặc **Câu hỏi** để chuyển qua lại. Nộp xong, máy báo còn mấy câu trống và gợi ý phần tiếp theo. Học sinh chỉ thấy chữ "Submitted", không thấy đúng/sai hay điểm. Kết quả chỉ thầy cô xem được.
    - **Writing**: viết vào ô soạn thảo. Có thể chọn phông chữ, cỡ chữ, chữ đậm, nghiêng, gạch chân, danh sách, căn lề. Số từ được đếm tự động. Viết xong bấm Submit.
    - **Speaking**: bấm **Record**, nói, rồi bấm **Stop**. Học sinh có thể nghe lại hoặc ghi lại, rồi bấm Submit.
 4. Bài làm và file ghi âm tự lưu vài giây một lần. Nếu mất mạng, bài được giữ trên máy học sinh và ô trạng thái ghi "Mất mạng. Bài đang giữ trên máy này...". Học sinh cứ làm tiếp. Khi có mạng, bài tự gửi lên. Nếu đã đóng trang, học sinh mở lại link và đăng nhập **trên cùng máy, cùng trình duyệt đó** thì bài sẽ được gửi. Khi đang mất mạng thì chưa mở lại được trang.
-5. **Cuối buổi**: trong **Kết quả theo ngày**, chọn ngày rồi bấm **Tải kết quả**. Mỗi học sinh có một dòng điểm Reading/Listening theo từng part, số từ bài Writing và số bản ghi Speaking.
+5. **Cuối buổi**: mở **Chấm bài**. Kết quả hôm nay tự tải; muốn xem ngày khác thì đổi ngày. Mỗi học sinh có một dòng điểm Reading/Listening theo từng part, số từ bài Writing và số bản ghi Speaking.
    - Bấm "Bài viết và ghi âm" để đọc bài viết, bấm **Nghe**, hoặc **Tải file** ghi âm.
    - Bấm **Xuất báo cáo ngày (.md)** để tải một file tổng hợp cả lớp.
-   - Bấm **Xem chi tiết** để mở bài của một em trên màn hình chính, kèm bảng đáp án và Export .md.
+   - Bấm **Xem chi tiết** để mở bài của một em ở **Dạy trên lớp**, kèm bảng đáp án và nút Xuất .md.
 
 ## Việc cần làm
 
-Khung này nằm trên cùng trong **Lớp online**, tự tải khi mở. Bấm **Làm mới** để cập nhật.
+Danh sách này nằm ở trang **Hôm nay**, tự tải khi mở. Bấm **Làm mới** để cập nhật.
 
 - **Bài chưa chấm**: bài Writing và Speaking học sinh đã Submit trong 30 ngày gần nhất mà chưa có điểm. Bấm **Chấm bài** để mở đúng ngày và đúng bài. Lưu điểm xong thì bài tự rời khỏi danh sách.
 - **Bài về nhà quá hạn** và **Bài về nhà đến hạn hôm nay hoặc ngày mai**: những bài chưa nộp đủ. Bài không có hạn nộp không hiện ở đây.
@@ -42,7 +54,7 @@ Khung này nằm trên cùng trong **Lớp online**, tự tải khi mở. Bấm 
 
 ## Sao lưu dữ liệu
 
-Cuối trang **Lớp online**, bấm **Tải bản sao lưu** để tải một file .json gồm học sinh, bài làm, điểm và nhận xét, bài về nhà, hồ sơ. Tick thêm **Kèm ghi âm** hoặc **Kèm sách, đề** nếu cần (file sẽ lớn hơn và tải lâu hơn).
+Mở **Cài đặt**, bấm **Tải bản sao lưu** để tải một file .json gồm học sinh, bài làm, điểm và nhận xét, bài về nhà, hồ sơ. Tick thêm **Kèm ghi âm** hoặc **Kèm sách, đề** nếu cần (file sẽ lớn hơn và tải lâu hơn).
 
 - Đây là bản giữ phòng khi mất dữ liệu. Hiện chưa có nút khôi phục từ file.
 - File không có mật khẩu học sinh, nhưng có thông tin riêng của các em. Cất ở nơi chỉ thầy cô mở được.
@@ -50,9 +62,9 @@ Cuối trang **Lớp online**, bấm **Tải bản sao lưu** để tải một 
 
 ## Theo dõi trực tiếp (lớp 1 kèm 1)
 
-Trong Lớp online, khi đang phát bài, chọn học sinh ở ô **Theo dõi trực tiếp**. Nếu chỉ có một học sinh đang hoạt động, app tự chọn em đó. Màn hình chính của thầy cô sẽ hiện bài của học sinh theo thời gian thực, như khi học sinh ngồi cạnh:
+Trong **Phát bài**, khi đang phát, chọn học sinh ở ô **Theo dõi trực tiếp**. Nếu chỉ có một học sinh đang hoạt động, app tự chọn em đó. Màn hình chính của thầy cô sẽ hiện bài của học sinh theo thời gian thực, như khi học sinh ngồi cạnh:
 
-- part và câu đang làm (ô trạng thái ở góc trên, ví dụ "Student active · Reading Part 1, câu 3"),
+- part và câu đang làm (ô trạng thái ở góc trên, ví dụ "Học sinh đang làm · Reading Part 1, câu 3"),
 - câu trả lời, bài viết, bản ghi âm,
 - số lần rời bài, và thông tin gõ hay dán.
 
@@ -76,9 +88,11 @@ Chọn một part Listening ở màn hình giáo viên. Bên dưới các nút p
 
 ## Cập nhật hoặc gỡ sách
 
+Hai nút đầu nằm trong nút **⋯** ở **Dạy trên lớp**.
+
 - **Cập nhật sách này**: chọn sách cần sửa, bấm nút này rồi chọn file .json bản mới. Bản mới thay hẳn bản cũ, kể cả khi file mới có `id` khác, nên danh sách không bị trùng sách. Nếu đang bật Lớp online, bản mới tự được đưa lên hệ thống. Máy học sinh đang làm bài sẽ tự tải bản mới, câu trả lời đã làm vẫn giữ nguyên.
 - **Gỡ sách này**: xoá sách đang chọn khỏi máy này. Nếu đang đăng nhập Lớp online, sách cũng bị xoá khỏi hệ thống. Bài làm đã lưu của học sinh vẫn giữ nguyên. Muốn dùng lại thì nạp lại file .json.
-- Trong Lớp online, mục "Đề trên hệ thống" có nút **Gỡ** cho từng sách, dùng để dọn những sách bị trùng nằm trên hệ thống.
+- Trong **Phát bài**, mục "Đề trên hệ thống" có nút **Gỡ** cho từng sách, dùng để dọn những sách bị trùng nằm trên hệ thống.
 
 ## Viết đề (.json)
 
@@ -100,7 +114,7 @@ Bấm **Tạo truyện** ở màn hình giáo viên:
 2. Dán lời truyện, lời thoại hoặc tóm tắt tập phim. Đừng chỉ ghi tên tập, vì AI có thể bịa tình tiết.
 3. Bấm **Copy lệnh cho AI**, dán vào Claude, rồi copy toàn bộ câu trả lời dán vào ô cuối và bấm **Tạo truyện**.
 
-File JSON truyện theo mẫu "story-session-v1" (mẫu của trang Story Listening cũ) cũng nạp thẳng được bằng nút **Load test file**.
+File JSON truyện theo mẫu "story-session-v1" (mẫu của trang Story Listening cũ) cũng nạp thẳng được bằng nút **⋯ > Nạp file đề**.
 
 Mỗi truyện thành một sách nằm ở Level **Story**, gồm hai part:
 
@@ -119,7 +133,7 @@ Bấm **Gợi ý Speaking** ở dòng Speaking, cạnh các nút part. Nếu Tes
 - Khi thầy cô bấm một part Speaking của đề, bảng gợi ý tự chọn đúng kỳ thi và Part (đoán từ tên sách hoặc trường "exam" và chữ "Part 2" trong tên part).
 - **Câu hỏi ngược**: mỗi Part có danh sách câu để học sinh hỏi lại thầy cô, như một bạn cùng thi. Bấm **Chiếu câu hỏi ngược**, máy học sinh hiện thẻ "Now ask your teacher". Học sinh bấm câu nào thì máy đọc to câu đó, và bảng của thầy cô hiện "Học sinh vừa hỏi: ...". Trên máy riêng của học sinh, việc này cần đang mở một đề (để lưu được câu đã chọn).
 - **Câu của tôi**: có thể gắn câu vào một Part và thêm câu hỏi ngược (mỗi dòng một câu). Tự gõ câu, hoặc bấm "Copy lệnh cho AI", dán vào Claude, rồi copy câu trả lời của AI dán lại và bấm "Thêm vào danh sách". Câu được lưu trên máy này để dùng lại.
-- Nút 🔊 đọc to câu trên máy của thầy cô. Nút **Chiếu** đưa câu lên màn hình học sinh, có nút Listen và Slowly để các em nghe lại bao nhiêu lần cũng được. Muốn chiếu lên máy riêng của học sinh thì bật "Phát bài" trong Lớp online. Ô "Máy học sinh tự đọc to" cho máy học sinh tự đọc câu khi câu hiện lên.
+- Nút 🔊 đọc to câu trên máy của thầy cô. Nút **Chiếu** đưa câu lên màn hình học sinh, có nút Listen và Slowly để các em nghe lại bao nhiêu lần cũng được. Muốn chiếu lên máy riêng của học sinh thì bắt đầu **Phát bài**. Ô "Máy học sinh tự đọc to" cho máy học sinh tự đọc câu khi câu hiện lên.
 - Mỗi câu có số lần đã hỏi, để thầy cô biết câu nào đã lặp lại đủ.
 
 ## Chấm theo rubric
@@ -145,7 +159,7 @@ Trạm AI là một Worker nhỏ trong tài khoản Cloudflare của thầy cô,
 
 1. Tạo tài khoản miễn phí ở https://dash.cloudflare.com/sign-up.
 2. Vào **Workers & Pages > Create**, chọn Worker "Hello World", đặt tên `tram-ai`, bấm **Deploy**.
-3. Trong Class hub mở **Lớp online > Trạm AI**, bấm **Sao chép code trạm**. Ở Cloudflare bấm **Edit code**, xoá hết, dán vào, bấm **Deploy**.
+3. Trong Class hub mở **Cài đặt > Trạm AI**, bấm **Sao chép code trạm**. Ở Cloudflare bấm **Edit code**, xoá hết, dán vào, bấm **Deploy**.
 4. Trong trang của Worker: **Bindings > Add binding > Workers AI**, đặt tên biến là `AI`, lưu và Deploy.
 5. Sao chép link của Worker (`https://tram-ai....workers.dev`), dán vào ô "Link trạm AI", bấm **Lưu và kiểm tra**.
 
@@ -167,7 +181,7 @@ Mỗi lần học sinh rời trang bài làm hơn 1 giây (chuyển tab, mở �
 
 Dùng khi thầy cô muốn gom nhiều bài nhỏ, từ nhiều sách và nhiều kỹ năng, thành một bài về nhà vừa sức. Không cần dán lại Luật bảo mật.
 
-1. Mở **Lớp online > Giao bài về nhà > Tạo danh sách bài về nhà** (hoặc nút cùng tên trong **Hồ sơ** của học sinh).
+1. Mở **Bài về nhà > Tạo danh sách bài về nhà** (hoặc nút cùng tên trong **Hồ sơ** của học sinh).
 2. Lọc theo kỹ năng nếu muốn, rồi bấm **+ Thêm** từ một trong ba nguồn:
    - **Câu em làm sai**: các câu Reading, Listening học sinh chưa làm đúng.
    - **Phần trong sách**: bất kỳ Part nào. Nhãn "Cùng dạng phần cần luyện" là Part mà lần gần nhất học sinh đạt dưới 80%.
@@ -180,22 +194,22 @@ Dùng khi thầy cô muốn gom nhiều bài nhỏ, từ nhiều sách và nhi�
 
 **Kết quả.** Bài lấy từ sách tự quay về đúng Part gốc trong hồ sơ. Bài tự soạn chỉ vào hồ sơ khi thầy cô gắn nó với một Part.
 
-Danh sách đang soạn được giữ khi quay lại Lớp online, nhưng sẽ mất nếu tải lại trang.
+Danh sách đang soạn được giữ khi mở trang khác, nhưng sẽ mất nếu tải lại trang.
 
 ## Giao nhanh một Test về nhà
 
 Học sinh làm bài ở nhà bằng cùng link và tài khoản. Thầy cô không cần phát bài.
 
-1. Ở màn hình chính, chọn sách và Test (giống khi phát bài).
-2. Mở **Lớp online > Giao bài về nhà**. Tick các phần cần làm, chọn học sinh, chọn hạn nộp nếu muốn, ghi lời dặn nếu muốn, bấm **Giao bài**.
-3. Học sinh mở link, đăng nhập. Màn hình chính có 2 phần: **Bài trên lớp** (bài thầy cô đang phát) và **Bài về nhà**. Bài về nhà chia thành **Cần làm** (hiện sẵn) và **Đã nộp** (bấm để mở, có giờ nộp). Khi đang làm bài, bấm nút "Trang chủ" ở góc dưới để quay lại màn hình này. Học sinh bấm "Làm bài". Bài làm tự lưu, tắt máy rồi mở lại vẫn làm tiếp được.
-4. Bấm **Xem bài đã giao** để thấy trạng thái: Chưa làm, Đang làm (bao nhiêu phần đã nộp), Đã nộp, Nộp muộn. "Xem bài" mở bài trên màn hình chính. "Đổi hạn" và "Xoá" dùng khi cần.
+1. Ở **Dạy trên lớp**, chọn sách và Test (giống khi phát bài).
+2. Mở **Bài về nhà**. Tick các phần cần làm, chọn học sinh, chọn hạn nộp nếu muốn, ghi lời dặn nếu muốn, bấm **Giao bài**.
+3. Học sinh mở link, đăng nhập. Màn hình chính có 2 phần: **Bài trên lớp** (bài thầy cô đang phát) và **Bài về nhà**. Bài về nhà chia thành **Cần làm** (hiện sẵn) và **Đã nộp** (bấm để mở, có giờ nộp). Khi đang làm bài, bấm **Trang chủ** ở góc trên để quay lại màn hình này. Học sinh bấm "Làm bài". Bài làm tự lưu, tắt máy rồi mở lại vẫn làm tiếp được.
+4. Bảng bài đã giao tự tải và hiện trạng thái: Chưa làm, Đang làm (bao nhiêu phần đã nộp), Đã nộp, Nộp muộn. "Xem bài" mở bài ở **Dạy trên lớp**. "Đổi hạn" và "Xoá" dùng khi cần.
 
 Lưu ý:
 - Bài về nhà lưu riêng với bài làm trên lớp (kể cả khi cùng đề). Trong "Kết quả theo ngày" bài về nhà có nhãn **BTVN**.
 - Quá hạn học sinh vẫn nộp được, hệ thống chỉ ghi "Nộp muộn". Không giới hạn thời gian làm bài.
 - Học sinh đang làm bài về nhà thì không bị kéo sang bài trên lớp, trừ khi thầy cô đang phát bài và bật 🔗 **Liên kết** (bài về nhà vẫn được lưu). Vẫn nên bấm **Dừng phát bài** sau mỗi buổi học.
-- Lần đầu dùng tính năng này: dán lại Luật bảo mật (Lớp online > Bước 2 > Sao chép luật > Firebase > Firestore Database > Rules > Publish).
+- Lần đầu dùng tính năng này: dán lại Luật bảo mật (Cài đặt > Luật bảo mật > Sao chép luật > Firebase > Firestore Database > Rules > Publish).
 
 ## Phiếu nhận xét và baseline
 
@@ -211,7 +225,7 @@ Nếu một phần trong baseline sau này còn dưới 60% (trên lớp hoặc 
 
 ## Hồ sơ điểm yếu và Kho câu sai
 
-Mở **Lớp online**, trong bảng Học sinh bấm **Hồ sơ** cạnh tên học sinh. Chỉ giáo viên xem được trang này.
+Mở **Học sinh**, bấm **Hồ sơ** cạnh tên học sinh. Chỉ giáo viên xem được trang này.
 
 **Hồ sơ điểm yếu.** Mỗi lần học sinh nộp một Part (trên lớp hoặc bài về nhà) là một lần ghi nhận. Reading và Listening lấy % câu đúng; Writing và Speaking lấy điểm rubric thầy cô đã chấm trong "Kết quả theo ngày".
 - 🔴 **Yếu lặp lại**: dưới 60% ở 2 trong 3 lần gần nhất. Đây là phần cần tập trung.
@@ -226,7 +240,7 @@ Thầy cô có thể tự đổi trạng thái và ghi chú (ví dụ "nhầm th
 - **Tạo bộ đề ôn câu sai và giao bài**: máy tạo một đề mới dùng lại trang đề gốc, học sinh chỉ làm những câu đã chọn. Đề được giao ngay như bài về nhà. Câu nào làm lại đúng sẽ có nhãn "Đã sửa được".
 - **Sao chép danh sách**: lấy danh sách câu sai dạng chữ để dán vào nơi khác.
 
-Lần đầu dùng: dán lại Luật bảo mật (Lớp online > Bước 2 > Sao chép luật > Firebase > Firestore Database > Rules > Publish).
+Lần đầu dùng: dán lại Luật bảo mật (Cài đặt > Luật bảo mật > Sao chép luật > Firebase > Firestore Database > Rules > Publish).
 
 ## Lưu ý
 
