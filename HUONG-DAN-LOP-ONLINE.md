@@ -10,7 +10,7 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
 - **Hôm nay**: trang mở đầu tiên, gợi ý tối đa 4 việc nên làm tiếp và danh sách việc cần làm. Nếu đang phát bài, Class hub mở thẳng **Dạy trên lớp**.
 - **Dạy trên lớp**: màn hình chính, nơi chọn đề, bấm part và xem câu trả lời.
 - **Chấm bài**: kết quả theo ngày, bài viết, ghi âm, rubric. Con số bên cạnh là số bài chưa chấm.
-- **Bài về nhà**: giao bài và xem bài đã giao. Con số bên cạnh là số bài quá hạn.
+- **Bài về nhà**: giao, xem và chỉnh sửa bài của từng học sinh. Con số bên cạnh là số bài quá hạn.
 - **Học sinh**: tài khoản và hồ sơ. Đổi mật khẩu, khoá, gỡ, xoá nằm trong nút **⋯** cạnh tên.
 - **Cài đặt**: sao lưu, trạm AI, luật bảo mật, đăng xuất.
 
@@ -181,7 +181,7 @@ Mỗi lần học sinh rời trang bài làm hơn 1 giây (chuyển tab, mở �
 
 Dùng khi thầy cô muốn gom nhiều bài nhỏ, từ nhiều sách và nhiều kỹ năng, thành một bài về nhà vừa sức. Không cần dán lại Luật bảo mật.
 
-1. Mở **Bài về nhà > Tạo danh sách bài về nhà** (hoặc nút cùng tên trong **Hồ sơ** của học sinh).
+1. Mở **Bài về nhà**, chọn học sinh ở cột bên trái, bấm **Tạo danh sách bài về nhà** (hoặc nút cùng tên trong **Hồ sơ** của học sinh).
 2. Lọc theo kỹ năng nếu muốn, rồi bấm **+ Thêm** từ một trong ba nguồn:
    - **Câu em làm sai**: các câu Reading, Listening học sinh chưa làm đúng.
    - **Phần trong sách**: bất kỳ Part nào. Nhãn "Cùng dạng phần cần luyện" là Part mà lần gần nhất học sinh đạt dưới 80%.
@@ -190,7 +190,7 @@ Dùng khi thầy cô muốn gom nhiều bài nhỏ, từ nhiều sách và nhi�
 
 **Khởi động.** Máy tự lấy tối đa 4 câu học sinh đã làm đúng ở cùng kỹ năng với bài đầu tiên. Nếu chưa có thì dùng vài câu chung. Thầy cô có thể đổi câu hoặc bỏ. Phần khởi động không tính vào hồ sơ điểm yếu.
 
-**Gợi ý.** Mỗi câu có nút 💡 **Gợi ý**, tối đa 3 mức, học sinh tự bấm khi cần. Gợi ý chỉ cách làm, không báo đúng sai và không cho đáp án. Máy có sẵn gợi ý chung cho từng dạng bài. Muốn sát từng câu hơn, thầy cô mở **Gợi ý riêng cho từng câu** (có nút sao chép lệnh cho AI); nếu gợi ý chứa đáp án, máy hỏi lại trước khi giao. Bỏ tick **Có gợi ý 3 mức** để tắt. Số gợi ý đã mở hiện ở bảng bài đã giao, Kết quả theo ngày và hồ sơ.
+**Gợi ý.** Mỗi câu có nút 💡 **Gợi ý**, tối đa 3 mức, học sinh tự bấm khi cần. Gợi ý chỉ cách làm, không báo đúng sai và không cho đáp án. Máy có sẵn gợi ý chung cho từng dạng bài. Muốn sát từng câu hơn, thầy cô mở **Gợi ý riêng cho từng câu** (có nút sao chép lệnh cho AI); nếu gợi ý chứa đáp án, máy hỏi lại trước khi giao. Bỏ tick **Có gợi ý 3 mức** để tắt. Số gợi ý đã mở hiện ở bài đã giao, Kết quả theo ngày và hồ sơ.
 
 **Kết quả.** Bài lấy từ sách tự quay về đúng Part gốc trong hồ sơ. Bài tự soạn chỉ vào hồ sơ khi thầy cô gắn nó với một Part.
 
@@ -201,15 +201,24 @@ Danh sách đang soạn được giữ khi mở trang khác, nhưng sẽ mất n
 Học sinh làm bài ở nhà bằng cùng link và tài khoản. Thầy cô không cần phát bài.
 
 1. Ở **Dạy trên lớp**, chọn sách và Test (giống khi phát bài).
-2. Mở **Bài về nhà**. Tick các phần cần làm, chọn học sinh, chọn hạn nộp nếu muốn, ghi lời dặn nếu muốn, bấm **Giao bài**.
+2. Mở **Bài về nhà**, bấm mở **Giao nhanh từ sách đang mở**. Tick các phần cần làm, chọn học sinh, chọn hạn nộp nếu muốn, ghi lời dặn nếu muốn, bấm **Giao bài**.
 3. Học sinh mở link, đăng nhập. Màn hình chính có 2 phần: **Bài trên lớp** (bài thầy cô đang phát) và **Bài về nhà**. Bài về nhà chia thành **Cần làm** (hiện sẵn) và **Đã nộp** (bấm để mở, có giờ nộp). Khi đang làm bài, bấm **Trang chủ** ở góc trên để quay lại màn hình này. Học sinh bấm "Làm bài". Bài làm tự lưu, tắt máy rồi mở lại vẫn làm tiếp được.
-4. Bảng bài đã giao tự tải và hiện trạng thái: Chưa làm, Đang làm (bao nhiêu phần đã nộp), Đã nộp, Nộp muộn. "Xem bài" mở bài ở **Dạy trên lớp**. "Đổi hạn" và "Xoá" dùng khi cần.
+4. Bài đã giao tự tải, chia thành **Cần làm** và **Đã nộp**, có trạng thái: Chưa làm, Đang làm (bao nhiêu phần đã nộp), Đã nộp, Nộp muộn. "Xem bài làm" mở bài ở **Dạy trên lớp**. Nút ⋯ có "Đổi hạn nộp" và "Xoá bài này".
 
 Lưu ý:
 - Bài về nhà lưu riêng với bài làm trên lớp (kể cả khi cùng đề). Trong "Kết quả theo ngày" bài về nhà có nhãn **BTVN**.
 - Quá hạn học sinh vẫn nộp được, hệ thống chỉ ghi "Nộp muộn". Không giới hạn thời gian làm bài.
 - Học sinh đang làm bài về nhà thì không bị kéo sang bài trên lớp, trừ khi thầy cô đang phát bài và bật 🔗 **Liên kết** (bài về nhà vẫn được lưu). Vẫn nên bấm **Dừng phát bài** sau mỗi buổi học.
 - Lần đầu dùng tính năng này: dán lại Luật bảo mật (Cài đặt > Luật bảo mật > Sao chép luật > Firebase > Firestore Database > Rules > Publish).
+
+## Chỉnh sửa bài về nhà đã giao
+
+1. Mở **Bài về nhà**, chọn học sinh, bấm **Chỉnh sửa** ở bài cần sửa. Chỉ bài của em đó thay đổi.
+2. Với bài tạo từ danh sách: thêm, bỏ, đổi thứ tự bài; tick thêm hoặc bớt câu; sửa hướng dẫn, gợi ý, khởi động, hạn nộp, lời dặn. Bài tự soạn có nút **Sửa câu hỏi**. Nếu sách chưa có trên máy này thì chỉ thấy những câu đã giao; bấm **+ Thêm** ở phần đó để lấy các câu còn lại.
+3. Với bài giao nhanh hoặc bộ đề câu sai: chọn lại các phần cần làm, hạn nộp và lời dặn.
+4. Bấm **Lưu thay đổi**. Nếu em đang mở bài, máy em tự tải bản mới (đang ghi âm thì chờ ghi xong).
+
+Câu trả lời em đã làm vẫn được giữ. Nếu thầy cô bỏ câu em đã làm, máy hỏi lại trước khi lưu. Nếu thêm câu hoặc thêm bài sau khi em đã nộp, bài quay về **Cần làm** để em làm tiếp. Khi sửa lại đáp án của bài tự soạn, em cần bấm Submit lại phần đó thì kết quả mới tính theo đáp án mới.
 
 ## Phiếu nhận xét và baseline
 
