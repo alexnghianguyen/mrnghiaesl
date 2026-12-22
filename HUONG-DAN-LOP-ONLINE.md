@@ -144,7 +144,24 @@ Với mỗi ô gõ chữ (bài Writing và các câu trả lời bằng chữ), 
 
 Mỗi lần học sinh rời trang bài làm hơn 1 giây (chuyển tab, mở ứng dụng khác, thu nhỏ cửa sổ, tắt màn hình điện thoại), hệ thống đếm thêm một lần và cộng thời gian rời bài. Học sinh thấy một thông báo nhắc khi quay lại. Thầy cô thấy con số này ở ô "Rời bài" trên màn hình giáo viên, trong cột "Rời bài" của Kết quả theo ngày, và trong báo cáo .md. Sau khi bấm "Submit all", hệ thống ngừng đếm. Hệ thống không tự nộp bài khi học sinh rời nhiều lần. Con số này chỉ để thầy cô đánh giá mức độ nghiêm túc.
 
-## Giao bài về nhà
+## Tạo danh sách bài về nhà
+
+Dùng khi thầy cô muốn gom nhiều bài nhỏ, từ nhiều sách và nhiều kỹ năng, thành một bài về nhà vừa sức. Không cần dán lại Luật bảo mật.
+
+1. Mở **Lớp online > Giao bài về nhà > Tạo danh sách bài về nhà** (hoặc nút cùng tên trong **Hồ sơ** của học sinh).
+2. Lọc theo kỹ năng nếu muốn, rồi bấm **+ Thêm** từ một trong ba nguồn:
+   - **Câu em làm sai**: các câu Reading, Listening học sinh chưa làm đúng.
+   - **Phần trong sách**: bất kỳ Part nào. Nhãn "Cùng dạng phần cần luyện" là Part mà lần gần nhất học sinh đạt dưới 80%.
+   - **Tự soạn**: mỗi dòng một câu. Reading và Listening ghi `câu hỏi | đáp án` hoặc `câu hỏi | a ; *b ; c` (dấu * trước đáp án đúng). Nút **Sao chép lệnh cho AI** giúp soạn nhanh.
+3. Ở cột phải, bỏ tick những câu không cần, sắp thứ tự, sửa phần hướng dẫn, chọn hạn nộp, rồi bấm **Giao bài**. Trên 15 câu thì máy nhắc là hơi dài.
+
+**Khởi động.** Máy tự lấy tối đa 4 câu học sinh đã làm đúng ở cùng kỹ năng với bài đầu tiên. Nếu chưa có thì dùng vài câu chung. Thầy cô có thể đổi câu hoặc bỏ. Phần khởi động không tính vào hồ sơ điểm yếu.
+
+**Kết quả.** Bài lấy từ sách tự quay về đúng Part gốc trong hồ sơ. Bài tự soạn chỉ vào hồ sơ khi thầy cô gắn nó với một Part.
+
+Danh sách đang soạn được giữ khi quay lại Lớp online, nhưng sẽ mất nếu tải lại trang.
+
+## Giao nhanh một Test về nhà
 
 Học sinh làm bài ở nhà bằng cùng link và tài khoản. Thầy cô không cần phát bài.
 
