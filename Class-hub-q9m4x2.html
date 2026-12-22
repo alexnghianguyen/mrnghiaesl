@@ -1253,10 +1253,40 @@ if(STUDENT){
  const setSt=t=>{const e=document.getElementById('clst');if(e)e.textContent=t;else setBadge(t)};
  function showLogin(msg){box.hidden=false;badge.hidden=true;
   box.innerHTML=`<div class="box login"><h1>Đăng nhập</h1><div class="mut">Dùng tên đăng nhập và mật khẩu thầy cô đã cấp.</div>
-  <div class="stack"><input id="c_lu" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="off"><input id="c_lp" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button class="p" id="c_lgo">Đăng nhập</button><div id="c_lm" class="err">${esc(msg||'')}</div></div></div>`;
+  <div class="stack"><input id="c_lu" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="off"><input id="c_lp" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button class="p" id="c_lgo">Đăng nhập</button><div id="c_lm" class="err">${esc(msg||'')}</div><button id="c_help1">Kiểm tra máy và trợ giúp</button></div></div>`;$('c_help1').onclick=showHelp;
   const go=async()=>{const u=cleanUser($('c_lu').value),p=$('c_lp').value;if(!okUser(u)||!p){$('c_lm').textContent='Nhập tên đăng nhập và mật khẩu.';return}
    $('c_lgo').disabled=true;$('c_lm').textContent='';try{await fb();await F.au.signInWithEmailAndPassword(F.auth,mail(u),p)}catch(e){$('c_lm').textContent=errVi(e);$('c_lgo').disabled=false}};
   $('c_lgo').onclick=go;$('c_lp').onkeydown=e=>{if(e.key==='Enter')go()}}
+ /* device check (microphone, speaker, network) and short help, opened from the login and home screens; it saves nothing */
+ const micVi=n=>({NoMediaDevices:'Trình duyệt này không dùng được micro. Mở link bằng Chrome hoặc Safari, không mở trong Zalo hay Facebook.',NoRecorder:'Trình duyệt này không ghi âm được. Cập nhật trình duyệt hoặc dùng Chrome.',NotAllowedError:'Micro đang bị chặn. Bấm biểu tượng cạnh địa chỉ trang web, cho phép Micro, rồi tải lại trang.',SecurityError:'Micro đang bị chặn. Bấm biểu tượng cạnh địa chỉ trang web, cho phép Micro, rồi tải lại trang.',NotFoundError:'Không tìm thấy micro. Cắm tai nghe có micro rồi thử lại.',NotReadableError:'Ứng dụng khác đang dùng micro (Zoom, Meet, Zalo). Tắt ứng dụng đó rồi thử lại.'})[n]||'Chưa ghi âm được. Tải lại trang rồi thử lại.';
+ async function chkMic(){let st=null,ac=null,tk=0;try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'NoMediaDevices'};if(!window.MediaRecorder)throw{name:'NoRecorder'};
+   st=await navigator.mediaDevices.getUserMedia({audio:true});let peak=null;
+   try{ac=new (window.AudioContext||window.webkitAudioContext)();await Promise.race([ac.resume(),sleep(500)]);if(ac.state==='running'){const an=ac.createAnalyser(),b=new Uint8Array(an.fftSize);ac.createMediaStreamSource(st).connect(an);peak=0;tk=setInterval(()=>{an.getByteTimeDomainData(b);b.forEach(v=>peak=Math.max(peak,Math.abs(v-128)))},60)}}catch(e){peak=null}
+   const mr=new MediaRecorder(st),ch=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};const end=new Promise(r=>mr.onstop=r);mr.start();chkSay('mic','Đang ghi 3 giây. Em hãy nói: "Hello, my name is ..."');await sleep(3000);mr.stop();await end;
+   const bl=new Blob(ch,{type:mr.mimeType||'audio/webm'});if(!bl.size)throw{};
+   if(peak!=null&&peak<3)chkSay('mic','Micro đã mở nhưng máy không nghe thấy tiếng. Nói to hơn, kiểm tra nút tắt tiếng trên tai nghe, rồi thử lại.',false);
+   else{chkSay('mic','Micro ghi âm được. Bấm nút phát để nghe lại giọng của em.',true);const o=document.getElementById('hk_mic');if(o){const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(bl);a.style.cssText='display:block;width:100%;margin-top:6px';o.appendChild(a)}}}
+  catch(e){chkSay('mic',micVi(e&&e.name),false)}finally{clearInterval(tk);if(st)st.getTracks().forEach(t=>t.stop());if(ac)ac.close().catch(()=>{})}}
+ /* three short notes as a small WAV, played like the listening audio */
+ function toneURL(){const sr=8000,n=Math.round(sr*1.2),v=new DataView(new ArrayBuffer(44+n)),s=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));s(0,'RIFF');v.setUint32(4,36+n,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);s(36,'data');v.setUint32(40,n,true);
+  for(let i=0;i<n;i++){const k=Math.floor(i/n*3),p=i/n*3-k;v.setUint8(44+i,128+Math.round(70*Math.sin(Math.PI*p)*Math.sin(2*Math.PI*[523,659,784][k]*i/sr)))}return URL.createObjectURL(new Blob([v.buffer],{type:'audio/wav'}))}
+ async function chkSpk(){try{await new Audio(toneURL()).play();const o=chkSay('spk','Em có nghe thấy ba nốt nhạc không? ');if(!o)return;[['Có',true,'Loa hoặc tai nghe hoạt động tốt.'],['Không',false,'Tăng âm lượng, kiểm tra tai nghe đã cắm chặt hoặc đã nối Bluetooth, rồi thử lại.']].forEach(([t,ok,m])=>{const b=document.createElement('button');b.textContent=t;b.style.marginLeft='6px';b.onclick=()=>chkSay('spk',m,ok);o.appendChild(b)})}catch(e){chkSay('spk','Máy chưa phát được âm thanh. Tải lại trang rồi thử lại.',false)}}
+ /* signed in: a real read from the class database; before that: a small file of the login service */
+ async function chkNet(){chkSay('net','Đang kiểm tra...');const t0=Date.now();try{const go=ME&&F?F.fs.getDocFromServer(D('students',ME.uid)):fetch(CDN+'firebase-app.js',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()});
+   await Promise.race([go,sleep(10000).then(()=>{throw 0})]);const s=(Date.now()-t0)/1000,x=s.toFixed(1).replace('.',',')+' giây';s<2?chkSay('net','Mạng tốt ('+x+').',true):chkSay('net','Có mạng nhưng chậm ('+x+'). Em vẫn làm bài được, bản ghi âm sẽ gửi lâu hơn.',true)}
+  catch(e){chkSay('net','Không kết nối được tới lớp học. Kiểm tra Wi-Fi rồi thử lại.',false)}}
+ function chkSay(k,t,ok){const o=document.getElementById('hk_'+k);if(!o)return null;o.textContent=(ok===true?'✓ ':ok===false?'✗ ':'')+t;o.style.color=ok===true?'var(--ok)':ok===false?'var(--bad)':'';return o}
+ function showHelp(){const d=document.createElement('div');d.className='sadlg';d.id='c_help';const app=/Zalo|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent),row=(k,t,b)=>`<div style="border-top:1px solid var(--line);padding:10px 0"><div class="row" style="align-items:center"><b style="flex:1">${t}</b><button data-hk="${k}">${b}</button></div><div id="hk_${k}"></div></div>`;
+  d.innerHTML=`<div class="sab"><h2>Kiểm tra máy</h2>${app?'<p class="sau">Em đang mở link trong Zalo hoặc Facebook. Hãy mở link bằng Chrome hoặc Safari để ghi âm được.</p>':''}${row('spk','🔊 Loa, tai nghe','Phát thử')}${row('mic','🎤 Micro','Ghi thử')}${row('net','📶 Mạng','Kiểm tra')}
+   <h2 style="margin-top:14px">Trợ giúp</h2><ul style="padding-left:20px;margin:0">
+   <li><b>Quên mật khẩu:</b> nhắn thầy cô để được cấp lại.</li>
+   <li><b>Chọn phần khác:</b> bấm nút <b>&#8942;&#8942;&#8942;</b> ở góc dưới bên trái.</li>
+   <li><b>Nộp bài:</b> làm xong một phần thì bấm <b>Submit</b>. Nộp rồi em vẫn sửa và bấm Submit lại được.</li>
+   <li><b>Speaking:</b> bấm <b>Record</b>, nói, rồi bấm <b>Stop</b>. Mỗi bản ghi dài tối đa 4 phút.</li>
+   <li><b>Mất mạng khi đang làm:</b> em cứ làm tiếp và đừng xoá dữ liệu trình duyệt. Khi có mạng, bài tự gửi. Nếu lỡ đóng trang, mở lại link trên cùng máy, cùng trình duyệt.</li>
+   <li><b>Bài không hiện:</b> bấm <b>Trang chủ</b>, hoặc tải lại trang rồi đăng nhập.</li></ul>
+   <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="red" id="hk_x">Đóng</button></div></div>`;
+  document.body.appendChild(d);d.querySelector('#hk_x').onclick=()=>d.remove();const F1={mic:chkMic,spk:chkSpk,net:chkNet};d.querySelectorAll('[data-hk]').forEach(b=>b.onclick=async()=>{b.disabled=true;await F1[b.dataset.hk]();b.disabled=false})}
  /* Unsent work: until the server confirms a save, the work also stays on this device in cloud_draft_<attempt key> = {dat,base,sent}.
     base = updatedAt of the last server copy this device knows, sent = updatedAt of a save that was sent but not confirmed yet.
     A draft is removed only after the server has confirmed that same content. */
@@ -1323,9 +1353,9 @@ if(STUDENT){
     <div class="row" style="margin-top:8px"><button class="p big" data-hw="${i}">${cur?'Quay lại bài đang làm':st.k==='new'?'Làm bài':st.k==='done'?'Xem lại / sửa bài':'Làm tiếp'}</button></div></div>`};
   const hw=(todo.length?`<div><b>Cần làm (${todo.length})</b></div>`+todo.map(hwi).join(''):`<div class="${dn.length?'okt':'mut'}">${dn.length?'Em đã nộp hết bài về nhà.':'Hiện chưa có bài về nhà.'}</div>`)
    +(dn.length?`<details id="c_hwdn" style="margin-top:12px" ${opn?'open':''}><summary><b>Đã nộp (${dn.length})</b></summary>${dn.map(hwi).join('')}</details>`:'');
-  box.innerHTML=`<div class="box home"><div class="row"><h1>Chào ${esc(ME?ME.name:'')}</h1>${CUR?'<button id="c_hmx">Đóng</button>':''}<button id="c_hmo">Đăng xuất</button></div>
+  box.innerHTML=`<div class="box home"><div class="row"><h1>Chào ${esc(ME?ME.name:'')}</h1>${CUR?'<button id="c_hmx">Đóng</button>':''}<button id="c_help1">Kiểm tra máy và trợ giúp</button><button id="c_hmo">Đăng xuất</button></div>
    <div class="hgrid"><div class="card hsec"><h2>📝 Bài trên lớp</h2>${cls}</div><div class="card hsec"><h2>🏠 Bài về nhà</h2>${hw}</div></div></div>`;
-  $('c_hmo').onclick=logout;if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
+  $('c_hmo').onclick=logout;$('c_help1').onclick=showHelp;if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
   if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||CUR===LIVED.packId&&!HW){box.hidden=true;box.dataset.v='';return}const d=LIVED;chain=chain.then(()=>openTest(d)).catch(e=>setSt('Lỗi tải đề: '+errVi(e)))};
   box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const h=HWS[+b.dataset.hw];chain=chain.then(()=>openHW(h)).catch(e=>setSt('Lỗi tải bài: '+errVi(e)))})}
  async function openHW(h){box.hidden=true;box.dataset.v='';if(HW&&HW.id===h.id)return;await flushSoon();setSt('Đang tải bài về nhà...');
