@@ -114,8 +114,27 @@ Trong **Kết quả theo ngày**, mở "Bài viết và ghi âm của ...". Dư�
   - Aptis, TOEIC: chọn phần (ví dụ TOEIC Q11, Aptis Part 4) rồi cho một điểm chung theo thang của phần đó.
 - App tự đoán kỳ thi theo tên đề. Nếu đoán sai, thầy cô chọn lại.
 - Có thể gõ nhận xét cho học sinh.
-- Với bài viết, có thể chấm nhanh bằng AI. Bấm "Copy lệnh cho AI", dán vào Claude, dán câu trả lời của AI lại và bấm "Điền điểm". Thầy cô xem lại trước khi bấm **Lưu điểm**.
-- Điểm được lưu cùng bài làm. Điểm hiện ở cột Writing và Speaking, và có trong báo cáo ngày (.md). Học sinh làm tiếp bài thì điểm vẫn giữ nguyên.
+- Với bài viết, bấm **AI chấm nháp** (cần cài Trạm AI, xem dưới). Máy điền sẵn điểm và nhận xét; thầy cô đọc, sửa rồi bấm **Lưu điểm**. Vẫn có thể copy lệnh, dán vào Claude như trước (mục "Chấm bằng AI khác").
+- Với bài ghi âm, bấm **Chép lời** để đổi giọng nói thành chữ.
+- Điểm, nhận xét, bản chép lời và bản nháp AI lưu ở vùng chỉ giáo viên đọc được. Điểm hiện ở cột Writing và Speaking, và có trong báo cáo ngày (.md). Học sinh làm tiếp bài thì điểm vẫn giữ nguyên.
+
+## Trạm AI (chép lời và chấm nháp)
+
+Trạm AI là một Worker nhỏ trong tài khoản Cloudflare của thầy cô, dùng gói miễn phí. Chỉ tài khoản giáo viên gọi được trạm. Học sinh không thấy nút, điểm hay bản chép lời.
+
+**Cài một lần:**
+
+1. Tạo tài khoản miễn phí ở https://dash.cloudflare.com/sign-up.
+2. Vào **Workers & Pages > Create**, chọn Worker "Hello World", đặt tên `tram-ai`, bấm **Deploy**.
+3. Trong Class hub mở **Lớp online > Trạm AI**, bấm **Sao chép code trạm**. Ở Cloudflare bấm **Edit code**, xoá hết, dán vào, bấm **Deploy**.
+4. Trong trang của Worker: **Bindings > Add binding > Workers AI**, đặt tên biến là `AI`, lưu và Deploy.
+5. Sao chép link của Worker (`https://tram-ai....workers.dev`), dán vào ô "Link trạm AI", bấm **Lưu và kiểm tra**.
+
+Tên các nút của Cloudflare có thể thay đổi đôi chút.
+
+**Hạn mức:** 10.000 đơn vị miễn phí mỗi ngày, mở lại lúc 7 giờ sáng. Chép lời tốn khoảng 47 đơn vị mỗi phút ghi âm. Mỗi lần chấm bài viết với Llama tốn khoảng 100-250 đơn vị. Hết hạn mức thì báo lỗi, không tính tiền.
+
+**Lưu ý:** AI chấm chỉ để tham khảo, nhất là phần ngữ pháp. Bản chép lời có thể tự sửa lỗi của học sinh, nên phát âm thầy cô vẫn phải nghe.
 
 ## Gõ hay dán chữ
 
