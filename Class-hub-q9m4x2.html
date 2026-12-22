@@ -1844,7 +1844,7 @@ function grBind(){box.querySelectorAll('.grd').forEach(d=>{const i=+d.dataset.gi
     e={prompt:item.q,text:r.stt[gk].text}}
    say('AI đang đọc bài...');const prompt=grPrompt(ex,kind,e,pt);if(prompt.length>24000)throw{message:'Bài quá dài để AI chấm một lần.'};
    const j=await aiCall('/grade',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,model:AI.model})}),p=grParse(j.text||'');
-   if(p&&!grH(GR[ex],kind))Object.keys(p.sc).forEach(k=>{if(!textOnly(ex,kind,k))delete p.sc[k]});
+   if(p&&!grH(GR[ex],kind)){const ks=GR[ex][kind].map(x=>x[0]).filter(k=>textOnly(ex,kind,k));[p.sc,p.ev].forEach(o=>Object.keys(o).forEach(k=>{if(!ks.includes(k))delete o[k]}))}
    if(!p||!grFill(d,kind,p))throw{message:'AI trả lời không đúng mẫu. Bấm lại.'};
    const v={exam:ex,task:q('it')?pt:task,sc:p.sc,ev:p.ev,src:has?c.source:'',comment:p.comment,model:j.model||'',at:Date.now()};r.ai=Object.assign({},r.ai,{[gk]:v});q('ev').innerHTML=evView(v,GR[ex],kind);
    say(has?'Đã điền bản nháp. Đọc lại rồi bấm Lưu điểm.':'File tiêu chí chưa có '+GR[ex].name+': AI chấm theo hiểu biết chung. Đọc kỹ trước khi lưu.');await markSave(r,{ai:{[gk]:v}})}
