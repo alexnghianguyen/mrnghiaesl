@@ -20,7 +20,7 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
 1. **Chọn đề**: bấm **Load test file** (file .json) hoặc mở **Đề trên hệ thống** rồi bấm **Mở**. Đề nạp từ file sẽ tự được lưu lên hệ thống, nên lần sau và ở máy khác không cần nạp lại.
 2. Trong **Lớp online**, bấm **Bắt đầu phát bài**, rồi gửi **Link học sinh** qua Zalo.
 3. Học sinh đăng nhập. Học sinh bấm nút **⋮⋮⋮** ở góc dưới để chọn part:
-   - **Reading / Listening**: chọn đáp án, rồi bấm Submit để xem đúng/sai.
+   - **Reading / Listening**: chọn đáp án, rồi bấm Submit để nộp. Học sinh chỉ thấy chữ "Submitted", không thấy đúng/sai hay điểm. Kết quả chỉ thầy cô xem được.
    - **Writing**: viết vào ô soạn thảo. Có thể chọn phông chữ, cỡ chữ, chữ đậm, nghiêng, gạch chân, danh sách, căn lề. Số từ được đếm tự động. Viết xong bấm Submit.
    - **Speaking**: bấm **Record**, nói, rồi bấm **Stop**. Học sinh có thể nghe lại hoặc ghi lại, rồi bấm Submit.
 4. Bài làm và file ghi âm tự lưu vài giây một lần. Nếu mất mạng, bài được giữ trên máy học sinh và ô trạng thái ghi "Mất mạng. Bài đang giữ trên máy này...". Học sinh cứ làm tiếp. Khi có mạng, bài tự gửi lên. Nếu đã đóng trang, học sinh mở lại link và đăng nhập **trên cùng máy, cùng trình duyệt đó** thì bài sẽ được gửi. Khi đang mất mạng thì chưa mở lại được trang.
@@ -28,6 +28,25 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
    - Bấm "Bài viết và ghi âm" để đọc bài viết, bấm **Nghe**, hoặc **Tải file** ghi âm.
    - Bấm **Xuất báo cáo ngày (.md)** để tải một file tổng hợp cả lớp.
    - Bấm **Xem chi tiết** để mở bài của một em trên màn hình chính, kèm bảng đáp án và Export .md.
+
+## Việc cần làm
+
+Khung này nằm trên cùng trong **Lớp online**, tự tải khi mở. Bấm **Làm mới** để cập nhật.
+
+- **Bài chưa chấm**: bài Writing và Speaking học sinh đã Submit trong 30 ngày gần nhất mà chưa có điểm. Bấm **Chấm bài** để mở đúng ngày và đúng bài. Lưu điểm xong thì bài tự rời khỏi danh sách.
+- **Bài về nhà quá hạn** và **Bài về nhà đến hạn hôm nay hoặc ngày mai**: những bài chưa nộp đủ. Bài không có hạn nộp không hiện ở đây.
+
+## Kiểm tra máy của học sinh
+
+Ở màn hình đăng nhập và Trang chủ, học sinh có nút **Kiểm tra máy và trợ giúp**: phát thử loa, ghi thử micro 3 giây rồi nghe lại, kiểm tra mạng, và vài câu trợ giúp ngắn. Nên nhờ học sinh thử trước buổi Speaking đầu tiên. Bản ghi thử không được lưu.
+
+## Sao lưu dữ liệu
+
+Cuối trang **Lớp online**, bấm **Tải bản sao lưu** để tải một file .json gồm học sinh, bài làm, điểm và nhận xét, bài về nhà, hồ sơ. Tick thêm **Kèm ghi âm** hoặc **Kèm sách, đề** nếu cần (file sẽ lớn hơn và tải lâu hơn).
+
+- Đây là bản giữ phòng khi mất dữ liệu. Hiện chưa có nút khôi phục từ file.
+- File không có mật khẩu học sinh, nhưng có thông tin riêng của các em. Cất ở nơi chỉ thầy cô mở được.
+- Nếu mất mạng giữa chừng, máy báo lỗi và không tạo file.
 
 ## Theo dõi trực tiếp (lớp 1 kèm 1)
 
@@ -41,7 +60,7 @@ Máy học sinh báo "còn kết nối" khoảng 8 giây một lần. Nếu hơn
 
 ## Chọn đề
 
-Ở màn hình giáo viên, chọn **Level**, rồi **Sách**, rồi **Test** (hoặc Training). Bên dưới hiện các part, xếp theo kỹ năng. Bấm một part để học sinh bắt đầu ở đó. Học sinh chỉ thấy và tự chuyển giữa các part của Test đang chọn.
+Ở màn hình giáo viên, chọn **Level**, rồi **Sách**, rồi **Test** (hoặc Training). Bên dưới hiện các part, xếp theo kỹ năng. Lúc bấm "Bắt đầu phát bài", học sinh nhận đúng Test và part đang mở. Sau đó thầy cô bấm part khác thì máy học sinh chỉ chuyển theo khi nút 🔗 **Liên kết màn hình học sinh** đang bật. Học sinh chỉ thấy và tự chuyển giữa các part của Test đang chọn.
 
 Khung **Học sinh đang làm** luôn hiện part mà học sinh đang mở. Khung **Cả Test** hiện các part của Test đó, part đang làm nằm trên cùng.
 
@@ -113,7 +132,7 @@ Trong **Kết quả theo ngày**, mở "Bài viết và ghi âm của ...". Dư�
   - IELTS: band 0-9 cho mỗi tiêu chí. Điểm chung là trung bình, làm tròn tới 0,5.
   - Aptis, TOEIC: chọn phần (ví dụ TOEIC Q11, Aptis Part 4) rồi cho một điểm chung theo thang của phần đó.
 - App tự đoán kỳ thi theo tên đề. Nếu đoán sai, thầy cô chọn lại.
-- Có thể gõ nhận xét cho học sinh.
+- Có thể gõ nhận xét. Chỉ thầy cô đọc được, máy học sinh không hiện nhận xét này.
 - Với bài viết, bấm **AI chấm nháp** (cần cài Trạm AI, xem dưới). Máy điền sẵn điểm và nhận xét; thầy cô đọc, sửa rồi bấm **Lưu điểm**. Vẫn có thể copy lệnh, dán vào Claude như trước (mục "Chấm bằng AI khác").
 - Với bài ghi âm, bấm **Chép lời** để đổi giọng nói thành chữ.
 - Điểm, nhận xét, bản chép lời và bản nháp AI lưu ở vùng chỉ giáo viên đọc được. Điểm hiện ở cột Writing và Speaking, và có trong báo cáo ngày (.md). Học sinh làm tiếp bài thì điểm vẫn giữ nguyên.
@@ -142,7 +161,7 @@ Với mỗi ô gõ chữ (bài Writing và các câu trả lời bằng chữ), 
 
 ## Số lần rời bài
 
-Mỗi lần học sinh rời trang bài làm hơn 1 giây (chuyển tab, mở ứng dụng khác, thu nhỏ cửa sổ, tắt màn hình điện thoại), hệ thống đếm thêm một lần và cộng thời gian rời bài. Học sinh thấy một thông báo nhắc khi quay lại. Thầy cô thấy con số này ở ô "Rời bài" trên màn hình giáo viên, trong cột "Rời bài" của Kết quả theo ngày, và trong báo cáo .md. Sau khi bấm "Submit all", hệ thống ngừng đếm. Hệ thống không tự nộp bài khi học sinh rời nhiều lần. Con số này chỉ để thầy cô đánh giá mức độ nghiêm túc.
+Mỗi lần học sinh rời trang bài làm hơn 1 giây (chuyển tab, mở ứng dụng khác, thu nhỏ cửa sổ, tắt màn hình điện thoại), hệ thống đếm thêm một lần và cộng thời gian rời bài. Máy học sinh không hiện thông báo gì. Thầy cô thấy con số này ở ô "Rời bài" trên màn hình giáo viên, trong cột "Rời bài" của Kết quả theo ngày, và trong báo cáo .md. Sau khi bấm "Submit all", hệ thống ngừng đếm. Hệ thống không tự nộp bài khi học sinh rời nhiều lần. Con số này chỉ để thầy cô đánh giá mức độ nghiêm túc.
 
 ## Tạo danh sách bài về nhà
 
@@ -175,7 +194,7 @@ Học sinh làm bài ở nhà bằng cùng link và tài khoản. Thầy cô kh�
 Lưu ý:
 - Bài về nhà lưu riêng với bài làm trên lớp (kể cả khi cùng đề). Trong "Kết quả theo ngày" bài về nhà có nhãn **BTVN**.
 - Quá hạn học sinh vẫn nộp được, hệ thống chỉ ghi "Nộp muộn". Không giới hạn thời gian làm bài.
-- Nếu thầy cô bấm "Bắt đầu phát bài" khi học sinh đang làm bài về nhà, máy học sinh chuyển sang bài trên lớp (bài về nhà vẫn được lưu). Vì vậy nhớ bấm **Dừng phát bài** sau mỗi buổi học.
+- Học sinh đang làm bài về nhà thì không bị kéo sang bài trên lớp, trừ khi thầy cô đang phát bài và bật 🔗 **Liên kết** (bài về nhà vẫn được lưu). Vẫn nên bấm **Dừng phát bài** sau mỗi buổi học.
 - Lần đầu dùng tính năng này: dán lại Luật bảo mật (Lớp online > Bước 2 > Sao chép luật > Firebase > Firestore Database > Rules > Publish).
 
 ## Phiếu nhận xét và baseline
