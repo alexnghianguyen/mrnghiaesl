@@ -157,6 +157,18 @@ Lưu ý:
 - Nếu thầy cô bấm "Bắt đầu phát bài" khi học sinh đang làm bài về nhà, máy học sinh chuyển sang bài trên lớp (bài về nhà vẫn được lưu). Vì vậy nhớ bấm **Dừng phát bài** sau mỗi buổi học.
 - Lần đầu dùng tính năng này: dán lại Luật bảo mật (Lớp online > Bước 2 > Sao chép luật > Firebase > Firestore Database > Rules > Publish).
 
+## Phiếu nhận xét và baseline
+
+Mở **Hồ sơ** của học sinh > **Phiếu nhận xét**, hoặc bấm **Nhận xét** trong "Kết quả theo ngày". Chỉ giáo viên đọc được phiếu này.
+
+1. Chọn **Buổi học**. Máy liệt kê các phần học sinh đã nộp trên lớp hôm đó, chia theo 4 kỹ năng.
+2. Máy đề xuất: từ 80% là 🟢 **Điểm mạnh**, từ 60% đến dưới 80% là 🟡 **Đang hình thành**, dưới 60% là 🔴 **Cần luyện**. Writing và Speaking lấy điểm rubric; chưa chấm thì ghi ⚪ **Chưa đủ dữ liệu**. Thầy cô đổi được từng dòng và sửa phần nội dung.
+3. Viết nhận xét. Nút **Sao chép lệnh cho AI** giúp viết nháp từ đúng dữ liệu của buổi học.
+4. Bấm **Lưu phiếu**. Các điểm mạnh được ghi vào **baseline** kèm ngày đạt lần đầu.
+5. Bấm **Đưa phần cần luyện vào bài về nhà**: câu sai được thêm sẵn vào danh sách. Với Writing và Speaking, máy mở đúng sách để thầy cô chọn bài tương tự.
+
+Nếu một phần trong baseline sau này còn dưới 60% (trên lớp hoặc ở nhà), đầu phiếu hiện **Baseline cần xem lại**.
+
 ## Hồ sơ điểm yếu và Kho câu sai
 
 Mở **Lớp online**, trong bảng Học sinh bấm **Hồ sơ** cạnh tên học sinh. Chỉ giáo viên xem được trang này.
