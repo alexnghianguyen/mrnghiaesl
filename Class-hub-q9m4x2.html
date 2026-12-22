@@ -102,8 +102,8 @@ body.t{--hb:44px}
 #m1 .qc .opt label{background:var(--cd)}
 #m1 .bb{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--cd);border-top:1px solid var(--ln)}
 #m1 .bb .bl{display:flex;flex-direction:column;min-width:120px;max-width:200px}#m1 .bb .bl b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#m1 .bb .bl span{font-size:13px;color:var(--mt)}
-#m1 .pal{flex:1;display:flex;gap:6px;overflow-x:auto;padding:5px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--ln)}
-#m1 .pn{flex:0 0 auto;min-width:34px;height:34px;border-radius:50%!important;border:1px solid transparent!important;background:transparent!important;color:var(--tx)!important;padding:0!important}
+#m1 .pal{flex:1;display:flex;gap:8px;overflow-x:auto;padding:5px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--ln)}
+#m1 .pn{flex:0 0 auto;min-width:44px;height:44px;border-radius:50%!important;border:1px solid transparent!important;background:transparent!important;color:var(--tx)!important;padding:0!important}
 #m1 .pn.an{background:var(--ansbg)!important;color:var(--ink)!important}#m1 .pn.sf{opacity:.55}
 #m1 .sv textarea.tx{width:100%;box-sizing:border-box;min-height:62px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--cd);color:var(--tx);font:inherit;font-size:calc(15px*var(--fs,100)/100);resize:vertical}
 #m1 .pgrid{display:grid;gap:6px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}#m1 .pgrid button{padding:4px 10px}
@@ -116,6 +116,7 @@ body.t{--hb:44px}
 #m1 .pn.ok{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ink)!important}#m1 .pn.bad{background:var(--badbg)!important;border-color:var(--bad)!important;color:var(--ink)!important}
 #m1 .sv button.red{background:var(--cta);border-color:var(--cta);color:var(--ctat);border-radius:99px;padding:8px 22px;font-weight:700}
 .sadlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:999;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.sadlg .sab{background:var(--surf);color:var(--ink);border-radius:14px;padding:20px 24px;max-width:520px;width:90%;max-height:80vh;overflow:auto}.sadlg h2{margin:0 0 8px}.sadlg .sau{background:var(--warnbg);border-radius:8px;padding:8px 10px;color:var(--warn)}.sadlg .row{display:flex;gap:10px}.sadlg button{border-radius:99px;padding:8px 18px;border:1px solid var(--line2);background:var(--surf);color:var(--ink);cursor:pointer;font-weight:700;font-size:15px}.sadlg button.red{background:var(--cta);border-color:var(--cta);color:var(--ctat)}
+#m1 .sv button.sall{background:none;border-color:transparent;color:var(--mt);text-decoration:underline;font-size:.85em;padding:12px 8px;margin-left:10px;white-space:nowrap}
 #m1 .sv button.red.o{background:var(--cd);color:var(--ink);border-color:var(--cta)}
 #m1 .pop{position:absolute;top:62px;right:16px;z-index:5;background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);min-width:240px}
 #m1 .pop[hidden]{display:none}
@@ -160,7 +161,7 @@ html[data-theme=dark] #m1 .vp img,html[data-theme=dark] #m1 .pg img,html[data-th
 <script>
 const RL=(function(){
 
-const WIN=new URLSearchParams(location.search).get('win')==='1';
+const WIN=new URLSearchParams(location.search).get('win')==='1',HS=WIN&&new URLSearchParams(location.search).has('hs');/* HS: a student's own device, signed in, so the name is already known */
 const J=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const K_CTL='rl_ctl_v1',K_STU='rl_stu_v1',K_PUB='rl_pub_v1',K_MY=WIN?K_PUB:K_CTL;/* K_CTL = what the teacher's screen shows; K_PUB = what student screens get (local window and broadcast) */
@@ -333,9 +334,9 @@ function renderStudent(){const s=SEC();
   <div class="rp" id="rp" style="--fs:${UI.fs}">
    ${s.instr?`<div class="card" style="margin-bottom:10px"><h2>Hướng dẫn</h2><div class="ins">${esc(s.instr)}</div></div>`:''}${s.instr?'<div class="mut" style="margin-bottom:10px">Bấm <b>&#8942;&#8942;&#8942;</b> ở góc dưới để chọn bài khác. Nộp rồi em vẫn sửa và bấm Submit lại được.</div>':`<div class="vi" style="margin-bottom:10px"><b>Cách làm:</b> ${skillOf(s)==='storylistening'?'Nghe thầy cô kể chuyện. Từ mới sẽ hiện trên màn hình. Sau khi nghe, thầy cô mở câu hỏi, bạn trả lời rồi bấm <b>Submit</b>.':skillOf(s)==='storyreading'?'Đọc truyện, bấm 🔊 nếu muốn nghe. Rồi trả lời câu hỏi và viết một đoạn ngắn. Xong bấm <b>Submit</b>.':skillOf(s)==='writing'?'Đọc đề, viết bài vào ô. Xong bấm <b>Submit</b> để nộp phần này.':skillOf(s)==='speaking'?'Đọc câu hỏi, bấm <b>Record</b>, nói bằng tiếng Anh, rồi bấm <b>Stop</b>. Nghe lại nếu muốn. Xong bấm <b>Submit</b> để nộp phần này.':'Đọc đề bên trái. Trả lời bên phải. Bấm <b>Submit</b> để nộp phần này. Bạn vẫn có thể sửa rồi bấm Submit lại.'} Bấm <b>&#8942;&#8942;&#8942;</b> ở góc dưới để chọn part khác.</div>`}
    ${isStory(s)?storyStudentCard(s):''}${audio}${s.text?`<div class="card" style="margin-bottom:10px"><div class="ins">${esc(s.text)}</div></div>`:''}
-   <div class="qh2"><span class="qpill">Question ${esc(first)} - ${esc(last)}</span><input type="text" id="nm" placeholder="Your name" value="${esc(STU.name)}" style="max-width:200px"></div>
+   <div class="qh2"><span class="qpill">Question ${esc(first)} - ${esc(last)}</span>${HS?'':`<input type="text" id="nm" placeholder="Your name" value="${esc(STU.name)}" style="max-width:200px">`}</div>
    <div class="qg">${skillOf(s)==='storylistening'&&!(CTL.qo||{})[s.id]?'<div class="mut">Listen to the story first. Your teacher will open the questions after the story.</div>':cards}</div></div></div>
- <div class="bb"><button id="gr" title="All sections">&#8942;&#8942;&#8942;</button><div class="bl"><b>${esc(s.title)}</b><span id="dn">Done ${st.done} / ${st.tot}</span></div><div class="pal" id="pal">${palHTML(s)}</div><button class="red" id="sub">Submit</button>${CTL.free?(idx>0?'<button class="red o" id="pv">&larr; Back</button>':'')+(idx<TL.length-1?'<button class="red o" id="nx">Next &rarr;</button>':''):''}<button class="red" id="sa" title="Submit every section">Submit all</button></div>
+ <div class="bb"><button id="gr" title="All sections">&#8942;&#8942;&#8942;</button><div class="bl"><b>${esc(s.title)}</b><span id="dn">Done ${st.done} / ${st.tot}</span></div><div class="pal" id="pal">${palHTML(s)}</div><button class="red" id="sub">Submit</button>${CTL.free?(idx>0?'<button class="red o" id="pv">&larr; Back</button>':'')+(idx<TL.length-1?'<button class="red o" id="nx">Next &rarr;</button>':''):''}<button class="sall" id="sa" title="Submit every section">Submit all</button></div>
  <div class="pop ov" id="ovp" hidden>${ov}</div></div>`;
  const rs=$('rs'),rp=$('rp'),vp=$('vp'),pgs=$('pgs'),zr=$('zr'),zl=$('zl'),pal=$('pal');
  const refresh=()=>{pal.innerHTML=palHTML(s);const q=secStats(s);$('dn').textContent=`Done ${q.done} / ${q.tot}`;if(CUR!=null&&STU.q!==String(CUR)){STU.q=String(CUR);stuSave()}};
@@ -357,7 +358,7 @@ function renderStudent(){const s=SEC();
  root.querySelectorAll('.ovr').forEach(r=>r.onclick=()=>{if(CTL.free){LOC=r.dataset.id;CUR=null;render()}});
  if($('pv'))$('pv').onclick=()=>{const n=TL[idx-1];if(n){LOC=n.id;CUR=null;render()}};
  if($('nx'))$('nx').onclick=()=>{const n=TL[idx+1];if(n){LOC=n.id;CUR=null;render()}};
- $('nm').oninput=e=>{STU.name=e.target.value;stuSave()};
+ if($('nm'))$('nm').oninput=e=>{STU.name=e.target.value;stuSave()};
  const set=(n,v)=>{(STU.ans[SK(s)]=STU.ans[SK(s)]||{})[n]=v;stuSave();refresh()};
  rp.querySelectorAll('input[type=radio]').forEach(el=>el.onchange=()=>set(el.dataset.n,el.value));
  rp.querySelectorAll('.tx').forEach(el=>el.oninput=()=>{set(el.dataset.n,el.value);const w=rp.querySelector(`[data-wc="${el.dataset.n}"]`);if(w)w.textContent=wcount(el.value)});
