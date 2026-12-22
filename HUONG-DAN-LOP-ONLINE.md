@@ -23,7 +23,7 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
    - **Reading / Listening**: chọn đáp án, rồi bấm Submit để xem đúng/sai.
    - **Writing**: viết vào ô soạn thảo. Có thể chọn phông chữ, cỡ chữ, chữ đậm, nghiêng, gạch chân, danh sách, căn lề. Số từ được đếm tự động. Viết xong bấm Submit.
    - **Speaking**: bấm **Record**, nói, rồi bấm **Stop**. Học sinh có thể nghe lại hoặc ghi lại, rồi bấm Submit.
-4. Bài làm và file ghi âm tự lưu vài giây một lần.
+4. Bài làm và file ghi âm tự lưu vài giây một lần. Nếu mất mạng, bài được giữ trên máy học sinh và ô trạng thái ghi "Mất mạng. Bài đang giữ trên máy này...". Học sinh cứ làm tiếp. Khi có mạng, bài tự gửi lên. Nếu đã đóng trang, học sinh mở lại link và đăng nhập **trên cùng máy, cùng trình duyệt đó** thì bài sẽ được gửi. Khi đang mất mạng thì chưa mở lại được trang.
 5. **Cuối buổi**: trong **Kết quả theo ngày**, chọn ngày rồi bấm **Tải kết quả**. Mỗi học sinh có một dòng điểm Reading/Listening theo từng part, số từ bài Writing và số bản ghi Speaking.
    - Bấm "Bài viết và ghi âm" để đọc bài viết, bấm **Nghe**, hoặc **Tải file** ghi âm.
    - Bấm **Xuất báo cáo ngày (.md)** để tải một file tổng hợp cả lớp.
@@ -131,7 +131,7 @@ Học sinh làm bài ở nhà bằng cùng link và tài khoản. Thầy cô kh�
 
 1. Ở màn hình chính, chọn sách và Test (giống khi phát bài).
 2. Mở **Lớp online > Giao bài về nhà**. Tick các phần cần làm, chọn học sinh, chọn hạn nộp nếu muốn, ghi lời dặn nếu muốn, bấm **Giao bài**.
-3. Học sinh mở link, đăng nhập. Màn hình chính có 2 phần: **Bài trên lớp** (bài thầy cô đang phát) và **Bài về nhà**. Khi đang làm bài, bấm nút "Trang chủ" ở góc dưới để quay lại màn hình này. Học sinh bấm "Làm bài". Bài làm tự lưu, tắt máy rồi mở lại vẫn làm tiếp được.
+3. Học sinh mở link, đăng nhập. Màn hình chính có 2 phần: **Bài trên lớp** (bài thầy cô đang phát) và **Bài về nhà**. Bài về nhà chia thành **Cần làm** (hiện sẵn) và **Đã nộp** (bấm để mở, có giờ nộp). Khi đang làm bài, bấm nút "Trang chủ" ở góc dưới để quay lại màn hình này. Học sinh bấm "Làm bài". Bài làm tự lưu, tắt máy rồi mở lại vẫn làm tiếp được.
 4. Bấm **Xem bài đã giao** để thấy trạng thái: Chưa làm, Đang làm (bao nhiêu phần đã nộp), Đã nộp, Nộp muộn. "Xem bài" mở bài trên màn hình chính. "Đổi hạn" và "Xoá" dùng khi cần.
 
 Lưu ý:

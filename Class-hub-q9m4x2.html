@@ -1241,6 +1241,29 @@ if(STUDENT){
   const go=async()=>{const u=cleanUser($('c_lu').value),p=$('c_lp').value;if(!okUser(u)||!p){$('c_lm').textContent='Nhập tên đăng nhập và mật khẩu.';return}
    $('c_lgo').disabled=true;$('c_lm').textContent='';try{await fb();await F.au.signInWithEmailAndPassword(F.auth,mail(u),p)}catch(e){$('c_lm').textContent=errVi(e);$('c_lgo').disabled=false}};
   $('c_lgo').onclick=go;$('c_lp').onkeydown=e=>{if(e.key==='Enter')go()}}
+ /* Unsent work: until the server confirms a save, the work also stays on this device in cloud_draft_<attempt key> = {dat,base,sent}.
+    base = updatedAt of the last server copy this device knows, sent = updatedAt of a save that was sent but not confirmed yet.
+    A draft is removed only after the server has confirmed that same content. */
+ const DK='cloud_draft_';let BASE=0,SENT=0,DSTR='',WAIT=0,syncing=false;
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms)),rmDraft=k=>{try{localStorage.removeItem(DK+k)}catch(e){}};
+ const mkDat=(p,pk)=>({...(HW?{hw:HW.id,due:HW.due||null,hwParts:HW.parts}:{}),uid:ME.uid,username:ME.username,name:ME.name,className:ME.className||'',packId:CUR,packTitle:pk.title||CUR,exam:pk.exam||'',stu:p,summary:RL.ext.summary(),startedAt:STARTED,updatedAt:Date.now(),submittedAt:p.allSent||null});
+ const putDat=(k,dat)=>{const o={...dat,seen:Date.now(),ts:F.fs.serverTimestamp()};return F.fs.setDoc(D('attempts',k),o,{mergeFields:Object.keys(o)})};
+ function keepDraft(){if(!ME||!CUR)return;const pk=RL.ext.pack();if(!pk||pk.id!==CUR)return;const p=part(RL.ext.getStu(),CUR),str=JSON.stringify(p);if(str===LAST||str===DSTR)return;
+  const v=JSON.stringify({dat:mkDat(JSON.parse(str),pk),base:BASE,sent:SENT});try{localStorage.setItem(DK+CURK,v);DSTR=str}catch(e){DSTR=''}}
+ function netMsg(){const off=navigator.onLine===false;if(!ME||!CUR||!(off||WAIT&&Date.now()-WAIT>6000))return;const pk=RL.ext.pack();if(!pk||pk.id!==CUR)return;
+  const str=JSON.stringify(part(RL.ext.getStu(),CUR));setSt(str===LAST?'Mất mạng. Bài đã lưu':str===DSTR?'Mất mạng. Bài đang giữ trên máy này, sẽ tự gửi khi có mạng':'Mất mạng. Đừng đóng trang này cho tới khi có mạng')}
+ /* the server copy is one this device already knew or sent itself, so the draft simply continues it */
+ const ownBase=(d,x)=>!x||(x.updatedAt||0)<=(d.base||0)||x.updatedAt===d.sent;
+ /* the same test was also done on another device: keep both, the later one wins where they answer the same question */
+ function mergeStu(a,b){const o=Object.assign({},a,b);['ans','sent','plays','flag','rec','html','typ','away'].forEach(k=>{o[k]={};[a,b].forEach(s=>Object.entries((s||{})[k]||{}).forEach(([x,v])=>{o[k][x]=v&&typeof v==='object'&&k!=='rec'&&k!=='typ'&&k!=='away'?Object.assign({},o[k][x],v):v}))});o.allSent=b.allSent||a.allSent||0;return o}
+ async function upRecs(rec,pid,hid){const up=LS.get('cloud_up_v1')||{};for(const [k,m] of Object.entries(rec||{})){const k2=hid?k+'~hw~'+hid:k;if(!k.startsWith(pid+'|')||up[ME.uid+k2]===m.t)continue;const o=await RL.ext.getRec(k);if(o&&(!o.t||o.t===m.t)){await uploadAudio(ME.uid,k2,o,m);up[ME.uid+k2]=m.t;LS.set('cloud_up_v1',up)}}}
+ /* send work left over from a test that is not open now; if another device changed it meanwhile, it waits until the student opens that test */
+ async function syncDrafts(){if(!ME||syncing)return;syncing=true;try{const pre=DK+ME.uid+'__',ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(pre))ks.push(k.slice(DK.length))}
+   for(const k of ks){const raw=localStorage.getItem(DK+k),d=LS.get(DK+k);if(k===CURK||!d||!d.dat)continue;try{const a=await F.fs.getDoc(D('attempts',k)),x=a.exists()?a.data():null;if(k===CURK||!ownBase(d,x))continue;
+     await putDat(k,d.dat);if(localStorage.getItem(DK+k)===raw)rmDraft(k);if(d.dat.hw)HWA[d.dat.hw]={stu:d.dat.stu,submittedAt:d.dat.submittedAt,updatedAt:d.dat.updatedAt};if(!box.hidden&&box.dataset.v==='home')showHome();
+     await upRecs(d.dat.stu.rec,d.dat.packId,d.dat.hw)}catch(e){}}}catch(e){}finally{syncing=false}}
+ addEventListener('online',()=>{if(ME&&CUR)setSt('Đã có mạng lại');syncDrafts()});addEventListener('pagehide',keepDraft);
+ const flushSoon=()=>{keepDraft();return Promise.race([flush(true),sleep(4000)])};/* offline, a Firestore save waits instead of failing */
  async function flush(force){if(!ME||!CUR||busy)return;const pk=RL.ext.pack();if(!pk||pk.id!==CUR)return;
   const st=RL.ext.getStu(),up=LS.get('cloud_up_v1')||{};
   let aerr='';if(Date.now()>AUDNEXT)for(const [k,m] of Object.entries(st.rec||{})){const k2=HW?k+'~hw~'+HW.id:k;if(!k.startsWith(CUR+'|')||up[ME.uid+k2]===m.t)continue;busy=true;setSt('Đang tải bản ghi âm lên...');
@@ -1250,17 +1273,22 @@ if(STUDENT){
  let AUDNEXT=0;async function flush2(force,pk,st){
   const p=part(st,CUR),str=JSON.stringify(p);if(str===LAST){if(HAS&&Date.now()-SEEN>8000&&document.visibilityState==='visible'){SEEN=Date.now();F.fs.updateDoc(D('attempts',CURK),{seen:SEEN}).catch(()=>{})}return}
   if(!force&&Date.now()-LASTW<4000&&p.allSent===LASTALL)return;
-  busy=true;setSt('Đang lưu...');
-  try{const hwf=HW?{hw:HW.id,due:HW.due||null,hwParts:HW.parts}:{};const dat={...hwf,uid:ME.uid,username:ME.username,name:ME.name,className:ME.className||'',packId:CUR,packTitle:pk.title||CUR,exam:pk.exam||'',stu:JSON.parse(str),summary:RL.ext.summary(),startedAt:STARTED,updatedAt:Date.now(),seen:Date.now(),submittedAt:p.allSent||null,ts:F.fs.serverTimestamp()};await F.fs.setDoc(D('attempts',CURK),dat,{mergeFields:Object.keys(dat)});
-   HAS=true;SEEN=Date.now();LAST=str;LASTW=Date.now();LASTALL=p.allSent;if(HW)HWA[HW.id]={stu:JSON.parse(str),submittedAt:p.allSent||null,updatedAt:LASTW};setSt(p.allSent?'Đã nộp bài, kết quả đã lưu':'Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}))}
-  catch(e){setSt('Chưa lưu được: '+errVi(e))}finally{busy=false}}
- setInterval(()=>flush(false),1500);
- addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush(true)});
+  const key=CURK,hw=HW;busy=true;WAIT=Date.now();setSt('Đang lưu...');
+  try{const dat=mkDat(JSON.parse(str),pk);SENT=dat.updatedAt;try{localStorage.setItem(DK+key,JSON.stringify({dat,base:BASE,sent:SENT}));DSTR=str}catch(e){DSTR=''}
+   await putDat(key,dat);if(hw)HWA[hw.id]={stu:dat.stu,submittedAt:dat.submittedAt,updatedAt:dat.updatedAt};
+   const d=LS.get(DK+key);if(d&&d.dat&&JSON.stringify(d.dat.stu)===str)rmDraft(key);else if(d&&d.dat){d.base=dat.updatedAt;LS.set(DK+key,d)}
+   if(CURK===key){BASE=dat.updatedAt;HAS=true;SEEN=Date.now();LAST=str;LASTW=Date.now();LASTALL=p.allSent;DSTR='';setSt(p.allSent?'Đã nộp bài, kết quả đã lưu':'Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}))}
+   else setTimeout(syncDrafts,0)}
+  catch(e){if(CURK===key)setSt('Chưa lưu được: '+errVi(e))}finally{busy=false;WAIT=0}}
+ setInterval(()=>{keepDraft();flush(false);netMsg()},1500);
+ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){keepDraft();flush(true)}});
  async function openTest(d){if(d.packId===CUR&&d.ver&&(LS.get(K_PV)||{})[CUR]!==d.ver){setSt('Thầy cô vừa cập nhật đề, đang tải bản mới...');await downloadPack(CUR);await RL.ext.reload();setSt('Đã tải bản mới của đề')}
-  if(d.packId!==CUR||HW){if(HW)await flush(true);box.hidden=true;box.dataset.v='';setSt('Đang tải đề...');await downloadPack(d.packId);await useAttempt(ME.uid+'__'+d.packId,d.packId,null);setSt(LASTALL?'Bài này đã nộp':'Sẵn sàng làm bài')}
+  if(d.packId!==CUR||HW){if(CUR)await flushSoon();box.hidden=true;box.dataset.v='';setSt('Đang tải đề...');await downloadPack(d.packId);await useAttempt(ME.uid+'__'+d.packId,d.packId,null);setSt(LASTALL?'Bài này đã nộp':'Sẵn sàng làm bài')}
   LS.set('rl_pub_v1',d.ctl)}
- async function useAttempt(k,pid,h){const a=await F.fs.getDoc(D('attempts',k)),x=a.exists()?a.data():null,s=x?x.stu:{};
-  STARTED=x&&x.startedAt?x.startedAt:Date.now();HAS=!!x;LAST=x?JSON.stringify(s):'';LASTALL=s.allSent||0;
+ async function useAttempt(k,pid,h){const a=await F.fs.getDoc(D('attempts',k)),x=a.exists()?a.data():null,s0=x?x.stu:{};keepDraft();
+  const d=LS.get(DK+k),dd=d&&d.dat;let s=s0;if(dd)s=ownBase(d,x)?dd.stu:(dd.updatedAt||0)>=(x.updatedAt||0)?mergeStu(s0,dd.stu):mergeStu(dd.stu,s0);
+  BASE=x?x.updatedAt||0:0;SENT=0;DSTR='';
+  STARTED=(x&&x.startedAt)||(dd&&dd.startedAt)||Date.now();HAS=!!x;LAST=x?JSON.stringify(s0):'';LASTALL=s0.allSent||0;
   RL.ext.setStu({name:ME.name,uid:ME.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},typ:s.typ||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});CUR=pid;CURK=k;HW=h}
  /* homework: the student opens it whenever they like, no live broadcast needed */
  function listenHW(){hwUnsub=F.fs.onSnapshot(F.fs.query(F.fs.collection(F.db,'homework'),F.fs.where('uid','==',ME.uid)),async qs=>{HWS=[];qs.forEach(d=>HWS.push(Object.assign({id:d.id},d.data())));
@@ -1273,15 +1301,18 @@ if(STUDENT){
   const cls=LIVE?`<div class="okt">Thầy cô đang phát bài</div><div><b>${esc(LIVED.packTitle||'')}</b>${ct?' · '+esc(ct):''}</div><div><button class="p big" id="c_gocls">${inCls?'Quay lại bài trên lớp':'Vào làm bài'}</button></div>`
    :inCls?`<div class="mut">Thầy cô đã dừng phát bài. Bài làm của em đã được lưu.</div><div><button class="big" id="c_gocls">Xem lại bài vừa làm</button></div>`
    :`<div class="mut">Chưa có bài. Khi thầy cô bắt đầu phát bài, bài sẽ tự mở ra.</div>`;
-  const hw=HWS.length?HWS.map((h,i)=>{const st=hwState(h,HWA[h.id]),late=h.due&&Date.now()>h.due&&st.k!=='done',cur=HW&&HW.id===h.id;return `<div class="hwi"><b>${esc(h.packTitle)} · ${esc(h.test)}</b><div class="${st.k==='done'?'okt':late?'err':'mut'}">${esc(st.t)}</div>
+  const old=box.querySelector('#c_hwdn'),opn=!!(old&&old.open),rows=HWS.map((h,i)=>({h,i,st:hwState(h,HWA[h.id])})),todo=rows.filter(x=>x.st.k!=='done'),dn=rows.filter(x=>x.st.k==='done').sort((x,y)=>(y.st.at||0)-(x.st.at||0));
+  const hwi=({h,i,st})=>{const late=h.due&&Date.now()>h.due&&st.k!=='done',cur=HW&&HW.id===h.id;return `<div class="hwi"><b>${esc(h.packTitle)} · ${esc(h.test)}</b><div class="${st.k==='done'?'okt':late?'err':'mut'}">${esc(st.t)}${st.k==='done'&&st.at?' lúc '+esc(tm(st.at)):''}</div>
     <div class="mut">${(h.partNames||[]).map(esc).join(', ')}</div>${h.due?`<div class="${late?'err':''}">Hạn nộp: ${esc(dueTxt(h.due))}</div>`:''}${h.note?`<div style="white-space:pre-wrap;margin-top:4px">${esc(h.note)}</div>`:''}
-    <div class="row" style="margin-top:8px"><button class="p big" data-hw="${i}">${cur?'Quay lại bài đang làm':st.k==='new'?'Làm bài':st.k==='done'?'Xem lại / sửa bài':'Làm tiếp'}</button></div></div>`}).join(''):'<div class="mut">Hiện chưa có bài về nhà.</div>';
+    <div class="row" style="margin-top:8px"><button class="p big" data-hw="${i}">${cur?'Quay lại bài đang làm':st.k==='new'?'Làm bài':st.k==='done'?'Xem lại / sửa bài':'Làm tiếp'}</button></div></div>`};
+  const hw=(todo.length?`<div><b>Cần làm (${todo.length})</b></div>`+todo.map(hwi).join(''):`<div class="${dn.length?'okt':'mut'}">${dn.length?'Em đã nộp hết bài về nhà.':'Hiện chưa có bài về nhà.'}</div>`)
+   +(dn.length?`<details id="c_hwdn" style="margin-top:12px" ${opn?'open':''}><summary><b>Đã nộp (${dn.length})</b></summary>${dn.map(hwi).join('')}</details>`:'');
   box.innerHTML=`<div class="box home"><div class="row"><h1>Chào ${esc(ME?ME.name:'')}</h1>${CUR?'<button id="c_hmx">Đóng</button>':''}<button id="c_hmo">Đăng xuất</button></div>
-   <div class="hgrid"><div class="card hsec"><h2>📝 Bài trên lớp</h2>${cls}</div><div class="card hsec"><h2>🏠 Bài về nhà${HWS.length?' ('+HWS.length+')':''}</h2>${hw}</div></div></div>`;
+   <div class="hgrid"><div class="card hsec"><h2>📝 Bài trên lớp</h2>${cls}</div><div class="card hsec"><h2>🏠 Bài về nhà</h2>${hw}</div></div></div>`;
   $('c_hmo').onclick=logout;if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
   if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||CUR===LIVED.packId&&!HW){box.hidden=true;box.dataset.v='';return}const d=LIVED;chain=chain.then(()=>openTest(d)).catch(e=>setSt('Lỗi tải đề: '+errVi(e)))};
   box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const h=HWS[+b.dataset.hw];chain=chain.then(()=>openHW(h)).catch(e=>setSt('Lỗi tải bài: '+errVi(e)))})}
- async function openHW(h){box.hidden=true;box.dataset.v='';if(HW&&HW.id===h.id)return;await flush(true);setSt('Đang tải bài về nhà...');
+ async function openHW(h){box.hidden=true;box.dataset.v='';if(HW&&HW.id===h.id)return;await flushSoon();setSt('Đang tải bài về nhà...');
   await downloadPack(h.packId);await useAttempt(hwKey(ME.uid,h),h.packId,h);
   LS.set('rl_pub_v1',{pack:h.packId,test:h.test,sid:(h.parts||[])[0]||'',parts:h.parts||null,free:1,plays:h.plays||2,reveal:0,pv:Date.now()});
   setSt('Bài về nhà: '+h.test+(h.due?' · hạn '+dueTxt(h.due):''))}
@@ -1291,13 +1322,13 @@ if(STUDENT){
    if(!d||!d.packId||(!d.on&&!CUR)){setSt('Chờ thầy cô giao bài...');return}
    if(!d.on){setSt('Thầy cô đã dừng phát bài. Bài làm vẫn được lưu.');return}
    chain=chain.then(()=>openTest(d)).catch(e=>setSt('Lỗi tải đề: '+errVi(e)))},e=>setSt(errVi(e)))}
- async function logout(){await flush(true);if(unsub)unsub();if(hwUnsub)hwUnsub();await F.au.signOut(F.auth);
+ async function logout(){await flushSoon();CUR=null;CURK='';if(unsub)unsub();if(hwUnsub)hwUnsub();await F.au.signOut(F.auth);
   RL.ext.setStu({name:'',ans:{},sent:{},plays:{},t:0});try{localStorage.removeItem('rl_pub_v1')}catch(e){}location.reload()}
  if(!CFG){showLogin('Đường link chưa đúng. Xin thầy cô gửi lại link.');return}
  box.hidden=false;box.innerHTML='<div class="box">Đang kết nối...</div>';
  fb().then(()=>F.au.onAuthStateChanged(F.auth,async u=>{if(!u){ME=null;showLogin();return}
   try{const sd=await F.fs.getDoc(D('students',u.uid));if(!sd.exists()||sd.data().active===false){await F.au.signOut(F.auth);showLogin('Tài khoản chưa được cấp hoặc đã bị khoá. Hỏi thầy cô.');return}
-   ME=Object.assign({uid:u.uid},sd.data());setBadge('Đã đăng nhập');showHome();listen();listenHW()}
+   ME=Object.assign({uid:u.uid},sd.data());setBadge('Đã đăng nhập');showHome();await Promise.race([syncDrafts(),sleep(5000)]);listen();listenHW()}
   catch(e){showLogin(errVi(e))}})).catch(e=>showLogin('Không tải được Firebase: '+errVi(e)));
  return}
 
