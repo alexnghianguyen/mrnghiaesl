@@ -1579,7 +1579,7 @@ function render(){navPaint();if(box.hidden)return;let h=PROF||HWB&&HWB.on||VIEW=
   ${aiCard()}
   <div class="card"><details data-k="rules" ${RULESOLD?'open':''}><summary><b>Luật bảo mật</b> <span class="mut">(Bước 2, làm một lần)</span></summary><div class="vi" style="margin:8px 0">Vào Firebase: <b>Firestore Database &gt; Rules</b>, xoá hết nội dung cũ, dán đoạn dưới, bấm <b>Publish</b>. Luật này cho phép chỉ tài khoản giáo viên của bạn quản lý lớp, và mỗi học sinh chỉ thấy bài của mình.</div><textarea readonly id="c_rul" style="min-height:160px">${esc(rulesText(USER.email))}</textarea><button id="c_rulc">Sao chép luật</button></details></div>`)}
  const keep={},fid=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:'';
- if(!CLEAR)box.querySelectorAll('input[id],textarea[id]:not([readonly])').forEach(e=>{if(e.value)keep[e.id]=e.value});CLEAR=false;
+ if(!CLEAR)box.querySelectorAll('input[id]:not([type=file]),textarea[id]:not([readonly])').forEach(e=>{if(e.value)keep[e.id]=e.value});CLEAR=false;
  const dk={};box.querySelectorAll('details[data-k]').forEach(d=>dk[d.dataset.k]=d.open);
  box.innerHTML='<div class="box">'+h+'</div>';box.querySelectorAll('details[data-k]').forEach(d=>{if(d.dataset.k in dk&&!(d.dataset.k==='add'&&!STUDS.length))d.open=dk[d.dataset.k]});Object.keys(keep).forEach(k=>{const e=$(k);if(e)e.value=keep[k]});if(fid&&$(fid))$(fid).focus();bind()}
 function bind(){if($('c_rt'))$('c_rt').onclick=()=>{startAuth();render()};
@@ -1622,6 +1622,7 @@ function bind(){if($('c_rt'))$('c_rt').onclick=()=>{startAuth();render()};
  $('c_bka').onchange=e=>BKO.au=e.target.checked;$('c_bkp').onchange=e=>BKO.pk=e.target.checked;$('c_bk').onclick=doBackup;
  if($('c_aic'))$('c_aic').onclick=aiCopyCode;
  if($('c_aiu'))$('c_aiu').onclick=aiConnect;
+ if($('c_crit'))$('c_crit').onchange=e=>e.target.files[0]&&critFile(e.target.files[0]);
  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>viewAttempt(RES[+b.dataset.v]))}
 function sttView(r,x){const v=(r.stt||{})[grKey(x.key)];return v?`<div style="white-space:pre-wrap;background:var(--chip);border-radius:8px;padding:8px">${esc(v.text)}</div><div class="mut">Bản chép lời của máy, có thể tự sửa lỗi của học sinh. Phát âm và lỗi nói cần nghe lại.</div>`:''}
 async function aiCopyCode(){const b=$('c_aic');try{const res=await fetch('worker/tram-ai.js',{cache:'no-store'});if(!res.ok)throw 0;const code=(await res.text()).replace("'__PROJECT_ID__'",()=>JSON.stringify(CFG.projectId)).replace("'__TEACHER_EMAIL__'",()=>JSON.stringify(USER.email));await navigator.clipboard.writeText(code);b.textContent='Đã sao chép code trạm'}catch(e){aiMsg='Không sao chép được. Mở Class hub bằng link GitHub Pages rồi bấm lại.';render()}}
@@ -1635,7 +1636,9 @@ function aiCard(){return `<div class="card"><details data-k="ai"><summary><b>Tr�
   <li>Trong trang của Worker: <b>Bindings</b> &gt; <b>Add binding</b> &gt; <b>Workers AI</b>, đặt tên biến là <code>AI</code>, lưu và Deploy.</li>
   <li>Sao chép link của Worker (dạng <code>https://tram-ai.tên-của-bạn.workers.dev</code>), dán vào ô dưới, bấm <b>Lưu và kiểm tra</b>.</li></ol></div>
   <div class="row"><button id="c_aic">Sao chép code trạm</button></div>
-  <div class="row" style="margin-top:8px"><input id="c_aiurl" style="flex:1" placeholder="Link trạm AI (https://...workers.dev)" value="${esc(AI.url)}"><select id="c_aimd">${AI_MODELS.map(m=>`<option value="${m[0]}" ${m[0]===AI.model?'selected':''}>${m[1]}</option>`).join('')}</select><button class="p" id="c_aiu">Lưu và kiểm tra</button></div></details><div class="mut">${esc(aiMsg)}</div></div>`}
+  <div class="row" style="margin-top:8px"><input id="c_aiurl" style="flex:1" placeholder="Link trạm AI (https://...workers.dev)" value="${esc(AI.url)}"><select id="c_aimd">${AI_MODELS.map(m=>`<option value="${m[0]}" ${m[0]===AI.model?'selected':''}>${m[1]}</option>`).join('')}</select><button class="p" id="c_aiu">Lưu và kiểm tra</button></div>
+  <div style="margin-top:12px"><b>Tiêu chí chấm của từng bài thi</b> <span class="mut">${CRIT?'đã nạp: '+esc(Object.keys(CRIT.exams).map(k=>(GR[k]||{name:k}).name).join(', ')):'chưa nạp'}</span></div>
+  <div class="row"><label>Chọn file <code>tieu-chi-cham.json</code> <input type="file" id="c_crit" accept=".json"></label><span class="mut">${esc(critMsg)}</span></div></details><div class="mut">${esc(aiMsg)}</div></div>`}
 function modal(html){const o=document.getElementById('c_modal');if(o)o.remove();const d=document.createElement('div');d.id='c_modal';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;display:flex;align-items:center;justify-content:center';d.innerHTML='<div class="card" style="max-width:560px;width:92%;max-height:90vh;overflow:auto;background:#fff">'+html+'</div>';document.body.appendChild(d);d.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>d.remove());return d}
 /* ---------- full backup: one .json with every record of the class. Read from the server only; any failed read stops it, so a file is never silently incomplete.
    Passwords are left out because the file may be kept on Drive or sent on. There is no restore button: this is a safety copy. ---------- */
@@ -1714,7 +1717,7 @@ const GR={
  FLYERS:{name:'A2 Flyers',max:5,step:1,hol:{W:1},W:[['p7','Reading and Writing Part 7 - Write a story about three pictures (20+ words)',5,'Kể được câu chuyện theo 3 tranh, các ý có nối với nhau, người đọc hiểu được']],
   S:[['gv','Vocabulary and Grammar','Dùng từ và câu quen thuộc, đủ để hiểu; không cần đúng hoàn toàn'],['pr','Pronunciation','Âm, trọng âm, ngữ điệu; người nghe có hiểu được không?'],['ic','Interaction','Hiểu câu hỏi và đáp lại, cần giám khảo giúp nhiều hay ít, trả lời có nhanh không?']]},
  KET:{name:'A2 Key',max:5,step:1,W:[['ct','Content','Làm đủ các ý đề yêu cầu chưa?'],['or','Organisation','Ý có nối với nhau, có từ nối đơn giản không?'],['la','Language','Từ vựng và ngữ pháp cơ bản có đúng, đủ để hiểu không?']],
-  S:[['gv','Grammar and Vocabulary','Dùng đúng cấu trúc và từ quen thuộc'],['pr','Pronunciation','Nghe có rõ, dễ hiểu không?'],['ic','Interactive Communication','Có trả lời, hỏi lại, giữ cuộc nói chuyện không?']]},
+  S:[['gv','Grammar and Vocabulary','Dùng đúng cấu trúc và từ quen thuộc'],['pr','Pronunciation','Nghe có rõ, dễ hiểu không?'],['ic','Interactive Communication','Có trả lời, hỏi lại, giữ cuộc nói chuyện không?'],['ga','Global Achievement','Ấn tượng chung cả phần nói',1]]},
  PET:{name:'B1 Preliminary',max:5,step:1,W:[['ct','Content','Đủ ý, đúng yêu cầu, người đọc hiểu được'],['ca','Communicative Achievement','Giọng văn hợp với loại bài, giữ người đọc chú ý'],['or','Organisation','Bố cục, đoạn, từ nối'],['la','Language','Độ đa dạng và chính xác của từ, ngữ pháp']],
   S:[['gv','Grammar and Vocabulary','Đa dạng và chính xác'],['dm','Discourse Management','Nói dài, mạch lạc, có ý'],['pr','Pronunciation','Rõ, dễ hiểu, ngữ điệu'],['ic','Interactive Communication','Bắt đầu, đáp lại, giữ hội thoại'],['ga','Global Achievement','Ấn tượng chung cả phần nói']]},
  FCE:{name:'B2 First',max:5,step:1,W:[['ct','Content','Đủ ý, đúng yêu cầu, người đọc hiểu được'],['ca','Communicative Achievement','Giọng văn hợp với loại bài, truyền đạt ý phức tạp'],['or','Organisation','Bố cục, đoạn, từ nối đa dạng'],['la','Language','Độ đa dạng và chính xác của từ, ngữ pháp']],
@@ -1746,7 +1749,18 @@ async function markSweep(){const k='cloud_marks_moved_'+CFG.projectId;if(LS.get(
 const K_AI='cloud_ai_v1';
 const AI_MODELS=[['@cf/meta/llama-3.3-70b-instruct-fp8-fast','Llama 3.3 70B (mặc định)'],['@cf/google/gemma-4-26b-a4b-it','Gemma 4 26B (tốn ít hạn mức hơn)']];
 let AI=LS.get(K_AI)||{url:'',model:AI_MODELS[0][0]},aiAsked=false,aiMsg='';
-async function aiSync(){if(aiAsked)return;aiAsked=true;try{const d=await F.fs.getDoc(D('profiles','_ai_settings'));if(d.exists()&&d.data().url){AI={url:d.data().url,model:d.data().model||AI.model};LS.set(K_AI,AI);render()}else if(AI.url)await aiStore()}catch(e){aiAsked=false}}
+/* official rubric text per exam, loaded by the teacher from a file and kept in the teacher-only area: it is copyrighted, so it never sits in this public page */
+let CRIT=null,critMsg='';
+async function critLoad(){const d=await F.fs.getDoc(D('profiles','_criteria'));CRIT=d.exists()?d.data():null}
+async function critFile(f){try{const j=JSON.parse(await f.text());if(j.type!=='classhub-criteria'||!j.exams||!Object.keys(j.exams).length)throw{message:'Đây không phải file tiêu chí của Class hub.'};
+  const v={exams:j.exams,at:Date.now()};await F.fs.setDoc(D('profiles','_criteria'),v);CRIT=v;critMsg='Đã nạp tiêu chí.'}catch(e){critMsg=e instanceof SyntaxError?'File không đọc được.':e.message||errVi(e)}render()}
+const critOf=(ex,kind)=>((CRIT&&CRIT.exams[ex])||{})[kind==='W'?'W':'S'];
+const critPart=(c,task)=>c?c.text||(c.tasks||{})[task]||'':'';
+/* a transcript cannot show how the student sounds or interacts, so the AI leaves these for the teacher */
+const textOnly=(ex,kind,c)=>kind==='W'||!(['pr','ic','ga'].includes(c)||(ex==='IELTS'&&c==='fc'));
+const ieltsTask=e=>{const t=String((e.sec||'')+' '+(e.prompt||''));return /task\s*2|250 words/i.test(t)?'t2':/task\s*1|150 words|chart|graph|table|diagram|letter/i.test(t)?'t1':'t2'};
+const evView=(d,P,kind)=>!d||!d.src?'':`<div class="mut" style="margin:6px 0"><b>Chấm theo:</b> ${esc(d.src)}${kind==='S'?(grH(P,kind)?'<br>Điểm này chỉ dựa trên bản chép lời, chưa tính phát âm và độ trôi chảy: thầy cô nghe rồi chỉnh.':'<br>AI chỉ đọc bản chép lời của bản ghi này. Phát âm và tương tác thầy cô nghe rồi tự chấm.'):'<br>AI không nhìn được tranh hay biểu đồ của đề: thầy cô kiểm tra lại phần đúng nội dung.'}${Object.entries(d.ev||{}).map(([c,t])=>`<div><b>${esc(((!grH(P,kind)&&P[kind].find(x=>x[0]===c))||[0,c==='score'?'Điểm':c])[1])}:</b> ${esc(t)}</div>`).join('')}</div>`;
+async function aiSync(){if(aiAsked)return;aiAsked=true;try{await critLoad();const d=await F.fs.getDoc(D('profiles','_ai_settings'));if(d.exists()&&d.data().url){AI={url:d.data().url,model:d.data().model||AI.model};LS.set(K_AI,AI);render()}else if(AI.url)await aiStore()}catch(e){aiAsked=false}}
 const aiStore=()=>{LS.set(K_AI,AI);return F.fs.setDoc(D('profiles','_ai_settings'),{url:AI.url,model:AI.model})};
 const aiErr=c=>({'not-teacher':'Trạm không nhận tài khoản này. Sao chép lại code trạm khi đang đăng nhập giáo viên, dán vào Cloudflare rồi Deploy.','no-ai-binding':'Trạm chưa có binding Workers AI tên "AI" (xem hướng dẫn, bước 4).','daily-limit':'Hết hạn mức miễn phí hôm nay. Hạn mức mở lại lúc 7 giờ sáng.','bad-audio':'Bản ghi trống hoặc quá lớn.','offline':'Không gọi được trạm AI. Kiểm tra đường link trạm và Wi-Fi.'})[c]||'AI chưa trả lời được. Thử lại.';
 async function aiCall(path,opt){if(!AI.url)throw{message:'Chưa cài trạm AI. Mở mục "Trạm AI" trong Lớp online.'};
@@ -1758,20 +1772,45 @@ async function aiTranscribe(r,x){const k=r.hw?x.key+'~hw~'+r.hw:x.key,u=await au
  const j=await aiCall('/transcribe',{method:'POST',headers:{'Content-Type':'text/plain'},body:data});
  const gk=grKey(x.key),v={text:j.text||'(không nghe thấy lời nói)',at:Date.now()};await markSave(r,{stt:{[gk]:v}});r.stt=Object.assign({},r.stt,{[gk]:v})}
 /* reads the JSON an AI returned into {score names: number}, comment */
-function grParse(text){const a=text.indexOf('{'),b=text.lastIndexOf('}');try{const j=JSON.parse(text.slice(a,b+1));return{sc:j.scores||{},comment:typeof j.comment==='string'?j.comment.slice(0,2000):''}}catch(e){return null}}
+function grParse(text){const a=text.indexOf('{'),b=text.lastIndexOf('}');try{const j=JSON.parse(text.slice(a,b+1));const ev={};Object.entries(j.evidence&&typeof j.evidence==='object'?j.evidence:{}).forEach(([k,v])=>{if(typeof v==='string'&&v)ev[k.slice(0,20)]=v.slice(0,600)});return{sc:j.scores||{},ev,comment:typeof j.comment==='string'?j.comment.slice(0,2000):''}}catch(e){return null}}
 function grFill(d,kind,p){const q=k=>d.querySelector(`[data-g="${k}"]`);let n=0;d.querySelectorAll('[data-c]').forEach(s=>{const x=p.sc[s.dataset.c];if(x!=null&&x!==''&&!isNaN(x)){const P=GR[q('ex').value],mx=grH(P,kind)?(P[kind].find(t=>t[0]===q('task').value)||[0,0,5])[2]:P.max;s.value=String(Math.max(0,Math.min(mx,Math.round(+x))));n++}});if(p.comment)q('note').value=p.comment;return n}
 const grGuess=r=>{const t=String((r.exam||'')+' '+(r.packTitle||'')).toUpperCase();return /STARTER/.test(t)?'STARTERS':/MOVER/.test(t)?'MOVERS':/FLYER/.test(t)?'FLYERS':/IELTS/.test(t)?'IELTS':/FCE|FIRST|B2/.test(t)?'FCE':/PET|PRELIM|B1/.test(t)?'PET':/KET|KEY|A2/.test(t)?'KET':(LS.get('grade_exam_v1')||'PET')};
-function grTotal(g){const P=GR[g.exam];if(!P)return '';if(grH(P,g.kind)){const t=(P[g.kind]||[]).find(x=>g.sc&&x[0]===g.sc.task);return t&&g.sc.score!=null&&g.sc.score!==''?P.name+' '+t[1].split(' - ')[0]+': '+g.sc.score+'/'+t[2]:''}const crit=P[g.kind]||[],v=crit.map(c=>g.sc&&g.sc[c[0]]).filter(x=>x!==''&&x!=null&&!isNaN(x)).map(Number);if(v.length<crit.length)return '';
+function grTotal(g){const P=GR[g.exam];if(!P)return '';if(grH(P,g.kind)){const t=(P[g.kind]||[]).find(x=>g.sc&&x[0]===g.sc.task);return t&&g.sc.score!=null&&g.sc.score!==''?P.name+' '+t[1].split(' - ')[0]+': '+g.sc.score+'/'+t[2]:''}const has=c=>{const x=g.sc&&g.sc[c[0]];return x!==''&&x!=null&&!isNaN(x)},crit=(P[g.kind]||[]).filter(c=>!c[3]||has(c)),v=crit.filter(has).map(c=>+g.sc[c[0]]);if(v.length<crit.length)return '';
  if(g.exam==='IELTS')return 'IELTS '+(Math.round(v.reduce((a,b)=>a+b,0)/v.length*2)/2).toFixed(1);return P.name+' '+v.reduce((a,b)=>a+b,0)+'/'+crit.length*P.max}
-function grBox(i,kind,item){const r=RES[i],gk=grKey(item.key||((item.sec||'')+'#'+item.n)),g=(r.grades||{})[gk]||{},ex=g.exam||grGuess(r),P=GR[ex],tot=g.sc?grTotal(Object.assign({kind},g,{exam:ex})):'',dr=!g.sc&&kind==='W'?(r.ai||{})[gk]:null;
+function grBox(i,kind,item){const r=RES[i],gk=grKey(item.key||((item.sec||'')+'#'+item.n)),g=(r.grades||{})[gk]||{},ex=g.exam||grGuess(r),P=GR[ex],tot=g.sc?grTotal(Object.assign({kind},g,{exam:ex})):'',ad=(r.ai||{})[gk],dr=!g.sc?ad:null;
  return `<details class="grd" data-gi="${i}" data-gk="${esc(gk)}" data-kind="${kind}" ${dr&&dr.open?'open':''}><summary>${tot?`<b>${esc(tot)}</b>`:'Chấm theo rubric'}${g.note?' <span class="mut">có nhận xét</span>':''}${dr?' <span class="mut">có bản nháp AI, chưa lưu</span>':''}</summary>
- ${kind==='W'?`<div class="row"><button class="p" data-g="draft">AI chấm nháp</button><span class="mut">Điền sẵn điểm và nhận xét. Thầy đọc, sửa rồi bấm Lưu điểm.</span></div>`:''}
+ <div class="row"><button class="p" data-g="draft">AI chấm nháp</button><span class="mut">${kind==='W'?'Chấm bài viết':'Chấm theo bản chép lời'} dựa trên tiêu chí của kỳ thi. Thầy đọc, sửa rồi bấm Lưu điểm.</span></div>
+ ${kind==='W'&&ex==='IELTS'?(()=>{const t=ad&&ad.task||ieltsTask(((r.summary||{}).essays||[]).find(e=>grKey(e.key||((e.sec||'')+'#'+e.n))===gk)||{});return `<div class="row"><label>Task <select data-g="it"><option value="t1" ${t==='t1'?'selected':''}>Task 1</option><option value="t2" ${t==='t2'?'selected':''}>Task 2</option></select></label></div>`})():''}
  <div class="row"><label>Kỳ thi <select data-g="ex">${Object.keys(GR).map(k=>`<option value="${k}" ${k===ex?'selected':''}>${GR[k].name}</option>`).join('')}</select></label><span class="mut">${grH(P,kind)?'Chấm chung theo từng phần':P.max===9?'Band 0-9 cho mỗi tiêu chí':'Thang 0-5 cho mỗi tiêu chí'}</span></div>
  ${grH(P,kind)?(()=>{const tk=g.exam===ex&&g.sc&&g.sc.task||P[kind][0][0],t=P[kind].find(x=>x[0]===tk)||P[kind][0];return `<div class="row"><label>Phần <select data-g="task">${P[kind].map(x=>`<option value="${x[0]}" ${x[0]===t[0]?'selected':''}>${esc(x[1])} (0-${x[2]})</option>`).join('')}</select></label><label>Điểm <select data-c="score"><option value="">-</option>${Array.from({length:t[2]+1},(_,v)=>`<option ${g.exam===ex&&g.sc&&g.sc.task===t[0]&&String(g.sc.score)===String(v)?'selected':''}>${v}</option>`).join('')}</select></label></div><div class="mut">Chấm chung cả phần. Xem: ${esc(t[3])}.</div>`})():`<table>${P[kind].map(([c,n,h])=>`<tr><td><b>${esc(n)}</b><div class="mut">${esc(h)}</div></td><td><select data-c="${c}"><option value="">-</option>${Array.from({length:P.max+1},(_,v)=>`<option ${g.exam===ex&&g.sc&&String(g.sc[c])===String(v)?'selected':''}>${v}</option>`).join('')}</select></td></tr>`).join('')}</table>`}
+ <div data-g="ev">${ad&&ad.exam===ex?evView(ad,P,kind):''}</div>
  <textarea data-g="note" placeholder="Nhận xét (không bắt buộc, chỉ thầy cô đọc được)">${esc(g.note||'')}</textarea>
  ${kind==='W'?`<details><summary>Chấm bằng AI khác (copy, dán)</summary><div class="mut">Bấm "Copy lệnh cho AI", dán vào Claude, rồi dán câu trả lời của AI vào ô dưới và bấm "Điền điểm". Thầy cô xem lại trước khi lưu.</div><div class="row"><button data-g="ai">Copy lệnh cho AI</button></div><textarea data-g="paste" placeholder="Dán câu trả lời của AI"></textarea><button data-g="fill">Điền điểm</button></details>`:'<div class="mut">Nghe bản ghi ở trên rồi chấm.</div>'}
  <div class="row"><button class="p" data-g="save">Lưu điểm</button><span class="mut" data-g="msg"></span></div></details>`}
-function grPrompt(ex,kind,e,task){const P=GR[ex];if(grH(P,kind)){const t=P[kind].find(x=>x[0]===task)||P[kind][0];return `You are an experienced ${P.name} rater. Rate this answer to ${P.name} Writing ${t[1]} on the official 0-${t[2]} scale for that task, using the official ${P.name} rating criteria for it.\n\nTask: ${e.prompt||'(task not given)'}\n\nStudent's answer:\n"""\n${e.text||''}\n"""\n\nThen write a short, kind comment for the student (3-5 sentences, simple English): one thing done well, the two most useful things to improve, each with one example from the answer.\n\nReturn ONLY valid JSON, no other text:\n{"scores":{"score":0},"comment":"..."}`}return `You are an experienced ${P.name} examiner. Assess this ${P.name} Writing answer using the official ${P.name} Writing assessment criteria${ex==='IELTS'?' (band descriptors)':' (assessment scale)'}.
+function grPrompt(ex,kind,e,task){const P=GR[ex],c=critOf(ex,kind),desc=critPart(c,task);
+ if(desc){const hol=grH(P,kind),t=hol&&(P[kind].find(x=>x[0]===task)||P[kind][0]),crit=hol?[['score',t[1]+' (whole number 0-'+t[2]+')']]:P[kind].filter(([k])=>textOnly(ex,kind,k)).map(([k,n])=>[k,n+' (whole '+(P.max===9?'band 0-9':'number 0-5')+')']);
+  return `You are an experienced ${P.name} examiner. Assess this ${P.name} ${kind==='W'?'Writing':'Speaking'} performance using ONLY the official criteria below. For each score, choose the band whose descriptor matches what the student actually produced. Do not reward or punish anything the criteria do not mention.
+
+OFFICIAL CRITERIA (${c.source}):
+<<<
+${desc}
+>>>
+
+Task: ${e.prompt||'(task not given)'}
+
+${kind==='W'?"Student's answer":"Machine transcript of the student's spoken answer (one part of the test). It may silently correct mistakes. Do not judge pronunciation, intonation, hesitation or spelling from it"}:
+"""
+${e.text||''}
+"""
+${kind==='W'?'You cannot see any pictures or charts that belong to the task; do not guess their content.\n':''}
+Score only these:
+${crit.map(([k,n])=>'- '+k+': '+n).join('\n')}
+
+For each one give evidence of at most 50 words: quote the student, say which descriptor it meets and why not the band above. Then write a short, kind comment for the student (3-5 sentences, simple English): one thing done well and the two most useful things to improve.
+
+Return ONLY valid JSON, no other text:
+{"scores":{${crit.map(([k])=>`"${k}":0`).join(',')}},"evidence":{${crit.map(([k])=>`"${k}":"..."`).join(',')}},"comment":"..."}`}
+ if(grH(P,kind)){const t=P[kind].find(x=>x[0]===task)||P[kind][0];return `You are an experienced ${P.name} rater. Rate this answer to ${P.name} Writing ${t[1]} on the official 0-${t[2]} scale for that task, using the official ${P.name} rating criteria for it.\n\nTask: ${e.prompt||'(task not given)'}\n\nStudent's answer:\n"""\n${e.text||''}\n"""\n\nThen write a short, kind comment for the student (3-5 sentences, simple English): one thing done well, the two most useful things to improve, each with one example from the answer.\n\nReturn ONLY valid JSON, no other text:\n{"scores":{"score":0},"comment":"..."}`}return `You are an experienced ${P.name} examiner. Assess this ${P.name} Writing answer using the official ${P.name} Writing assessment criteria${ex==='IELTS'?' (band descriptors)':' (assessment scale)'}.
 
 Task: ${e.prompt||'(task not given)'}
 
@@ -1788,24 +1827,35 @@ Then write a short, kind comment for the student (3-5 sentences, simple English)
 Return ONLY valid JSON, no other text:
 {"scores":{${P[kind].map(([c])=>`"${c}":0`).join(',')}},"comment":"..."}`}
 function grBind(){box.querySelectorAll('.grd').forEach(d=>{const i=+d.dataset.gi,gk=d.dataset.gk,kind=d.dataset.kind,r=RES[i],q=k=>d.querySelector(`[data-g="${k}"]`);
- const item=kind==='W'?((r.summary||{}).essays||[]).find(e=>grKey(e.key||((e.sec||'')+'#'+e.n))===gk):null;
+ const item=((r.summary||{})[kind==='W'?'essays':'speaks']||[]).find(e=>grKey(e.key||((e.sec||'')+'#'+e.n))===gk)||null;
+ const part=()=>q('it')?q('it').value:q('task')?q('task').value:'';
  q('ex').onchange=()=>{LS.set('grade_exam_v1',q('ex').value);r.grades=r.grades||{};r.grades[gk]=Object.assign({},r.grades[gk],{exam:q('ex').value,sc:{}});const p=d.parentNode,nd=document.createElement('div');nd.innerHTML=grBox(i,kind,{key:gk});const n2=nd.firstElementChild;n2.open=true;p.replaceChild(n2,d);grBind()};
  if(q('task'))q('task').onchange=()=>{r.grades=r.grades||{};r.grades[gk]={exam:q('ex').value,kind,sc:{task:q('task').value},note:q('note').value};const p=d.parentNode,nd=document.createElement('div');nd.innerHTML=grBox(i,kind,{key:gk});const n2=nd.firstElementChild;n2.open=true;p.replaceChild(n2,d);grBind()};
- if(q('ai'))q('ai').onclick=()=>{const t=grPrompt(q('ex').value,kind,item||{},q('task')?q('task').value:'');navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>q('msg').textContent='Đã copy lệnh. Dán vào Claude.')};
- const gv=(r.grades||{})[gk],dr=!(gv&&gv.sc)&&kind==='W'?(r.ai||{})[gk]:null;
+ if(q('ai'))q('ai').onclick=()=>{const t=grPrompt(q('ex').value,kind,item||{},part());navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>q('msg').textContent='Đã copy lệnh. Dán vào Claude.')};
+ const gv=(r.grades||{})[gk],dr=!(gv&&gv.sc)?(r.ai||{})[gk]:null;
  if(dr&&dr.exam===q('ex').value){if(q('task')&&dr.task)q('task').value=dr.task;grFill(d,kind,dr);q('msg').textContent='Bản nháp AI, chưa lưu.'}
- if(q('draft'))q('draft').onclick=async()=>{const b=q('draft'),ex=q('ex').value,task=q('task')?q('task').value:'';b.disabled=true;q('msg').textContent='AI đang đọc bài...';
-  try{const j=await aiCall('/grade',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:grPrompt(ex,kind,item||{},task),model:AI.model})}),p=grParse(j.text||'');
+ if(q('draft'))q('draft').onclick=async()=>{const b=q('draft'),ex=q('ex').value,task=q('task')?q('task').value:'',pt=part(),say=t=>q('msg').textContent=t;
+  if(!CRIT)return say('Chưa nạp file tiêu chí. Mở Cài đặt > Trạm AI.');
+  const c=critOf(ex,kind),has=!!critPart(c,pt);
+  if(!has&&kind==='S')return say('Chưa có tiêu chí Speaking của '+GR[ex].name+' trong file, nên AI không chấm.');
+  b.disabled=true;
+  try{let e=item||{};
+   if(kind==='S'){if(!(r.stt||{})[gk]){say('Đang chép lời...');await aiTranscribe(r,item);const v=d.parentNode.querySelector(`[data-sttx="${CSS.escape(i+'|'+item.key)}"]`);if(v)v.innerHTML=sttView(r,item)}
+    e={prompt:item.q,text:r.stt[gk].text}}
+   say('AI đang đọc bài...');const prompt=grPrompt(ex,kind,e,pt);if(prompt.length>24000)throw{message:'Bài quá dài để AI chấm một lần.'};
+   const j=await aiCall('/grade',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,model:AI.model})}),p=grParse(j.text||'');
+   if(p&&!grH(GR[ex],kind))Object.keys(p.sc).forEach(k=>{if(!textOnly(ex,kind,k))delete p.sc[k]});
    if(!p||!grFill(d,kind,p))throw{message:'AI trả lời không đúng mẫu. Bấm lại.'};
-   const v={exam:ex,task,sc:p.sc,comment:p.comment,model:j.model||'',at:Date.now()};r.ai=Object.assign({},r.ai,{[gk]:v});q('msg').textContent='Đã điền bản nháp. Đọc lại rồi bấm Lưu điểm.';await markSave(r,{ai:{[gk]:v}})}
-  catch(e){q('msg').textContent=e.message||errVi(e)}b.disabled=false};
+   const v={exam:ex,task:q('it')?pt:task,sc:p.sc,ev:p.ev,src:has?c.source:'',comment:p.comment,model:j.model||'',at:Date.now()};r.ai=Object.assign({},r.ai,{[gk]:v});q('ev').innerHTML=evView(v,GR[ex],kind);
+   say(has?'Đã điền bản nháp. Đọc lại rồi bấm Lưu điểm.':'File tiêu chí chưa có '+GR[ex].name+': AI chấm theo hiểu biết chung. Đọc kỹ trước khi lưu.');await markSave(r,{ai:{[gk]:v}})}
+  catch(e){say(e.message||errVi(e))}b.disabled=false};
  if(q('fill'))q('fill').onclick=()=>{const v=q('paste').value;if(!grParse(v)){q('msg').textContent='Không đọc được câu trả lời của AI.';return}
   const n=grFill(d,kind,grParse(v)||{sc:{},comment:''});q('msg').textContent=n?'Đã điền '+n+' tiêu chí. Xem lại rồi bấm Lưu điểm.':'Không thấy điểm nào.'};
  q('save').onclick=async()=>{const sc={};d.querySelectorAll('[data-c]').forEach(s=>{if(s.value!=='')sc[s.dataset.c]=+s.value});if(q('task'))sc.task=q('task').value;const g={exam:q('ex').value,kind,sc,note:q('note').value.trim(),at:Date.now()};
   q('msg').textContent='Đang lưu...';try{await markSave(r,{grades:{[gk]:g}});r.grades=r.grades||{};r.grades[gk]=g;if(grPct(g)!=null)todoDone(attId(r),gk);const t=grTotal(g);d.querySelector('summary').innerHTML=(t?'<b>'+esc(t)+'</b>':'Chấm theo rubric')+(g.note?' <span class="mut">có nhận xét</span>':'');q('msg').textContent='Đã lưu'+(t?': '+t:'')}catch(e){q('msg').textContent=errVi(e)}}})}
 const grOf=(r,x)=>(r.grades||{})[grKey(x.key||((x.sec||'')+'#'+x.n))];
 const grShow=(r,x)=>{const g=grOf(r,x),t=g&&grTotal(g);return t?` <span class="okt">${esc(t)}</span>`:''};
-const grMd=(r,x)=>{const g=grOf(r,x);if(!g)return '';const t=grTotal(g);return (t?`\n  Điểm: ${t}`+(GR[g.exam]&&!grH(GR[g.exam],g.kind)?' ('+(GR[g.exam][g.kind]||[]).map(c=>c[1]+' '+(g.sc[c[0]]??'-')).join(', ')+')':''):'')+(g.note?`\n  Nhận xét: ${g.note.replace(/\n+/g,' ')}`:'')+'\n'};
+const grMd=(r,x)=>{const g=grOf(r,x);if(!g)return '';const t=grTotal(g);return (t?`\n  Điểm: ${t}`+(GR[g.exam]&&!grH(GR[g.exam],g.kind)?' ('+(GR[g.exam][g.kind]||[]).filter(c=>!c[3]||g.sc[c[0]]!=null).map(c=>c[1]+' '+(g.sc[c[0]]??'-')).join(', ')+')':''):'')+(g.note?`\n  Nhận xét: ${g.note.replace(/\n+/g,' ')}`:'')+'\n'};
 async function loadResults(){const a=new Date(DAY+'T00:00:00').getTime(),b=a+86400000;
  try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'attempts'),F.fs.where('updatedAt','>=',a),F.fs.where('updatedAt','<',b),F.fs.orderBy('updatedAt','desc'),F.fs.limit(500)));const l=[];qs.forEach(d=>l.push(Object.assign({_id:d.id},d.data())));await markLoadAll(l);RES=l;
   RES.sort((x,y)=>(x.className||'').localeCompare(y.className||'')||(x.name||'').localeCompare(y.name||'','vi'))}catch(e){hubToast(errVi(e),{bad:1});return}render()}

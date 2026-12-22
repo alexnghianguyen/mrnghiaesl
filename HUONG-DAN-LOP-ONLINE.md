@@ -147,7 +147,11 @@ Trong **Kết quả theo ngày**, mở "Bài viết và ghi âm của ...". Dư�
   - Aptis, TOEIC: chọn phần (ví dụ TOEIC Q11, Aptis Part 4) rồi cho một điểm chung theo thang của phần đó.
 - App tự đoán kỳ thi theo tên đề. Nếu đoán sai, thầy cô chọn lại.
 - Có thể gõ nhận xét. Chỉ thầy cô đọc được, máy học sinh không hiện nhận xét này.
-- Với bài viết, bấm **AI chấm nháp** (cần cài Trạm AI, xem dưới). Máy điền sẵn điểm và nhận xét; thầy cô đọc, sửa rồi bấm **Lưu điểm**. Vẫn có thể copy lệnh, dán vào Claude như trước (mục "Chấm bằng AI khác").
+- **AI chấm nháp** (cần cài Trạm AI, xem dưới) chấm cả bài viết và bài nói theo tiêu chí chính thức của kỳ thi. Máy điền sẵn điểm, dẫn chứng từ bài của học sinh và nhận xét; thầy cô đọc, sửa rồi bấm **Lưu điểm**.
+  - Trước lần đầu: mở **Cài đặt > Trạm AI**, ở mục "Tiêu chí chấm của từng bài thi" chọn file `tieu-chi-cham.json`. Chỉ cần nạp một lần.
+  - Bài nói: máy chép lời (nếu chưa có) rồi chấm theo bản chép của **từng bản ghi**. Phát âm, tương tác (và độ trôi chảy với IELTS) máy để trống cho thầy cô nghe và chấm.
+  - Bài viết IELTS: chọn đúng Task 1 hoặc Task 2 trước khi chấm. AI không nhìn được tranh hay biểu đồ của đề.
+  - TOEIC chưa có file tiêu chí: bài viết chấm theo hiểu biết chung của AI, bài nói không chấm.
 - Với bài ghi âm, bấm **Chép lời** để đổi giọng nói thành chữ.
 - Điểm, nhận xét, bản chép lời và bản nháp AI lưu ở vùng chỉ giáo viên đọc được. Điểm hiện ở cột Writing và Speaking, và có trong báo cáo ngày (.md). Học sinh làm tiếp bài thì điểm vẫn giữ nguyên.
 
