@@ -290,6 +290,14 @@ Mở **Profile > Goals** để xem:
 - **Grammar progress**: máy gợi ý "Secure" khi học sinh đúng từ 80% trở lên và đã làm ít nhất 8 câu của unit. Thầy cô đổi được trạng thái. "Not learned yet" nghĩa là chưa có kết quả trong bộ này, không có nghĩa là học sinh chưa biết.
 - **Copy for lesson planning**: chọn một chủ đề từ vựng, bấm nút, rồi dán vào Claude để soạn bài cho đúng học sinh đó.
 
+## Bảng xếp hạng trò chơi (Leaderboard)
+
+Học sinh chơi **🎮 Word games** từ trang chủ của mình (đã đăng nhập) thì được cộng điểm: Crossword (mỗi từ tự gõ đúng được số điểm bằng số chữ, xong cả ô chữ +10), Memory (ghép xong cả bàn), Letter Flower (mỗi từ đúng). Điểm được lưu theo tên tài khoản học sinh.
+
+- Thầy cô xem ở mục **Leaderboard** trên menu: chọn level, từng trò hoặc tất cả, **This week** hoặc **All time**.
+- Học sinh bấm **🏆 Leaderboard** ở trang chủ để xem bảng của các bạn cùng level. Bảng chỉ có tên và điểm trò chơi, không có điểm bài test.
+- Lần đầu dùng: vào **Settings > Security rules**, chép rules và publish lại trong Firebase. Chưa làm bước này thì điểm không lưu được.
+
 ## Tiến bộ qua từng buổi (Progress)
 
 Mở **Profile** của học sinh > **Progress**. Chỉ giáo viên xem được trang này. Một buổi (S1, S2...) là một ngày học sinh có nộp bài trên lớp.

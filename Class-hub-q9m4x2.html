@@ -1451,6 +1451,23 @@ const calHM=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-
 const calDay=t=>{const d=new Date(t),n=new Date(),o=Math.round((new Date(d).setHours(0,0,0,0)-n.setHours(0,0,0,0))/86400000),x=d.toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'2-digit'});return o===0?'Today, '+x:o===1?'Tomorrow, '+x:x.charAt(0).toUpperCase()+x.slice(1)};
 const calMeet=j=>/^https:\/\/meet\.google\.com\/[a-z-]+$/.test(j||'')?`<a class="btn" href="${esc(j)}" target="_blank" rel="noopener">Join Google Meet</a>`:'';
 
+/* =================== GAME LEADERBOARD (shared by the teacher and student screens) ===================
+   Word games (warm-up.html) add points per game to localStorage wu_score_<uid>; the signed-in student page copies them to board/<uid>.
+   A board document holds only the name, level, class and game points: never test results. */
+const GMS=[['all','All games'],['cw','Crossword'],['mem','Memory'],['fl','Letter Flower']];
+const LVN={starters:'Pre A1 Starters',movers:'A1 Movers',flyers:'A2 Flyers',ket:'A2 Key',pet:'B1 Preliminary'};
+/* ISO week, e.g. 2026-W52: the same function is in warm-up.html */
+function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();return y+'-W'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')}
+function boardRows(docs,g,per){const W=isoWeek(),ks=g==='all'?['cw','mem','fl']:[g];
+ return docs.map(x=>{const G=x.g||{};return{uid:x.uid,name:x.name||'?',cls:x.cls||'',lv:x.level||'',p:ks.reduce((s,k)=>s+(per==='week'?((G[k]||{}).w||{})[W]||0:(G[k]||{}).t||0),0)}}).filter(r=>r.p>0).sort((a,b)=>b.p-a.p)}
+function boardHTML(docs,o){const R=boardRows(docs,o.g,o.per),md=['🥇','🥈','🥉'];let rk=0,last=null;
+ const btn=(a,k,n,on)=>`<button data-${a}="${k}" class="${on?'p':''}" style="margin:2px">${n}</button>`;
+ return `<div class="row" style="flex-wrap:wrap;gap:4px">${GMS.map(([k,n])=>btn('bg',k,n,o.g===k)).join('')}</div>
+ <div class="row" style="flex-wrap:wrap;gap:4px;margin:4px 0 8px">${btn('bp','week','This week',o.per==='week')}${btn('bp','all','All time',o.per==='all')}</div>`
+ +(R.length?`<table style="width:100%;border-collapse:collapse">${R.map((r,i)=>{if(r.p!==last){rk=i+1;last=r.p}const me=r.uid===o.me;
+  return `<tr style="${me?'background:var(--okbg);font-weight:700':''}"><td style="padding:6px 8px;width:46px">${md[rk-1]||rk}</td><td style="padding:6px 8px">${esc(r.name)}${me?' (you)':''}${o.showLv&&r.lv?` <span class="mut" style="font-size:13px">${esc(LVN[r.lv]||r.lv)}</span>`:''}</td><td style="padding:6px 8px;text-align:right"><b>${r.p.toLocaleString('en-GB')}</b> pts</td></tr>`}).join('')}</table>`
+ :`<p class="mut">No points yet${o.per==='week'?' this week':''}. Play Word games to get on the board!</p>`)}
+
 /* =================== STUDENT (own device, link with ?win=1&hs=...) =================== */
 if(STUDENT){
  try{localStorage.setItem('hub_mod_v1','rl')}catch(e){}
@@ -1584,10 +1601,10 @@ if(STUDENT){
     <div class="row" style="margin-top:8px"><button class="p big" data-hw="${i}">${cur?'Go back to your work':st.k==='new'?'Start':st.k==='done'?'See or change your work':'Continue'}</button></div></div>`};
   const hw=(todo.length?`<div><b>To do (${todo.length})</b></div>`+todo.map(hwi).join(''):`<div class="${dn.length?'okt':'mut'}">${dn.length?'You have submitted all your homework.':'You have no homework now.'}</div>`)
    +(dn.length?`<details id="c_hwdn" style="margin-top:12px" ${opn?'open':''}><summary><b>Submitted (${dn.length})</b></summary>${dn.map(hwi).join('')}</details>`:'');
-  box.innerHTML=`<div class="box home"><div class="row"><h1><span class="gr">Hello, ${esc(ME?ME.name:'')}</span></h1>${CUR?'<button id="c_hmx">Back to my work</button>':''}<button id="c_game">🎮 Word games</button><button id="c_help1">Check my device and get help</button><button id="c_hmo">Log out</button></div>
+  box.innerHTML=`<div class="box home"><div class="row"><h1><span class="gr">Hello, ${esc(ME?ME.name:'')}</span></h1>${CUR?'<button id="c_hmx">Back to my work</button>':''}<button id="c_game">🎮 Word games</button><button id="c_brd">🏆 Leaderboard</button><button id="c_help1">Check my device and get help</button><button id="c_hmo">Log out</button></div>
    <div class="mut" style="margin-top:-8px">${LIVE?'Your class test is open. You can start now.':todo.length?'Homework to do: '+todo.length+'. Do one task at a time. Your work saves itself, so you can take a break.':'You have nothing to do today.'}</div>
    <div class="hgrid">${(a=>LIVE||!todo.length?a:a.reverse())([`<div class="card hsec"><h2>📝 Class work</h2>${cls}</div>`,`<div class="card hsec"><h2>🏠 Homework</h2>${hw}</div>`]).join('')}${lesCard()}${LIBX.length?`<div class="card hsec"><h2>📚 Story library</h2><div class="mut">Listen, watch and read stories at your level. Then speak and write.</div><div><button class="p big" id="c_lib">Open the library</button></div></div>`:''}</div></div>`;if($('c_lib'))$('c_lib').onclick=showLib;
-  $('c_hmo').onclick=logout;$('c_help1').onclick=showHelp;$('c_game').onclick=()=>window.open('warm-up.html#'+(ME&&ME.level?'lv='+ME.level+'&lock=1&':'')+'u='+encodeURIComponent(ME?ME.uid:''),'_blank');if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
+  $('c_hmo').onclick=logout;$('c_help1').onclick=showHelp;$('c_brd').onclick=showBoard;$('c_game').onclick=()=>window.open('warm-up.html#'+(ME&&ME.level?'lv='+ME.level+'&lock=1&':'')+'u='+encodeURIComponent(ME?ME.uid:''),'_blank');if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
   if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||CUR===LIVED.packId&&!HW&&!LB){box.hidden=true;box.dataset.v='';return}const d=LIVED;opening('test',$('c_gocls'),d.packId,d.ver,()=>openTest(LIVED||d),showHome)};
   box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const h=HWS[+b.dataset.hw];if(hwOpen(h)){box.hidden=true;box.dataset.v='';return}opening('homework',b,h.packId,h.rev,()=>openHW(h),showHome)})}
  /* story library: level, then exam, then the shelf. The student chooses freely; nothing is locked. */
@@ -1634,19 +1651,28 @@ if(STUDENT){
  let wsLast='';const WK=()=>'wu_words_'+(ME?ME.uid:'');
  async function wordSync(){if(!ME||!F)return;let raw='';try{raw=localStorage.getItem(WK())||''}catch(e){}if(!raw||raw===wsLast)return;let w;try{w=JSON.parse(raw)}catch(e){return}if(!w||typeof w!=='object'||!Object.keys(w).length)return;
   try{await F.fs.setDoc(D('attempts',ME.uid+'__words'),{uid:ME.uid,kind:'words',words:w,wordsAt:Date.now()},{merge:true});wsLast=raw}catch(e){}}
- addEventListener('storage',e=>{if(ME&&e.key===WK())wordSync()});addEventListener('focus',()=>wordSync());
+ let scLast='';const SK=()=>'wu_score_'+(ME?ME.uid:'');
+ async function scoreSync(){if(!ME||!F)return;let raw='';try{raw=localStorage.getItem(SK())||''}catch(e){}if(!raw||raw===scLast)return;let g;try{g=JSON.parse(raw)}catch(e){return}if(!g||typeof g!=='object')return;
+  try{await F.fs.setDoc(D('board',ME.uid),{uid:ME.uid,name:ME.name||ME.username||'',level:ME.level||'',cls:ME.className||'',g,at:Date.now()},{merge:true});scLast=raw}catch(e){}}
+ async function showBoard(){const d=document.createElement('div');d.className='sadlg';d.id='c_board';const o={g:'all',per:'week',me:ME.uid};let docs=null,err='';
+  const paint=()=>{d.innerHTML=`<div class="sab"><h2>🏆 Leaderboard</h2><div class="mut" style="font-size:14px">${ME.level?esc(LVN[ME.level]||ME.level)+' students':'All students'} · points from Word games</div>${docs?boardHTML(docs,o):'<p class="mut">Loading...</p>'}${err?`<p class="err">${esc(err)}</p>`:''}<div class="row" style="margin-top:10px"><button id="bd_x">Close</button></div></div>`;
+   d.querySelector('#bd_x').onclick=()=>d.remove();d.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{o.g=b.dataset.bg;paint()});d.querySelectorAll('[data-bp]').forEach(b=>b.onclick=()=>{o.per=b.dataset.bp;paint()})};
+  document.body.appendChild(d);paint();await scoreSync();
+  try{const q=ME.level?F.fs.query(F.fs.collection(F.db,'board'),F.fs.where('level','==',ME.level)):F.fs.collection(F.db,'board');const qs=await F.fs.getDocs(q);docs=[];qs.forEach(x=>docs.push(x.data()))}catch(e){docs=[];err=e&&e.code==='permission-denied'?'The leaderboard is not ready yet. Ask your teacher.':errVi(e)}
+  if(document.body.contains(d))paint()}
+ addEventListener('storage',e=>{if(ME&&e.key===WK())wordSync();if(ME&&e.key===SK())scoreSync()});addEventListener('focus',()=>{wordSync();scoreSync()});
  fb().then(()=>F.au.onAuthStateChanged(F.auth,async u=>{if(!u){ME=null;showLogin();return}
   try{const sd=await F.fs.getDoc(D('students',u.uid));if(!sd.exists()||sd.data().active===false){await F.au.signOut(F.auth);showLogin('This account is not ready or is locked. Ask your teacher.');return}
-   ME=Object.assign({uid:u.uid},sd.data());setBadge('You are logged in');showHome();await Promise.race([syncDrafts(),sleep(5000)]);listen();listenHW();listenLib();listenLes();wordSync()}
+   ME=Object.assign({uid:u.uid},sd.data());setBadge('You are logged in');showHome();await Promise.race([syncDrafts(),sleep(5000)]);listen();listenHW();listenLib();listenLes();wordSync();scoreSync()}
   catch(e){showLogin(errVi(e))}})).catch(e=>showLogin('Could not load Firebase: '+errVi(e)));
  return}
 
 /* =================== TEACHER =================== */
 const bar=document.getElementById('bar'),nav=document.getElementById('nav'),BD=document.body;box.className='tch';
 /* the teacher app is a side menu + pages. "teach" is the main test screen (this box hidden); the other pages are sections of render(). */
-const IC={cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',game:'<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><circle cx="6.8" cy="9" r="3"/><circle cx="17.2" cy="9" r="3"/><circle cx="6.8" cy="15" r="3"/><circle cx="17.2" cy="15" r="3"/>',home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',teach:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',live:'<path d="M8 5.5v13l11-6.5z"/>',lib:'<path d="M5 4h4v16H5zM9 4h4v16H9zM14 5l4-1 3 15-4 1z"/>',hw:'<path d="M6 4h9l4 4v12H6zM9 12h7M9 16h5"/>',grade:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 20h7"/>',stu:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .8 3 2.800 3 5.500"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',save:'<path d="M12 4v10M8 10l4 4 4-4M5 19h14"/>'};
+const IC={board:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4v3h-4z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',game:'<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><circle cx="6.8" cy="9" r="3"/><circle cx="17.2" cy="9" r="3"/><circle cx="6.8" cy="15" r="3"/><circle cx="17.2" cy="15" r="3"/>',home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',teach:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',live:'<path d="M8 5.5v13l11-6.5z"/>',lib:'<path d="M5 4h4v16H5zM9 4h4v16H9zM14 5l4-1 3 15-4 1z"/>',hw:'<path d="M6 4h9l4 4v12H6zM9 12h7M9 16h5"/>',grade:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 20h7"/>',stu:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .8 3 2.800 3 5.500"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',save:'<path d="M12 4v10M8 10l4 4 4-4M5 19h14"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
-const PG={live:'Share a test',home:'Today',cal:'Schedule',teach:'Teach in class',grade:'Marking',hw:'Homework',lib:'Story library',stu:'Students',game:'Warm-up games',set:'Settings'};
+const PG={live:'Share a test',home:'Today',cal:'Schedule',teach:'Teach in class',grade:'Marking',hw:'Homework',lib:'Story library',stu:'Students',board:'Leaderboard',game:'Warm-up games',set:'Settings'};
 let VIEW='home',AUTHK=false,AUTHERR='';const LOADED=new Set();
 nav.innerHTML=Object.keys(PG).map(k=>`<button data-nv="${k}" class="${k==='live'?'live':''}" title="${PG[k]}">${svg(k)}<span>${PG[k]}</span><i></i></button>`).join('');
 const atPage=()=>PROF?'stu':HWB&&HWB.on?'hw':VIEW;
@@ -1716,6 +1742,10 @@ service cloud.firestore {
       allow read: if isTeacher() || (isStudent() && request.auth.uid == uid);
       allow write: if isTeacher();
     }
+    match /board/{uid} {
+      allow read: if isTeacher() || isStudent();
+      allow write: if isTeacher() || (isStudent() && request.auth.uid == uid && request.resource.data.uid == uid);
+    }
   }
 }`;
 const studentLink=()=>location.origin+location.pathname+'?win=1&hs='+encodeURIComponent(CFG.projectId)+'~'+encodeURIComponent(CFG.apiKey);
@@ -1757,9 +1787,10 @@ function render(){navPaint();if(box.hidden)return;let h=PROF||HWB&&HWB.on||VIEW=
  else if(HWB&&HWB.on){h+=hwbView()}
  else{const link=studentLink();
   const actS=STUDS.filter(x=>x.active!==false);
-  h+=(RULESOLD?`<div class="card err">Please paste the security rules again (the new version includes the Schedule). Open <b>Settings</b>, go to "Security rules", copy them and publish them again in Firebase.</div>`:'')
+  h+=(RULESOLD?`<div class="card err">Please paste the security rules again (the new version includes the game Leaderboard). Open <b>Settings</b>, go to "Security rules", copy them and publish them again in Firebase.</div>`:'')
   +sect('home',`${hello()}<div class="nx" id="c_next"></div><div class="card" id="c_todo"></div>`)
   +sect('cal','<div class="card cal" id="c_cal"></div><div class="card" id="c_calm"></div>'+calSetup())
+  +sect('board','<div class="card" id="c_board"><p class="mut">Loading...</p></div>')
   +sect('stu',`<div class="card"><details data-k="add" ${STUDS.some(x=>!x.archived)?'':'open'}><summary><b>Add a student</b></summary><div class="row" style="margin-top:10px"><input id="c_sn" placeholder="Full name"><input id="c_su" placeholder="Username (e.g. an.nguyen)" autocapitalize="off"><input id="c_sc" placeholder="Class (e.g. PET-T7)" style="width:130px"><input id="c_sp" placeholder="Password" value="${genPw()}" style="width:120px"><button class="p" id="c_sadd">Create account</button></div></details><div id="c_sm" class="err"></div></div>
   <div class="card"><table class="st"><tr class="hd"><th>Full name</th><th>Username</th><th>Class</th><th>Exam</th><th>Password</th><th>Status</th><th></th></tr>${STUDS.filter(s=>!s.archived).map(s=>`<tr><td>${esc(s.name)}</td><td><code>${esc(s.username)}</code></td><td>${esc(s.className)}</td><td>${tgOf(s).exam?esc(tgTxt(s)):`<button data-ed="${esc(s.uid)}">Choose</button>`}</td><td><code>${esc(s.pw||'')}</code></td><td>${s.active===false?'<span class="err">Locked</span>':'<span class="okt">Active</span>'}</td><td class="row"><button data-pf="${esc(s.uid)}">Profile</button><details class="mn"><summary aria-label="More actions for ${esc(s.name)}" title="More actions">⋯</summary><div><button data-pw="${esc(s.uid)}">Change password</button><button data-ed="${esc(s.uid)}">Edit details</button><button data-lk="${esc(s.uid)}">${s.active===false?'Unlock':'Lock for now'}</button><button data-ar="${esc(s.uid)}">Remove from class</button><button class="err" data-dl="${esc(s.uid)}">Delete for good</button></div></details></td></tr>`).join('')||'<tr><td colspan="7" class="mut">No students yet.</td></tr>'}</table>${STUDS.some(s=>s.archived)?`<details data-k="gone" style="margin-top:12px"><summary><b>Removed students (${STUDS.filter(s=>s.archived).length})</b></summary><table style="margin-top:6px">${STUDS.filter(s=>s.archived).map(s=>`<tr><td>${esc(s.name)}</td><td><code>${esc(s.username)}</code></td><td>${esc(s.className)}</td><td class="row"><button data-pf="${esc(s.uid)}">Profile</button><button data-un="${esc(s.uid)}">Restore</button><button data-ed="${esc(s.uid)}">Edit details</button><button class="err" data-dl="${esc(s.uid)}">Delete for good</button></td></tr>`).join('')}</table><div class="mut">Removed students cannot log in. All their work and profiles are kept.</div></details>`:''}</div>
 `)
@@ -1794,7 +1825,8 @@ function bind(){if($('c_rt'))$('c_rt').onclick=()=>{startAuth();render()};
  $('c_rulc').onclick=e=>copy($('c_rul').value,e.target);$('c_lkc').onclick=e=>copy(studentLink(),e.target);
  $('c_sadd').onclick=addStudent;if(TODO)todoPaint();else loadTodo();$('c_pick').onclick=()=>goPage('teach');
  /* each page loads its own list the first time it is opened */
- if(!LOADED.has(VIEW)){LOADED.add(VIEW);if(VIEW==='grade'&&!RES)loadResults();else if(VIEW==='hw'&&!HWT)loadHWT();else if(VIEW==='live'&&!LIB)loadLib();else if(VIEW==='lib')loadShelf();else if(VIEW==='cal')calListen()}
+ if(!LOADED.has(VIEW)){LOADED.add(VIEW);if(VIEW==='grade'&&!RES)loadResults();else if(VIEW==='hw'&&!HWT)loadHWT();else if(VIEW==='live'&&!LIB)loadLib();else if(VIEW==='lib')loadShelf();else if(VIEW==='cal')calListen();else if(VIEW==='board')boardLoad()}
+ if(VIEW==='board'&&BRD)boardPaint();
  box.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>profOpen(b.dataset.pf));
  box.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>changePw(STUDS.find(s=>s.uid===b.dataset.pw)));
  box.querySelectorAll('[data-lk]').forEach(b=>b.onclick=async()=>{const s=STUDS.find(x=>x.uid===b.dataset.lk);try{await F.fs.updateDoc(D('students',s.uid),{active:s.active===false});await loadStudents()}catch(e){hubToast(errVi(e),{bad:1})}});
@@ -2749,7 +2781,16 @@ function rvBind(){const d=PROF.rv&&PROF.rv[PROF.day],all=(a,f)=>box.querySelecto
  all('data-rvc',(b,v)=>b.onchange=()=>{Object.assign(d.rows[v],{cat:b.value,set:true});d.dirty=true;render()});all('data-rvw',(b,v)=>b.oninput=()=>{d.rows[v].what=b.value;d.dirty=true});
  all('data-rvt',(b,v)=>b.oninput=()=>{d[v]=b.value;d.dirty=true});all('data-rva',(b,v)=>b.onclick=()=>rvHome(rvRows().filter(g=>rowId(g)===v)));
  $('rv_s').onclick=rvSave;$('rv_h').onclick=()=>rvHome(rvRows().filter(g=>g.cat==='focus'));$('rv_ai').onclick=e=>copy(rvText(true),e.target);$('rv_c').onclick=e=>copy(rvText(false),e.target)}
-async function probeRules(){try{await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'profiles'),F.fs.limit(1)));await F.fs.getDoc(D('schedule','map'));RULESOLD=false}catch(e){RULESOLD=e.code==='permission-denied'}render()}
+/* teacher leaderboard page: every student's game points, by level */
+let BRD=null,BRDO={g:'all',per:'week',lv:'',err:''};
+async function boardLoad(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'board'));BRD=[];qs.forEach(x=>BRD.push(x.data()));BRDO.err=''}catch(e){BRD=[];BRDO.err=e.code==='permission-denied'?'Paste the security rules again (Settings > Security rules) so that game points can be saved and read.':errVi(e)}boardPaint()}
+function boardPaint(){const el=$('c_board');if(!el||!BRD)return;const lvs=[...new Set(BRD.map(x=>x.level||''))].sort((a,b)=>Object.keys(LVN).indexOf(a)-Object.keys(LVN).indexOf(b)),docs=BRD.filter(x=>!BRDO.lv||(x.level||'')===BRDO.lv);
+ el.innerHTML=`<div class="row" style="align-items:center"><label>Level <select id="bd_lv"><option value="">All levels</option>${lvs.map(l=>`<option value="${esc(l)}"${l===BRDO.lv?' selected':''}>${esc(LVN[l]||l||'No level')}</option>`).join('')}</select></label><button id="bd_re">Refresh</button></div>
+ <div class="mut" style="font-size:14px;margin:6px 0">Students see the board for their own level from 🏆 Leaderboard on their home screen. Points come only from Word games, never from tests.${vi('Học sinh xem bảng của level mình ở nút 🏆 Leaderboard. Điểm chỉ lấy từ trò chơi, không lấy từ bài test.')}</div>
+ ${BRDO.err?`<div class="err">${esc(BRDO.err)}</div>`:''}${boardHTML(docs,{g:BRDO.g,per:BRDO.per,me:'',showLv:!BRDO.lv})}`;
+ $('bd_lv').onchange=e=>{BRDO.lv=e.target.value;boardPaint()};$('bd_re').onclick=()=>{el.innerHTML='<p class="mut">Loading...</p>';boardLoad()};
+ el.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{BRDO.g=b.dataset.bg;boardPaint()});el.querySelectorAll('[data-bp]').forEach(b=>b.onclick=()=>{BRDO.per=b.dataset.bp;boardPaint()})}
+async function probeRules(){try{await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'profiles'),F.fs.limit(1)));await F.fs.getDoc(D('schedule','map'));await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'board'),F.fs.limit(1)));RULESOLD=false}catch(e){RULESOLD=e.code==='permission-denied'}render()}
 async function loadLib(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs'));LIB=[];qs.forEach(d=>LIB.push(Object.assign({id:d.id},d.data())));LIB.sort((a,b)=>String(a.level||a.exam||'').localeCompare(String(b.level||b.exam||''))||String(a.book||a.title).localeCompare(String(b.book||b.title)))}catch(e){hubToast(errVi(e),{bad:1});return}render()}
 async function uploadLocal(){const m=$('c_libm'),list=await RL.ext.listPacks();if(!list.length){m.textContent='There are no tests on this device yet.';return}
  try{for(let i=0;i<list.length;i++){m.textContent='Uploading '+(i+1)+'/'+list.length+': '+list[i].title;await uploadPack(await RL.ext.getPack(list[i].id),(a,b)=>m.textContent='Uploading '+(i+1)+'/'+list.length+' ('+a+'/'+b+')')}m.textContent='Done: '+list.length+' tests are online.';await loadLib()}catch(e){m.textContent=errVi(e)}}
