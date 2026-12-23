@@ -10,7 +10,7 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
 
 - **Share a test**: bắt đầu hoặc dừng phát, theo dõi học sinh, link học sinh, đề trên hệ thống. Khi đang phát, nút này chuyển sang màu xanh lá.
 - **Today**: trang mở đầu tiên, gợi ý tối đa 4 việc nên làm tiếp và danh sách việc cần làm. Nếu đang phát bài, Class hub mở thẳng **Teach in class**.
-- **Schedule**: các buổi dạy hôm nay và 7 ngày tới, lấy từ Google Calendar.
+- **Schedule**: lịch dạy theo ngày, tuần hoặc tháng, lấy từ Google Calendar.
 - **Teach in class**: màn hình chính, nơi chọn đề, bấm part và xem câu trả lời.
 - **Marking**: kết quả theo ngày, bài viết, ghi âm, rubric. Con số bên cạnh là số bài chưa chấm.
 - **Homework**: giao, xem và chỉnh sửa bài của từng học sinh. Con số bên cạnh là số bài quá hạn.
@@ -54,7 +54,9 @@ Danh sách này nằm ở trang **Today**, tự tải khi mở. Bấm **Refresh*
 
 ## Lịch dạy từ Google Calendar
 
-Thầy cô vẫn sửa lịch ở Google Calendar như bình thường. Khoảng 15 phút một lần, một đoạn mã nhỏ (Google Apps Script) chạy trong tài khoản Google của thầy cô đọc các lịch đã chọn và chép 4 tuần tới sang Class hub. Đoạn mã chỉ có quyền **đọc** lịch. Miễn phí.
+Thầy cô vẫn sửa lịch ở Google Calendar như bình thường. Khoảng 15 phút một lần, một đoạn mã nhỏ (Google Apps Script) chạy trong tài khoản Google của thầy cô đọc các lịch đã chọn và chép từ đầu tháng này đến khoảng 2 tháng tới sang Class hub. Đoạn mã chỉ có quyền **đọc** lịch. Miễn phí.
+
+**Xem lịch:** trang **Schedule** trình bày giống Google Calendar. Chọn **Day**, **Week** hoặc **Month**, bấm ‹ › để đổi ngày, **Today** để về hôm nay. Mỗi lịch có một màu; bỏ tick tên lịch ở cuối để ẩn. Bấm vào một buổi để xem chi tiết, vào Google Meet, hoặc chọn học sinh của lớp đó. Bấm vào ngày để mở riêng ngày đó. Muốn đổi giờ thì sửa trong Google Calendar.
 
 **Ai thấy gì:** thầy cô thấy mọi buổi. Mỗi học sinh chỉ thấy ngày, giờ và nút Google Meet của chính mình ở thẻ **Your next lessons**, không thấy tên lớp. Phần mô tả trong Google Calendar không được chép (chỉ tìm link Google Meet trong đó), vì có thể chứa mật khẩu hay ghi chú riêng. Link Zoom và Teams không được chép.
 
