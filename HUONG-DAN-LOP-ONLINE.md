@@ -288,11 +288,23 @@ Mở **Profile > Goals** để xem:
 - **Grammar progress**: máy gợi ý "Secure" khi học sinh đúng từ 80% trở lên và đã làm ít nhất 8 câu của unit. Thầy cô đổi được trạng thái. "Not learned yet" nghĩa là chưa có kết quả trong bộ này, không có nghĩa là học sinh chưa biết.
 - **Copy for lesson planning**: chọn một chủ đề từ vựng, bấm nút, rồi dán vào Claude để soạn bài cho đúng học sinh đó.
 
+## Tiến bộ qua từng buổi (Progress)
+
+Mở **Profile** của học sinh > **Progress**. Chỉ giáo viên xem được trang này. Một buổi (S1, S2...) là một ngày học sinh có nộp bài trên lớp.
+- **Low results**: tỉ lệ kết quả dưới 60% của nửa đầu so với nửa sau. Cần ít nhất 4 buổi. Mục tiêu là số này giảm dần.
+- **Biểu đồ cột**: điểm mỗi kỹ năng theo từng buổi. Buổi không học kỹ năng đó thì để trống.
+- **Each part**: số câu đúng trên tổng số câu của từng Part. Cam là dưới 60%, xanh là từ 80%. Cột cuối cho biết 3 lần gần nhất: thấp lặp lại, lên xuống thất thường, đang lên, đang xuống, hay cao và ổn định.
+- **Bộ lọc**: chọn tháng, 3 tháng gần nhất hoặc tất cả; bài trên lớp, bài về nhà và truyện, hoặc tất cả; và kỳ thi.
+
+Cách tính: Reading và Listening lấy câu trả lời đầu tiên trong ngày, nên sửa đáp án ngay sau đó không che mất lỗi. Làm lại đúng đề cũ hiện chữ "again" và không tính vào xu hướng. Writing và Speaking lấy điểm rubric, tính vào ngày học sinh làm bài; chưa chấm thì hiện "To mark". Bài nộp trước khi có trang này chỉ còn kết quả của lần nộp cuối.
+
+**Stories** nằm ở khung riêng, không cộng vào điểm thi: số truyện, số từ ước tính, mức hiểu và thích do học sinh tự chọn. Bài Speaking và Writing theo dạng đề thi sau truyện vẫn tính vào hai kỹ năng đó khi thầy cô chấm (chọn **Homework and story library**).
+
 ## Hồ sơ điểm yếu và Kho câu sai
 
 Mở **Students**, bấm **Profile** cạnh tên học sinh. Chỉ giáo viên xem được trang này.
 
-**Weak areas** Mỗi lần học sinh nộp một Part (trên lớp hoặc bài về nhà) là một lần ghi nhận. Reading và Listening lấy % câu đúng; Writing và Speaking lấy điểm rubric thầy cô đã chấm trong "Results by day".
+**Weak areas** Mỗi lần học sinh nộp một Part (trên lớp hoặc bài về nhà) là một lần ghi nhận. Reading và Listening lấy % câu đúng trên tổng số câu, câu để trống tính là chưa đúng; làm lại đúng đề cũ thì không tính; Writing và Speaking lấy điểm rubric thầy cô đã chấm trong "Results by day".
 - 🔴 **Weak again and again**: dưới 60% ở 2 trong 3 lần gần nhất. Đây là phần cần tập trung.
 - 🟡 **Keep watching**: có một lần dưới 60%, hoặc đã làm từ 2 lần nhưng chưa vững.
 - 🟢 **Secure**: từ 80% trở lên ở cả 3 lần gần nhất. Máy chỉ đề xuất, thầy cô bấm **Confirm as secure** thì mới lưu vào hồ sơ.
