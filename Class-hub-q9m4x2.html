@@ -1437,7 +1437,7 @@ if(STUDENT){
   box.innerHTML=`<div class="box home"><div class="row"><h1><span class="gr">Chào ${esc(ME?ME.name:'')}</span></h1>${CUR?'<button id="c_hmx">Quay lại bài</button>':''}<button id="c_game">🎮 Word games</button><button id="c_help1">Kiểm tra máy và trợ giúp</button><button id="c_hmo">Đăng xuất</button></div>
    <div class="mut" style="margin-top:-8px">${LIVE?'Bài trên lớp đang mở, em vào làm nhé.':todo.length?'Em có '+todo.length+' bài về nhà. Làm từng bài một, bài tự lưu nên em nghỉ giữa chừng được.':'Hôm nay em không còn bài nào phải làm.'}</div>
    <div class="hgrid">${(a=>LIVE||!todo.length?a:a.reverse())([`<div class="card hsec"><h2>📝 Bài trên lớp</h2>${cls}</div>`,`<div class="card hsec"><h2>🏠 Bài về nhà</h2>${hw}</div>`]).join('')}</div></div>`;
-  $('c_hmo').onclick=logout;$('c_help1').onclick=showHelp;$('c_game').onclick=()=>window.open('warm-up.html'+(ME&&ME.level?'#lv='+ME.level+'&lock=1':''),'_blank');if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
+  $('c_hmo').onclick=logout;$('c_help1').onclick=showHelp;$('c_game').onclick=()=>window.open('warm-up.html#'+(ME&&ME.level?'lv='+ME.level+'&lock=1&':'')+'u='+encodeURIComponent(ME?ME.uid:''),'_blank');if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
   if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||CUR===LIVED.packId&&!HW){box.hidden=true;box.dataset.v='';return}const d=LIVED;chain=chain.then(()=>openTest(d)).catch(e=>setSt('Lỗi tải đề: '+errVi(e)))};
   box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const h=HWS[+b.dataset.hw];chain=chain.then(()=>openHW(h)).catch(e=>setSt('Lỗi tải bài: '+errVi(e)))})}
  async function openHW(h){box.hidden=true;box.dataset.v='';if(HW&&HW.id===h.id&&(HW.rev||0)===(h.rev||0))return;await flushSoon();setSt('Đang tải bài về nhà...');
@@ -1454,9 +1454,14 @@ if(STUDENT){
   RL.ext.setStu({name:'',ans:{},sent:{},plays:{},t:0});try{localStorage.removeItem('rl_pub_v1')}catch(e){}location.reload()}
  if(!CFG){showLogin('Đường link chưa đúng. Xin thầy cô gửi lại link.');return}
  box.hidden=false;box.innerHTML='<div class="box">Đang kết nối...</div>';
+ /* words the student got right in Word games (warm-up.html, same site) wait in localStorage; copy them to attempts/<uid>__words for the teacher's baseline */
+ let wsLast='';const WK=()=>'wu_words_'+(ME?ME.uid:'');
+ async function wordSync(){if(!ME||!F)return;let raw='';try{raw=localStorage.getItem(WK())||''}catch(e){}if(!raw||raw===wsLast)return;let w;try{w=JSON.parse(raw)}catch(e){return}if(!w||typeof w!=='object'||!Object.keys(w).length)return;
+  try{await F.fs.setDoc(D('attempts',ME.uid+'__words'),{uid:ME.uid,kind:'words',words:w,wordsAt:Date.now()},{merge:true});wsLast=raw}catch(e){}}
+ addEventListener('storage',e=>{if(ME&&e.key===WK())wordSync()});addEventListener('focus',()=>wordSync());
  fb().then(()=>F.au.onAuthStateChanged(F.auth,async u=>{if(!u){ME=null;showLogin();return}
   try{const sd=await F.fs.getDoc(D('students',u.uid));if(!sd.exists()||sd.data().active===false){await F.au.signOut(F.auth);showLogin('Tài khoản chưa được cấp hoặc đã bị khoá. Hỏi thầy cô.');return}
-   ME=Object.assign({uid:u.uid},sd.data());setBadge('Đã đăng nhập');showHome();await Promise.race([syncDrafts(),sleep(5000)]);listen();listenHW()}
+   ME=Object.assign({uid:u.uid},sd.data());setBadge('Đã đăng nhập');showHome();await Promise.race([syncDrafts(),sleep(5000)]);listen();listenHW();wordSync()}
   catch(e){showLogin(errVi(e))}})).catch(e=>showLogin('Không tải được Firebase: '+errVi(e)));
  return}
 
@@ -2009,7 +2014,7 @@ function wrongList(atts){const M={};atts.slice().sort((a,b)=>(a.updatedAt||0)-(b
  return Object.values(M).filter(w=>w.wrong).sort((a,b)=>(a.ok-b.ok)||(b.wrong-a.wrong)||((b.lastT||0)-(a.lastT||0)))}
 const pmsg=(t,bad)=>{if(!PROF)return;PROF.msg=t;PROF.err=!!bad;const e=$('pf_m');if(e){e.textContent=t;e.className=bad?'err':'okt'}};
 async function profOpen(uid,tab){PROF={uid,tab:tab||'p',atts:null,doc:{parts:{}},packs:{},sel:new Set(),hide:true,filt:'',msg:'',err:false,drill:null,pg:''};render();
- try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'attempts'),F.fs.where('uid','==',uid),F.fs.limit(500)));const l=[];qs.forEach(d=>l.push(Object.assign({_id:d.id},d.data())));await markLoadAll(l);if(!PROF||PROF.uid!==uid)return;PROF.atts=l}
+ try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'attempts'),F.fs.where('uid','==',uid),F.fs.limit(500)));const l=[];let wd=null;qs.forEach(d=>{const x=d.data();if(x.kind==='words'){wd=x.words||{};return}l.push(Object.assign({_id:d.id},x))});await markLoadAll(l);if(!PROF||PROF.uid!==uid)return;PROF.atts=l;PROF.words=wd||{}}
  catch(e){if(PROF){PROF.atts=[];pmsg(errVi(e),1)}}
  try{const d=await F.fs.getDoc(D('profiles',uid));if(PROF&&PROF.uid===uid){PROF.doc=d.exists()?Object.assign({parts:{}},d.data()):{parts:{}};PROF.rv=null}}
  catch(e){if(PROF){RULESOLD=e.code==='permission-denied';pmsg(RULESOLD?'Cần dán lại Luật bảo mật để lưu hồ sơ (Lớp online > Bước 2). Vẫn xem được dữ liệu nhưng chưa lưu được ghi chú.':errVi(e),1)}}
@@ -2060,6 +2065,17 @@ function goalOf(t){const lv=t.exam==='SCHOOL'?({A1:'movers',A2:'ket',B1:'pet'})[
   gl=lv==='movers'?['starters','movers']:lv==='flyers'?['starters','movers','flyers']:lv?[lv]:[],g=gl.flatMap(k=>CTG.grammar[k].map(x=>[...x,k]));
  const top=CFO.indexOf(t.cefr.toLowerCase()),us=lv?[...new Set(g.flatMap(x=>x[2]))].sort():Object.keys(CTG.units).filter(u=>CFO.indexOf(u.slice(0,2))<=top);
  return{lv,v:lv?CTG.vocab[lv]:null,g,us}}
+/* vocabulary baseline: words the student got right in Word games, grouped by the lowest Cambridge list each word is on */
+function wordsCard(){const W=PROF.words||{},ws=Object.keys(W),LVS=[['starters','Pre A1 Starters'],['movers','A1 Movers'],['flyers','A2 Flyers'],['ket','A2 Key'],['pet','B1 Preliminary']];
+ const seen=new Set(),news=LVS.map(([k])=>{const s=new Set();((CTG.vocab[k]||{}).w||[]).forEach(x=>{String(x[0]).toLowerCase().split(/\s*\/\s*/).forEach(v=>{if(!seen.has(v)){seen.add(v);s.add(v)}})});return s});
+ const bandOf=w=>{const i=news.findIndex(s=>s.has(w));return i<0?(W[w]&&LVS.findIndex(x=>x[0]===W[w].b)):i};
+ const G=LVS.map(()=>({s:[],r:[]})),other=[];ws.forEach(w=>{const i=bandOf(w.toLowerCase()),x=W[w]||{};if(i==null||i<0){other.push(w);return}(x.s?G[i].s:G[i].r).push(w)});
+ const li=a=>a.sort().map(esc).join(', ');
+ let h=`<div class="card"><h2>Từ vựng dùng được trong trò chơi (baseline)</h2><div class="mut" style="font-size:14px">Ghi lại khi học sinh bấm 🎮 Word games trên trang học sinh (đã đăng nhập). <b>Viết đúng</b>: tự gõ đúng từ trong Crossword hoặc Letter Flower (không bấm hiện chữ). <b>Nhận ra</b>: chỉ ghép đúng nghĩa trong Memory. Tính cả từ ở level thấp hơn và cao hơn level của em.</div>`;
+ if(!ws.length)return h+'<p class="mut">Chưa có từ nào. Học sinh chơi xong, mở lại trang học sinh là từ được gửi lên.</p></div>';
+ h+=`<table style="margin-top:8px"><tr><th>Danh sách</th><th>Viết đúng</th><th>Nhận ra</th><th>Từ mới ở mức này</th></tr>${LVS.map(([k,n],i)=>`<tr><td>${n}</td><td><b>${G[i].s.length}</b></td><td>${G[i].r.length}</td><td class="mut">${news[i].size.toLocaleString('vi-VN')}</td></tr>`).join('')}${other.length?`<tr><td>Ngoài danh sách</td><td colspan="3">${other.length}</td></tr>`:''}</table>`;
+ h+=LVS.map(([k,n],i)=>G[i].s.length+G[i].r.length?`<details style="margin-top:6px"><summary>${n}: ${G[i].s.length+G[i].r.length} từ</summary>${G[i].s.length?`<div><b>Viết đúng:</b> ${li(G[i].s)}</div>`:''}${G[i].r.length?`<div class="mut"><b>Nhận ra:</b> ${li(G[i].r)}</div>`:''}</details>`:'').join('')+(other.length?`<details style="margin-top:6px"><summary>Ngoài danh sách: ${other.length} từ</summary>${li(other)}</details>`:'');
+ return h+'</div>'}
 function goalView(s){const t=tgOf(s);
  if(!t.exam||!t.cefr)return `<div class="card"><h2>Mục tiêu</h2><p class="mut">${t.exam?'Chưa chọn CEFR cần đạt cho '+esc(EXN[t.exam]):'Chưa chọn bài thi cho học sinh này'}. Chọn xong, từ vựng và ngữ pháp cần đạt sẽ hiện ở đây.</p><button class="p" id="pg_ed">Chọn bài thi</button></div>`;
  const left=t.date?daysTo(t.date):null,hd=`<div class="card"><div class="row"><h2 style="flex:1;margin:0">${esc(EXN[t.exam])} <span class="mut">CEFR ${esc(t.cefr)}</span></h2><button id="pg_ed">Đổi bài thi</button></div><div>${t.date?`Ngày thi ${dVi(t.date)}, ${left>0?`còn <b>${left}</b> ngày`:left===0?'<b>hôm nay</b>':'đã qua'}.`:'<span class="mut">Chưa có ngày thi.</span>'}</div>`;
@@ -2069,6 +2085,7 @@ function goalView(s){const t=tgOf(s);
  const lower=G.lv==='starters'?'':G.lv==='pet'?'A2 Key trở xuống':G.lv==='ket'?'Starters, Movers, Flyers':G.lv==='flyers'?'Starters, Movers':'Starters';
  let h=hd+`<div class="row" style="gap:16px;margin-top:8px">${V?`<b>Từ vựng: ${V.w.length.toLocaleString('vi-VN')} mục</b>`:''}<b>Ngữ pháp: ${cnt.ok}/${G.us.length} unit đã vững</b><span class="mut">🟡 Đang học: ${cnt.learn}</span><span class="mut">⚪ Chưa học: ${cnt.new}</span><button class="p" id="pg_cp">Sao chép để soạn bài</button></div>
   <div class="mut" style="font-size:14px;margin-top:6px">Nút sao chép gom bài thi, ngữ pháp chưa vững, các phần yếu lặp lại${V?' và từ của chủ đề đang mở bên dưới':''}. Dán vào Claude để soạn bài cho học sinh này.</div></div>`;
+ h+=wordsCard();
  h+=`<div class="card"><h2>Từ vựng</h2>`+(V?`<div>Cần đạt <b>${V.w.length.toLocaleString('vi-VN')}</b> từ và cụm từ${lower?`: <b>${nw.toLocaleString('vi-VN')}</b> mới ở mức này, <b>${(V.w.length-nw).toLocaleString('vi-VN')}</b> đã có trong danh sách ${lower}`:''}.</div>
   <div class="row" style="margin-top:8px"><label style="max-width:100%">Chủ đề <select id="pg_t" style="max-width:100%"><option value="-1">Chọn chủ đề để xem từ</option>${V.t.map(([n,l],i)=>`<option value="${i}"${i===ti?' selected':''}>${esc(n)} (${l.filter(j=>V.w[j][1]).length} mới / ${l.length})</option>`).join('')}</select></label>${lower?`<label><input type="checkbox" id="pg_b"${base?' checked':''}> Hiện cả từ nền</label>`:''}${ti<0?'':'<button id="pg_wc">Sao chép từ của chủ đề</button>'}</div>
   ${ti<0?'':`<div style="margin-top:8px;line-height:2">${wl.map(x=>`<span class="pc${x[1]&&lower?' hi':''}" style="font-size:15px;padding:2px 9px">${esc(x[0])}</span>`).join(' ')||'<span class="mut">Chủ đề này không có từ mới ở mức này. Tick "Hiện cả từ nền" để xem.</span>'}</div>${lower&&base?'<div class="mut" style="font-size:14px">Chữ xanh đậm là từ mới ở mức này.</div>':''}`}
@@ -2162,7 +2179,7 @@ async function hwbOpen(uid){PROF=null;VIEW='hw';if(!await hwbLeave()){HWB.on=tru
  HWB=hwbNew(uid);render();const H=HWB;await hwbLoad(H);
  if(!hwbWrong(H).length)H.tab='s';if(HWB===H){render();if(H.pid&&H.tab==='s')hwbBook()}}
 async function hwbLoad(H){const uid=H.uid;let atts=[];
- try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'attempts'),F.fs.where('uid','==',uid),F.fs.limit(500)));const l=[];qs.forEach(d=>l.push(Object.assign({_id:d.id},d.data())));await markLoadAll(l);atts=l}catch(e){if(HWB===H)bmsg(errVi(e),1)}
+ try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'attempts'),F.fs.where('uid','==',uid),F.fs.limit(500)));const l=[];qs.forEach(d=>{const x=d.data();if(x.kind!=='words')l.push(Object.assign({_id:d.id},x))});await markLoadAll(l);atts=l}catch(e){if(HWB===H)bmsg(errVi(e),1)}
  const m={};try{(await RL.ext.listPacks()).forEach(p=>m[p.id]={id:p.id,book:p.book||p.title||p.id,level:p.level||p.exam||''})}catch(e){}
  try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs'));qs.forEach(d=>{const p=d.data();if(!m[d.id])m[d.id]={id:d.id,book:p.book||p.title||d.id,level:p.level||p.exam||''}})}catch(e){}
  H.books=Object.values(m).filter(p=>!/^(btvn|oncausai)-/.test(p.id)&&p.level!=='Story').sort((a,b)=>String(a.level).localeCompare(b.level)||a.book.localeCompare(b.book,'vi'));
