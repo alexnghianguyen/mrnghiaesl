@@ -303,8 +303,7 @@ Học sinh chơi **🎮 Word games** từ trang chủ của mình (đã đăng n
 Mở **Profile** của học sinh > **Progress**. Chỉ giáo viên xem được trang này. Một buổi (S1, S2...) là một ngày học sinh có nộp bài trên lớp.
 - **Low results**: tỉ lệ kết quả dưới 60% của nửa đầu so với nửa sau. Cần ít nhất 4 buổi. Mục tiêu là số này giảm dần.
 - **Biểu đồ cột**: điểm mỗi kỹ năng theo từng buổi. Buổi không học kỹ năng đó thì để trống.
-- **Biểu đồ ô vuông**: mỗi buổi là một hình vuông gồm 100 ô nhỏ, mỗi ô là 1%. Reading và Listening chia thành câu đúng, câu sai và câu để trống. Writing và Speaking chia thành điểm đạt được và điểm chưa đạt. Rê chuột lên hình để xem số câu.
-- **Each part**: số câu đúng trên tổng số câu của từng Part. Cam là dưới 60%, xanh là từ 80%. Cột cuối cho biết 3 lần gần nhất: thấp lặp lại, lên xuống thất thường, đang lên, đang xuống, hay cao và ổn định.
+- **Each part**: mỗi Part trong mỗi buổi là một hình vuông 100 ô nhỏ, mỗi ô là 1%, bên dưới là số câu đúng trên tổng số câu. Có 4 mức màu: đỏ là dưới 40%, vàng là từ 40 đến 59%, xanh lá là từ 60 đến 79%, tím là từ 80%. Cột cuối cho biết 3 lần gần nhất: thấp lặp lại, lên xuống thất thường, đang lên, đang xuống, hay cao và ổn định.
 - **Bộ lọc**: chọn tháng, 3 tháng gần nhất hoặc tất cả; bài trên lớp, bài về nhà và truyện, hoặc tất cả; và kỳ thi.
 
 Cách tính: Reading và Listening lấy câu trả lời đầu tiên trong ngày, nên sửa đáp án ngay sau đó không che mất lỗi. Làm lại đúng đề cũ hiện chữ "again" và không tính vào xu hướng. Writing và Speaking lấy điểm rubric, tính vào ngày học sinh làm bài; chưa chấm thì hiện "To mark". Bài nộp trước khi có trang này chỉ còn kết quả của lần nộp cuối.
