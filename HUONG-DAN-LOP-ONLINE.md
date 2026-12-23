@@ -311,7 +311,7 @@ Mở **Profile > Goals** để xem:
 
 Trong trò chơi, nút **Help** cho gợi ý theo bước: nghĩa hoặc chủ đề, nghe từ, rồi mới đến chữ cái. Không bao giờ hiện cả từ. Từ cần Help không được điểm và ghi vào **Needs practice**.
 
-Học sinh chơi **🎮 Word games** từ trang chủ của mình (đã đăng nhập) thì được cộng điểm: Crossword (mỗi từ tự gõ đúng được số điểm bằng số chữ, xong cả ô chữ +10), Memory (ghép xong cả bàn), Letter Flower (mỗi từ đúng). Điểm được lưu theo tên tài khoản học sinh.
+Học sinh chơi **🎮 Word games** từ trang chủ của mình (đã đăng nhập) thì được cộng điểm: Crossword (mỗi từ tự gõ đúng được số điểm bằng số chữ, tự làm hết cả ô chữ, không dùng Help: +10), Memory (ghép xong cả bàn), Letter Flower (mỗi từ đúng). Điểm được lưu theo tên tài khoản học sinh.
 
 - Thầy cô xem ở mục **Leaderboard** trên menu: chọn level, từng trò hoặc tất cả, **This week** hoặc **All time**.
 - Học sinh bấm **🏆 Leaderboard** ở trang chủ để xem bảng của các bạn cùng level. Bảng chỉ có tên và điểm trò chơi, không có điểm bài test.
