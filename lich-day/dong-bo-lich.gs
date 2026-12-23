@@ -4,7 +4,7 @@
 const PROJECT_ID = '__PROJECT_ID__';
 const LICH = ['__LICH__'];
 
-const PHUT = 15, SO_NGAY = 28;
+const PHUT = 15, SO_NGAY = 62;
 const GOC = 'projects/' + PROJECT_ID + '/databases/(default)/documents';
 const API = 'https://firestore.googleapis.com/v1/';
 const MEET = /https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}/;
@@ -35,6 +35,16 @@ function dongBo() {
 }
 
 /* ---------- đọc Google Calendar ---------- */
+function khoang() {
+  const nay = new Date();
+  nay.setHours(0, 0, 0, 0);
+  const dau = new Date(nay);
+  dau.setDate(1);
+  dau.setDate(1 - (dau.getDay() + 6) % 7);
+  const cuoi = new Date(nay);
+  cuoi.setDate(cuoi.getDate() + SO_NGAY);
+  return { nay: nay, dau: dau, cuoi: cuoi };
+}
 function docLich() {
   const ds = [];
   let trang;
@@ -49,9 +59,8 @@ function docLich() {
     if (!c) throw new Error('No calendar named "' + n + '". Your calendars: ' + ds.map(ten).join(', '));
     return c;
   });
-  const dau = new Date();
-  dau.setHours(0, 0, 0, 0);
-  const cuoi = new Date(dau.getTime() + SO_NGAY * 86400000), ev = [];
+  // từ thứ Hai của tuần có ngày 1 tháng này, để xem được cả tuần và cả tháng
+  const dau = khoang().dau, cuoi = khoang().cuoi, ev = [];
   chon.forEach(c => {
     let p;
     do {
@@ -99,13 +108,15 @@ function luuMotLan(ev) {
   });
   const moi = {};
   Object.keys(cu).forEach(u => { moi[u] = []; });
+  const k = khoang();
   ev.forEach(x => {
+    if (x.e <= k.nay.getTime()) return; // học sinh chỉ cần các buổi từ hôm nay
     const u = ghep[khoa(x.t)];
     if (u && u !== '-') (moi[u] = moi[u] || []).push({ s: x.s, e: x.e, j: x.j });
   });
   const ghi = (duong, o) => ({ update: { name: GOC + duong, fields: ma(o).mapValue.fields } });
   const chuoi = l => JSON.stringify(l.map(x => [x.s, x.e, x.j]));
-  const writes = [ghi('/schedule/full', { events: ev, syncedAt: Date.now(), every: PHUT })];
+  const writes = [ghi('/schedule/full', { events: ev, syncedAt: Date.now(), every: PHUT, from: k.dau.getTime(), to: k.cuoi.getTime() })];
   Object.keys(moi).forEach(u => { if (!cu[u] || chuoi(cu[u]) !== chuoi(moi[u])) writes.push(ghi('/lessons/' + u, { items: moi[u] })); });
   goi(':commit', { writes: writes, transaction: tx });
   console.log('Lessons synced: ' + ev.length);
