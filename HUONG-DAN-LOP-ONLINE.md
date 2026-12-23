@@ -236,6 +236,17 @@ Mở **Hồ sơ** của học sinh > **Phiếu nhận xét**, hoặc bấm **Nh�
 
 Nếu một phần trong baseline sau này còn dưới 60% (trên lớp hoặc ở nhà), đầu phiếu hiện **Baseline cần xem lại**.
 
+## Bài thi và mục tiêu của từng học sinh
+
+Mở **Học sinh**, bấm **⋯ > Sửa thông tin** (hoặc nút **Chọn** ở cột Bài thi), rồi chọn **Bài thi**, **CEFR cần đạt** và **Ngày thi** (không bắt buộc). Bài thi Cambridge tự điền CEFR; IELTS, Aptis, TOEIC và Kiểm tra ở trường thì thầy cô chọn. Trò chơi từ vựng của học sinh tự theo bài thi này.
+
+Mở **Hồ sơ > Mục tiêu** để xem:
+
+- **Từ vựng** cần đạt theo chủ đề, tách từ mới và từ đã có ở các mức dưới. Nguồn là danh sách của Cambridge, có từ Starters đến B1 Preliminary. IELTS, Aptis, TOEIC và B2 trở lên chưa có danh sách từ.
+- **Ngữ pháp của bài thi** theo handbook Cambridge, kèm unit tương ứng trong bộ Ngữ pháp CEFR.
+- **Tiến độ ngữ pháp**: máy gợi ý "Đã vững" khi học sinh đúng từ 80% trở lên và đã làm ít nhất 8 câu của unit. Thầy cô đổi được trạng thái. "Chưa học" nghĩa là chưa có kết quả trong bộ này, không có nghĩa là học sinh chưa biết.
+- **Sao chép để soạn bài**: chọn một chủ đề từ vựng, bấm nút, rồi dán vào Claude để soạn bài cho đúng học sinh đó.
+
 ## Hồ sơ điểm yếu và Kho câu sai
 
 Mở **Học sinh**, bấm **Hồ sơ** cạnh tên học sinh. Chỉ giáo viên xem được trang này.
