@@ -1400,9 +1400,12 @@ async function uploadPack(p,prog){const str=JSON.stringify(p),ver=str.length+'-'
  const n=Math.ceil(str.length/CH);for(let i=0;i<n;i++){prog&&prog(i+1,n);await F.fs.setDoc(D('packs',p.id,'chunks',String(i).padStart(4,'0')),{i,d:str.slice(i*CH,(i+1)*CH)})}
  for(let i=n;i<on0;i++)await F.fs.deleteDoc(D('packs',p.id,'chunks',String(i).padStart(4,'0'))).catch(()=>{});
  await F.fs.setDoc(D('packs',p.id),{title:p.title||p.id,exam:p.exam||'',level:p.level||p.exam||'',book:p.book||p.title||p.id,ver,n,size:str.length,updatedAt:Date.now()});return ver}
-async function downloadPack(id){const m=await F.fs.getDoc(D('packs',id));if(!m.exists())throw new Error('The test is not online yet.');const meta=m.data(),pv=LS.get(K_PV)||{};
+/* two requests for the same version share one download. Pieces come two at a time: one big query would hold up every other read on a slow network.
+   DLN[id] = percent done, for the student's waiting window */
+const DLP={},DLN={};function downloadPack(id,ver){const k=id+'|'+(ver||'');return DLP[k]||(DLP[k]=downloadPack1(id).finally(()=>{delete DLP[k];delete DLN[id]}))}
+async function downloadPack1(id){const m=await F.fs.getDoc(D('packs',id));if(!m.exists())throw new Error('The test is not online yet.');const meta=m.data(),pv=LS.get(K_PV)||{};
  if(pv[id]===meta.ver&&await RL.ext.getPack(id))return;
- const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs',id,'chunks'));let parts=[];qs.forEach(d=>{const x=d.data();parts[x.i]=x.d});parts=parts.slice(0,meta.n);
+ const parts=[];let at=0,got=0;const next=async()=>{while(at<meta.n){const i=at++,d=await F.fs.getDoc(D('packs',id,'chunks',String(i).padStart(4,'0')));if(d.exists())parts[i]=d.data().d;DLN[id]=Math.round(++got/meta.n*100)}};await Promise.all([next(),next()]);
  if(parts.filter(x=>x!=null).length!==meta.n)throw new Error('The test did not download fully. Please try again.');
  await RL.ext.putPack(JSON.parse(parts.join('')));pv[id]=meta.ver;LS.set(K_PV,pv)}
 /* homework: homework/{id} = {uid,name,username,packId,packTitle,test,parts,partNames,due,note,plays,createdAt}; the attempt is attempts/{uid}__{packId}__hw__{id} */
@@ -1452,7 +1455,7 @@ const calMeet=j=>/^https:\/\/meet\.google\.com\/[a-z-]+$/.test(j||'')?`<a class=
 if(STUDENT){
  try{localStorage.setItem('hub_mod_v1','rl')}catch(e){}
  box.className='stu';
- let ME=null,CUR=null,CURK='',HW=null,LB=null,LIBX=[],LBA={},HWS=[],HWA={},LIVE=false,LIVED=null,hwUnsub=null,LAST='',LASTW=0,LASTALL=0,STARTED=0,HAS=false,SEEN=0,chain=Promise.resolve(),busy=false,unsub=null;
+ let ME=null,CUR=null,CURK='',HW=null,LB=null,LIBX=[],LBA={},HWS=[],HWA={},LIVE=false,LIVED=null,hwUnsub=null,LAST='',LASTW=0,LASTALL=0,STARTED=0,HAS=false,SEEN=0,chain=Promise.resolve(),busy=false,unsub=null,OPN=0,OPB=0;
  const badge=document.createElement('div');badge.id='clbadge';badge.hidden=true;document.body.appendChild(badge);
  const setBadge=st=>{badge.hidden=false;document.body.classList.add('bd');badge.innerHTML=`<b>${esc(ME?ME.name:'')}</b><span id="clst">${esc(st)}</span><button id="clhw">Home</button><button id="clout">Log out</button>`;badge.querySelector('#clout').onclick=logout;badge.querySelector('#clhw').onclick=showHome};
  const setSt=t=>{const e=document.getElementById('clst');if(e)e.textContent=t;else setBadge(t)};
@@ -1537,8 +1540,22 @@ if(STUDENT){
   catch(e){if(CURK===key)setSt('Not saved yet: '+errVi(e))}finally{busy=false;WAIT=0}}
  setInterval(()=>{keepDraft();flush(false);netMsg()},1500);
  addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){keepDraft();flush(true)}});
+ /* The student pressed Start. The download runs outside the chain, so it never waits behind a class test that is still downloading.
+    OPN = number of the last thing the student asked for (an older request gives up), OPB = a story or homework is being opened.
+    A small window says what is happening; when it takes long, it offers to load the page again. */
+ function opening(what,b,id,ver,fn,back){const n=++OPN;OPB=what==='test'?0:n;if(b)b.disabled=true;let d=null;
+  const show=slow=>{if(n!==OPN)return;if(d)d.remove();d=document.createElement('div');d.className='sadlg';d.id='c_opn';
+   d.innerHTML=`<div class="sab" role="status"><h2>Opening the ${what}... <span id="op_n"></span></h2>${slow?`<p>This is taking a long time. Wait a little more, or load the page again. Your work is saved.${vi('Mạng đang chậm. Em đợi thêm, hoặc bấm nút bên dưới để tải lại trang. Bài của em vẫn còn.')}</p>`:`<p>Please wait.${vi('Em đợi một chút nhé.')}</p>`}<div class="row" style="justify-content:flex-end;gap:8px"><button id="op_x">Cancel</button>${slow?'<button class="red" id="op_r">Load the page again</button>':''}</div></div>`;
+   document.body.appendChild(d);d.querySelector('#op_x').onclick=()=>{OPN++;OPB=0;end();back()};if(slow)d.querySelector('#op_r').onclick=()=>{keepDraft();location.reload()}};
+  const t1=setTimeout(show,400),t2=setTimeout(()=>show(true),10000),t3=setInterval(()=>{const e=d&&d.querySelector('#op_n');if(e)e.textContent=DLN[id]?DLN[id]+'%':''},500),end=()=>{clearTimeout(t1);clearTimeout(t2);clearInterval(t3);if(d)d.remove();d=null};
+  (async()=>{try{await downloadPack(id,ver);const run=chain.then(()=>n===OPN?fn():0);chain=run.catch(()=>{});await run}
+   catch(e){if(n===OPN){hubToast('Could not open the '+what+': '+errVi(e),{bad:1});back()}}finally{end();if(OPB===n)OPB=0}})()}
+ /* the teacher shares a test: it opens by itself, unless the student chose something else while it was downloading */
+ async function liveOpen(d){const n=OPN,lk=d.ctl&&d.ctl.link;try{if(d.packId!==CUR||HW||LB){setSt('Loading the test...');await downloadPack(d.packId,d.ver);if(!LIVED||LIVED.packId!==d.packId||(n!==OPN&&!lk))return}
+   const run=chain.then(()=>openTest(d));chain=run.catch(()=>{});await run}catch(e){setSt('Could not load the test: '+errVi(e))}}
+ /* the caller has downloaded the test already when it is not the open one */
  async function openTest(d){if(d.packId===CUR&&d.ver&&(LS.get(K_PV)||{})[CUR]!==d.ver){setSt('Your teacher updated this test. Loading the new version...');await downloadPack(CUR);await RL.ext.reload();setSt('The new version is ready')}
-  if(d.packId!==CUR||HW||LB){if(CUR)await flushSoon();LB=null;box.hidden=true;box.dataset.v='';setSt('Loading the test...');await downloadPack(d.packId);await useAttempt(ME.uid+'__'+d.packId,d.packId,null);setSt(LASTALL?'This work is submitted':'Ready')}
+  if(d.packId!==CUR||HW||LB){const same=CUR===d.packId;if(CUR)await flushSoon();await useAttempt(ME.uid+'__'+d.packId,d.packId,null);LB=null;LS.set('rl_pub_v1',d.ctl);if(same)await RL.ext.reload();box.hidden=true;box.dataset.v='';setSt(LASTALL?'This work is submitted':'Ready');return}
   LS.set('rl_pub_v1',d.ctl)}
  async function useAttempt(k,pid,h){const a=await F.fs.getDoc(D('attempts',k)),x=a.exists()?a.data():null,s0=x?x.stu:{};keepDraft();
   const d=LS.get(DK+k),dd=d&&d.dat;let s=s0;if(dd)s=ownBase(d,x)?dd.stu:(dd.updatedAt||0)>=(x.updatedAt||0)?mergeStu(s0,dd.stu):mergeStu(dd.stu,s0);
@@ -1555,7 +1572,7 @@ if(STUDENT){
    if(!box.hidden&&box.dataset.v==='home')showHome()},e=>setSt(errVi(e)))}
  /* the teacher changed the homework that is open: load it again, but never during a recording. On the home screen, opening it does this. */
  function hwFresh(h){if(!box.hidden)return;if(RL.ext.recording()){setTimeout(()=>{const n=HW&&HWS.find(x=>x.id===HW.id);if(n&&(n.rev||0)!==(HW.rev||0))hwFresh(n)},2000);return}
-  chain=chain.then(async()=>{if(!HW||HW.id!==h.id||(HW.rev||0)===(h.rev||0))return;await openHW(h);hubToast('Your teacher changed this homework. Your answers are still here.')}).catch(e=>setSt('Could not load your work: '+errVi(e)))}
+  chain=chain.then(async()=>{if(!HW||HW.id!==h.id||(HW.rev||0)===(h.rev||0))return;await downloadPack(h.packId,h.rev);await openHW(h);hubToast('Your teacher changed this homework. Your answers are still here.')}).catch(e=>setSt('Could not load your work: '+errVi(e)))}
  /* home screen after login: two sections, the live class test and homework */
  function showHome(){box.hidden=false;box.dataset.v='home';const inCls=CUR&&!HW&&!LB,ct=LIVED&&LIVED.ctl&&LIVED.ctl.test;
   const cls=LIVE?`<div class="okt">Your teacher is sharing a test</div><div><b>${esc(LIVED.packTitle||'')}</b>${ct?' · '+esc(ct):''}</div><div><button class="p big" id="c_gocls">${inCls?'Go back to the class test':'Start'}</button></div>`
@@ -1571,8 +1588,8 @@ if(STUDENT){
    <div class="mut" style="margin-top:-8px">${LIVE?'Your class test is open. You can start now.':todo.length?'Homework to do: '+todo.length+'. Do one task at a time. Your work saves itself, so you can take a break.':'You have nothing to do today.'}</div>
    <div class="hgrid">${(a=>LIVE||!todo.length?a:a.reverse())([`<div class="card hsec"><h2>📝 Class work</h2>${cls}</div>`,`<div class="card hsec"><h2>🏠 Homework</h2>${hw}</div>`]).join('')}${lesCard()}${LIBX.length?`<div class="card hsec"><h2>📚 Story library</h2><div class="mut">Listen, watch and read stories at your level. Then speak and write.</div><div><button class="p big" id="c_lib">Open the library</button></div></div>`:''}</div></div>`;if($('c_lib'))$('c_lib').onclick=showLib;
   $('c_hmo').onclick=logout;$('c_help1').onclick=showHelp;$('c_game').onclick=()=>window.open('warm-up.html#'+(ME&&ME.level?'lv='+ME.level+'&lock=1&':'')+'u='+encodeURIComponent(ME?ME.uid:''),'_blank');if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
-  if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||CUR===LIVED.packId&&!HW&&!LB){box.hidden=true;box.dataset.v='';return}const d=LIVED;chain=chain.then(()=>openTest(d)).catch(e=>setSt('Could not load the test: '+errVi(e)))};
-  box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const h=HWS[+b.dataset.hw];chain=chain.then(()=>openHW(h)).catch(e=>setSt('Could not load your work: '+errVi(e)))})}
+  if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||CUR===LIVED.packId&&!HW&&!LB){box.hidden=true;box.dataset.v='';return}const d=LIVED;opening('test',$('c_gocls'),d.packId,d.ver,()=>openTest(LIVED||d),showHome)};
+  box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const h=HWS[+b.dataset.hw];if(hwOpen(h)){box.hidden=true;box.dataset.v='';return}opening('homework',b,h.packId,h.rev,()=>openHW(h),showHome)})}
  /* story library: level, then exam, then the shelf. The student chooses freely; nothing is locked. */
  function listenLib(){libUnsub=F.fs.onSnapshot(D('sessions','library'),d=>{LIBX=libSort((d.exists()&&d.data().items||[]).filter(x=>!x.hide));if(!box.hidden){if(box.dataset.v==='home')showHome();else if(box.dataset.v==='lib')showLib()}},()=>{})}
  let libUnsub=null,LES=[],lesUnsub=null;
@@ -1591,24 +1608,24 @@ if(STUDENT){
    <h2>3. Choose a story</h2><div class="mut">Choose any story. If you do not like it after a short time, change to another one.${vi('Em chọn truyện nào cũng được. Không thích thì đổi truyện khác.')}</div>
    ${grp.map(n=>`<h3>${esc(LXN[n])}</h3><div class="lgr">${l.filter(x=>x.ex===n).map(x=>{const [t,b]=st(x);return `<div class="lcd"><div class="lpc" aria-hidden="true">${esc(x.pic||'📖')}</div><div><h3>${esc(x.title)}</h3><div>${esc(x.vi||'')}</div><div class="mut">${esc([x.series,libTh(x).map(k=>(LTH.find(h=>h[0]===k)||LTH[LTH.length-1])[2]).join(', '),x.watch?'🎬 film':''].filter(Boolean).join(' · '))}</div></div><div class="row"><button class="p" data-st="${esc(x.id)}">${b}</button><span class="mut">${t}</span></div></div>`}).join('')}</div>`).join('')}`:`<div class="card mut">There are no ${lv} stories yet. Please choose another level.</div>`}</div>`;
   $('l_home').onclick=showHome;box.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>go({lv:b.dataset.lv}));box.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>go({th:b.dataset.th}));
-  box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const x=LIBX.find(y=>y.id===b.dataset.st);if(!x)return;b.disabled=true;chain=chain.then(()=>openStory(x)).catch(e=>{hubToast('Could not open the story: '+errVi(e),{bad:1});showLib()})});
+  box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const x=LIBX.find(y=>y.id===b.dataset.st);if(!x)return;if(LB&&LB.id===x.id&&CUR===x.id&&LB.watch===x.watch){box.hidden=true;box.dataset.v='';return}opening('story',b,x.id,'',()=>openStory(x),showLib)});
   /* how far the student is in the stories on this shelf, read once per sign-in */
   const need=l.filter(x=>LBA[x.id]===undefined);if(need.length)Promise.all(need.map(async x=>{try{const a=await F.fs.getDoc(D('attempts',ME.uid+'__'+x.id));if(LBA[x.id]===undefined)LBA[x.id]=a.exists()?{stu:a.data().stu||{}}:null}catch(e){LBA[x.id]=null}})).then(()=>{if(!box.hidden&&box.dataset.v==='lib')showLib()})}
- async function openStory(x){if(LB&&LB.id===x.id&&CUR===x.id&&LB.watch===x.watch){box.hidden=true;box.dataset.v='';return}
-  if(CUR)await flushSoon();const same=CUR===x.id;setSt('Loading the story...');await downloadPack(x.id);await useAttempt(ME.uid+'__'+x.id,x.id,null);LB=x;
+ async function openStory(x){if(CUR)await flushSoon();const same=CUR===x.id;setSt('Loading the story...');await useAttempt(ME.uid+'__'+x.id,x.id,null);LB=x;
   const ps=libParts(x).map(p=>p.id),sent=(RL.ext.getStu().sent)||{},nx=ps.find(i=>!Object.keys(sent[x.id+'|'+i]||{}).length)||ps[0];
   LS.set('rl_pub_v1',{pack:x.id,test:'Story',sid:nx,parts:ps,free:1,plays:2,reveal:0,lib:1,watch:x.watch||'',pv:Date.now()});if(same)await RL.ext.reload();box.hidden=true;box.dataset.v='';setSt('Library: '+x.title)}
  addEventListener('rllib',()=>{flush(true);showLib()});
- async function openHW(h){box.hidden=true;box.dataset.v='';if(HW&&HW.id===h.id&&(HW.rev||0)===(h.rev||0))return;await flushSoon();LB=null;setSt('Loading your homework...');
-  const same=CUR===h.packId;await downloadPack(h.packId);await useAttempt(hwKey(ME.uid,h),h.packId,h);
-  LS.set('rl_pub_v1',{pack:h.packId,test:h.test,sid:(h.parts||[])[0]||'',parts:h.parts||null,free:1,plays:h.plays||2,reveal:0,pv:Date.now()});if(same)await RL.ext.reload();
+ const hwOpen=h=>HW&&HW.id===h.id&&(HW.rev||0)===(h.rev||0);
+ async function openHW(h){await flushSoon();setSt('Loading your homework...');
+  const same=CUR===h.packId;await useAttempt(hwKey(ME.uid,h),h.packId,h);LB=null;
+  LS.set('rl_pub_v1',{pack:h.packId,test:h.test,sid:(h.parts||[])[0]||'',parts:h.parts||null,free:1,plays:h.plays||2,reveal:0,pv:Date.now()});if(same)await RL.ext.reload();box.hidden=true;box.dataset.v='';
   setSt('Homework: '+oldT(h.test)+(h.due?' · due '+dueTxt(h.due):''))}
  function listen(){unsub=F.fs.onSnapshot(D('sessions','live'),snap=>{const d=snap.data();LIVE=!!(d&&d.on&&d.packId);LIVED=LIVE?d:null;if(!box.hidden&&box.dataset.v==='home')showHome();
-   if((HW||LB)&&!(LIVE&&d.ctl&&d.ctl.link))return;/* homework or a library story is never interrupted unless the teacher turns the link on */
+   if((HW||LB||OPB)&&!(LIVE&&d.ctl&&d.ctl.link))return;/* homework or a library story is never interrupted unless the teacher turns the link on */
    if(d&&d.on&&!d.packId&&d.ctl){LS.set('rl_pub_v1',d.ctl);if(box.dataset.v==='home'){box.hidden=true;box.dataset.v=''}setSt('Your teacher is asking the class a question');return}
    if(!d||!d.packId||(!d.on&&!CUR)){setSt('Waiting for your teacher...');return}
    if(!d.on){setSt('The class test has ended. Your work is still saved.');return}
-   chain=chain.then(()=>openTest(d)).catch(e=>setSt('Could not load the test: '+errVi(e)))},e=>setSt(errVi(e)))}
+   liveOpen(d)},e=>setSt(errVi(e)))}
  async function logout(){await flushSoon();CUR=null;CURK='';if(unsub)unsub();if(hwUnsub)hwUnsub();if(libUnsub)libUnsub();if(lesUnsub)lesUnsub();LES=[];await F.au.signOut(F.auth);
   RL.ext.setStu({name:'',ans:{},sent:{},plays:{},t:0});try{localStorage.removeItem('rl_pub_v1')}catch(e){}location.reload()}
  if(!CFG){showLogin('This link is not correct. Ask your teacher for a new link.');return}
