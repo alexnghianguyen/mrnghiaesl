@@ -8,6 +8,7 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
 
 - **Phát bài**: bắt đầu hoặc dừng phát, theo dõi học sinh, link học sinh, đề trên hệ thống. Khi đang phát, nút này chuyển sang màu xanh lá.
 - **Hôm nay**: trang mở đầu tiên, gợi ý tối đa 4 việc nên làm tiếp và danh sách việc cần làm. Nếu đang phát bài, Class hub mở thẳng **Dạy trên lớp**.
+- **Lịch dạy**: các buổi dạy hôm nay và 7 ngày tới, lấy từ Google Calendar.
 - **Dạy trên lớp**: màn hình chính, nơi chọn đề, bấm part và xem câu trả lời.
 - **Chấm bài**: kết quả theo ngày, bài viết, ghi âm, rubric. Con số bên cạnh là số bài chưa chấm.
 - **Bài về nhà**: giao, xem và chỉnh sửa bài của từng học sinh. Con số bên cạnh là số bài quá hạn.
@@ -48,6 +49,30 @@ Danh sách này nằm ở trang **Hôm nay**, tự tải khi mở. Bấm **Làm 
 
 - **Bài chưa chấm**: bài Writing và Speaking học sinh đã Submit trong 30 ngày gần nhất mà chưa có điểm. Bấm **Chấm bài** để mở đúng ngày và đúng bài. Lưu điểm xong thì bài tự rời khỏi danh sách.
 - **Bài về nhà quá hạn** và **Bài về nhà đến hạn hôm nay hoặc ngày mai**: những bài chưa nộp đủ. Bài không có hạn nộp không hiện ở đây.
+
+## Lịch dạy từ Google Calendar
+
+Thầy cô vẫn sửa lịch ở Google Calendar như bình thường. Khoảng 15 phút một lần, một đoạn mã nhỏ (Google Apps Script) chạy trong tài khoản Google của thầy cô đọc các lịch đã chọn và chép 4 tuần tới sang Class hub. Đoạn mã chỉ có quyền **đọc** lịch. Miễn phí.
+
+**Ai thấy gì:** thầy cô thấy mọi buổi. Mỗi học sinh chỉ thấy ngày, giờ và nút Google Meet của chính mình ở thẻ **Buổi học sắp tới**, không thấy tên lớp. Phần mô tả trong Google Calendar không được chép (chỉ tìm link Google Meet trong đó), vì có thể chứa mật khẩu hay ghi chú riêng. Link Zoom và Teams không được chép.
+
+**Cài một lần, trên máy tính:**
+
+1. Dán lại Luật bảo mật: **Cài đặt > Luật bảo mật > Sao chép luật**, dán vào **Firestore Database > Rules**, bấm **Publish**.
+2. Mở **Lịch dạy > Cài đồng bộ với Google Calendar**. Ghi tên các lịch dạy, mỗi dòng một tên, đúng như trong Google Calendar.
+3. Mở <https://script.google.com> bằng tài khoản Google có lịch dạy, bấm **New project**. Tài khoản này cũng phải là chủ dự án Firebase.
+4. Trong Class hub bấm **Sao chép mã đồng bộ**. Trong `Code.gs`, xoá hết, dán vào, bấm lưu.
+5. Ở Apps Script, bấm bánh răng **Project Settings**, tick **Show "appsscript.json" manifest file in editor**. Quay lại **Editor**, mở `appsscript.json`, xoá hết, dán nội dung từ nút **Sao chép phần cấu hình**, bấm lưu.
+6. Mở lại `Code.gs`, chọn hàm **caiDat**, bấm **Run**, rồi cho phép. Nếu Google báo ứng dụng chưa xác minh, đó là mã của chính thầy cô: bấm **Advanced > Go to ...**.
+7. Quay lại **Lịch dạy**. Ở **Ghép lớp với học sinh**, chọn học sinh cho từng tên lớp, hoặc chọn **Chỉ thầy cô xem**.
+
+Lưu ý:
+
+- Tên lớp phân biệt dấu: "Lan" và "Lân" là hai lớp khác nhau. Chữ hoa, chữ thường và khoảng trắng thừa thì không sao.
+- Đổi tên một buổi trong Google Calendar (ví dụ thêm "+30p") thì buổi đó thành tên mới và cần ghép lại. Trước khi ghép, học sinh chưa thấy buổi đó.
+- Sự kiện cả ngày và buổi đã huỷ không hiện.
+- Nếu đồng bộ bị lỗi hoặc dừng, mục Lịch dạy báo màu cảnh báo và giữ lịch cũ.
+- Muốn thêm hoặc bớt lịch: sửa danh sách tên, sao chép lại mã, dán đè vào `Code.gs`, chạy lại **caiDat**. Muốn ngừng: chạy hàm **goBo**.
 
 ## Kiểm tra máy của học sinh
 
