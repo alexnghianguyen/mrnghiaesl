@@ -453,7 +453,7 @@ function renderStudent(){const s=SEC();if(LSN&&(!s||LSN.k!==SK(s)))lsnStop();
  rp.addEventListener('click',e=>{const b=e.target.closest('[data-hb]');if(!b)return;const it=s.items.find(i=>String(i.n)===b.dataset.hb),k=RK(s,it.n);STU.hint=STU.hint||{};STU.hint[k]=(STU.hint[k]||0)+1;stuSave();b.closest('.hbx').innerHTML=hintHTML(s,it)});
  pal.onclick=e=>{const b=e.target.closest('.pn');if(!b)return;CUR=b.dataset.n;const c=[...rp.querySelectorAll('.qc')].find(x=>x.dataset.n===b.dataset.n);
   if(PV.v!=='q'&&innerWidth<=700)root.querySelector('.seg [data-pv=q]').click();if(c){c.scrollIntoView({block:'center',behavior:'smooth'});const i=c.querySelector('input[type=text],textarea');if(i)i.focus({preventScroll:true})}refresh()};
- const subSec=x=>{const S2=STU.sent[SK(x)]=STU.sent[SK(x)]||{};const os=x.items.every(it=>it.type==='self');x.items.forEach(it=>{if(it.type==='self'&&!os)return;const v=(STU.ans[SK(x)]||{})[it.n]||'';if(v==='')return;const ok=manual(it)?null:isOK(it,v),o=S2[it.n];
+ const subSec=x=>{logSub(x);const S2=STU.sent[SK(x)]=STU.sent[SK(x)]||{};const os=x.items.every(it=>it.type==='self');x.items.forEach(it=>{if(it.type==='self'&&!os)return;const v=(STU.ans[SK(x)]||{})[it.n]||'';if(v==='')return;const ok=manual(it)?null:isOK(it,v),o=S2[it.n];
    const same=o&&norm(o.a)===norm(v);S2[it.n]={a:v,ok,tries:same?o.tries:(o?o.tries+1:1),first:o?o.first:ok,t:Date.now()}})};
  const allIn=()=>ALLS().every(x=>Object.keys(STU.sent[SK(x)]||{}).length);
  $('sub').onclick=async()=>{const sc=rp.scrollTop;if(RREC)await recStop();const was=allIn();subSec(s);stuSave();render();const r2=$('rp');if(r2)r2.scrollTop=sc;if(!was&&allIn()){thanks();return}
@@ -476,6 +476,18 @@ let TAB=(()=>{try{return localStorage.getItem('rl_tab')==='all'?'all':'sec'}catc
 function ovList(){const f=TSEC(),l=TS();return [f,...SKO.flatMap(k=>l.filter(x=>x!==f&&skillOf(x)===k))].filter(Boolean)}
 function ovHTML(){return ovList().map(x=>{const t=stats(x),cur=x.id===TSEC().id;return `<div class="ovs${cur?' cur':''}"><h3>${cur?'<span class="pill on">Working on now</span> ':''}${esc(SKN[skillOf(x)])} - ${esc(partShort(x))} <span class="pill ${t.r+t.w?'on':''}">${t.r+t.w?t.r+' / '+t.tot+' correct':'not submitted'}</span> <span class="pill">${t.lvw} / ${t.lv} answers correct so far</span>${x.kind==='listening'?` <span class="pill">played ${STU.plays[SK(x)]||0}×</span>`:''} <span class="mut">${status(t)==='-'?'':stVi(status(t))}</span></h3><table>${TH}${secTable(x)}</table></div>`}).join('')}
 function status(st){if(!st.tot||st.r+st.w===0)return '-';const p=st.r/st.tot;return p>=.85?'Secure':p>=.65?'Mostly secure':p>=.4?'Needs support':'Re-teach'}
+/* STU.log[<pack|part>] = [{t,q:{<n>:1 right, 0 wrong},c}]: one entry per day a part is handed in, never overwritten. q keeps the FIRST answer of that day, so
+   correcting an answer straight away does not hide the mistake; questions filled in later the same day are added. c:1 = that day only finished questions left empty before, so it is not a second try.
+   Handing in again with nothing changed adds nothing ("Submit all" goes through every part). Read by resList() on the teacher side. */
+const dayKey=t=>new Date(t).toDateString();
+function logSub(x){const k=SK(x),S=STU.sent[k]||{},A=STU.ans[k]||{},now=Date.now(),L=((STU.log||{})[k]||[]).slice(),os=x.items.every(i=>i.type==='self');
+ const snap=()=>{const q={};x.items.forEach(i=>{const o=S[i.n];if(o&&typeof o.ok==='boolean')q[i.n]=o.ok?1:0});return q};
+ if(!L.length&&Object.keys(S).length)L.push({t:Math.max(...Object.values(S).map(o=>o.t||0))||now,q:snap()});/* handed in before this log existed */
+ const ch=x.items.filter(i=>{const v=A[i.n],o=S[i.n];if(v==null||v===''||i.type==='self'&&!os)return false;const rc=i.type==='speak'&&(STU.rec||{})[RK(x,i.n)];return !o||norm(o.a)!==norm(v)||!!(rc&&rc.t>o.t)});
+ if(!ch.length)return;const last=L[L.length-1],same=last&&dayKey(last.t)===dayKey(now),e=same?Object.assign({},last,{q:Object.assign({},last.q)}):{t:now,q:snap()};
+ if(!same&&last&&ch.every(i=>!S[i.n])){e.c=1;Object.assign(e.q,last.q)}
+ ch.forEach(i=>{if(!manual(i)&&!(same&&i.n in e.q))e.q[i.n]=isOK(i,A[i.n])?1:0});
+ if(same)L[L.length-1]=e;else L.push(e);STU.log=STU.log||{};STU.log[k]=L}
 function secTable(s){const S=STU.sent[SK(s)]||{},A=STU.ans[SK(s)]||{};return s.items.map(it=>{const x=S[it.n],cur=A[it.n]==null?'':A[it.n];
  const hh=(STU.html||{})[RK(s,it.n)],ty=(STU.typ||{})[RK(s,it.n)],tyh=ty?` <span class="${typSus(ty,cur.length)?'badc':'mut'}" title="Characters the student typed and pasted in this box">${esc(typTxt(ty))}</span>`:'',live=it.type==='essay'?(cur===''?'<span class="mut">-</span>':`<div class="essay">${hh!=null?cleanHTML(hh):txt2html(cur)}</div><span class="mut">${wcount(cur)} words.</span>${tyh}`):it.type==='speak'?((STU.rec||{})[RK(s,it.n)]?`<button data-play="${esc(RK(s,it.n))}">&#9654; ${esc(cur)}</button>`:cur?esc(cur):'<span class="mut">-</span>'):it.type==='rate'?(cur===''?'<span class="mut">-</span>':esc(cur)+' / 5'):it.type==='self'?(cur===''?'<span class="mut">-</span>':esc(cur)+' <span class="mut">(you mark this)</span>'+(ty&&ty.p?tyh:'')):cur===''?'<span class="mut">-</span>':(isOK(it,cur)?`<span class="okc">${esc(optT(it,cur))}</span>`:`<span class="badc">${esc(optT(it,cur))}</span>`)+(ty&&ty.p?tyh:'');
  const hn=(STU.hint||{})[RK(s,it.n)]||0,res=(hn?`<span class="pill" title="Hints the student opened">&#128161; ${hn}</span> `:'')+((it.type==='essay'||it.type==='speak')?(x?'<span class="okc">submitted</span>':'<span class="mut">not submitted</span>'):it.type==='self'?'-':x?(x.ok?'<span class="okc">✓</span>':'<span class="badc">✗</span>')+(x.tries>1?' try '+x.tries:''):'<span class="mut">not submitted</span>');
@@ -916,7 +928,8 @@ const ext={cleanHTML,publish,setLink,linked:()=>!!CTL.link,typSus,typTxt,mirrorS
  summary(){if(!PACK)return null;let right=0,total=0,answered=0,hints=0,hintQ=0;const essays=[],speaks=[];const sections=ALLS().map(x=>{const t=stats(x),A=STU.ans[SK(x)]||{},S=STU.sent[SK(x)]||{};if(!x.warm){right+=t.r;total+=t.tot;answered+=t.lv}
  x.items.forEach(it=>{if(it.type==='essay'&&A[it.n])essays.push({sec:x.title,key:RK(x,it.n),n:it.n,prompt:it.prompt||'',text:A[it.n],html:(STU.html||{})[RK(x,it.n)]||'',words:wcount(A[it.n]),sent:!!S[it.n],typ:(STU.typ||{})[RK(x,it.n)]||null});const rc=(STU.rec||{})[RK(x,it.n)];if(it.type==='speak'&&rc)speaks.push({sec:x.title,n:it.n,q:it.q||'',key:RK(x,it.n),dur:rc.dur,sent:!!S[it.n]})});
  const hv=x.items.map(it=>(STU.hint||{})[RK(x,it.n)]||0);hints+=hv.reduce((p,q)=>p+q,0);hintQ+=hv.filter(Boolean).length;
- return{id:x.id,title:x.title,hq:hv.filter(Boolean).length,kind:x.kind||'',exam:x.exam||'',skill:skillOf(x),r:t.r,w:t.w,b:t.b,f:t.f,lv:t.lv,lvw:t.lvw,tot:t.tot,status:status(t)}});const aw=awayOf();return{right,total,answered,hints,hintQ,sections,essays,speaks,away:{n:aw.n||0,ms:aw.ms||0}}}};
+ const sk=skillOf(x),sy=PACK.story,wc=sy&&(sk==='storylistening'?wcount(sy.text||sy.retell):sk==='storyreading'?wcount(sy.retell||sy.text):0);
+ return{...(wc?{wc}:{}),id:x.id,title:x.title,hq:hv.filter(Boolean).length,kind:x.kind||'',exam:x.exam||'',skill:skillOf(x),r:t.r,w:t.w,b:t.b,f:t.f,lv:t.lv,lvw:t.lvw,tot:t.tot,status:status(t)}});const aw=awayOf();return{right,total,answered,hints,hintQ,sections,essays,speaks,away:{n:aw.n||0,ms:aw.ms||0}}}};
 return{show(){on=true;boot()},hide(){on=false;root.innerHTML='';epRender();askUI();backUI()},ext};
 
 })();
@@ -1330,7 +1343,7 @@ body.t.fold #bar :is(.bt b,nav span,nav i,#pal){display:none}
 #cl .hello h1{font-size:34px;line-height:1.25;display:inline-block}#cl .hello p{margin:2px 0 0;color:var(--mut);font-size:17px}
 #cl .nx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}#cl .nx button{display:grid;gap:4px;align-content:start;text-align:left;border-radius:20px;padding:16px 18px;min-height:128px;background:var(--side)}
 #cl .nx button b{font-size:17px;font-weight:600;margin-top:8px}#cl .nx button span{color:var(--mut);font-size:14px}#cl .nx button.first{background:var(--act);color:var(--actt)}#cl .nx button.first span{color:inherit;opacity:.85}
-#cl .tw{overflow-x:auto}#cl td{vertical-align:middle}#cl td.row{display:table-cell;white-space:nowrap}#cl td.row>*{margin-right:6px}#cl td .mut{line-height:1.4}#cl section{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}#cl section[hidden]{display:none}
+#cl .tw{overflow-x:auto}#cl .pgt .c{text-align:center;min-width:48px}#cl .pgt td.lo{background:var(--badbg);color:var(--bad);font-weight:700}#cl .pgt td.hi{background:var(--okbg);color:var(--ok);font-weight:600}#cl .pgt tr.g td{background:var(--hintbg)}#cl td{vertical-align:middle}#cl td.row{display:table-cell;white-space:nowrap}#cl td.row>*{margin-right:6px}#cl td .mut{line-height:1.4}#cl section{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}#cl section[hidden]{display:none}
 @media(max-width:700px){#cl .hello h1{font-size:28px}#cl .nx{grid-template-columns:1fr 1fr}#cl .card{padding:14px 16px}#cl table.st tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}#cl table.st tr.hd{display:none}#cl table.st td{display:inline-block;border:0;padding:3px 10px 3px 0}#cl table.st td.row{display:flex}#cl .hgrid{grid-template-columns:minmax(0,1fr)}#cl .home h1{font-size:26px;flex-basis:100%}}
 /* student: name, saved state and the way home, in a strip above the test so it never covers a question */
 #clbadge{position:fixed;top:0;left:0;right:0;height:40px;z-index:40;background:var(--side);color:var(--mut);padding:0 18px;font:14px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;gap:12px;align-items:center}#clbadge[hidden]{display:none}#clbadge b{color:var(--ink);font-weight:600;white-space:nowrap}
@@ -1391,7 +1404,7 @@ function hwState(h,a){const sent=(a&&a.stu&&a.stu.sent)||{},mt=h.more||{},done=(
  if(!a)return{k:'new',t:Date.now()>(h.due||Infinity)?'Late, not started':'Not started',done,n};
  if(all||(n&&done>=n)){const at=all||a.updatedAt||0;return{k:'done',t:h.due&&at>h.due?'Submitted late':'Submitted',at,done,n}}
  return{k:'doing',t:'In progress ('+done+'/'+n+' parts submitted)',done,n}}
-const part=(s,pid)=>{const o={allSent:s.allSent||0,cur:s.cur||'',q:s.q||'',bk:s.bk||null};['ans','sent','plays','flag','rec','html','away','typ','hint'].forEach(k=>{o[k]={};Object.keys(s[k]||{}).forEach(x=>{if(x.startsWith(pid+'|'))o[k][x]=s[k][x]})});return o};
+const part=(s,pid)=>{const o={allSent:s.allSent||0,cur:s.cur||'',q:s.q||'',bk:s.bk||null};['ans','sent','plays','flag','rec','html','away','typ','hint'].forEach(k=>{o[k]={};Object.keys(s[k]||{}).forEach(x=>{if(x.startsWith(pid+'|'))o[k][x]=s[k][x]})});const lg=Object.entries(s.log||{}).filter(([x])=>x.startsWith(pid+'|'));if(lg.length)o.log=Object.fromEntries(lg);return o};
 
 /* speaking recordings in Firestore: audio/{uid}__{packId}__{hash(key)} + chunks (Spark plan has no file storage) */
 const audioId=(uid,k)=>uid+'__'+k.split('|')[0]+'__'+hash(k);
@@ -1486,7 +1499,8 @@ if(STUDENT){
  /* the server copy is one this device already knew or sent itself, so the draft simply continues it */
  const ownBase=(d,x)=>!x||(x.updatedAt||0)<=(d.base||0)||x.updatedAt===d.sent;
  /* the same test was also done on another device: keep both, the later one wins where they answer the same question */
- function mergeStu(a,b){const o=Object.assign({},a,b);['ans','sent','plays','flag','rec','html','typ','away','hint'].forEach(k=>{o[k]={};[a,b].forEach(s=>Object.entries((s||{})[k]||{}).forEach(([x,v])=>{o[k][x]=v&&typeof v==='object'&&k!=='rec'&&k!=='typ'&&k!=='away'?Object.assign({},o[k][x],v):v}))});o.allSent=b.allSent||a.allSent||0;return o}
+ function mergeStu(a,b){const o=Object.assign({},a,b);['ans','sent','plays','flag','rec','html','typ','away','hint'].forEach(k=>{o[k]={};[a,b].forEach(s=>Object.entries((s||{})[k]||{}).forEach(([x,v])=>{o[k][x]=v&&typeof v==='object'&&k!=='rec'&&k!=='typ'&&k!=='away'?Object.assign({},o[k][x],v):v}))});o.allSent=b.allSent||a.allSent||0;
+  if(a.log||b.log){o.log=Object.assign({},a.log);Object.entries(b.log||{}).forEach(([x,l])=>{const m=new Map((o.log[x]||[]).map(e=>[e.t,e]));l.forEach(e=>{const y=m.get(e.t);m.set(e.t,y?Object.assign({},y,e,{q:Object.assign({},e.q,y.q)}):e)});o.log[x]=[...m.values()].sort((p,q)=>p.t-q.t)})}return o}
  async function upRecs(rec,pid,hid){const up=LS.get('cloud_up_v1')||{};for(const [k,m] of Object.entries(rec||{})){const k2=hid?k+'~hw~'+hid:k;if(!k.startsWith(pid+'|')||up[ME.uid+k2]===m.t)continue;const o=await RL.ext.getRec(k);if(o&&(!o.t||o.t===m.t)){await uploadAudio(ME.uid,k2,o,m);up[ME.uid+k2]=m.t;LS.set('cloud_up_v1',up)}}}
  /* send work left over from a test that is not open now; if another device changed it meanwhile, it waits until the student opens that test */
  async function syncDrafts(){if(!ME||syncing)return;syncing=true;try{const pre=DK+ME.uid+'__',ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(pre))ks.push(k.slice(DK.length))}
@@ -1521,7 +1535,7 @@ if(STUDENT){
   if(h&&s.allSent&&hwMore(h)>s.allSent)s=Object.assign({},s,{allSent:0});/* new questions since then */
   BASE=x?x.updatedAt||0:0;SENT=0;DSTR='';
   STARTED=(x&&x.startedAt)||(dd&&dd.startedAt)||Date.now();HAS=!!x;LAST=x?JSON.stringify(s0):'';LASTALL=s0.allSent||0;
-  RL.ext.setStu({name:ME.name,uid:ME.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},typ:s.typ||{},hint:s.hint||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});CUR=pid;CURK=k;HW=h}
+  RL.ext.setStu({name:ME.name,uid:ME.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},typ:s.typ||{},hint:s.hint||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},log:s.log||{},allSent:s.allSent||0,t:0});CUR=pid;CURK=k;HW=h}
  /* homework: the student opens it whenever they like, no live broadcast needed */
  function listenHW(){hwUnsub=F.fs.onSnapshot(F.fs.query(F.fs.collection(F.db,'homework'),F.fs.where('uid','==',ME.uid)),async qs=>{HWS=[];qs.forEach(d=>HWS.push(Object.assign({id:d.id},d.data())));
    HWS.sort((a,b)=>(a.due||9e15)-(b.due||9e15)||(b.createdAt||0)-(a.createdAt||0));
@@ -2212,12 +2226,30 @@ const AREAS=[['Vocabulary: word meaning',['FLYERS|reading|Part 1','KET|reading|P
  ['Listening and matching',['FLYERS|listening|Part 1','FLYERS|listening|Part 3','KET|listening|Part 5']]];
 const PST={weak:['🔴','Weak again and again'],watch:['🟡','Keep watching'],good:['🟢','80% or more 3 times, please confirm'],mastered:['🟢','Secure'],new:['⚪','Not enough data']},PORD={weak:0,watch:1,good:2,new:3,mastered:4};
 function autoSt(occ){const l3=occ.slice(-3),low=l3.filter(x=>x.pct<60).length;if(low>=2)return 'weak';if(occ.length>=3&&l3.every(x=>x.pct>=80))return 'good';if(low||occ.length>=2)return 'watch';return 'new'}
+/* every result of a student, one per part and day, oldest first. Weak areas, Lesson review and Progress all read this list, so they always agree.
+   The dates come from stu.log (work saved before the log existed: the time of its answers). r/tot counts empty questions as not correct.
+   again = the same part of the same test was done on an earlier day, so the student may remember the answers. */
+const isStorySk=k=>/^story/.test(k);
+function resList(atts){const O=[];atts.forEach(a=>{const ex0=exOf(a),S=a.stu||{},secs=(a.summary||{}).sections||[],mk=new Set([...((a.summary||{}).essays||[]),...((a.summary||{}).speaks||[])].map(e=>grKey(e.key||'')));
+  Object.keys(S.sent||{}).forEach(sk=>{const i=sk.indexOf('|'),s0=sk.slice(i+1),x=secs.find(y=>y.id===s0),st=S.sent[sk]||{},ns=Object.keys(st).filter(n=>st[n]&&st[n].t);if(!x||!ns.length||skipSec(s0,x))return;
+   const o=srcOf(sk.slice(0,i),s0),kind=skOf(x),man=(kind==='writing'||kind==='speaking')&&!x.tot,E=[];
+   ((S.log||{})[sk]||[]).forEach(e=>{const d=dayOf(e.t),l=E[E.length-1];if(l&&l.d===d){l.q=Object.assign({},e.q,l.q);return}E.push({t:e.t,d,c:e.c,q:Object.assign({},e.q)})});
+   if(!E.length){const q={},t=Math.max(...ns.map(n=>st[n].t));ns.forEach(n=>{if(typeof st[n].ok==='boolean')q[n]=st[n].ok?1:0});E.push({t,d:dayOf(t),q})}
+   const base={hw:!!a.hw,lib:!!a.lib,aid:a._id||a.packId,key:(x.exam?secEx(x):ex0)+'|'+kind+'|'+ptOf(x),title:x.title||'',book:a.packTitle||'',pid:o.pid,sid:o.sid,sk:kind,man,wc:x.wc||0,n:ns.length};
+   if(man){const G=ns.map(n=>(a.grades||{})[grKey(sk+'#'+n)]).filter(g=>g&&grPts(g)),at=Math.max(0,...G.map(g=>g.at||0)),e=E.filter(y=>at&&y.t<=at).pop()||E[E.length-1],p=G.map(grPts),mx=p.length&&p.every(v=>v[1]===p[0][1])?p[0][1]:0;
+    O.push(Object.assign(base,{t:e.t,day:e.d,ns:[],sc:G.length,pct:G.length?G.reduce((v,g)=>v+grPct(g),0)/G.length:null,pts:mx?+(p.reduce((v,y)=>v+y[0],0)/p.length).toFixed(1)+'/'+mx:'',todo:!G.length&&ns.some(n=>mk.has(grKey(sk+'#'+n)))}));return}
+   E.forEach((e,j)=>{const v=Object.values(e.q),r=v.filter(Boolean).length,l=j===E.length-1,tot=Math.max(x.tot||0,v.length),bad=Object.keys(e.q).filter(n=>!e.q[n]);
+    O.push(Object.assign({},base,{t:e.t,day:e.d,c:e.c,r,tot,blank:tot-v.length,ns:l?bad.filter(n=>st[n]&&st[n].ok===false):bad,fx:l?bad.filter(n=>st[n]&&st[n].ok===true).length:0,hq:l?x.hq||0:0,pct:tot>1?r/tot*100:null}))})})});
+ const seen=new Set();O.sort((a,b)=>a.t-b.t).forEach(g=>{if(g.man)return;const id=g.pid+'|'+g.sid;g.again=!g.c&&seen.has(id);seen.add(id)});return O}
+/* points of one marked answer: [got, highest possible] */
+function grPts(g){const P=GR[g.exam],sc=g.sc||{};if(!P||grPct(g)==null)return null;if(grH(P,g.kind))return[+sc.score,(P[g.kind]||[]).find(x=>x[0]===sc.task)[2]];
+ const v=(P[g.kind]||[]).map(c=>sc[c[0]]).filter(x=>x!==''&&x!=null&&!isNaN(x)).map(Number);return P.max===9?[Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10,9]:[v.reduce((a,b)=>a+b,0),v.length*P.max]}
 function profData(atts){const P={},add=(k,o)=>{(P[k]=P[k]||{key:k,occ:[]}).occ.push(o)};
- atts.forEach(a=>{const ex=exOf(a),t=a.updatedAt||0,s=a.summary||{},from=(a.packTitle||a.packId||'')+(a.hw?' (homework)':'');
-  (s.sections||[]).forEach(x=>{const n=(x.r||0)+(x.w||0);if(!x.tot||n<2||skipSec(x.id,x))return;const o=srcOf(a.packId,x.id);add((x.exam?secEx(x):ex)+'|'+skOf(x)+'|'+ptOf(x),{t,pct:x.r/n*100,hq:x.hq||0,txt:x.r+'/'+pl(n,'question')+(x.hq?', hints opened in '+pl(x.hq,'question'):''),from,title:x.title,pid:o.pid,sid:o.sid})});
-  Object.values(a.grades||{}).forEach(g=>{const G=GR[g.exam],sc=(g&&g.sc)||{};if(!G)return;const sk=g.kind==='S'?'speaking':'writing';
-   if(G.hol){const tk=(G[g.kind]||[]).find(x=>x[0]===sc.task);if(tk&&sc.score!==''&&sc.score!=null&&!isNaN(sc.score))add(g.exam+'|'+sk+'|'+tk[1].split(' - ')[0],{t:g.at||t,pct:sc.score/tk[2]*100,txt:sc.score+'/'+tk[2],from,title:tk[1]})}
-   else(G[g.kind]||[]).forEach(c=>{const v=sc[c[0]];if(v===''||v==null||isNaN(v))return;add(g.exam+'|'+sk+'|'+c[1],{t:g.at||t,pct:v/G.max*100,txt:v+'/'+G.max,from,title:c[1]})})})});
+ resList(atts).forEach(g=>{if(g.man||g.pct==null||g.again||isStorySk(g.sk))return;add(g.key,{t:g.t,pct:g.pct,hq:g.hq,txt:g.r+'/'+pl(g.tot,'question')+(g.blank?', '+g.blank+' empty':'')+(g.hq?', hints opened in '+pl(g.hq,'question'):''),from:g.book+(g.hw?' (homework)':''),title:g.title,pid:g.pid,sid:g.sid})});
+ atts.forEach(a=>{const t0=a.updatedAt||0,from=(a.packTitle||a.packId||'')+(a.hw?' (homework)':''),T={};Object.entries((a.stu||{}).sent||{}).forEach(([sk,m])=>Object.entries(m||{}).forEach(([n,r])=>{const g=(a.grades||{})[grKey(sk+'#'+n)];if(!g)return;const l=((a.stu.log||{})[sk]||[]).filter(e=>!g.at||e.t<=g.at).pop();T[grKey(sk+'#'+n)]=l?l.t:r&&r.t}));
+  Object.entries(a.grades||{}).forEach(([gk,g])=>{const G=GR[g&&g.exam],sc=(g&&g.sc)||{},t=T[gk]||g&&g.at||t0;if(!G)return;const sk=g.kind==='S'?'speaking':'writing';
+   if(grH(G,g.kind)){const tk=(G[g.kind]||[]).find(x=>x[0]===sc.task);if(tk&&sc.score!==''&&sc.score!=null&&!isNaN(sc.score))add(g.exam+'|'+sk+'|'+tk[1].split(' - ')[0],{t,pct:sc.score/tk[2]*100,txt:sc.score+'/'+tk[2],from,title:tk[1]})}
+   else(G[g.kind]||[]).forEach(c=>{const v=sc[c[0]];if(v===''||v==null||isNaN(v))return;add(g.exam+'|'+sk+'|'+c[1],{t,pct:v/G.max*100,txt:v+'/'+G.max,from,title:c[1]})})})});
  return Object.values(P).map(p=>{p.occ.sort((a,b)=>a.t-b.t);p.auto=autoSt(p.occ);return p})}
 const pOver=k=>((PROF.doc.parts||{})[k])||{},pFin=p=>pOver(p.key).st||p.auto;
 function wrongList(atts){const M={};atts.slice().sort((a,b)=>(a.updatedAt||0)-(b.updatedAt||0)).forEach(a=>{const ex0=exOf(a),sent=(a.stu||{}).sent||{},ans=(a.stu||{}).ans||{},secs=(a.summary||{}).sections||[];
@@ -2239,15 +2271,15 @@ async function pfSave(k,patch){const v=Object.assign({},pOver(k),patch,{at:Date.
  try{await F.fs.setDoc(D('profiles',PROF.uid),{parts:{[k]:v},updatedAt:Date.now()},{merge:true});pmsg('Saved to the profile: '+keyLbl(k))}catch(e){pmsg(errVi(e)+(e.code==='permission-denied'?' Paste the security rules again (Settings > Security rules).':''),1)}}
 function profView(){const s=STUDS.find(x=>x.uid===PROF.uid)||{name:'',username:''};
  const h=`<div class="card"><div class="row"><h2 style="flex:1;margin:0">Profile: ${esc(s.name)} <span class="mut">(${esc(s.username)})</span></h2><button class="p" id="pf_hwb">Create a homework list</button><button id="pf_back">Back</button><button id="pf_re">Refresh</button></div>
-  <div class="row" style="margin-top:8px"><button data-pft="g" class="${PROF.tab==='g'?'p':''}">Goals</button><button data-pft="n" class="${PROF.tab==='n'?'p':''}">Lesson review</button><button data-pft="p" class="${PROF.tab==='p'?'p':''}">Weak areas</button><button data-pft="w" class="${PROF.tab==='w'?'p':''}">Mistake bank</button></div><div id="pf_m" class="${PROF.err?'err':'okt'}">${esc(PROF.msg)}</div></div>`;
- if(!PROF.atts)return h+'<div class="card mut">Loading student work...</div>';return h+(PROF.tab==='w'?wrongView():PROF.tab==='n'?reviewView():PROF.tab==='g'?goalView(s):partsView())}
+  <div class="row" style="margin-top:8px"><button data-pft="g" class="${PROF.tab==='g'?'p':''}">Goals</button><button data-pft="s" class="${PROF.tab==='s'?'p':''}">Progress</button><button data-pft="n" class="${PROF.tab==='n'?'p':''}">Lesson review</button><button data-pft="p" class="${PROF.tab==='p'?'p':''}">Weak areas</button><button data-pft="w" class="${PROF.tab==='w'?'p':''}">Mistake bank</button></div><div id="pf_m" class="${PROF.err?'err':'okt'}">${esc(PROF.msg)}</div></div>`;
+ if(!PROF.atts)return h+'<div class="card mut">Loading student work...</div>';return h+(PROF.tab==='w'?wrongView():PROF.tab==='n'?reviewView():PROF.tab==='g'?goalView(s):PROF.tab==='s'?progView(s):partsView())}
 const pchip=o=>`<span class="pc ${o.pct<60?'lo':o.pct>=80?'hi':''}" title="${esc(tm(o.t)+' · '+o.from+' · '+o.title+' · '+o.txt)}">${String(new Date(o.t).getDate()).padStart(2,'0')}/${String(new Date(o.t).getMonth()+1).padStart(2,'0')} ${Math.round(o.pct)}%${o.hq?' &#128161;':''}</span>`;
 function partsView(){const L=profData(PROF.atts);
  if(!L.length)return '<div class="card mut">There is no marked work yet. Data appears here when the student submits class work or homework (Reading and Listening are marked automatically; Writing and Speaking use your rubric marks).</div>';
  const cnt={};L.forEach(p=>{const f=pFin(p);cnt[f]=(cnt[f]||0)+1});const last=p=>p.occ[p.occ.length-1].t;
  const exs=[...new Set(L.slice().sort((a,b)=>last(b)-last(a)).map(p=>p.key.split('|')[0]))];
  let h=`<div class="card"><div class="row" style="gap:16px"><b>🔴 Weak again and again: ${cnt.weak||0}</b><b>🟡 Keep watching: ${cnt.watch||0}</b><b>🟢 Secure: ${cnt.mastered||0}</b>${cnt.good?`<b>🟢 Please confirm: ${cnt.good}</b>`:''}<span class="mut">⚪ Not enough data: ${cnt.new||0}</span></div>
-  <div class="mut" style="font-size:14px;margin-top:6px">Each time a student does a part (in class or at home), it counts once. 🔴 means under 60% in 2 of the last 3 times. 🟢 means 80% or more in all of the last 3 times, and you confirm it. You can change the status and add notes; later results are still counted. 💡 means hints were used; hover over it to see how many questions.</div></div>`;
+  <div class="mut" style="font-size:14px;margin-top:6px">Each time a student does a part (in class or at home), it counts once. Empty questions count as not correct. The same test done again does not count, because the student may remember the answers. 🔴 means under 60% in 2 of the last 3 times. 🟢 means 80% or more in all of the last 3 times, and you confirm it. You can change the status and add notes; later results are still counted. 💡 means hints were used; hover over it to see how many questions.</div></div>`;
  exs.forEach(ex=>{const rows=L.filter(p=>p.key.split('|')[0]===ex).sort((a,b)=>PORD[pFin(a)]-PORD[pFin(b)]||a.key.localeCompare(b.key));
   h+=`<div class="card"><h2>${esc(EXN[ex]||ex)}</h2><table><tr><th>Part</th><th>Status</th><th>Latest results</th><th>Your notes</th><th></th></tr>${rows.map(p=>{const k=p.key,[,sk,pt]=k.split('|'),f=pFin(p),ov=pOver(k),ar=AREAS.find(a=>a[1].includes(k)),
    rel=ar?L.filter(q=>q.key!==k&&ar[1].includes(q.key)&&q.key.split('|')[0]!==ex).map(q=>`${esc(EXN[q.key.split('|')[0]]||q.key.split('|')[0])} ${esc(q.key.split('|')[2])}: ${PST[pFin(q)][0]} ${esc(PST[pFin(q)][1])}`):[],
@@ -2263,6 +2295,54 @@ function partsView(){const L=profData(PROF.atts);
   <table><tr><th>Skill group</th><th>Results</th></tr>${ar.map(([a,ps])=>`<tr><td>${esc(a[0])}</td><td>${ps.map(p=>`${PST[pFin(p)][0]} ${esc(EXN[p.key.split('|')[0]]||p.key.split('|')[0])} ${esc(p.key.split('|')[2])} <span class="mut">(${Math.round(p.occ[p.occ.length-1].pct)}% last time)</span>`).join('<br>')}</td></tr>`).join('')}</table></div>`;
  h+=`<details class="card"><summary><b>How parts match across exams (draft, please check)</b></summary><table><tr><th>Skill group</th><th>Parts</th></tr>${AREAS.map(a=>`<tr><td>${esc(a[0])}</td><td>${a[1].map(k=>esc(keyLbl(k))).join('<br>')}</td></tr>`).join('')}</table></details>`;
  return h}
+/* ---------- Progress: the scores of one student, session by session (teacher only). A session = a day with class work handed in. Stories never count in the exam score. ---------- */
+const PTN={low:['🔴','Low again and again'],wave:['🟠','Up and down'],down:['🟠','Going down'],up:['🔵','Going up'],good:['🟢','High and steady'],mid:['🟡','Keep watching'],new:['⚪','Not enough data yet']};
+/* v = scores in %, oldest first; only the last 3 decide */
+function pattern(v){const l=v.slice(-3),d=l[l.length-1]-l[0],up=l.every((x,i)=>!i||x>=l[i-1]),dn=l.every((x,i)=>!i||x<=l[i-1]);
+ if(l.filter(x=>x<60).length>=2)return 'low';if(l.length<3)return 'new';if(l.every(x=>x>=80))return 'good';if(up&&d>=15)return 'up';if(dn&&d<=-15)return 'down';return Math.max(...l)-Math.min(...l)>=30?'wave':'mid'}
+const MON=m=>new Date(m+'-15T12:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'}),dShort=d=>d.slice(8)+'/'+d.slice(5,7);
+function progChart(k,C,lab){const W=44+C.length*52,b=126,y=v=>b-v*1.05,has=C.filter(c=>c.p!=null);
+ return `<div class="tw pgc"><svg width="${W}" height="168" role="img" aria-label="${esc(SKV[k]+' score per session: '+(has.map(c=>dShort(c.d)+' '+Math.round(c.p)+'%').join(', ')||'no result'))}" style="display:block;font-size:12px">`
+  +[0,50,100].map(v=>`<line x1="42" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="37" y="${y(v)+4}" text-anchor="end" fill="var(--mut)">${v}%</text>`).join('')
+  +C.map((c,i)=>{const x=44+i*52+26,h=c.p==null?0:Math.max(2,c.p*1.05),r=Math.min(4,h);return (c.p==null?c.todo?`<text x="${x}" y="${b-6}" text-anchor="middle" fill="var(--mut)">To mark</text>`:'':`<path d="M${x-12} ${b}V${b-h+r}q0 ${-r} ${r} ${-r}h${24-2*r}q${r} 0 ${r} ${r}V${b}z" fill="var(--acc)"><title>${esc(dayVi(c.d)+': '+c.txt)}</title></path><text x="${x}" y="${b-h-6}" text-anchor="middle" font-weight="700" fill="var(--ink)">${Math.round(c.p)}%</text>`)
+   +`<text x="${x}" y="144" text-anchor="middle" fill="var(--mut)">${lab(i)}</text><text x="${x}" y="160" text-anchor="middle" fill="var(--mut)">${dShort(c.d)}</text>`}).join('')+'</svg></div>'}
+function progView(s){const all=resList(PROF.atts),SRC={c:['Class work',g=>!g.hw&&!g.lib],h:['Homework and story library',g=>g.hw||g.lib],a:['All work',()=>true]};
+ if(!all.length)return '<div class="card mut">No work is submitted yet. The first charts appear after the student submits a part.</div>';
+ const src=SRC[PROF.pgs]?PROF.pgs:all.some(SRC.c[1])?'c':'a',R0=all.filter(SRC[src][1]),main=g=>SK4.includes(g.sk)&&!/^ngu-phap-cefr-/.test(g.pid||''),exG=g=>g.key.split('|')[0];
+ const months=[...new Set(all.map(g=>g.day.slice(0,7)))].sort().reverse(),lm=(R0[R0.length-1]||all[all.length-1]).day.slice(0,7),per=PROF.pgp==='3'||PROF.pgp==='all'||months.includes(PROF.pgp)?PROF.pgp:lm;
+ const from=(()=>{const d=new Date();d.setMonth(d.getMonth()-3);return dayOf(d.getTime())})(),inP=g=>per==='all'||(per==='3'?g.day>=from:g.day.slice(0,7)===per);
+ const exs=[...new Set(R0.filter(main).map(exG).reverse())],tg=tgOf(s).exam,ex=exs.includes(PROF.pgx)?PROF.pgx:exs.includes(tg)?tg:exs[0]||'',end=per==='all'||per==='3'?'9999':per+'-99';
+ const V=R0.filter(inP),days=[...new Set(V.map(g=>g.day))].sort(),X=R0.filter(g=>main(g)&&exG(g)===ex),XV=X.filter(inP),lab=i=>src==='c'?'S'+(i+1):'';
+ const sel=(k,v,o,l)=>`<label>${l} <select data-pgf="${k}">${o.map(([a,b])=>`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
+ let h=`<div class="card"><div class="row" style="gap:8px 16px">${sel('pgp',per,[...months.map(m=>[m,MON(m)]),['3','Last 3 months'],['all','All time']],'Time')}${sel('pgs',src,Object.entries(SRC).map(([k,v])=>[k,v[0]]),'Work')}${exs.length>1?sel('pgx',ex,exs.map(e=>[e,EXN[e]||oldT(e)]),'Exam'):ex?`<b>${esc(EXN[ex]||oldT(ex))}</b>`:''}<span class="mut">${pl(days.length,src==='c'?'session':'day')}</span></div>
+  <div class="mut" style="font-size:14px;margin-top:6px">${src==='c'?'One session is one day when the student submitted class work.':'Each column is one day when the student submitted work.'} Reading and Listening use the first answers of the day. Writing and Speaking use your marks.</div></div>`;
+ /* one cell = one part on one day; the same test done again is shown only when there is nothing new that day */
+ const cell=L=>{if(!L.length)return null;const tip=L.map(g=>g.title+' · '+g.book+(g.man?'':' · '+g.r+'/'+g.tot+(g.blank?' ('+g.blank+' empty)':''))+(g.again?' · same test again':'')).join('\n'),sc=L.filter(g=>g.pct!=null),fr=sc.filter(g=>!g.again),u=fr.length?fr:sc;
+  if(!sc.length)return{tip,todo:L.some(g=>g.todo),txt:L.some(g=>g.todo)?'To mark':'Done'};
+  if(u.every(g=>!g.man)){const r=u.reduce((a,g)=>a+g.r,0),n=u.reduce((a,g)=>a+g.tot,0);return{tip,p:r/n*100,txt:r+'/'+n,again:!fr.length}}
+  return{tip,p:u.reduce((a,g)=>a+g.pct,0)/u.length,txt:u.length===1&&u[0].pts||Math.round(u.reduce((a,g)=>a+g.pct,0)/u.length)+'%',again:false}};
+ const ptNo=k=>{const m=k.match(/Part (\d+)/);return m?+m[1]:99},rows=[...new Set(XV.map(g=>g.key))].sort((a,b)=>SK4.indexOf(a.split('|')[1])-SK4.indexOf(b.split('|')[1])||ptNo(a)-ptNo(b)||a.localeCompare(b)).map(key=>{
+  const L=X.filter(g=>g.key===key),hist=[...new Set(L.filter(g=>g.day.slice(0,7)<=end).map(g=>g.day))].sort().map(d=>cell(L.filter(g=>g.day===d))).filter(c=>c.p!=null&&!c.again).map(c=>c.p);
+  return{key,sk:key.split('|')[1],cells:days.map(d=>cell(L.filter(g=>g.day===d))),hist,pt:pattern(hist)}});
+ if(!rows.length)h+=`<div class="card mut">There is no exam work here. Choose another time or kind of work above.${V.length?' Grammar sets are in Goals.':''}</div>`;
+ else{
+  const cnt=(a,b)=>{let l=0,n=0;rows.forEach(r=>r.cells.slice(a,b).forEach(c=>{if(c&&c.p!=null&&!c.again){n++;if(c.p<60)l++}}));return{l,n,p:n?l/n*100:null}},act=days.map((d,i)=>rows.some(r=>r.cells[i]&&r.cells[i].p!=null&&!r.cells[i].again)?i:-1).filter(i=>i>=0),cut=act[Math.floor(act.length/2)],A=cnt(0,cut),B=cnt(cut),en=act.length>=4,df=en?B.p-A.p:0;
+  const rng=(a,b)=>src==='c'?(a+1===b?'Session '+b:'Sessions '+(a+1)+' to '+b):dShort(days[a])+' to '+dShort(days[b-1]),box1=(t,c)=>`<div><div class="mut">${t}</div><div style="font-size:28px;font-weight:700;line-height:1.3">${Math.round(c.p)}%</div><div class="mut">${c.l} of ${pl(c.n,'result')} under 60%</div></div>`;
+  const fc=rows.filter(r=>['low','down','wave'].includes(r.pt)).sort((a,b)=>['low','down','wave'].indexOf(a.pt)-['low','down','wave'].indexOf(b.pt)||a.hist[a.hist.length-1]-b.hist[b.hist.length-1]).slice(0,3);
+  h+=`<div class="card"><h2>${!en?'Low results':df<=-10?'Low results are going down':df>=10?'Low results are going up':'Low results are about the same'}</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">${en?box1(rng(0,cut),A)+box1(rng(cut,days.length),B):`<div>${act.length?box1('So far',cnt(0)):''}<div class="mut">After 4 ${src==='c'?'sessions':'days'} with results, you can compare the first half with the second half.</div></div>`}<div><div class="mut">Focus next</div>${fc.map(r=>`<div><b>${esc(SKV[r.sk]+' '+r.key.split('|')[2])}</b>: ${r.pt==='low'?'under 60% in '+r.hist.filter(x=>x<60).length+' of '+pl(r.hist.length,'time'):PTN[r.pt][1].toLowerCase()}</div>`).join('')||'<div class="mut">No part is low again and again.</div>'}</div></div></div>`;
+  h+=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px">${SK4.filter(k=>rows.some(r=>r.sk===k)).map(k=>{const C=days.map((d,i)=>{const L=XV.filter(g=>g.sk===k&&g.day===d&&g.pct!=null&&!g.again),au=L.filter(g=>!g.man),mn=L.filter(g=>g.man);if(!L.length)return{d,p:null,todo:rows.some(r=>r.sk===k&&r.cells[i]&&r.cells[i].todo)};
+    const r=au.reduce((a,g)=>a+g.r,0),n=au.reduce((a,g)=>a+g.tot,0);return mn.length?{d,p:L.reduce((a,g)=>a+g.pct,0)/L.length,txt:'average of '+pl(L.length,'part')}:{d,p:r/n*100,txt:r+'/'+n+' correct'}});
+   return `<div class="card" style="min-width:0"><h2>${SKV[k]} <span class="mut" style="font-size:14px;font-weight:400">score per ${src==='c'?'session':'day'}</span></h2>${progChart(k,C,lab)}</div>`}).join('')}</div>`;
+  let ls='';h+=`<div class="card"><h2>Each part, ${src==='c'?'session by session':'day by day'}</h2><div class="tw pgw"><table class="pgt"><tr><th>Part</th>${days.map((d,i)=>`<th class="c">${lab(i)?lab(i)+'<br>':''}${dShort(d)}</th>`).join('')}<th>Pattern (last 3 times)</th></tr>${rows.map(r=>{const a=AREAS.find(x=>x[1].includes(r.key)),g=r.sk!==ls?`<tr class="g"><td colspan="${days.length+2}"><b>${SKV[ls=r.sk]}</b></td></tr>`:'';
+   return g+`<tr><td><b>${esc(oldT(r.key.split('|')[2]))}</b>${a?`<div class="mut" style="font-size:13px">${esc(a[0])}</div>`:''}</td>${r.cells.map(c=>!c?'<td class="c mut">·</td>':`<td class="c ${c.p==null||c.again?'mut':c.p<60?'lo':c.p>=80?'hi':''}" title="${esc(c.tip)}">${esc(c.txt)}${c.again?'<div style="font-size:12px">again</div>':''}</td>`).join('')}<td style="white-space:nowrap">${PTN[r.pt].join(' ')}</td></tr>`}).join('')}</table></div>
+   <div class="mut" style="font-size:14px;margin-top:8px">Orange: under 60%. Green: 80% or more. A dot: not practised that day. "Again": the same test was done before, so it does not count. A part has only a few questions, so one question can change the score by 15 to 20%. Look at the pattern, not at one result.</div></div>`}
+ return h+storyCard(all.filter(g=>inP(g)&&isStorySk(g.sk)))}
+/* stories: how much the student heard and read, and how it felt. Light checks only show whether the level fits. */
+function storyCard(L){const N={};L.forEach(g=>{const o=N[g.aid]=N[g.aid]||{w:0,k:new Set()};if(!o.k.has(g.sk)){o.k.add(g.sk);o.w+=g.wc}});const ids=Object.keys(N);
+ let h=`<div class="card"><h2>Stories <span class="mut" style="font-size:14px;font-weight:400">counted separately, not in the exam score</span></h2>`;if(!ids.length)return h+'<div class="mut">No stories in this time.</div></div>';
+ const at=PROF.atts.filter(a=>N[a._id||a.packId]),avg=n=>{const v=at.map(a=>shRate(a,n)).filter(x=>x>0);return v.length?(v.reduce((x,y)=>x+ +y,0)/v.length).toFixed(1)+' / 5':'<span class="mut">no answer yet</span>'},w=ids.reduce((x,i)=>x+N[i].w,0),nw=ids.filter(i=>!N[i].w&&[...N[i].k].some(k=>k!=='storywatch')).length,c=L.filter(g=>g.tot&&!g.again),r=c.reduce((x,g)=>x+g.r,0),n=c.reduce((x,g)=>x+g.tot,0);
+ return h+`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px"><div><div class="mut">Heard, watched or read</div><div style="font-size:28px;font-weight:700;line-height:1.3">${ids.length===1?'1 story':ids.length+' stories'}</div>${w?`<div class="mut">about ${w.toLocaleString('en-GB')} words</div>`:''}${nw?`<div class="mut">No word count for ${nw} older ${nw===1?'story':'stories'}</div>`:''}</div>
+  <div><div class="mut">The student says</div><div>Understood it: <b>${avg('2')}</b></div><div>Liked it: <b>${avg('1')}</b></div></div><div><div class="mut">Quick meaning checks</div><div>${n?`<b>${r} of ${n}</b> correct`:'<span class="mut">none yet</span>'}</div>${n>=6&&r/n<.6?'<div class="err">The stories may be too hard. Try an easier level.</div>':'<div class="mut">This only shows if the level fits.</div>'}</div></div></div>`}
 /* ---------- Goals: words and grammar for the student's exam. The lists are in cefr-targets.json (Cambridge word lists and handbooks), loaded only when this tab opens. ---------- */
 let CTG=null,CTGERR='';
 async function goalLoad(){if(CTG||CTGERR==='...')return;CTGERR='...';try{const q=await fetch('cefr-targets.json');if(!q.ok)throw new Error(q.status);CTG=await q.json();CTGERR=''}catch(e){CTGERR='Could not load the vocabulary and grammar lists. Check the internet and try again.'}if(PROF&&PROF.tab==='g')render()}
@@ -2356,7 +2436,7 @@ function copyWrong(el){const s=STUDS.find(x=>x.uid===PROF.uid)||{},W=wrongList(P
  copy(`Mistakes of ${s.name||''}\n`+W.map(w=>{const x=wItem(w);return `- ${w.book||w.pid} · ${w.title} · question ${w.n}${x.it&&x.it.q?' ('+x.it.q+')':''}: student's answer "${w.lastA||''}", key ${x.key} (wrong ${w.wrong}×)${w.ok?', corrected':''}`}).join('\n'),el)}
 /* true when the comment sheet has nothing unsaved, or the teacher agrees to drop it */
 const dirtyOK=async()=>!(PROF&&Object.values(PROF.rv||{}).some(x=>x.dirty))||await hubAsk('The lesson review is not saved\nDiscard your changes?',{ok:'Discard changes',no:'Stay here',bad:1});
-function profBind(){if(PROF.tab==='n'&&PROF.atts)rvBind();if(PROF.tab==='g'&&PROF.atts)goalBind();$('pf_hwb').onclick=async()=>{if(await dirtyOK())hwbOpen(PROF.uid)};$('pf_back').onclick=async()=>{if(!await dirtyOK())return;PROF=null;render()};$('pf_re').onclick=async()=>{if(!await dirtyOK())return;const y=PROF.day;profOpen(PROF.uid,PROF.tab);PROF.day=y};
+function profBind(){if(PROF.tab==='n'&&PROF.atts)rvBind();if(PROF.tab==='g'&&PROF.atts)goalBind();box.querySelectorAll('[data-pgf]').forEach(e=>e.onchange=()=>{PROF[e.dataset.pgf]=e.value;render()});if(PROF.tab==='s')box.querySelectorAll('.pgc,.pgw').forEach(e=>e.scrollLeft=e.scrollWidth);/* the newest sessions first */$('pf_hwb').onclick=async()=>{if(await dirtyOK())hwbOpen(PROF.uid)};$('pf_back').onclick=async()=>{if(!await dirtyOK())return;PROF=null;render()};$('pf_re').onclick=async()=>{if(!await dirtyOK())return;const y=PROF.day;profOpen(PROF.uid,PROF.tab);PROF.day=y};
  box.querySelectorAll('[data-pft]').forEach(b=>b.onclick=()=>{PROF.tab=b.dataset.pft;render();if(PROF.tab==='w')wPacks()});
  box.querySelectorAll('[data-pfs]').forEach(e=>e.onchange=()=>pfSave(e.dataset.pfs,{st:e.value}));
  box.querySelectorAll('[data-pfn]').forEach(e=>e.onchange=()=>pfSave(e.dataset.pfn,{note:e.value.trim()}));
@@ -2549,14 +2629,11 @@ function hwbBind(){const H=HWB,on=(id,f)=>{const e=$(id);if(e)e.onclick=f},all=(
    a part the teacher keeps as a strength goes to profiles/{uid}.base.<exam|skill|part> = {day,pct,txt} (the baseline, first date wins). ---------- */
 const CATS={good:['🟢','Strengths'],mid:['🟡','Developing'],focus:['🔴','Needs practice'],na:['⚪','Not enough data']};
 const dayOf=t=>new Date(t-new Date(t).getTimezoneOffset()*60000).toISOString().slice(0,10),dayVi=d=>d.split('-').reverse().join('/');
-/* what was handed in on each day, from the time of every answer: a whole book is one saved attempt, so its last-saved time says nothing about the day a part was done */
-function dayRows(atts){const M={};atts.forEach(a=>{const ex0=exOf(a),st=(a.stu||{}).sent||{},secs=(a.summary||{}).sections||[];Object.keys(st).forEach(sk=>{const i=sk.indexOf('|'),s0=sk.slice(i+1),x=secs.find(y=>y.id===s0);if(!x||skipSec(s0,x))return;const o=srcOf(sk.slice(0,i),s0),kind=skOf(x),man=kind==='writing'||kind==='speaking';
-  if(!SK4.includes(kind))return;Object.entries(st[sk]||{}).forEach(([n,r])=>{if(!r||!r.t)return;const d=dayOf(r.t),id=d+'|'+(a.hw||'')+'|'+sk,g=M[id]=M[id]||{day:d,t:0,hw:!!a.hw,key:(x.exam?secEx(x):ex0)+'|'+kind+'|'+ptOf(x),title:x.title||'',book:a.packTitle||'',pid:o.pid,sid:o.sid,sk:kind,man,r:0,w:0,fx:0,ns:[],sc:[],n:0};
-   g.t=Math.max(g.t,r.t);g.n++;if(typeof r.ok==='boolean'){if(r.ok){g.r++;if(r.first===false)g.fx++}else{g.w++;g.ns.push(String(n))}}
-   else if(man){const gr=(a.grades||{})[grKey(sk+'#'+n)],p=gr&&grPct(gr);if(p!=null)g.sc.push(p)}})})});
- return Object.values(M).map(g=>{const n=g.r+g.w;if(g.man){g.pct=g.sc.length?g.sc.reduce((a,b)=>a+b,0)/g.sc.length:null;g.txt=g.sc.length?'Rubric '+Math.round(g.pct)+'%'+(g.sc.length<g.n?' (marked '+g.sc.length+'/'+g.n+')':''):'Not marked'}
-   else{g.pct=n>1?g.r/n*100:null;g.txt=n?g.r+'/'+n+' correct'+(g.fx?', '+g.fx+' correct only after a change':''):'You mark this'}
-   g.auto=g.pct==null?'na':g.pct>=80?'good':g.pct>=60?'mid':'focus';return g}).sort((a,b)=>a.t-b.t)}
+/* the rows of the Lesson review: Reading, Listening, Writing and Speaking parts of each day */
+function dayRows(atts){return resList(atts).filter(g=>SK4.includes(g.sk)).map(g=>{
+  if(g.man)g.txt=g.sc?'Rubric '+Math.round(g.pct)+'%'+(g.sc<g.n?' (marked '+g.sc+'/'+g.n+')':''):'Not marked';
+  else g.txt=g.tot?g.r+'/'+g.tot+' correct'+(g.fx?', '+g.fx+' corrected later':'')+(g.blank?', '+g.blank+' empty':'')+(g.again?', same test again':''):'You mark this';
+  g.auto=g.pct==null?'na':g.pct>=80?'good':g.pct>=60?'mid':'focus';return g})}
 function grPct(g){const P=GR[g.exam],sc=g.sc||{};if(!P)return null;if(grH(P,g.kind)){const t=(P[g.kind]||[]).find(x=>x[0]===sc.task);return t&&sc.score!==''&&sc.score!=null&&!isNaN(sc.score)?sc.score/t[2]*100:null}
  const v=(P[g.kind]||[]).map(c=>sc[c[0]]).filter(x=>x!==''&&x!=null&&!isNaN(x)).map(Number);return v.length?v.reduce((a,b)=>a+b,0)/v.length/P.max*100:null}
 const bPct=b=>b.pct==null?'confirmed by teacher':Math.round(b.pct)+'%',rowId=g=>g.pid+'|'+g.sid,baseOf=k=>(PROF.doc.base||{})[k];
@@ -2610,7 +2687,7 @@ async function uploadLocal(){const m=$('c_libm'),list=await RL.ext.listPacks();i
 async function openLib(x){const m=$('c_libm');try{m.textContent='Opening '+x.title+'...';await downloadPack(x.id);await RL.ext.openPack(x.id);box.hidden=true}catch(e){m.textContent=errVi(e)}}
 async function viewAttempt(r){if(!r||!await hubAsk('Open the work of '+r.name+'?\nIt will appear in Teach in class and replace the answers there now.',{ok:'Open work'}))return;if(wKey&&wKey!==r.uid+'__'+r.packId){WOFF=true;watchStop()}if(RL.ext.linked()){RL.ext.setLink(false);hubToast('🔗 Link turned off, so you can look at this work without changing student screens.')}
  try{if(/^btvn-/.test(r.packId)||!await RL.ext.getPack(r.packId))try{await downloadPack(r.packId)/* a list can be edited on another computer */}catch(e){if(!await RL.ext.getPack(r.packId))throw e}await RL.ext.openPack(r.packId);const s=r.stu||{};
-  RL.ext.setStu({name:r.name,uid:r.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},typ:s.typ||{},hint:s.hint||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},allSent:s.allSent||0,t:0});
+  RL.ext.setStu({name:r.name,uid:r.uid,cur:s.cur||'',html:s.html||{},away:s.away||{},typ:s.typ||{},hint:s.hint||{},ans:s.ans||{},sent:s.sent||{},plays:s.plays||{},flag:s.flag||{},rec:s.rec||{},log:s.log||{},allSent:s.allSent||0,t:0});
   try{localStorage.setItem('hub_mod_v1','rl')}catch(e){}const b=document.querySelector('#bar button[data-m="rl"]');if(b)b.click();box.hidden=true}catch(e){hubToast(errVi(e),{bad:1})}}
 /* book updated or removed on the teacher screen: re-upload the new version, or remove it from the library */
 async function delCloudPack(id){const qs=await F.fs.getDocs(F.fs.collection(F.db,'packs',id,'chunks'));for(const d of qs.docs)await F.fs.deleteDoc(d.ref);await F.fs.deleteDoc(D('packs',id));
