@@ -1,6 +1,6 @@
 // Trạm AI của Class hub: chép lời bài nói và chấm nháp bài viết bằng Cloudflare Workers AI (gói miễn phí).
-// Cách cài: xem mục "Trạm AI" trong HUONG-DAN-LOP-ONLINE.md. Cần một binding Workers AI tên là AI.
-// Hai dòng dưới đây được Class hub tự điền khi bấm "Sao chép code trạm".
+// Cách cài: xem mục "AI helper" trong HUONG-DAN-LOP-ONLINE.md. Cần một binding Workers AI tên là AI.
+// Hai dòng dưới đây được Class hub tự điền khi bấm "Copy AI helper code".
 const PROJECT_ID = '__PROJECT_ID__';
 const TEACHER_EMAIL = '__TEACHER_EMAIL__';
 
