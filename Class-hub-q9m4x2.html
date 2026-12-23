@@ -1463,16 +1463,16 @@ if(STUDENT){
 /* =================== TEACHER =================== */
 const bar=document.getElementById('bar'),nav=document.getElementById('nav'),BD=document.body;box.className='tch';
 /* the teacher app is a side menu + pages. "teach" is the main test screen (this box hidden); the other pages are sections of render(). */
-const IC={home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',teach:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',live:'<path d="M8 5.5v13l11-6.5z"/>',hw:'<path d="M6 4h9l4 4v12H6zM9 12h7M9 16h5"/>',grade:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 20h7"/>',stu:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .8 3 2.800 3 5.500"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',save:'<path d="M12 4v10M8 10l4 4 4-4M5 19h14"/>'};
+const IC={game:'<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><circle cx="6.8" cy="9" r="3"/><circle cx="17.2" cy="9" r="3"/><circle cx="6.8" cy="15" r="3"/><circle cx="17.2" cy="15" r="3"/>',home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',teach:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',live:'<path d="M8 5.5v13l11-6.5z"/>',hw:'<path d="M6 4h9l4 4v12H6zM9 12h7M9 16h5"/>',grade:'<path d="M4 20l1-4L16 5l3 3L8 19zM13 20h7"/>',stu:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .8 3 2.800 3 5.500"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',save:'<path d="M12 4v10M8 10l4 4 4-4M5 19h14"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
-const PG={live:'Phát bài',home:'Hôm nay',teach:'Dạy trên lớp',grade:'Chấm bài',hw:'Bài về nhà',stu:'Học sinh',set:'Cài đặt'};
+const PG={live:'Phát bài',home:'Hôm nay',teach:'Dạy trên lớp',grade:'Chấm bài',hw:'Bài về nhà',stu:'Học sinh',game:'Trò chơi khởi động',set:'Cài đặt'};
 let VIEW='home',AUTHK=false,AUTHERR='';const LOADED=new Set();
 nav.innerHTML=Object.keys(PG).map(k=>`<button data-nv="${k}" class="${k==='live'?'live':''}" title="${PG[k]}">${svg(k)}<span>${PG[k]}</span><i></i></button>`).join('');
 const atPage=()=>PROF?'stu':HWB&&HWB.on?'hw':VIEW;
 function navPaint(){const at=box.hidden?'teach':atPage(),n=TODO&&TODO.un?todoLists():null;nav.querySelectorAll('button').forEach(b=>{const k=b.dataset.nv;k===at?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
   if(k==='live'){b.classList.toggle('on',BC&&!!USER);b.querySelector('span').textContent=b.title=BC&&USER?'Đang phát bài':'Phát bài'}
   b.querySelector('i').textContent=n&&k==='grade'&&n.un.length?n.un.length:n&&k==='hw'&&n.over.length?n.over.length:''})}
-async function goPage(v){BD.classList.remove('nvo');if(v==='teach'){box.hidden=true;return}
+async function goPage(v){BD.classList.remove('nvo');if(v==='game'){window.open('warm-up.html','_blank');return}if(v==='teach'){box.hidden=true;return}
  if(!(box.hidden&&atPage()===v)){if(!await dirtyOK())return;PROF=null;if(HWB)HWB.on=false;VIEW=v;box.scrollTop=0}open()}
 nav.onclick=e=>{const b=e.target.closest('button');if(b)goPage(b.dataset.nv)};
 new MutationObserver(()=>navPaint()).observe(box,{attributes:true,attributeFilter:['hidden']});
