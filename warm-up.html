@@ -72,7 +72,7 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line2);border-radius
 </head>
 <body>
 <header>
- <h1>Warm-up</h1>
+ <h1>Warm-up</h1><span id="pts" style="font-weight:600"></span>
  <label>Level <select id="lv" aria-label="Level"></select></label>
  <label>Words <select id="src" aria-label="Words"></select></label>
  
@@ -133,6 +133,12 @@ const BAND={};for(const [k] of LV)LISTS[k].split(' ').forEach(w=>{if(!BAND[w])BA
 const bandName=w=>{const b=BAND[w];return b?LV.find(x=>x[0]===b)[1].replace(/^(Pre A1|A1|A2|B1) /,''):''};
 /* words the student got right, kept on this device; Class hub (signed in) copies them to the student's record */
 const UID=H.get('u')||'';
+/* game points for the leaderboard: kept per game, in total and per ISO week (same isoWeek as Class hub) */
+function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();return y+'-W'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')}
+function addScore(g,n){if(!UID||!(n>0))return;const k='score_'+UID,a=store.get(k,{}),o=a[g]||{t:0,w:{}},W=isoWeek();o.t=(o.t||0)+n;o.w=o.w||{};o.w[W]=(o.w[W]||0)+n;
+ Object.keys(o.w).sort().slice(0,-8).forEach(x=>delete o.w[x]);a[g]=o;store.set(k,a);paintPts()}
+function weekPts(){const a=store.get('score_'+UID,{}),W=isoWeek();return Object.values(a).reduce((s,o)=>s+((o.w||{})[W]||0),0)}
+function paintPts(){const e=$('#pts');if(e&&UID)e.textContent='⭐ '+weekPts()+' points this week'}
 function record(w,kind){if(!UID)return;w=String(w).toLowerCase().trim();if(!w)return;const k='words_'+UID,all=store.get(k,{}),o=all[w]||{b:BAND[w]||'',s:0,r:0};o[kind]=(o[kind]||0)+1;o.t=Date.now();all[w]=o;store.set(k,all)}
 
 function paintHead(){
@@ -205,8 +211,8 @@ function crossword(){
   app.querySelectorAll('.clues li[data-i]').forEach(li=>{const i=+li.dataset.i;li.classList.toggle('on',i===wi);li.classList.toggle('done',wcells(i).every(k=>inp(k).value.toUpperCase()===cells[k].ch))})}
  function focus(k){CW.cur=k;inp(k).focus();paint()}
  function step(back){const wi=curWord();if(wi==null)return;const ks=wcells(wi),i=ks.indexOf(CW.cur),j=i+(back?-1:1);if(j>=0&&j<ks.length)focus(ks[j])}
- function done(){L.P.forEach((p,i)=>{if(CW.got.has(i))return;const ks=wcells(i);if(ks.every(k=>inp(k).value.toUpperCase()===cells[k].ch)){CW.got.add(i);if(!ks.some(k=>CW.rev.has(k)))record(p.w,'s')}});
-  if(Object.keys(cells).every(k=>inp(k).value.toUpperCase()===cells[k].ch)){const m=$('#cwm');m.className='msg ok';m.textContent='Well done! You finished the crossword.';say(m.textContent)}}
+ function done(){L.P.forEach((p,i)=>{if(CW.got.has(i))return;const ks=wcells(i);if(ks.every(k=>inp(k).value.toUpperCase()===cells[k].ch)){CW.got.add(i);if(!ks.some(k=>CW.rev.has(k))){record(p.w,'s');addScore('cw',p.a.length)}}});
+  if(Object.keys(cells).every(k=>inp(k).value.toUpperCase()===cells[k].ch)){const m=$('#cwm');m.className='msg ok';if(!CW.fin){CW.fin=1;addScore('cw',10)}m.textContent='Well done! You finished the crossword.'+(UID?' +10 bonus points':'');say(m.textContent)}}
  let fresh=false;
  app.querySelector('.grid').addEventListener('click',e=>{const t=e.target.closest('input');if(!t)return;const k=t.dataset.k;
   if(!fresh&&k===CW.cur&&cells[k].w.length>1)CW.dir=1-CW.dir;else if(!cells[k].w.some(i=>L.P[i].d===CW.dir))CW.dir=L.P[cells[k].w[0]].d;fresh=false;CW.cur=k;paint()});
@@ -237,8 +243,8 @@ function memory(){
   b.classList.add('up');const c=cards[+b.dataset.k];b.setAttribute('aria-label',c.t);if(c.w)speak(c.t);up.push(b);
   if(up.length===2){moves++;$('#mm').textContent='Moves: '+moves;const [x,y]=up.map(e=>cards[+e.dataset.k]);
    if(x.i===y.i&&x.w!==y.w){record(ws[x.i].w,'r');up.forEach(e=>{e.classList.remove('up');e.classList.add('got')});up=[];got++;say('Match: '+ws[x.i].w);
-    if(got===ws.length){clearInterval(tick);const s=(Date.now()-t0)/1000|0;const nb=best==null||moves<best;if(nb)store.set('memBest_'+ws.length,moves);
-     $('#mmsg').textContent=`All pairs found in ${moves} moves and ${(s/60|0)}:${String(s%60).padStart(2,'0')}!`+(nb?' New best!':` Best: ${best} moves.`);say($('#mmsg').textContent)}}
+    if(got===ws.length){clearInterval(tick);const s=(Date.now()-t0)/1000|0;const nb=best==null||moves<best;if(nb)store.set('memBest_'+ws.length,moves);const sc=ws.length*5+Math.max(0,2*ws.length-moves)*3;addScore('mem',sc);
+     $('#mmsg').textContent=`All pairs found in ${moves} moves and ${(s/60|0)}:${String(s%60).padStart(2,'0')}!`+(UID?` +${sc} points.`:'')+(nb?' New best!':` Best: ${best} moves.`);say($('#mmsg').textContent)}}
    else setTimeout(()=>{up.forEach(e=>{e.classList.remove('up');e.setAttribute('aria-label','card')});up=[]},1100)}};
  $('#nw').onclick=()=>{clearInterval(tick);memory()};
 }
@@ -284,7 +290,7 @@ function flower(){
   if(!w.includes(F.cen))return msg('Use the middle letter: '+F.cen.toUpperCase());
   if(F.found.includes(w))return msg('You already found it');
   const bonus=!F.ans.includes(w);if(bonus&&!([...w].every(c=>F.letters.includes(c))&&DICT.pet.has(w)))return msg('Not on the Cambridge word lists');
-  F.found.push(w);speak(w);record(w,'s');const p=pts(w),bn=bandName(w);flower();msg((new Set(w).size===7?'All 7 letters! ':bonus?'Bonus word! ':'Nice! ')+'+'+p+(bn?' ('+bn+' word)':''),1)};
+  F.found.push(w);speak(w);record(w,'s');const p=pts(w),bn=bandName(w);addScore('fl',p);flower();msg((new Set(w).size===7?'All 7 letters! ':bonus?'Bonus word! ':'Nice! ')+'+'+p+(bn?' ('+bn+' word)':''),1)};
  app.querySelector('.flower').onclick=e=>{const b=e.target.closest('.pet');if(b)setCur(F.cur+b.dataset.c)};
  $('#del').onclick=()=>setCur(F.cur.slice(0,-1));
  $('#mix').onclick=()=>{F.outer=shuffle(F.outer);const c=F.cur;flower();setCur(c)};
@@ -308,7 +314,7 @@ function own(){
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>$('#om').textContent='Link copied. Send it to your students.',()=>{$('#om').textContent=u})};
 }
 addEventListener('hashchange',()=>location.reload());
-go();
+go();paintPts();
 </script>
 </body>
 </html>
