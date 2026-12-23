@@ -45,6 +45,7 @@ Nút ☰ thu gọn menu. Màu giao diện và chế độ tối nằm ở cuối
    - Bấm **Export day report (.md)** để tải một file tổng hợp cả lớp.
    - Bấm **See details** để mở bài của một em ở **Teach in class**, kèm bảng đáp án và nút **Export .md**.
    - **Chấm lại câu hợp lệ**: trong bảng đáp án, dưới mỗi câu bị chấm sai có nút **Count as correct**. Bấm nút này khi câu trả lời của học sinh cũng đúng. Điểm được tính lại ở Marking, Homework, Progress, Weak areas, Lesson review và Mistake bank. Bấm tiếp **Accept from all students** nếu muốn mọi học sinh trả lời như vậy ở câu đó đều được tính đúng, kể cả bài đã nộp và bài sau này. Bấm **Undo** để chấm sai trở lại. Học sinh không thấy thay đổi này. Đề gốc và bài làm của học sinh giữ nguyên.
+   - **Câu "you mark this"** (ví dụ Listening tô màu, nối hình): bấm **✓ Correct** hoặc **✗ Wrong** cạnh câu trả lời, kể cả khi học sinh chưa nộp. Bấm lại nút đang chọn để bỏ dấu chấm. Khi thầy cô chấm câu đầu tiên, Part đó bắt đầu có điểm: câu đã chấm và câu để trống được tính, câu chưa chấm thì chưa tính. Nếu học sinh đổi câu trả lời, thầy cô chấm lại câu đó. Truyện và câu khởi động không có nút này.
 
 ## Việc cần làm
 
