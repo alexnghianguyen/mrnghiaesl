@@ -141,7 +141,8 @@ function addScore(g,n){if(!UID||!(n>0))return;const k='score_'+UID,a=store.get(k
  Object.keys(o.w).sort().slice(0,-8).forEach(x=>delete o.w[x]);a[g]=o;store.set(k,a);paintPts()}
 function weekPts(){const a=store.get('score_'+UID,{}),W=isoWeek();return Object.values(a).reduce((s,o)=>s+((o.w||{})[W]||0),0)}
 function paintPts(){const e=$('#pts');if(e&&UID)e.textContent='⭐ '+weekPts()+' points this week'}
-function record(w,kind){if(!UID)return;w=String(w).toLowerCase().trim();if(!w)return;const k='words_'+UID,all=store.get(k,{}),o=all[w]||{b:BAND[w]||'',s:0,r:0};o[kind]=(o[kind]||0)+1;o.t=Date.now();all[w]=o;store.set(k,all)}
+/* kind: s = spelt right, r = recognised (Memory), h = finished only with help (Show a letter); g = how often per game */
+function record(w,kind,game){if(!UID)return;w=String(w).toLowerCase().trim();if(!w)return;const k='words_'+UID,all=store.get(k,{}),o=all[w]||{b:BAND[w]||'',s:0,r:0};o[kind]=(o[kind]||0)+1;if(game){o.g=o.g||{};o.g[game]=(o.g[game]||0)+1}o.t=Date.now();all[w]=o;store.set(k,all)}
 
 function paintHead(){
  $('#lv').innerHTML=LV.map(([k,n])=>`<option value="${k}"${k===S.lv?' selected':''}>${n}</option>`).join('');
@@ -213,7 +214,7 @@ function crossword(){
   app.querySelectorAll('.clues li[data-i]').forEach(li=>{const i=+li.dataset.i;li.classList.toggle('on',i===wi);li.classList.toggle('done',wcells(i).every(k=>inp(k).value.toUpperCase()===cells[k].ch))})}
  function focus(k){CW.cur=k;inp(k).focus();paint()}
  function step(back){const wi=curWord();if(wi==null)return;const ks=wcells(wi),i=ks.indexOf(CW.cur),j=i+(back?-1:1);if(j>=0&&j<ks.length)focus(ks[j])}
- function done(){L.P.forEach((p,i)=>{if(CW.got.has(i))return;const ks=wcells(i);if(ks.every(k=>inp(k).value.toUpperCase()===cells[k].ch)){CW.got.add(i);if(!ks.some(k=>CW.rev.has(k))){record(p.w,'s');addScore('cw',p.a.length)}}});
+ function done(){L.P.forEach((p,i)=>{if(CW.got.has(i))return;const ks=wcells(i);if(ks.every(k=>inp(k).value.toUpperCase()===cells[k].ch)){CW.got.add(i);if(!ks.some(k=>CW.rev.has(k))){record(p.w,'s','cw');addScore('cw',p.a.length)}else record(p.w,'h','cw')}});
   if(Object.keys(cells).every(k=>inp(k).value.toUpperCase()===cells[k].ch)){const m=$('#cwm');m.className='msg ok';if(!CW.fin){CW.fin=1;addScore('cw',10)}m.textContent='Well done! You finished the crossword.'+(UID?' +10 bonus points':'');say(m.textContent)}}
  let fresh=false;
  app.querySelector('.grid').addEventListener('click',e=>{const t=e.target.closest('input');if(!t)return;const k=t.dataset.k;
@@ -244,7 +245,7 @@ function memory(){
   if(!t0){t0=Date.now();tick=setInterval(()=>{const s=(Date.now()-t0)/1000|0;const el=$('#mt');if(!el){clearInterval(tick);return}el.textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},500)}
   b.classList.add('up');const c=cards[+b.dataset.k];b.setAttribute('aria-label',c.t);if(c.w)speak(c.t);up.push(b);
   if(up.length===2){moves++;$('#mm').textContent='Moves: '+moves;const [x,y]=up.map(e=>cards[+e.dataset.k]);
-   if(x.i===y.i&&x.w!==y.w){record(ws[x.i].w,'r');up.forEach(e=>{e.classList.remove('up');e.classList.add('got')});up=[];got++;say('Match: '+ws[x.i].w);
+   if(x.i===y.i&&x.w!==y.w){record(ws[x.i].w,'r','mem');up.forEach(e=>{e.classList.remove('up');e.classList.add('got')});up=[];got++;say('Match: '+ws[x.i].w);
     if(got===ws.length){clearInterval(tick);const s=(Date.now()-t0)/1000|0;const nb=best==null||moves<best;if(nb)store.set('memBest_'+ws.length,moves);const sc=ws.length*5+Math.max(0,2*ws.length-moves)*3;addScore('mem',sc);
      $('#mmsg').textContent=`All pairs found in ${moves} moves and ${(s/60|0)}:${String(s%60).padStart(2,'0')}!`+(UID?` +${sc} points.`:'')+(nb?' New best!':` Best: ${best} moves.`);say($('#mmsg').textContent)}}
    else setTimeout(()=>{up.forEach(e=>{e.classList.remove('up');e.setAttribute('aria-label','card')});up=[]},1100)}};
@@ -292,7 +293,7 @@ function flower(){
   if(!w.includes(F.cen))return msg('Use the middle letter: '+F.cen.toUpperCase());
   if(F.found.includes(w))return msg('You already found it');
   const bonus=!F.ans.includes(w);if(bonus&&!([...w].every(c=>F.letters.includes(c))&&(DICT.pet.has(w)||(EN&&EN.has(w)))))return msg(EN?'Not in our word list':'Not on the Cambridge word lists');
-  F.found.push(w);speak(w);record(w,'s');const p=pts(w),bn=bandName(w);addScore('fl',p);flower();msg((new Set(w).size===7?'All 7 letters! ':bonus?'Bonus word! ':'Nice! ')+'+'+p+(bn?' ('+bn+' word)':' (beyond the Cambridge lists)'),1)};
+  F.found.push(w);speak(w);record(w,'s','fl');const p=pts(w),bn=bandName(w);addScore('fl',p);flower();msg((new Set(w).size===7?'All 7 letters! ':bonus?'Bonus word! ':'Nice! ')+'+'+p+(bn?' ('+bn+' word)':' (beyond the Cambridge lists)'),1)};
  app.querySelector('.flower').onclick=e=>{const b=e.target.closest('.pet');if(b)setCur(F.cur+b.dataset.c)};
  $('#del').onclick=()=>setCur(F.cur.slice(0,-1));
  $('#mix').onclick=()=>{F.outer=shuffle(F.outer);const c=F.cur;flower();setCur(c)};
