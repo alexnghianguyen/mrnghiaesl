@@ -208,7 +208,7 @@ function skillOf(x){if(x.skill)return String(x.skill).toLowerCase();const k=Stri
  if(/writing/.test(t)&&(!/reading/.test(t)||it.some(i=>i.type==='self')))return 'writing';return 'reading'}
 function testOf(x){if(x.test)return oldT(x.test);const m=String(x.title||'').match(TRE);return m?m[1].replace(/\s+/g,' ').replace(/^./,c=>c.toUpperCase()):'Other'}
 const partOf=x=>String(x.title||'').replace(TRE,'')||x.title;
-const partShort=x=>{const p=partOf(x),k=SKN[skillOf(x)];return p.toLowerCase().startsWith(k.toLowerCase())?p.slice(k.length).replace(/^\s*[-–:]?\s*/,'')||p:p};
+const partShort=x=>{const p=partOf(x),k=SKN[skillOf(x)];return /^reading (and|&) writing\s*\S/i.test(p)?p.replace(/^reading (and|&) writing\s*[-–:]?\s*/i,''):p.toLowerCase().startsWith(k.toLowerCase())?p.slice(k.length).replace(/^\s*[-–:]?\s*/,'')||p:p};
 const levelOf=p=>oldT(p.level||p.exam)||'Other',bookOf=p=>p.book||p.title||p.id;
 const testsOf=()=>PACK?[...new Set(PACK.sections.map(testOf))]:[];
 const curTest=()=>{const t=testsOf();return t.includes(oldT(CTL.test))?oldT(CTL.test):(SEC()?testOf(SEC()):t[0])};
@@ -220,8 +220,9 @@ function accepted(it){return (Array.isArray(it.key)?it.key:[it.key]).map(key)}
 function isOK(it,v){if(it.type==='self')return null;if(v===''||v==null)return false;if(it.type==='choice')return String(v).toUpperCase()===String(it.key).toUpperCase();
  const k=key(v);return accepted(it).includes(k)}
 /* answers the teacher accepted although they are not in the key. Filled in by the online part on the teacher side only; a student screen never has them.
+   mark() -> 1 right, 0 wrong, null not marked yet: the teacher's own mark for a "you mark this" answer.
    is() -> '' | 's' (this piece of work only) | 'a' (every student); also() = the extra answers accepted from every student. */
-let REG={on:()=>false,is:()=>'',also:()=>[],act:async()=>{}};
+let REG={on:()=>false,is:()=>'',mark:()=>null,also:()=>[],act:async()=>{}};
 const ansKey=v=>key(v)||String(v==null?'':v).trim().toLowerCase();
 const rgOf=(s,it,v)=>v===''||v==null?'':REG.is(STU.aid,SK(s),it.n,v);
 const okA=(s,it,v)=>isOK(it,v)||!!rgOf(s,it,v),okX=(s,it,x)=>!!x&&(!!x.ok||!!rgOf(s,it,x.a));
@@ -477,8 +478,13 @@ function renderStudent(){const s=SEC();if(LSN&&(!s||LSN.k!==SK(s)))lsnStop();
 
 /* ---------- TEACHER ---------- */
 const optT=(it,v)=>Array.isArray(it.opts)&&v?v+' '+(it.opts['ABCD'.indexOf(String(v).toUpperCase())]||''):v;
+/* "you mark this" questions the teacher can mark right or wrong. Not in stories (they never get a score) and not in warm-ups. */
+const markable=(s,it)=>it.type==='self'&&!s.warm&&!/^warm:/.test(s.id)&&!isStory(s);
+const selfA=(s,it)=>{const x=(STU.sent[SK(s)]||{})[it.n],a=x&&x.a!=null?x.a:(STU.ans[SK(s)]||{})[it.n];return a==null?'':a},selfM=(s,it)=>{const a=selfA(s,it);return a===''?null:REG.mark(STU.aid,SK(s),it.n,a)};
 function stats(s){const S=STU.sent[SK(s)]||{};let r=0,w=0,b=0,f=0,lv=0,lvw=0;s.items.forEach(it=>{if(manual(it))return;const x=S[it.n],cur=((STU.ans[SK(s)]||{})[it.n]||'');
-  if(x){const k=okX(s,it,x);if(k)r++;else w++;if(x.first||k&&x.tries===1)f++}else b++;if(cur!==''){lv++;if(okA(s,it,cur))lvw++}});return{r,w,b,f,lv,lvw,tot:s.items.filter(i=>!manual(i)).length}}
+  if(x){const k=okX(s,it,x);if(k)r++;else w++;if(x.first||k&&x.tries===1)f++}else b++;if(cur!==''){lv++;if(okA(s,it,cur))lvw++}});let tot=s.items.filter(i=>!manual(i)).length;
+ /* once one answer is marked, the part has a score: marked answers + empty ones (not correct, as everywhere). Answers still waiting for a mark are left out. */
+ const sf=s.items.filter(i=>markable(s,i)),mk=sf.map(i=>selfM(s,i));if(mk.some(v=>v!=null))sf.forEach((i,j)=>{if(mk[j]!=null){tot++;lv++;if(mk[j]){r++;f++;lvw++}else w++}else if(selfA(s,i)===''){tot++;b++}});return{r,w,b,f,lv,lvw,tot}}
 let TAB=(()=>{try{return localStorage.getItem('rl_tab')==='all'?'all':'sec'}catch(e){return'sec'}})(),OVS='';
 function ovList(){const f=TSEC(),l=TS();return [f,...SKO.flatMap(k=>l.filter(x=>x!==f&&skillOf(x)===k))].filter(Boolean)}
 function ovHTML(){return ovList().map(x=>{const t=stats(x),cur=x.id===TSEC().id;return `<div class="ovs${cur?' cur':''}"><h3>${cur?'<span class="pill on">Working on now</span> ':''}${esc(SKN[skillOf(x)])} - ${esc(partShort(x))} <span class="pill ${t.r+t.w?'on':''}">${t.r+t.w?t.r+' / '+t.tot+' correct':'not submitted'}</span> <span class="pill">${t.lvw} / ${t.lv} answers correct so far</span>${x.kind==='listening'?` <span class="pill">played ${STU.plays[SK(x)]||0}×</span>`:''} <span class="mut">${status(t)==='-'?'':stVi(status(t))}</span></h3><table>${TH}${secTable(x)}</table></div>`}).join('')}
@@ -497,16 +503,20 @@ function logSub(x){const k=SK(x),S=STU.sent[k]||{},A=STU.ans[k]||{},now=Date.now
  ch.forEach(i=>{if(manual(i)||same&&i.n in e.q)return;const k=isOK(i,A[i.n]);e.q[i.n]=k?1:0;if(k)delete e.w[i.n];else e.w[i.n]=String(A[i.n])});
  if(same)L[L.length-1]=e;else L.push(e);STU.log=STU.log||{};STU.log[k]=L}
 /* under a wrong answer: accept it. Under an accepted one: take it back, or accept it from every student */
-function rgHTML(s,it,x,cur){if(x.ok||!REG.on()||!STU.aid)return '';const k=rgOf(s,it,x.a),b=(op,t,h)=>`<button data-rg="${op}" data-rs="${esc(SK(s))}" data-rn="${esc(it.n)}" data-ra="${esc(x.a)}" title="${esc(h)}">${t}</button>`,
+function rgHTML(s,it,x,cur){if(!x){if(cur===''||isOK(it,cur))return '';x={a:cur}}if(x.ok||!REG.on()||!STU.aid)return '';const k=rgOf(s,it,x.a),b=(op,t,h)=>`<button data-rg="${op}" data-rs="${esc(SK(s))}" data-rn="${esc(it.n)}" data-ra="${esc(x.a)}" title="${esc(h)}">${t}</button>`,
   sent=norm(x.a)===norm(cur)?'':`<div class="mut">submitted: ${esc(optT(it,x.a))}</div>`;
  return sent+(k?`<div class="mut">${k==='a'?'accepted from all students':'accepted by you'}</div>`:'')+'<div class="rgb">'+(!k?b('s','Count as correct','This answer is right too. Only you see this change.'):k==='s'?b('a','Accept from all students','From now on, this answer to this question is correct for every student')+b('us','Undo','Mark it as wrong again'):b('ua','Undo for all','Stop accepting this answer from every student'))+'</div>'}
+/* a "you mark this" answer: two buttons, click the chosen one again to take the mark back */
+function mkHTML(s,it){const a=selfA(s,it),x=(STU.sent[SK(s)]||{})[it.n],all=s.items.every(i=>i.type==='self');if(!markable(s,it)||a==='')return x||!all?'-':'<span class="mut">not submitted</span>';
+ const m=selfM(s,it),b=(v,l)=>`<button data-rg="${m===v?'um':v?'y':'n'}" class="${m===v?'p':''}" aria-pressed="${m===v}" data-rs="${esc(SK(s))}" data-rn="${esc(it.n)}" data-ra="${esc(a)}" title="${m===v?'Click again to take the mark back':'Only you see this mark'}">${l}</button>`,cur=(STU.ans[SK(s)]||{})[it.n];
+ return (!x&&all?'<span class="mut">not submitted</span>':'')+(x&&norm(x.a)!==norm(cur)?`<div class="mut">submitted: ${esc(x.a)}</div>`:'')+(REG.on()&&STU.aid?`<div class="rgb">${b(1,'✓ Correct')}${b(0,'✗ Wrong')}</div>`:'')}
 function secTable(s){const S=STU.sent[SK(s)]||{},A=STU.ans[SK(s)]||{};return s.items.map(it=>{const x=S[it.n],cur=A[it.n]==null?'':A[it.n];
- const hh=(STU.html||{})[RK(s,it.n)],ty=(STU.typ||{})[RK(s,it.n)],tyh=ty?` <span class="${typSus(ty,cur.length)?'badc':'mut'}" title="Characters the student typed and pasted in this box">${esc(typTxt(ty))}</span>`:'',live=it.type==='essay'?(cur===''?'<span class="mut">-</span>':`<div class="essay">${hh!=null?cleanHTML(hh):txt2html(cur)}</div><span class="mut">${wcount(cur)} words.</span>${tyh}`):it.type==='speak'?((STU.rec||{})[RK(s,it.n)]?`<button data-play="${esc(RK(s,it.n))}">&#9654; ${esc(cur)}</button>`:cur?esc(cur):'<span class="mut">-</span>'):it.type==='rate'?(cur===''?'<span class="mut">-</span>':esc(cur)+' / 5'):it.type==='self'?(cur===''?'<span class="mut">-</span>':esc(cur)+' <span class="mut">(you mark this)</span>'+(ty&&ty.p?tyh:'')):cur===''?'<span class="mut">-</span>':(okA(s,it,cur)?`<span class="okc">${esc(optT(it,cur))}</span>`:`<span class="badc">${esc(optT(it,cur))}</span>`)+(ty&&ty.p?tyh:'');
- const hn=(STU.hint||{})[RK(s,it.n)]||0,res=(hn?`<span class="pill" title="Hints the student opened">&#128161; ${hn}</span> `:'')+((it.type==='essay'||it.type==='speak')?(x?'<span class="okc">submitted</span>':'<span class="mut">not submitted</span>'):it.type==='self'?'-':x?(okX(s,it,x)?'<span class="okc">✓</span>':'<span class="badc">✗</span>')+(x.tries>1?' try '+x.tries:'')+rgHTML(s,it,x,cur):'<span class="mut">not submitted</span>'),also=manual(it)?[]:REG.also(SK(s),it.n);
+ const hh=(STU.html||{})[RK(s,it.n)],ty=(STU.typ||{})[RK(s,it.n)],tyh=ty?` <span class="${typSus(ty,cur.length)?'badc':'mut'}" title="Characters the student typed and pasted in this box">${esc(typTxt(ty))}</span>`:'',live=it.type==='essay'?(cur===''?'<span class="mut">-</span>':`<div class="essay">${hh!=null?cleanHTML(hh):txt2html(cur)}</div><span class="mut">${wcount(cur)} words.</span>${tyh}`):it.type==='speak'?((STU.rec||{})[RK(s,it.n)]?`<button data-play="${esc(RK(s,it.n))}">&#9654; ${esc(cur)}</button>`:cur?esc(cur):'<span class="mut">-</span>'):it.type==='rate'?(cur===''?'<span class="mut">-</span>':esc(cur)+' / 5'):it.type==='self'?(cur===''?'<span class="mut">-</span>':(m=>m==null?esc(cur)+' <span class="mut">(you mark this)</span>':`<span class="${m?'okc':'badc'}">${esc(cur)}</span>`)(norm(cur)===norm(selfA(s,it))?selfM(s,it):null)+(ty&&ty.p?tyh:'')):cur===''?'<span class="mut">-</span>':(okA(s,it,cur)?`<span class="okc">${esc(optT(it,cur))}</span>`:`<span class="badc">${esc(optT(it,cur))}</span>`)+(ty&&ty.p?tyh:'');
+ const hn=(STU.hint||{})[RK(s,it.n)]||0,res=(hn?`<span class="pill" title="Hints the student opened">&#128161; ${hn}</span> `:'')+((it.type==='essay'||it.type==='speak')?(x?'<span class="okc">submitted</span>':'<span class="mut">not submitted</span>'):it.type==='self'?mkHTML(s,it):x?(okX(s,it,x)?'<span class="okc">✓</span>':'<span class="badc">✗</span>')+(x.tries>1?' try '+x.tries:'')+rgHTML(s,it,x,cur):'<span class="mut">not submitted</span>'+(manual(it)?'':rgHTML(s,it,null,cur))),also=manual(it)?[]:REG.also(SK(s),it.n);
  return `<tr><td class="n">${it.n}</td><td><b>${manual(it)&&it.key==null?'<span class="mut">-</span>':esc(optT(it,Array.isArray(it.key)?it.key[0]:it.key))}</b>${also.length?`<div class="mut">also: ${also.map(a=>esc(optT(it,a))).join(', ')}</div>`:''}</td><td>${live}</td><td>${res}</td></tr>`}).join('')}
 function mdReport(){const d=new Date().toISOString().slice(0,10);let o=`# ${PACK.title} - ${STU.name||'student'} - ${d}\n\nLeft the test page: ${fmtAway(awayOf())}\n\n`;
  PACK.sections.forEach(s=>{const st=stats(s),S=STU.sent[SK(s)]||{},A=STU.ans[SK(s)]||{};o+=`## ${s.title}\n\nRight ${st.r} / ${st.tot} (wrong ${st.w}, not submitted ${st.b}, first try ${st.f}) - ${status(st)}${s.kind==='listening'?` - plays: ${STU.plays[SK(s)]||0}`:''}\n\n| Q | Student | Key | Result | Tries |\n|---|---|---|---|---|\n`;
-  s.items.forEach(it=>{const x=S[it.n];o+=`| ${it.n} | ${it.type==='essay'?(A[it.n]?wcount(A[it.n])+' words (see below)':''):esc(A[it.n]||'')} | ${it.key==null?'':Array.isArray(it.key)?it.key.join(' / '):it.key} | ${manual(it)?(x?'submitted':'teacher checks'):x?(x.ok?'right':okX(s,it,x)?'right (accepted by teacher)':'wrong'):'-'} | ${x?x.tries:''} |\n`});
+  s.items.forEach(it=>{const x=S[it.n];o+=`| ${it.n} | ${it.type==='essay'?(A[it.n]?wcount(A[it.n])+' words (see below)':''):esc(A[it.n]||'')} | ${it.key==null?'':Array.isArray(it.key)?it.key.join(' / '):it.key} | ${manual(it)?(m=>m!=null?(m?'right':'wrong')+' (marked by teacher)':x?'submitted':'teacher checks')(markable(s,it)?selfM(s,it):null):x?(x.ok?'right':okX(s,it,x)?'right (accepted by teacher)':'wrong'):'-'} | ${x?x.tries:''} |\n`});
   s.items.filter(it=>it.type==='essay'&&A[it.n]).forEach(it=>{const ty=(STU.typ||{})[RK(s,it.n)];o+=`\n**${it.n}. ${it.prompt||'Writing'}**${ty?` (${typTxt(ty)})`:''}\n\n${A[it.n]}\n`});
   const need=s.items.filter(it=>!manual(it)&&S[it.n]&&(!okX(s,it,S[it.n])||S[it.n].tries>1)).map(it=>it.n);o+=`\nNeeds support: ${need.join(', ')||'none'}\n\n`});return o}
 const mdName=(lv,nm)=>{const c=x=>String(x||'').replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim(),d=new Date(),p=n=>String(n).padStart(2,'0');return c(lv)+' '+(c(nm)||'student')+' '+p(d.getDate())+p(d.getMonth()+1)+p(d.getFullYear()%100)+'.md'};
@@ -572,7 +582,7 @@ async function tick(){const a=J(K_MY),b=J(K_STU),ae=document.activeElement,typin
 window.addEventListener('storage',()=>{if(on)tick()});setInterval(()=>{if(on)tick()},500);
 root.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)playRec(b.dataset.play)});
 root.addEventListener('click',async e=>{const b=e.target.closest('[data-rg]');if(!b||b.disabled)return;const l=[...b.parentNode.children],d=b.dataset;l.forEach(x=>x.disabled=true);
- try{await REG.act(d.rg,{aid:STU.aid,uid:STU.uid,sk:d.rs,n:d.rn,a:d.ra})}catch(x){}l.forEach(x=>x.disabled=false);if(on&&!WIN&&PACK)patchTeacher()});
+ const sc=PACK&&PACK.sections.find(x=>SK(x)===d.rs);try{await REG.act(d.rg,{aid:STU.aid,uid:STU.uid,sk:d.rs,n:d.rn,a:d.ra,ns:sc?sc.items.filter(i=>markable(sc,i)).map(i=>String(i.n)):[]})}catch(x){}l.forEach(x=>x.disabled=false);if(on&&!WIN&&PACK)patchTeacher()});
 setInterval(()=>{if(!RREC)return;const el=(Date.now()-RREC.t0)/1000,n=RREC.k.split('#').pop(),t=root.querySelector(`[data-rt="${n}"]`);if(t)t.textContent=fmtT(el);if(el>240)recStop()},500);
 async function boot(){CTL=J(K_MY)||CTL;if(CTL.free===undefined)CTL.free=1;STU=J(K_STU)||STU;PACKS=await DB.all();if(!CTL.pack&&PACKS[0])CTL.pack=PACKS[0].id;await pickPack(CTL.pack);ctlSave();if(on)render()}
 /* ---------- Stories: a story-session JSON (or the AI's answer) becomes a book with two parts, Story Listening and Story Reading ---------- */
@@ -1427,7 +1437,7 @@ async function downloadPack1(id){const m=await F.fs.getDoc(D('packs',id));if(!m.
 const hwMore=h=>Math.max(0,...(h.parts||[]).map(id=>(h.more||{})[id]||0));
 const hwKey=(uid,h)=>uid+'__'+h.packId+'__hw__'+h.id;
 const dueTxt=t=>t?new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'2-digit'}):'';
-function hwState(h,a){const sent=(a&&a.stu&&a.stu.sent)||{},mt=h.more||{},done=(h.parts||[]).filter(id=>{const v=Object.values(sent[h.packId+'|'+id]||{});return v.length&&(!mt[id]||Math.max(...v.map(x=>x&&x.t||0))>mt[id])}).length,all=a&&a.submittedAt>hwMore(h)?a.submittedAt:0,n=(h.parts||[]).length;
+function hwState(h,a){const sent=((a&&(a._raw||a).stu)||{}).sent||{},mt=h.more||{},done=(h.parts||[]).filter(id=>{const v=Object.values(sent[h.packId+'|'+id]||{});return v.length&&(!mt[id]||Math.max(...v.map(x=>x&&x.t||0))>mt[id])}).length,all=a&&a.submittedAt>hwMore(h)?a.submittedAt:0,n=(h.parts||[]).length;
  if(!a)return{k:'new',t:Date.now()>(h.due||Infinity)?'Late, not started':'Not started',done,n};
  if(all||(n&&done>=n)){const at=all||a.updatedAt||0;return{k:'done',t:h.due&&at>h.due?'Submitted late':'Submitted',at,done,n}}
  return{k:'doing',t:'In progress ('+done+'/'+n+' parts submitted)',done,n}}
@@ -2112,12 +2122,14 @@ async function markLoad(r){try{const d=await F.fs.getDoc(markRef(r)),m=d.exists(
 const needMark=r=>{const s=r.summary||{};return !!((s.essays||[]).length||(s.speaks||[]).length||r.grades)};
 const markLoadAll=l=>Promise.all(l.filter(needMark).map(markLoad));
 /* ---------- accepted answers: the key does not have them, but the teacher says they are right. Teacher only, and the attempt and the test themselves never change:
-   profiles/regrade__{uid} = {rg:1,uid,ok:{<attemptId>:{"<pack|part>#<n>":[answers]}}} for one piece of work, profiles/_accepted = {rg:1,all:{"<pack|part>#<n>":[answers]}} for every student.
+   profiles/regrade__{uid} = {rg:1,uid,ok:{<attemptId>:{"<pack|part>#<n>":[answers]}}} for one piece of work
+   (the same document has the marks of "you mark this" answers: ok = right, no = wrong, sn:{<attemptId>:{"<pack|part>":[all such questions of the part]}}), profiles/_accepted = {rg:1,all:{"<pack|part>#<n>":[answers]}} for every student.
    rgApply() puts them onto an attempt that was just loaded, so every score, chart and list counts them. The untouched copy stays in _raw. ---------- */
-let RG={ok:{},all:{}},rgBad='';
+let RG={ok:{},no:{},sn:{},all:{}},rgBad='';
 const rgSrc=(sk,n)=>{const i=sk.indexOf('|'),o=srcOf(sk.slice(0,i),sk.slice(i+1));return o.pid+'|'+o.sid+'#'+n},rgFind=(l,a)=>(l||[]).filter(x=>RL.ext.ansKey(x)===RL.ext.ansKey(a));
 const rgIs=(aid,sk,n,a)=>rgFind(RG.all[rgSrc(sk,n)],a).length?'a':aid&&rgFind((RG.ok[aid]||{})[sk+'#'+n],a).length?'s':'';
-async function rgLoad(){try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'profiles'),F.fs.where('rg','==',1))),o={ok:{},all:{}};qs.forEach(d=>{const x=d.data();Object.assign(o.ok,x.ok);Object.assign(o.all,x.all)});RG=o;rgBad=''}
+const rgMark=(aid,sk,n,a)=>{const h=o=>rgFind((o[aid]||{})[sk+'#'+n],a).length;return !aid?null:h(RG.ok)?1:h(RG.no)?0:null};
+async function rgLoad(){try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'profiles'),F.fs.where('rg','==',1))),o={ok:{},no:{},sn:{},all:{}};qs.forEach(d=>{const x=d.data();Object.assign(o.ok,x.ok);Object.assign(o.no,x.no);Object.assign(o.sn,x.sn);Object.assign(o.all,x.all)});RG=o;rgBad=''}
  catch(e){if(!rgBad&&e.code!=='permission-denied')hubToast('Could not load the answers you accepted, so some scores may be too low. '+errVi(e),{bad:1});rgBad=e.code||'x'}}
 function rgApply(r){if(!r||!r.stu)return r;const raw=r._raw||(r._raw={stu:r.stu,summary:r.summary}),aid=attId(r),S0=raw.stu.sent||{},L0=raw.stu.log||{},sent={},log={},add={};r.stu=raw.stu;r.summary=raw.summary;
  Object.keys(S0).forEach(sk=>{const m=S0[sk]||{},l=L0[sk]||[],yes=(n,a)=>a!=null&&a!==''&&!!rgIs(aid,sk,n,a);
@@ -2126,20 +2138,29 @@ function rgApply(r){if(!r||!r.stu)return r;const raw=r._raw||(r._raw={stu:r.stu,
   Object.keys(m).forEach(n=>{const x=m[n];if(!x||typeof x.ok!=='boolean'||x.ok&&x.first!==false)return;const ok=x.ok||yes(n,x.a),e=l.find(y=>y.q&&n in y.q),first=x.first||(x.tries===1?ok:!!e&&yes(n,was(e,n)));if(ok===x.ok&&first===x.first)return;
    (sent[sk]=sent[sk]||Object.assign({},m))[n]=Object.assign({},x,{ok,first});const c=add[sk]=add[sk]||{r:0,f:0};if(!x.ok&&ok)c.r++;if(!x.first&&first)c.f++});
   let ch=0;const l2=l.map(e=>{const q=Object.assign({},e.q);let k=0;Object.keys(q).forEach(n=>{if(!q[n]&&yes(n,was(e,n))){q[n]=1;k=1}});if(!k)return e;ch=1;return Object.assign({},e,{q})});if(ch)log[sk]=l2});
+ /* answers the teacher marked: they become normal right/wrong answers, also when the student has not submitted the part */
+ Object.entries(RG.sn[aid]||{}).forEach(([sk,ns])=>{const m=S0[sk]||{},A=(raw.stu.ans||{})[sk]||{},q={};let blank=0;ns.forEach(n=>{const x=m[n],a=x&&x.a!=null?x.a:A[n];if(a==null||a===''){blank++;return}const v=rgMark(aid,sk,n,a);if(v==null)return;q[n]=v;
+   (sent[sk]=sent[sk]||Object.assign({},m))[n]=Object.assign({tries:1,t:r.updatedAt||0},x,{a,ok:!!v,first:!!v})});const k=Object.values(q);if(!k.length)return;const y=k.filter(Boolean).length,c=add[sk]=add[sk]||{r:0,f:0};c.sr=y;c.sw=k.length-y;c.sb=blank;
+  const l=log[sk]||L0[sk]||[],empty=e=>!Object.keys(e.q||{}).length;if(l.length)log[sk]=l.every(empty)?[Object.assign({},l[l.length-1],{q,c:0})]:l.map(e=>Object.assign({},e,{q:Object.assign({},q,e.q)}))});
  if(Object.keys(sent).length||Object.keys(log).length)r.stu=Object.assign({},raw.stu,{sent:Object.assign({},S0,sent)},raw.stu.log?{log:Object.assign({},L0,log)}:{});
- if(raw.summary&&Object.keys(add).length){let n=0;const secs=(raw.summary.sections||[]).map(x=>{const c=add[(r.packId||'')+'|'+x.id];if(!c)return x;if(!/^warm:/.test(x.id))n+=c.r;const y=Object.assign({},x,{r:x.r+c.r,w:x.w-c.r,f:(x.f||0)+c.f,rg:c.r});y.status=RL.ext.status(y);return y});
-  r.summary=Object.assign({},raw.summary,{sections:secs,right:(raw.summary.right||0)+n,rg:n})}
+ if(raw.summary&&Object.keys(add).length){let n=0,tt=0,g=0;const secs=(raw.summary.sections||[]).map(x=>{const c=add[(r.packId||'')+'|'+x.id];if(!c)return x;const sr=c.sr||0,sw=c.sw||0,sb=c.sb||0;if(!/^warm:/.test(x.id)){n+=c.r;tt+=sr+sw+sb;g+=sr}const y=Object.assign({},x,{r:x.r+c.r+sr,w:x.w-c.r+sw,b:(x.b||0)+sb,f:(x.f||0)+c.f+sr,tot:x.tot+sr+sw+sb});y.status=RL.ext.status(y);return y});
+  r.summary=Object.assign({},raw.summary,{sections:secs,right:(raw.summary.right||0)+n+g,total:(raw.summary.total||0)+tt,rg:n})}
  return r}
 /* after a change: everything already on this device is counted again */
 function rgAgain(){(RES||[]).forEach(rgApply);if(PROF)(PROF.atts||[]).forEach(rgApply);[HWB,HWD].forEach(h=>h&&(h.atts||[]).forEach(rgApply));(HWT||[]).forEach(h=>rgApply(h.att));render()}
 /* op: s = this piece of work, a = every student, us / ua = take that back */
-async function rgAct(op,{aid,uid,sk,n,a}){if(!USER||!aid||!uid)return;const u=F.fs.arrayUnion,rm=F.fs.arrayRemove,k1=sk+'#'+n,k2=rgSrc(sk,n),b=F.fs.writeBatch(F.db),m1=rgFind((RG.ok[aid]||{})[k1],a),m2=rgFind(RG.all[k2],a);a=String(a).trim();
+async function rgAct(op,{aid,uid,sk,n,a,ns}){if(!USER||!aid||!uid)return;if(op==='y'||op==='n'||op==='um')return rgMarkAct(op,{aid,uid,sk,n,a,ns});const u=F.fs.arrayUnion,rm=F.fs.arrayRemove,k1=sk+'#'+n,k2=rgSrc(sk,n),b=F.fs.writeBatch(F.db),m1=rgFind((RG.ok[aid]||{})[k1],a),m2=rgFind(RG.all[k2],a);a=String(a).trim();
  const one=v=>b.set(D('profiles','regrade__'+uid),{rg:1,uid,at:Date.now(),ok:{[aid]:{[k1]:v}}},{merge:true}),all=v=>b.set(D('profiles','_accepted'),{rg:1,at:Date.now(),all:{[k2]:v}},{merge:true});
  if(op==='s')one(u(a));else if(op==='a'){all(u(a));if(m1.length)one(rm(...m1))}else{if(m1.length)one(rm(...m1));if(op==='ua'&&m2.length)all(rm(...m2))}
  try{if(navigator.onLine===false)throw{code:'auth/network-request-failed'};await b.commit()}catch(e){hubToast('Not saved. '+errVi(e),{bad:1});throw e}
  const put=(o,k,add,out)=>{o[k]=(o[k]||[]).filter(x=>!out.includes(x));if(add)o[k].push(a)};put(RG.ok[aid]=RG.ok[aid]||{},k1,op==='s',m1);if(op==='a')put(RG.all,k2,1,m2);if(op==='ua')put(RG.all,k2,0,m2);
  rgAgain();hubToast(op==='s'?'Counted as correct. All scores are updated.':op==='a'?'This answer is now correct for all students.':op==='ua'?'This answer is no longer accepted from any student.':'The answer is marked as wrong again.')}
-RL.ext.setReg({on:()=>!!USER,is:rgIs,also:(sk,n)=>RG.all[rgSrc(sk,n)]||[],act:rgAct});
+/* y = right, n = wrong, um = not marked */
+async function rgMarkAct(op,{aid,uid,sk,n,a,ns}){const k=sk+'#'+n,u=F.fs.arrayUnion,rm=F.fs.arrayRemove,dat={rg:1,uid,at:Date.now(),sn:{[aid]:{[sk]:ns}}},next={};a=String(a).trim();
+ for(const [c,want] of [['ok',op==='y'],['no',op==='n']]){const l=(RG[c][aid]||{})[k]||[],m=rgFind(l,a);if(want){dat[c]={[aid]:{[k]:u(a)}};next[c]=l.concat(a)}else if(m.length){dat[c]={[aid]:{[k]:rm(...m)}};next[c]=l.filter(x=>!m.includes(x))}}
+ try{if(navigator.onLine===false)throw{code:'auth/network-request-failed'};await F.fs.setDoc(D('profiles','regrade__'+uid),dat,{merge:true})}catch(e){hubToast('Not saved. '+errVi(e),{bad:1});throw e}
+ Object.entries(next).forEach(([c,l])=>{(RG[c][aid]=RG[c][aid]||{})[k]=l});(RG.sn[aid]=RG.sn[aid]||{})[sk]=ns;rgAgain()}
+RL.ext.setReg({on:()=>!!USER,is:rgIs,mark:rgMark,also:(sk,n)=>RG.all[rgSrc(sk,n)]||[],act:rgAct});
 /* one-off per device: move every score that is still stored inside an attempt */
 async function markSweep(){const k='cloud_marks_moved_'+CFG.projectId;if(LS.get(k))return;try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'attempts')),l=[];qs.forEach(d=>{const x=d.data();if(x.grades)l.push(Object.assign({_id:d.id},x))});
   for(const r of l)await markLoad(r);const left=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'attempts'),F.fs.where('grades','!=',null),F.fs.limit(1)));if(left.empty)LS.set(k,1)}catch(e){}}
