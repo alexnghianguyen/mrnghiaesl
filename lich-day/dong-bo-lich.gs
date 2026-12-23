@@ -1,5 +1,5 @@
 // Đồng bộ lịch dạy từ Google Calendar sang Class hub. Chỉ đọc lịch, không bao giờ sửa lịch.
-// Cách cài: mở Class hub > Lịch dạy > "Cài đồng bộ". Hai dòng dưới được Class hub tự điền khi bấm "Sao chép mã đồng bộ".
+// Cách cài: mở Class hub > Schedule > "Set up Google Calendar sync". Hai dòng dưới được Class hub tự điền khi bấm "Copy the sync code".
 // Mã này chạy trong tài khoản Google của thầy cô, nên không cần và không chứa mật khẩu hay link lịch bí mật.
 const PROJECT_ID = '__PROJECT_ID__';
 const LICH = ['__LICH__'];
@@ -14,7 +14,7 @@ function caiDat() {
   goBo();
   dongBo();
   ScriptApp.newTrigger('dongBo').timeBased().everyMinutes(PHUT).create();
-  console.log('Đã cài xong. Lịch sẽ tự cập nhật khoảng ' + PHUT + ' phút một lần.');
+  console.log('Done. The schedule updates about every ' + PHUT + ' minutes.');
 }
 
 // Chạy hàm này nếu muốn ngừng đồng bộ.
@@ -26,7 +26,7 @@ function dongBo() {
   try {
     luu(docLich());
   } catch (e) {
-    // Class hub hiện lỗi này ở mục Lịch dạy. Lịch cũ vẫn giữ nguyên.
+    // Class hub hiện lỗi này ở mục Schedule. Lịch cũ vẫn giữ nguyên.
     try {
       goi(':commit', { writes: [{ update: { name: GOC + '/schedule/full', fields: { err: ma(String(e.message || e).slice(0, 400)), errAt: ma(Date.now()) } }, updateMask: { fieldPaths: ['err', 'errAt'] } }] });
     } catch (e2) {}
@@ -46,7 +46,7 @@ function docLich() {
   const ten = c => String(c.summaryOverride || c.summary || '').trim();
   const chon = LICH.map(n => {
     const c = ds.find(x => ten(x) === n.trim());
-    if (!c) throw new Error('Không thấy lịch tên "' + n + '". Các lịch đang có: ' + ds.map(ten).join(', '));
+    if (!c) throw new Error('No calendar named "' + n + '". Your calendars: ' + ds.map(ten).join(', '));
     return c;
   });
   const dau = new Date();
@@ -108,7 +108,7 @@ function luuMotLan(ev) {
   const writes = [ghi('/schedule/full', { events: ev, syncedAt: Date.now(), every: PHUT })];
   Object.keys(moi).forEach(u => { if (!cu[u] || chuoi(cu[u]) !== chuoi(moi[u])) writes.push(ghi('/lessons/' + u, { items: moi[u] })); });
   goi(':commit', { writes: writes, transaction: tx });
-  console.log('Đã đồng bộ ' + ev.length + ' buổi.');
+  console.log('Lessons synced: ' + ev.length);
 }
 
 function goi(duong, body) {
@@ -116,7 +116,7 @@ function goi(duong, body) {
     method: body ? 'post' : 'get', contentType: 'application/json', payload: body ? JSON.stringify(body) : undefined, muteHttpExceptions: true,
     headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Goog-User-Project': PROJECT_ID },
   });
-  if (r.getResponseCode() !== 200) throw new Error('Firebase báo lỗi ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 300));
+  if (r.getResponseCode() !== 200) throw new Error('Firebase error ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 300));
   return JSON.parse(r.getContentText());
 }
 
