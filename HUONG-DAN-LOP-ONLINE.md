@@ -11,6 +11,7 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
 - **Dạy trên lớp**: màn hình chính, nơi chọn đề, bấm part và xem câu trả lời.
 - **Chấm bài**: kết quả theo ngày, bài viết, ghi âm, rubric. Con số bên cạnh là số bài chưa chấm.
 - **Bài về nhà**: giao, xem và chỉnh sửa bài của từng học sinh. Con số bên cạnh là số bài quá hạn.
+- **Thư viện truyện**: nạp bộ truyện, dán link phim, xem học sinh đã học gì.
 - **Học sinh**: tài khoản và hồ sơ. Đổi mật khẩu, khoá, gỡ, xoá nằm trong nút **⋯** cạnh tên.
 - **Cài đặt**: sao lưu, trạm AI, luật bảo mật, đăng xuất.
 
@@ -122,6 +123,19 @@ Mỗi truyện thành một sách nằm ở Level **Story**, gồm hai part:
 - **Story Reading:** học sinh đọc bản kể lại theo trình độ. Các em bấm 🔊 để nghe cả truyện, hoặc bấm một đoạn để nghe đoạn đó. Sau đó các em trả lời câu hỏi hiểu ý và viết một đoạn ngắn trong ô soạn thảo.
 
 Câu hỏi chỉ hỏi về ý: ai, cái gì, vì sao, cảm xúc, ý kiến riêng. Không kiểm tra từ vựng hay ngữ pháp. Câu chọn đáp án được chấm tự động. Câu tự viết thì thầy cô xem, có kèm đáp án gợi ý. Kết quả lưu vào Kết quả theo ngày như các đề khác. Khi đang mở một truyện, bảng Gợi ý Speaking (nguồn "Đề đang làm") hiện các câu hỏi nối truyện với đời sống của học sinh.
+
+## Thư viện truyện
+
+Học sinh tự chọn truyện theo level (A1 đến B2) và bài thi, rồi học theo từng bước: **Nghe kể**, **Xem phim**, **Đọc lại**, **Speaking**, **Writing** đúng dạng của bài thi đó. Bước nào cũng mở sẵn, không bước nào chặn bước nào. Nên để Speaking và Writing sang ngày khác.
+
+Phần của thầy cô, ở menu **Thư viện truyện**:
+
+1. Bấm **Nạp bộ truyện (.json)** và chọn file. Làm một lần là mọi máy đều thấy. Nạp lại file mới thì link phim thầy cô đã dán và truyện đang ẩn vẫn giữ nguyên.
+2. Dán link phim từ nguồn chính thức vào cột **Link phim**. Phim mở ở tab mới, Class hub không chứa phim. Truyện chưa có link thì bước Xem phim tự ẩn với học sinh.
+3. **Mở để dạy** mở truyện ở mục Dạy trên lớp. Nút **⋯** có **Ẩn với học sinh** và **Gỡ khỏi thư viện**. Gỡ truyện không xoá bài học sinh đã làm.
+4. Bảng **Học sinh đã học gì** cho biết mỗi em làm được mấy bước, chấm "thích" và "hiểu" mấy điểm trên 5. Nếu em chấm "thích" từ 2 trở xuống hai truyện liền, trang nhắc nên đổi phim hoặc hạ mức.
+
+Phần của học sinh: ở trang chủ bấm **Mở thư viện**. Máy đọc truyện thành tiếng bằng giọng tiếng Anh có sẵn của trình duyệt, có nút lùi, tới và Slow. Bài viết và ghi âm nằm ở mục **Chấm bài** như các đề khác. Rời trang để xem phim không bị tính "Rời bài".
 
 ## Gợi ý Speaking cho giám khảo
 
