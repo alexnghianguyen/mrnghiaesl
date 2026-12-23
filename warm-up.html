@@ -130,6 +130,8 @@ const DICT={};{let acc=new Set();for(const [k] of LV){LISTS[k].split(' ').forEac
 const dictFor=k=>DICT[NEXT[k]||k]; /* the flower's target words; any other word on the Cambridge lists is still accepted as a bonus */
 /* the lowest list a word is on: used for the teacher's vocabulary baseline */
 const BAND={};for(const [k] of LV)LISTS[k].split(' ').forEach(w=>{if(!BAND[w])BAND[w]=k});
+/* any real English word counts in Letter Flower (SCOWL list, size 60, kept in words-en.txt); it loads in the background, Cambridge lists work without it */
+let EN=null;fetch('words-en.txt').then(r=>r.ok?r.text():'').then(t=>{if(t)EN=new Set(t.split('\n'))}).catch(()=>{});
 const bandName=w=>{const b=BAND[w];return b?LV.find(x=>x[0]===b)[1].replace(/^(Pre A1|A1|A2|B1) /,''):''};
 /* words the student got right, kept on this device; Class hub (signed in) copies them to the student's record */
 const UID=H.get('u')||'';
@@ -273,7 +275,7 @@ function flower(){
  const pos=F.outer.map((c,i)=>{const a=(i*60-90)*Math.PI/180;return `<button class="pet" data-c="${c}" style="transform:translate(${Math.cos(a)*112}%,${Math.sin(a)*112}%)">${c}</button>`}).join('');
  const miss=F.shown?F.ans.filter(w=>!F.found.includes(w)).sort():[];
  app.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><span class="big">Letter Flower</span> <span class="pill">${esc(srcTitle())}</span></div><button id="nw" class="p">New flower</button></div>
- <p class="vi" style="margin:6px 0 0">Make words with the letters on the flower. Every word must use the <b>middle letter</b> and have ${SHORT(S.lv)} or more letters. Words from your level and the next one fill the flower. Any other word on the Cambridge lists (Starters to B1 Preliminary) is a bonus word. You can use a letter more than once. A word with all 7 letters gets extra points.</p></div>
+ <p class="vi" style="margin:6px 0 0">Make words with the letters on the flower. Every word must use the <b>middle letter</b> and have ${SHORT(S.lv)} or more letters. Words from your level and the next one fill the flower. <b>Any other real English word</b> is a bonus word, so try every word you know! You can use a letter more than once. A word with all 7 letters gets extra points.</p></div>
  <div class="fl"><div class="card"><div class="entry" id="en" aria-live="polite">${[...F.cur].map(c=>c===F.cen?`<span class="c">${c}</span>`:c).join('')||'&nbsp;'}</div>
   <div class="flower">${pos}<button class="pet core" data-c="${F.cen}">${F.cen}</button></div>
   <div class="msg" id="fm"></div>
@@ -289,8 +291,8 @@ function flower(){
   if(w.length<SHORT(S.lv))return msg('Too short');
   if(!w.includes(F.cen))return msg('Use the middle letter: '+F.cen.toUpperCase());
   if(F.found.includes(w))return msg('You already found it');
-  const bonus=!F.ans.includes(w);if(bonus&&!([...w].every(c=>F.letters.includes(c))&&DICT.pet.has(w)))return msg('Not on the Cambridge word lists');
-  F.found.push(w);speak(w);record(w,'s');const p=pts(w),bn=bandName(w);addScore('fl',p);flower();msg((new Set(w).size===7?'All 7 letters! ':bonus?'Bonus word! ':'Nice! ')+'+'+p+(bn?' ('+bn+' word)':''),1)};
+  const bonus=!F.ans.includes(w);if(bonus&&!([...w].every(c=>F.letters.includes(c))&&(DICT.pet.has(w)||(EN&&EN.has(w)))))return msg(EN?'Not in our word list':'Not on the Cambridge word lists');
+  F.found.push(w);speak(w);record(w,'s');const p=pts(w),bn=bandName(w);addScore('fl',p);flower();msg((new Set(w).size===7?'All 7 letters! ':bonus?'Bonus word! ':'Nice! ')+'+'+p+(bn?' ('+bn+' word)':' (beyond the Cambridge lists)'),1)};
  app.querySelector('.flower').onclick=e=>{const b=e.target.closest('.pet');if(b)setCur(F.cur+b.dataset.c)};
  $('#del').onclick=()=>setCur(F.cur.slice(0,-1));
  $('#mix').onclick=()=>{F.outer=shuffle(F.outer);const c=F.cur;flower();setCur(c)};
