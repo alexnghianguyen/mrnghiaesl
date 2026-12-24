@@ -181,6 +181,21 @@ Bấm **Speaking prompts** ở dòng Speaking, cạnh các nút part. Nếu Test
 - Nút 🔊 đọc to câu trên máy của thầy cô. Nút **Show** đưa câu lên màn hình học sinh, có nút Listen và Slowly để các em nghe lại bao nhiêu lần cũng được. Muốn chiếu lên máy riêng của học sinh thì bắt đầu **Share a test**. Ô "Student devices read the question aloud" cho máy học sinh tự đọc câu khi câu hiện lên.
 - Mỗi câu có số lần đã hỏi, để thầy cô biết câu nào đã lặp lại đủ.
 
+## Xem lại câu này (câu hỏi dẫn dắt)
+
+Mục đích: học sinh tự nhận ra, thầy cô không đưa đáp án.
+
+1. Mở bài của học sinh (**Marking > See details**, hoặc theo dõi trực tiếp ở **Teach in class**).
+2. Ở câu đã nộp, bấm **🔍 Look again**. Máy điền sẵn 5 câu hỏi dẫn dắt theo dạng bài (chọn đáp án, điền từ, nghe, viết, nói). Mỗi dòng là một câu: tiếng Anh, dấu " | ", rồi tiếng Việt. Thầy cô bỏ bớt, sửa hoặc viết thêm. Nếu có chứa đáp án, máy hỏi lại trước khi gửi.
+3. Ô **Short note** là lời nhận xét ngắn, ví dụ một điều em làm tốt. Học sinh sẽ đọc được.
+4. Muốn nhanh, bấm **Send guiding questions for ... wrong answers** ở cuối bảng để gửi câu hỏi có sẵn cho mọi câu sai của phần đó.
+
+Học sinh thấy ngay nếu đang mở bài, hoặc thấy mục **Look again** trong thẻ **Homework** ở trang chủ. Trang **Homework** của thầy cô cũng liệt kê bài đã gửi lại và số câu em đã xem lại. Em mở từng câu hỏi, đổi hoặc giữ câu trả lời, rồi bấm Submit. Em không thấy điểm hay đáp án. Câu Listening được nghe thêm một lần.
+
+Thầy cô thấy em đã mở mấy câu hỏi, có đổi câu trả lời không và trước đó trả lời gì. **Take back** để rút lại. Câu "you mark this" nằm chung phần với câu chấm tự động thì chưa gửi lại được.
+
+**Gợi ý trên lớp:** nút **💡 Hints** ở Teach in class (mặc định tắt). Bật thì mỗi câu có tối đa 3 gợi ý về cách làm. Ở bài về nhà, học sinh tự bấm **Hint** khi cần, kể cả bài giao nhanh và bài luyện từ hồ sơ. Riêng danh sách bài, thầy cô có thể bỏ tick **Allow 3 hints** ở từng bài.
+
 ## Chấm theo rubric
 
 Trong **Results by day**, mở "Writing and recordings: ...". Dưới mỗi bài viết và mỗi bản ghi có ô **Mark with the rubric**:
@@ -294,7 +309,9 @@ Mở **Profile > Goals** để xem:
 
 ## Bảng xếp hạng trò chơi (Leaderboard)
 
-Học sinh chơi **🎮 Word games** từ trang chủ của mình (đã đăng nhập) thì được cộng điểm: Crossword (mỗi từ tự gõ đúng được số điểm bằng số chữ, xong cả ô chữ +10), Memory (ghép xong cả bàn), Letter Flower (mỗi từ đúng). Điểm được lưu theo tên tài khoản học sinh.
+Trong trò chơi, nút **Help** cho gợi ý theo bước: nghĩa hoặc chủ đề, nghe từ, rồi mới đến chữ cái. Không bao giờ hiện cả từ. Từ cần Help không được điểm và ghi vào **Needs practice**.
+
+Học sinh chơi **🎮 Word games** từ trang chủ của mình (đã đăng nhập) thì được cộng điểm: Crossword (mỗi từ tự gõ đúng được số điểm bằng số chữ, tự làm hết cả ô chữ, không dùng Help: +10), Memory (ghép xong cả bàn), Letter Flower (mỗi từ đúng). Điểm được lưu theo tên tài khoản học sinh.
 
 - Thầy cô xem ở mục **Leaderboard** trên menu: chọn level, từng trò hoặc tất cả, **This week** hoặc **All time**.
 - Học sinh bấm **🏆 Leaderboard** ở trang chủ để xem bảng của các bạn cùng level. Bảng chỉ có tên và điểm trò chơi, không có điểm bài test.
