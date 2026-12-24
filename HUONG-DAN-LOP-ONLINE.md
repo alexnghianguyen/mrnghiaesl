@@ -108,6 +108,17 @@ Máy học sinh báo "còn kết nối" khoảng 8 giây một lần. Nếu hơn
 
 Khung **Student is working** luôn hiện part mà học sinh đang mở. Khung **All of Test** hiện các part của Test đó, part đang làm nằm trên cùng.
 
+## Chọn part cho buổi học (Today's parts)
+
+Dùng để chia một đề dài thành phần nhỏ, mỗi buổi làm vài part. Bảng này chỉ hiện với bài trên lớp có hơn 3 part. Bài về nhà, truyện và "Look again" mở như cũ.
+
+- **Học sinh** mở đề thì thấy bảng **Today's parts**: tick part muốn làm rồi bấm **Start**. Màn hình chỉ còn các part đã tick. Giữa buổi, học sinh bấm **Today's parts** ở góc trên để đổi (trên điện thoại, nút nằm trong **⋮⋮⋮**). Tick hơn 3 part thì có lời nhắc nhẹ, nhưng vẫn làm được.
+- **Thầy cô** bấm **Choose parts** ở **Teach in class**, tick rồi bấm **Use these parts**. Khi đang phát, mọi học sinh mở đề đó đều nhận danh sách này. Học sinh đang nghe, đang ghi âm hoặc đang gõ thì màn hình đổi sau khi em làm xong. Bấm **Let the student choose** để học sinh tự tick lại.
+- Ai chọn sau cùng thì dùng danh sách của người đó. Dòng **Today's parts** cạnh nút cho biết hôm nay làm part nào và ai chọn.
+- Bỏ tick một part không xoá bài đã làm. Part đã nộp chỉ ghi "Submitted", không có điểm.
+- Sang buổi khác, máy hỏi lại từ đầu. Trong **Choose parts**, mục **Parts in earlier lessons** ghi các part của những buổi trước.
+- Khi bật 🔗 **Link student screens** hoặc đang chạy **Timer**, bảng không hiện: học sinh theo thầy cô, hoặc làm cả đề như khi thi.
+
 ## Âm thanh cho Listening
 
 Chọn một part Listening ở màn hình giáo viên. Bên dưới các nút part có dòng **Audio**:
