@@ -118,15 +118,22 @@ Chọn một part Listening ở màn hình giáo viên. Bên dưới các nút p
 
 Âm thanh được lưu vào sách và tự đưa lên hệ thống. Với YouTube, học sinh thấy một khung video nhỏ và nút Play riêng. Số lần nghe vẫn bị giới hạn theo ô "Audio plays". Luật của YouTube không cho ẩn khung video hay tách lấy âm thanh, nên khung video vẫn hiện. Muốn học sinh chỉ nghe thì chọn video có hình tĩnh. Trong file .json có thể ghi `"youtube":"link"`, và thêm `"ytStart"`, `"ytEnd"` (số giây) nếu chỉ phát một đoạn.
 
-## Tô màu và viết lên tranh (YLE Listening Part 5)
+## Bài làm trên tranh: nối tên, tô màu, viết chữ
 
-Học sinh nghe rồi làm ngay trên tranh:
+Dùng cho những bài mà đề yêu cầu vẽ hoặc tô, thường gặp ở YLE Listening. Kiểu bài được đặt cho từng part trong file đề, không phụ thuộc vào số Part. Part 1 hay Part 5 nào không cần vẽ thì vẫn là bài chọn đáp án hoặc điền chữ, máy chấm như cũ.
 
-- **Colour**: chọn màu, chạm vào đồ vật để tô. **Type**: chạm vào chỗ viết được rồi gõ chữ. Máy tự chấm hai cách này.
-- **Pencil**: tô tay. **Pen**: viết tay bằng Apple Pencil hoặc ngón tay. Máy không chấm. Thầy cô xem tranh ở **Teach in class** hoặc **Marking > See details**, rồi bấm **✓ Correct** hoặc **✗ Wrong**.
-- **Rubber**: xoá một màu, một chữ hoặc một nét. **Undo**: quay lại một bước.
+Học sinh làm ngay trên tranh:
 
-Học sinh không thấy đúng sai, cũng không thấy tên đồ vật. Nếu em tô cả đồ vật đúng và đồ vật dễ nhầm của cùng một câu, máy tính là chưa đúng. Thầy cô vẫn có thể bấm **Count as correct**.
+- **Nối tên**: đặt ngón tay vào tên, kéo tới người (**Line**), hoặc vẽ tay (**Draw**).
+- **Tô màu và viết**: **Colour** (chạm để tô), **Pencil** (tô tay), **Type** (gõ chữ lên tranh), **Pen** (viết tay, không bắt buộc).
+- **Rubber** xoá một nét, một màu hoặc một chữ. **Undo** quay lại một bước.
+
+Khi bấm **Submit**, bài nộp là bức tranh. Máy không chấm, thầy cô chấm tay:
+
+1. Mở tranh ở **Teach in class**, ở **Marking > See details**, hoặc ở mục **Work to mark** trên trang To do.
+2. Đáp án hiện bằng chữ ngay trên tranh, cạnh đúng chỗ. Bấm **Hide answers** để ẩn. Học sinh không thấy đáp án.
+3. Dưới tranh, bấm **✓** hoặc **✗** cho từng câu, hoặc **All correct**. Điểm được tính sau khi chấm.
+4. **Save as image** tải tranh của học sinh về máy (không kèm đáp án).
 
 ## Cập nhật hoặc gỡ sách
 
@@ -146,7 +153,8 @@ File mẫu: `de-mau/PET-demo-4-ky-nang.json`. Mỗi part là một mục trong `
 - Reading: `"kind":"reading"`, `"pages":[ảnh đề]`, câu hỏi dạng `{"n":1,"type":"choice","key":"A"}` hoặc `{"n":3,"type":"text","key":["exam","test"]}`.
 - Listening: giống Reading, thêm `"audio":"<link hoặc file mp3>"`.
 - Câu hỏi `"type":"self"` nằm trong part Writing sẽ tự hiện ô soạn thảo. Nằm trong part Speaking thì tự hiện nút thu âm.
-- Tô màu và viết lên tranh (YLE Listening Part 5): thêm `"scene":{"w":1400,"h":1663,"img":"ảnh nét, nền trong suốt","regions":[...]}`. Mỗi vùng là `{"id":"bird","name":"the bird on the hat","q":1,"d":"đường SVG","b":[x0,y0,x1,y1]}`, thêm `"w":1` nếu viết chữ được ở đó. Câu hỏi: `{"n":1,"type":"text","pic":"c","key":["the bird on the hat: blue"]}` (`"c"` là tô màu, `"w"` là viết chữ). `q` là câu mà vùng đó thuộc về, kể cả vùng dễ nhầm.
+- Tô màu và viết lên tranh (chỉ thêm khi đề yêu cầu tô hoặc vẽ): thêm `"scene":{"w":1400,"h":1663,"img":"ảnh nét, nền trong suốt","regions":[...]}`. Mỗi vùng là `{"id":"bird","name":"the bird on the hat","q":1,"d":"đường SVG","b":[x0,y0,x1,y1]}`, thêm `"w":1` nếu viết chữ được ở đó. Câu hỏi: `{"n":1,"type":"text","pic":"c","key":["the bird on the hat: blue"]}` (`"c"` là tô màu, `"w"` là viết chữ). `q` là câu mà vùng đó thuộc về, kể cả vùng dễ nhầm.
+- Nối tên với người trong tranh: giống trên, thêm `"lines":1` vào `scene`. Mỗi tên là một vùng có `"nm":1`, mỗi người là một vùng. Câu hỏi: `{"n":1,"type":"text","pic":"l","key":["Sarah: the woman with long hair"]}`.
 - Writing: `"kind":"writing"`, câu hỏi `{"n":"W1","type":"essay","prompt":"đề bài","min":100}`.
 - Speaking: `"kind":"speaking"`, câu hỏi `{"n":"S1","type":"speak","q":"câu hỏi"}`. Có thể thêm thang câu hỏi cho bảng **Speaking prompts**: `"yn"` (câu Yes/No), `"or"` (câu chọn 1 trong 2), `"wh"` (câu hỏi ngắn), `"f"` (câu hỏi thêm), `"m"` (câu trả lời mẫu).
 
