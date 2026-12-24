@@ -425,8 +425,9 @@ Trong trò chơi, nút **Help** cho gợi ý theo bước: nghĩa hoặc chủ �
 
 Học sinh chơi **🎮 Word games** từ trang chủ của mình (đã đăng nhập) thì được cộng điểm: Crossword (mỗi từ tự gõ đúng được số điểm bằng số chữ, tự làm hết cả ô chữ, không dùng Help: +10), Memory (ghép xong cả bàn), Letter Flower (mỗi từ đúng). Điểm được lưu theo tên tài khoản học sinh.
 
-- Thầy cô xem ở mục **Leaderboard** trên menu: chọn level, từng trò hoặc tất cả, **This week** hoặc **All time**.
-- Học sinh bấm **🏆 Leaderboard** ở trang chủ để xem bảng của các bạn cùng level. Bảng chỉ có tên và điểm trò chơi, không có điểm bài test.
+- Thầy cô xem ở mục **Leaderboard** trên menu: chọn level, từng trò hoặc tất cả, **This week** hoặc **All time**. Bảng tự cập nhật khi có điểm mới. Mỗi học sinh tự động có một con vật cố định.
+- Nút **Full screen** mở bảng chữ to để chiếu trên lớp. Dấu ▲ cho biết em đó lên mấy bậc từ lúc mở màn hình này. Bấm **Close** hoặc phím Esc để thoát.
+- Học sinh bấm **🏆 Leaderboard** ở trang chủ để xem bảng của các bạn cùng level. Bảng chỉ có tên và điểm trò chơi, không có điểm bài test. Ô **My week** so điểm tuần này với tuần trước của chính em đó.
 - Lần đầu dùng: vào **Settings > Security rules**, chép rules và publish lại trong Firebase. Chưa làm bước này thì điểm không lưu được.
 
 ## Tiến bộ qua từng buổi (Progress)
