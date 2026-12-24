@@ -146,6 +146,19 @@ Khi bấm **Submit**, bài nộp là bức tranh. Máy không chấm, thầy cô
 3. Dưới tranh, bấm **✓** hoặc **✗** cho từng câu, hoặc **All correct**. Điểm được tính sau khi chấm.
 4. **Save as image** tải tranh của học sinh về máy (không kèm đáp án).
 
+## Ghi chú trên trang sách (Notes)
+
+Dùng cho mọi part có trang sách, trừ bài làm trên tranh (đã có bộ bút riêng). Học sinh bấm **Notes** ở hàng nút phía trên trang:
+
+- **Pen** viết và gạch chân, **Highlighter** tô chữ, mỗi loại có 4 màu.
+- **Rubber** xoá ghi chú (chạm hoặc rê qua). **Undo** quay lại một bước.
+- **Move** để kéo trang mà vẫn mở thanh công cụ. Khi dùng Apple Pencil thì bút viết, ngón tay kéo trang.
+- Bấm **Notes** lần nữa để ẩn thanh công cụ. Ghi chú vẫn hiện trên trang.
+
+Ghi chú tự lưu theo từng part. Đây không phải câu trả lời, nên không được chấm và không ảnh hưởng đến điểm.
+
+Thầy cô xem ở **Teach in class** hoặc **Marking > See details**: dòng **The student's notes**, bấm **Show notes**. Học sinh được báo là thầy cô xem được ghi chú.
+
 ## Cập nhật hoặc gỡ sách
 
 Hai nút đầu nằm trong nút **⋯** ở **Teach in class**.
