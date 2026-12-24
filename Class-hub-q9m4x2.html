@@ -563,7 +563,7 @@ function ntBind(s){const pgs=$('pgs'),bar=$('nbar');if(!bar)return;const k=SK(s)
  ui()}
 /* teacher: the pages the student wrote on. Closed at first, so the answers stay on top. */
 function ntTch(s){if(!ntOK(s))return '';const N=ntOf(s);if(!N.k.length)return '';const P=[...new Set(N.k.map(x=>+x.split(';')[0]))].filter(i=>s.pages[i]).sort((a,b)=>a-b);
- return `<tr><td colspan="4"><div class="row"><b>The student's notes</b><span class="pill">${pl(N.k.length,'mark')}</span><span class="mut">not marked</span><span style="flex:1"></span><button data-ntv="1" aria-expanded="${!!NSHOW}">${NSHOW?'Hide notes':'Show notes'}</button></div>${NSHOW?`<div class="ntch">${P.map(i=>ntPage(N,i,`<img src="${esc(blobImg(s.pages[i],SK(s)+'#'+i))}" alt="test page ${i+1}">`)).join('')}</div>`:''}</td></tr>`}
+ return `<tr><td colspan="4"><div class="row"><b>The student's notes</b><span class="pill">${pl(N.k.length,'note')}</span><span class="mut">no score</span><span style="flex:1"></span><button data-ntv="1" aria-expanded="${!!NSHOW}">${NSHOW?'Hide notes':'Show notes'}</button></div>${NSHOW?`<div class="ntch">${P.map(i=>ntPage(N,i,`<img src="${esc(blobImg(s.pages[i],SK(s)+'#'+i))}" alt="test page ${i+1}">`)).join('')}</div>`:''}</td></tr>`}
 root.addEventListener('click',e=>{if(WIN||!PACK||!e.target.closest('[data-ntv]'))return;NSHOW=NSHOW?0:1;patchTeacher()});
 /* ---------- Today's parts: which parts of a test to do in this lesson. The student ticks them; the teacher can choose them too, and the latest choice is used.
    STU.pick[<pack|~Test>] = {l:[section ids],at,tt:"at" of the teacher's choice it came from,by:1 when the teacher chose,log:{<day>:[section ids]}}; saved with the student's work.
