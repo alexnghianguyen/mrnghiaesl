@@ -271,15 +271,21 @@ Trong **Results by day**, mở "Writing and recordings: ...". Dưới mỗi bài
 
 ## Học sinh tự gửi bài (My own work)
 
-Học sinh gửi cho thầy cô đề của mình, hoặc ảnh bài Speaking, Writing đã làm ở sách hay app khác. Không cần dán lại Luật bảo mật.
+Học sinh tự đưa đề của mình vào, làm bài ngay tại đây rồi gửi cho thầy cô. Không cần dán lại Luật bảo mật.
 
-**Học sinh:** ở trang chủ, bấm **Add my work**, chọn **Writing** hoặc **Speaking**, dán đề vào ô chữ (tối đa 10.000 ký tự), bấm **Add pictures** để chụp hoặc chọn ảnh, rồi bấm **Send to my teacher**. Có thể gửi chỉ chữ, chỉ ảnh, hoặc cả hai. Mỗi lần gửi tối đa 6 ảnh. Trên máy tính có thể dán ảnh bằng Ctrl+V (Mac: Cmd+V). Nếu mất mạng, bài vẫn còn trên trang để bấm gửi lại; tải lại trang thì mất phần chưa gửi. Sau khi gửi, các em chỉ thấy "Sent" và ngày gửi, không thấy điểm.
+**Học sinh:** ở trang chủ, bấm **Add my work**:
+1. Chọn **Writing** hoặc **Speaking**.
+2. **Đề:** gõ hoặc dán vào ô chữ, hoặc bấm **Add a picture of the question** để gửi ảnh chụp đề.
+3. **Bài làm:** Speaking thì bấm **Record** để ghi âm (tối đa 4 phút, nghe lại và ghi lại được). Writing thì viết vào ô có thanh công cụ như trong bài thi (phông chữ, cỡ chữ, đậm, nghiêng, danh sách, căn lề). Nếu đã làm trên giấy hoặc app khác, bấm **Add pictures of my work**.
+4. Bấm **Send to my teacher**.
 
-**Thầy cô:** bài mới hiện ở **Today > To do** với tên "Student's own work", và ở **Marking** theo ngày gửi, có nhãn **Own work**. Mở dòng "Own work: ..." để xem đề và ảnh; bấm vào ảnh để xem cỡ lớn.
-- Chấm bằng rubric và ghi nhận xét riêng như bài khác. Không có AI chấm nháp, vì AI ở đây không đọc được ảnh.
+Mỗi lần gửi tối đa 6 ảnh, mỗi ô chữ tối đa 10.000 ký tự. Trên máy tính có thể dán ảnh bằng Ctrl+V (Mac: Cmd+V). Tải lại trang thì chữ đã gõ vẫn còn trên máy đó, nhưng ảnh và bản ghi âm chưa gửi phải thêm lại. Sau khi gửi, các em chỉ thấy "Sent" và ngày gửi, không thấy điểm.
+
+**Thầy cô:** bài mới hiện ở **Today > To do** với tên "Student's own work", và ở **Marking** theo ngày gửi, có nhãn **Own work**. Mở dòng "Own work: ..." để xem đề, đọc bài viết, nghe bản ghi âm (**Play**) và xem ảnh; bấm vào ảnh để xem cỡ lớn.
+- Chấm bằng rubric và ghi nhận xét riêng như bài khác. **AI draft mark** và **Transcribe** dùng được khi học sinh viết bằng chữ hoặc ghi âm. Bài chỉ có ảnh thì không, vì AI ở đây không đọc được ảnh.
 - **Mark as seen**: đã xem, không chấm điểm.
 - **Message to the student**: chỉ khi bấm **Show to student** thì học sinh mới đọc được lời nhắn này. **Hide from student** để ẩn lại. Điểm và nhận xét riêng không bao giờ hiện cho học sinh.
-- **Delete**: xoá hẳn bài đó cùng ảnh, điểm và lời nhắn. Học sinh không tự xoá được.
+- **Delete**: xoá hẳn bài đó cùng ảnh, bản ghi âm, điểm và lời nhắn. Học sinh không tự xoá được.
 
 Điểm ở mục này không tính vào Progress, Weak areas và Lesson review, vì đề do học sinh tự chọn. Ảnh được thu nhỏ trước khi gửi và nằm trong Firestore, dùng chung 1 GB miễn phí với đề và bản ghi âm.
 
