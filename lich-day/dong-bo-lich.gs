@@ -8,6 +8,8 @@ const PHUT = 15, SO_NGAY = 62;
 const GOC = 'projects/' + PROJECT_ID + '/databases/(default)/documents';
 const API = 'https://firestore.googleapis.com/v1/';
 const MEET = /https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}/;
+// Hai kiểu link Microsoft Teams: ngắn (/meet/số?p=mã) và dài (/l/meetup-join/...). Phần ?p= là mã vào phòng, thiếu nó thì không vào được.
+const TEAMS = /https:\/\/teams\.(?:live\.com|microsoft\.com|cloud\.microsoft)\/(?:meet\/\d+(?:\?p=[A-Za-z0-9]+)?|l\/meetup-join\/[A-Za-z0-9%._~:@-]+\/\d+(?:\?context=[A-Za-z0-9%_-]+)?)/;
 
 // Chạy hàm này một lần sau khi dán mã.
 function caiDat() {
@@ -104,7 +106,7 @@ function docLich() {
       const r = Calendar.Events.list(c.id, { timeMin: dau.toISOString(), timeMax: cuoi.toISOString(), singleEvents: true, orderBy: 'startTime', maxResults: 250, pageToken: p });
       (r.items || []).forEach(e => {
         if (e.status === 'cancelled' || !e.start || !e.start.dateTime || !e.end || !e.end.dateTime) return; // bỏ buổi đã huỷ và sự kiện cả ngày
-        ev.push({ t: String(e.summary || '(không có tên)').trim(), cal: ten(c), s: Date.parse(e.start.dateTime), e: Date.parse(e.end.dateTime), j: linkMeet(e) });
+        ev.push({ t: String(e.summary || '(không có tên)').trim(), cal: ten(c), s: Date.parse(e.start.dateTime), e: Date.parse(e.end.dateTime), j: linkVaoLop(e) });
       });
       p = r.nextPageToken;
     } while (p);
@@ -112,10 +114,11 @@ function docLich() {
   return ev.sort((a, b) => a.s - b.s);
 }
 
-// Chỉ lấy đúng đường link Google Meet. Phần mô tả còn lại (có thể chứa mật khẩu, ghi chú riêng) không được lưu.
-function linkMeet(e) {
-  const m = [e.hangoutLink, e.location, e.description].map(x => String(x || '').match(MEET)).find(Boolean);
-  return m ? m[0] : '';
+// Chỉ lấy đúng đường link Google Meet, nếu không có thì link Teams. Phần mô tả còn lại (có thể chứa mật khẩu, ghi chú riêng) không được lưu.
+function linkVaoLop(e) {
+  const cho = [e.hangoutLink].concat(((e.conferenceData || {}).entryPoints || []).map(x => x.uri), e.location, e.description).map(x => String(x || ''));
+  const tim = mau => (cho.map(x => x.match(mau)).find(Boolean) || [''])[0];
+  return tim(MEET) || tim(TEAMS);
 }
 
 /* ---------- ghi vào Firebase ---------- */

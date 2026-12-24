@@ -58,9 +58,13 @@ Danh sách này nằm ở trang **Today**, tự tải khi mở. Bấm **Refresh*
 
 Thầy cô vẫn sửa lịch ở Google Calendar như bình thường. Khoảng 15 phút một lần, một đoạn mã nhỏ (Google Apps Script) chạy trong tài khoản Google của thầy cô đọc các lịch đã chọn và chép từ đầu tháng này đến khoảng 2 tháng tới sang Class hub. Đoạn mã chỉ có quyền **đọc** lịch. Miễn phí.
 
-**Xem lịch:** trang **Schedule** trình bày giống Google Calendar. Chọn **Day**, **Week** hoặc **Month**, bấm ‹ › để đổi ngày, **Today** để về hôm nay. Mỗi lịch có một màu; bỏ tick tên lịch ở cuối để ẩn. Bấm vào một buổi để xem chi tiết, vào Google Meet, hoặc chọn học sinh của lớp đó. Bấm vào ngày để mở riêng ngày đó. Muốn đổi giờ thì sửa trong Google Calendar.
+**Xem lịch:** trang **Schedule** trình bày giống Google Calendar. Chọn **Day**, **Week** hoặc **Month**, bấm ‹ › để đổi ngày, **Today** để về hôm nay. Mỗi lịch có một màu; bỏ tick tên lịch ở cuối để ẩn. Bấm vào một buổi để xem chi tiết, vào phòng học online, hoặc chọn học sinh của lớp đó. Bấm vào ngày để mở riêng ngày đó. Muốn đổi giờ thì sửa trong Google Calendar.
 
-**Ai thấy gì:** thầy cô thấy mọi buổi. Mỗi học sinh chỉ thấy ngày, giờ và nút Google Meet của chính mình ở thẻ **Your next lessons**, không thấy tên lớp. Phần mô tả trong Google Calendar không được chép (chỉ tìm link Google Meet trong đó), vì có thể chứa mật khẩu hay ghi chú riêng. Link Zoom và Teams không được chép.
+**Nút vào lớp:** buổi nào có link Google Meet hoặc Microsoft Teams trong Google Calendar thì có nút **Join Google Meet** hoặc **Join Microsoft Teams**. Thầy cô thấy nút ở thẻ **Your next lesson** trên trang **Today** và khi bấm vào buổi học trong **Schedule**. Học sinh thấy nút ở thẻ **Your next lessons**; từ một tiếng trước giờ học, thẻ này nằm trên cùng.
+
+Để thêm link Teams: mở buổi học trong Google Calendar, dán link vào ô mô tả hoặc địa điểm, bấm lưu (lớp lặp lại thì chọn áp dụng cho mọi buổi sau). Nút hiện sau khoảng 15 phút. Nếu buổi có cả hai link thì dùng Google Meet. Nếu thầy cô cài đồng bộ trước khi có nút Teams: bấm **Copy the sync code** và **Copy the settings** trong **Schedule**, dán đè lên mã cũ ở script.google.com rồi chạy lại **caiDat**.
+
+**Ai thấy gì:** thầy cô thấy mọi buổi. Mỗi học sinh chỉ thấy ngày, giờ và nút vào lớp của chính mình ở thẻ **Your next lessons**, không thấy tên lớp. Phần mô tả trong Google Calendar không được chép (chỉ tìm link Google Meet và Teams trong đó), vì có thể chứa mật khẩu hay ghi chú riêng. Mã vào phòng nằm sẵn trong link Teams, nên chỉ học sinh của lớp đó thấy link. Link Zoom không được chép.
 
 **Cài một lần, trên máy tính:**
 

@@ -1851,7 +1851,8 @@ const recBtns=(u,txt)=>u.map((x,i)=>`<a class="btn" href="${esc(recUrl(x))}" tar
 const calKey=t=>String(t).normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase(); /* accents count: "Lan" and "Lân" are two students */
 const calHM=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const calDay=t=>{const d=new Date(t),n=new Date(),o=Math.round((new Date(d).setHours(0,0,0,0)-n.setHours(0,0,0,0))/86400000),x=d.toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'2-digit'});return o===0?'Today, '+x:o===1?'Tomorrow, '+x:x.charAt(0).toUpperCase()+x.slice(1)};
-const calMeet=j=>/^https:\/\/meet\.google\.com\/[a-z-]+$/.test(j||'')?`<a class="btn" href="${esc(j)}" target="_blank" rel="noopener">Join Google Meet</a>`:'';
+/* the only two kinds of link that become a button; keep the Teams pattern the same as in lich-day/dong-bo-lich.gs */
+const calMeet=j=>{const n=/^https:\/\/meet\.google\.com\/[a-z-]+$/.test(j||'')?'Google Meet':/^https:\/\/teams\.(?:live\.com|microsoft\.com|cloud\.microsoft)\/(?:meet\/\d+(?:\?p=[A-Za-z0-9]+)?|l\/meetup-join\/[A-Za-z0-9%._~:@-]+\/\d+(?:\?context=[A-Za-z0-9%_-]+)?)$/.test(j||'')?'Microsoft Teams':'';return n?`<a class="btn" href="${esc(j)}" target="_blank" rel="noopener">Join ${n}</a>`:''};
 
 /* =================== GAME LEADERBOARD (shared by the teacher and student screens) ===================
    Word games (warm-up.html) add points per game to localStorage wu_score_<uid>; the signed-in student page copies them to board/<uid>.
@@ -2020,7 +2021,7 @@ if(STUDENT){
    +(dn.length?`<details id="c_hwdn" style="margin-top:12px" ${opn?'open':''}><summary><b>Submitted (${dn.length})</b></summary>${dn.map(hwi).join('')}</details>`:'');
   box.innerHTML=`<div class="box home"><div class="row"><h1><span class="gr">Hello, ${esc(ME?ME.name:'')}</span></h1>${CUR?'<button id="c_hmx">Back to my work</button>':''}<button id="c_game">🎮 Word games</button><button id="c_brd">🏆 Leaderboard</button><button id="c_help1">Check my device and get help</button><button id="c_hmo">Log out</button></div>
    <div class="mut" style="margin-top:-8px">${LIVE?'Your class test is open. You can start now.':nt?'Homework to do: '+nt+'. Do one task at a time. Your work saves itself, so you can take a break.':'You have nothing to do today.'}</div>
-   <div class="hgrid">${(a=>LIVE||!nt?a:a.reverse())([`<div class="card hsec"><h2>📝 Class work</h2>${cls}</div>`,`<div class="card hsec"><h2>🏠 Homework</h2>${hw}</div>`]).join('')}${ownCard()}${lesCard()}${recCard()}${LIBX.length?`<div class="card hsec"><h2>📚 Story library</h2><div class="mut">Listen, watch and read stories at your level. Then speak and write.</div><div><button class="p big" id="c_lib">Open the library</button></div></div>`:''}</div></div>`;if($('c_lib'))$('c_lib').onclick=showLib;$('c_own').onclick=showOwn;
+   <div class="hgrid">${lesSoon()?lesCard():''}${(a=>LIVE||!nt?a:a.reverse())([`<div class="card hsec"><h2>📝 Class work</h2>${cls}</div>`,`<div class="card hsec"><h2>🏠 Homework</h2>${hw}</div>`]).join('')}${ownCard()}${lesSoon()?'':lesCard()}${recCard()}${LIBX.length?`<div class="card hsec"><h2>📚 Story library</h2><div class="mut">Listen, watch and read stories at your level. Then speak and write.</div><div><button class="p big" id="c_lib">Open the library</button></div></div>`:''}</div></div>`;if($('c_lib'))$('c_lib').onclick=showLib;$('c_own').onclick=showOwn;
   $('c_hmo').onclick=logout;$('c_help1').onclick=showHelp;$('c_brd').onclick=showBoard;$('c_game').onclick=()=>window.open('warm-up.html#'+(ME&&ME.level?'lv='+ME.level+'&lock=1&':'')+'u='+encodeURIComponent(ME?ME.uid:''),'_blank');if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
   if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||CUR===LIVED.packId&&!HW&&!LB&&!LK){box.hidden=true;box.dataset.v='';return}const d=LIVED;opening('test',$('c_gocls'),d.packId,d.ver,()=>openTest(LIVED||d),showHome)};
   box.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>lookStart(LKS[+b.dataset.look],b));
@@ -2105,6 +2106,8 @@ if(STUDENT){
  const recCard=()=>{const l=Object.values(ME&&ME.recs||{}).map(x=>Object.assign({},x,{u:(x.u||[]).filter(recUrl)})).filter(x=>x.u.length).sort((a,b)=>b.t-a.t),it=x=>`<div class="hwi"><b>${esc(calDay(x.t))}</b>${x.e?`<div>${calHM(x.t)} - ${calHM(x.e)}</div>`:''}<div class="row" style="margin-top:8px">${recBtns(x.u,'Watch the recording')}</div></div>`;
   return l.length?`<div class="card hsec"><h2>🎬 Lesson recordings</h2>${l.slice(0,3).map(it).join('')}${l.length>3?`<details><summary><b>Older lessons (${l.length-3})</b></summary><div style="display:grid;gap:10px;margin-top:10px">${l.slice(3).map(it).join('')}</div></details>`:''}<div class="mut">Only for you: please do not send these links to other people. If a video does not open, tell your teacher.</div></div>`:''};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ME&&LES.length&&!box.hidden&&box.dataset.v==='home')showHome()});
+ /* from one hour before an online lesson the card goes first, so the join button needs no scrolling */
+ const lesSoon=()=>LES.some(x=>x.e>Date.now()&&x.s-Date.now()<36e5&&calMeet(x.j));
  const lesCard=()=>{const l=LES.filter(x=>x.e>Date.now()).sort((a,b)=>a.s-b.s).slice(0,3);return l.length?`<div class="card hsec"><h2>📅 Your next lessons</h2>${l.map(x=>`<div class="hwi"><b>${esc(calDay(x.s))}</b><div>${calHM(x.s)} - ${calHM(x.e)}${x.s<=Date.now()?' <span class="okt">Now</span>':''}</div>${x.j?`<div style="margin-top:8px">${calMeet(x.j)}</div>`:''}</div>`).join('')}</div>`:''};
  function showLib(){const sv=LS.get('lib_at_v1')||{},lvs=Object.keys(LVX),mine=ME&&lvs.find(k=>LVX[k].includes(ME.exam)),hasL=k=>LIBX.some(x=>x.lv===k),lv=lvs.includes(sv.lv)?sv.lv:mine&&hasL(mine)?mine:(LIBX[0]||{lv:'A2'}).lv,
   L=LIBX.filter(x=>x.lv===lv),ths=LTH.filter(h=>L.some(x=>libTh(x).includes(h[0]))),th=ths.some(h=>h[0]===sv.th)?sv.th:'',l=L.filter(x=>!th||libTh(x).includes(th)),go=o=>{LS.set('lib_at_v1',Object.assign({lv,th},o));showLib()};
@@ -2283,7 +2286,7 @@ function render(){navPaint();if(box.hidden)return;let h=PROF||HWB&&HWB.on||VIEW=
  else{const link=studentLink();
   const actS=STUDS.filter(x=>x.active!==false);
   h+=(RULESOLD?`<div class="card err">Please paste the security rules again (the new version includes the game Leaderboard). Open <b>Settings</b>, go to "Security rules", copy them and publish them again in Firebase.</div>`:'')
-  +sect('home',`${hello()}<div class="nx" id="c_next"></div><div class="card" id="c_todo"></div>`)
+  +sect('home',`${hello()}<div class="card" id="c_les" hidden></div><div class="nx" id="c_next"></div><div class="card" id="c_todo"></div>`)
   +sect('cal','<div class="card cal" id="c_cal"></div><div class="card" id="c_calm"></div>'+calSetup())
   +sect('board','<div class="card" id="c_board"><p class="mut">Loading...</p></div>')
   +sect('stu',`<div class="card"><details data-k="add" ${STUDS.some(x=>!x.archived)?'':'open'}><summary><b>Add a student</b></summary><div class="row" style="margin-top:10px"><input id="c_sn" placeholder="Full name"><input id="c_su" placeholder="Username (e.g. an.nguyen)" autocapitalize="off"><input id="c_sc" placeholder="Class (e.g. PET-T7)" style="width:130px"><input id="c_sp" placeholder="Password" value="${genPw()}" style="width:120px"><button class="p" id="c_sadd">Create account</button></div></details><div id="c_sm" class="err"></div></div>
@@ -2320,7 +2323,7 @@ function bind(){if($('c_rt'))$('c_rt').onclick=()=>{startAuth();render()};
  $('c_rulc').onclick=e=>copy($('c_rul').value,e.target);$('c_lkc').onclick=e=>copy(studentLink(),e.target);
  $('c_sadd').onclick=addStudent;if(TODO)todoPaint();else loadTodo();$('c_pick').onclick=()=>goPage('teach');
  /* each page loads its own list the first time it is opened */
- if(!LOADED.has(VIEW)){LOADED.add(VIEW);if(VIEW==='grade'&&!RES)loadResults();else if(VIEW==='hw'&&!HWT)loadHWT();else if(VIEW==='live'&&!LIB)loadLib();else if(VIEW==='lib')loadShelf();else if(VIEW==='cal')calListen();else if(VIEW==='board')boardLoad()}
+ if(!LOADED.has(VIEW)){LOADED.add(VIEW);if(VIEW==='grade'&&!RES)loadResults();else if(VIEW==='hw'&&!HWT)loadHWT();else if(VIEW==='live'&&!LIB)loadLib();else if(VIEW==='lib')loadShelf();else if((VIEW==='cal'||VIEW==='home')&&!calUn.length)calListen();else if(VIEW==='board')boardLoad()}
  if(VIEW==='board'&&BRD)boardPaint();
  box.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>profOpen(b.dataset.pf));
  box.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>changePw(STUDS.find(s=>s.uid===b.dataset.pw)));
@@ -2371,7 +2374,12 @@ function calStep(n){const d=new Date(CALV.d);if(CALV.v==='month'){d.setDate(1);d
 /* lessons that overlap share the width of the day, side by side */
 function calLanes(l){let grp=[],end=0;const out=[],flush=()=>{const n=Math.max(0,...grp.map(x=>x.c))+1;grp.forEach(x=>{x.n=n;out.push(x)});grp=[]};
  l.forEach(x=>{if(grp.length&&x.a>=end){flush();end=0}const used=grp.filter(y=>y.b>x.a).map(y=>y.c);let c=0;while(used.includes(c))c++;grp.push(Object.assign(x,{c}));end=Math.max(end,x.b)});flush();return out}
-function calPaint(){const a=$('c_cal'),b=$('c_calm');if(!a||!b)return;b.hidden=true;
+/* Today page: the lesson that is on now and the next one, with the button to enter the online room */
+let lesTick=0;
+function lesPaint(){const el=$('c_les');if(!el)return;clearTimeout(lesTick);lesTick=setTimeout(lesPaint,60000);if(el.contains(document.activeElement))return;
+ const now=Date.now(),l=(CAL&&CAL.events||[]).filter(x=>x.e>now&&x.s<calAdd(now,2)).sort((a,b)=>a.s-b.s),nx=l.find(x=>x.s>now),show=l.filter(x=>x.s<=now||x.s===nx.s);
+ el.hidden=!show.length;el.innerHTML=`<h2>Your next lesson</h2><div style="display:grid;gap:10px">${show.map(x=>{const w=calWho(CALM[calKey(x.t)]);return `<div class="hwi row"><div style="flex:1;min-width:180px"><b>${esc(x.t)}</b>${x.s<=now?' <span class="okt">Now</span>':''}<div>${esc(calDay(x.s))}, ${calHM(x.s)} - ${calHM(x.e)}${w?' · '+esc(w.name):''}</div></div>${calMeet(x.j)}</div>`}).join('')}</div>`}
+function calPaint(){lesPaint();if(VIEW!=='cal')return;const a=$('c_cal'),b=$('c_calm');if(!a||!b)return;b.hidden=true;
  if(calErr){a.innerHTML=`<div class="err">${esc(calErr)}</div>`;return}
  if(CAL===undefined){a.innerHTML='<div class="mut">Loading the schedule...</div>';return}
  const err=CAL&&CAL.err&&(CAL.errAt||0)>(CAL.syncedAt||0)?`<p class="err">The last sync failed (${esc(tm(CAL.errAt))}): ${esc(CAL.err)}</p>`:'';
@@ -2412,7 +2420,7 @@ const calOpts=k=>`<option value="">Not linked</option><option value="-" ${calVal
 async function calPick(e,k,t){const w=calWho(e.value),v=e.value;e.disabled=true;try{await calMatch(k,v);hubToast(w?'"'+t+'" belongs to '+w.name+'. They can now see these lesson times.':'Only you can see "'+t+'".')}catch(er){hubToast(errVi(er),{bad:1})}e.blur();calPaint()}
 /* details of one lesson, next to the place that was clicked */
 function calPop(x,at,c){calShut();const p=document.createElement('div');p.id='g_pop';p.className='gpo';p.style.setProperty('--ec',c);p.setAttribute('role','dialog');p.setAttribute('aria-label',x.t);const k=calKey(x.t);
- p.innerHTML=`<button class="cx" aria-label="Close">&#10005;</button><h3><i></i>${esc(x.t)}</h3><div>${esc(calDay(x.s))}<br>${calHM(x.s)} - ${calHM(x.e)}</div><div class="mut">${esc(x.cal)}</div>${calMeet(x.j)}<label>Student<select>${calOpts(k)}</select></label><div class="mut" style="font-size:13px">This applies to every lesson with this name. To change the time, edit it in Google Calendar.</div>`;
+ p.innerHTML=`<button class="cx" aria-label="Close">&#10005;</button><h3><i></i>${esc(x.t)}</h3><div>${esc(calDay(x.s))}<br>${calHM(x.s)} - ${calHM(x.e)}</div><div class="mut">${esc(x.cal)}</div>${calMeet(x.j)||'<div class="mut" style="font-size:13px">No online room. To get a join button, paste the Google Meet or Teams link into this event in Google Calendar. It appears here in about 15 minutes.</div>'}<label>Student<select>${calOpts(k)}</select></label><div class="mut" style="font-size:13px">This applies to every lesson with this name. To change the time, edit it in Google Calendar.</div>`;
  box.appendChild(p);const r=at.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,x0=box.getBoundingClientRect().left+12,cl=(v,m)=>Math.max(12,Math.min(v,m-12));let l=r.right+8;if(l+w>innerWidth-12)l=r.left-w-8;if(l<x0)l=r.left+(r.width-w)/2;p.style.left=Math.max(x0,cl(l,innerWidth-w))+'px';p.style.top=cl(r.top,innerHeight-h)+'px';
  const key=e=>{if(e.key==='Escape')shut()},off=e=>{if(!p.contains(e.target))shut(1)},shut=quiet=>{removeEventListener('keydown',key);removeEventListener('pointerdown',off,true);p.remove();if(!quiet&&at.isConnected)at.focus()};calShut=()=>{shut(1);calShut=()=>{}};
  addEventListener('keydown',key);addEventListener('pointerdown',off,true);p.querySelector('.cx').onclick=()=>shut();p.querySelector('select').onchange=async e=>{await calPick(e.target,k,x.t);shut(1)};p.querySelector('.cx').focus()}
@@ -2425,6 +2433,7 @@ function calSetup(){const n=LS.get(K_CALN)||'';return `<div class="card"><detail
   <li>Click the gear icon <b>Project Settings</b>, tick <b>Show "appsscript.json" manifest file in editor</b>. Go back to <b>Editor</b>, open <code>appsscript.json</code>, delete everything, paste <b>the settings</b> and save.</li>
   <li>Open <code>Code.gs</code> again, choose the function <b>caiDat</b>, click <b>Run</b> and allow access. If Google says the app is not verified: this is your own code, so click <b>Advanced</b> and then <b>Go to ...</b>.</li>
   <li>Come back here. The schedule appears by itself, and you can link classes to students.</li></ol>
+  <p>If an event has a Google Meet or Microsoft Teams link, you and the student of that class get a button to join. Only the link is copied, never the other notes in the event.</p>
   <p>The code also looks for your Google Meet recordings, so each lesson gets its link in <b>Profile &gt; Lessons</b>. It reads only the names and sharing of video files on your Drive, never the videos. If your sync code is older than this, copy <b>both</b> the code and the settings again and run <b>caiDat</b> again.</p></div>
   <textarea id="c_caln" style="min-height:80px" placeholder="Name of the first calendar&#10;Name of the second calendar">${esc(n)}</textarea>
   <div class="row" style="margin-top:8px"><button class="p" id="c_calc">Copy the sync code</button><button id="c_calj">Copy the settings</button></div></details></div>`}
