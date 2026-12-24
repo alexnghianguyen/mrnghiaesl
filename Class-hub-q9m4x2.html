@@ -1764,6 +1764,14 @@ body.bd{--bd:40px;--hb:40px;padding-top:40px}
 @media(max-width:700px){#htoast{bottom:128px}}
 @media(max-width:480px){#clbadge{padding:0 12px;gap:8px;font-size:13px}#clbadge b{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* game leaderboard: cards with a round animal, used on the student window, the teacher page and the full-screen view */
+.lb{--g:8px;font-variant-numeric:tabular-nums}.lbh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lbh h2{margin:0;flex:1;font-size:24px}.lbh span{border:1px solid var(--line2);border-radius:99px;padding:3px 12px;font-size:14px}
+.lbt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}:is(#cl,#c_board,#c_bfs) .lbt button{border:0;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:500;background:var(--chip);color:var(--ink)}:is(#cl,#c_board,#c_bfs) .lbt button[aria-pressed=true]{background:var(--act);color:var(--actt);font-weight:700}
+.lb ol.lbl:not(#x){list-style:none;margin:0;padding:0;display:grid;gap:var(--g)}.lbr{display:flex;align-items:center;gap:12px;background:var(--surf);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:8px 14px}.lbr.one{background:#FDF1C7;color:#1F1F1F;border-color:#D9AE3C}.lbr.one :is(.lbk,small){color:#5B5F62}.lbr.one .lbu{color:#137333}.lbr.me{border:2.5px solid var(--acc)}
+.lbk{min-width:22px;text-align:center;font-weight:700;color:var(--mut)}.lba{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:23px;line-height:1}.lbn{flex:1;min-width:0;font-weight:700;font-size:17px;overflow-wrap:anywhere}.lbn i{font-style:normal;font-size:12px;background:var(--acc);color:var(--onacc);border-radius:99px;padding:2px 9px;margin-left:8px;white-space:nowrap}.lbn small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.lbu{color:var(--ok);font-weight:700;font-size:13px;white-space:nowrap}.lbp{font-weight:800;font-size:22px}
+.lbw{border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:12px}.lbw h3{margin:0;font-size:17px}.lbw .b{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;font-size:14px;margin-top:8px}.lbw .b i{display:block;height:14px;border-radius:0 6px 6px 0;background:var(--line2)}.lbw .b.n i{background:var(--acc)}.lbw p{margin:8px 0 0;font-weight:600}
+#c_bfs{position:fixed;inset:0;z-index:998;background:var(--paper);color:var(--ink);overflow:auto;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:clamp(16px,3vh,40px) clamp(16px,5vw,80px)}#c_bfs button{font:inherit;cursor:pointer}#c_bfs .lb{--g:1.2vh;max-width:1200px;margin:0 auto}#c_bfs .lbh h2{font-size:clamp(26px,5vh,48px)}#c_bfs .lbh span{font-size:20px}#c_bfs .lbh button{border:1px solid var(--line2);background:var(--surf);color:var(--ink);border-radius:99px;padding:8px 18px}#c_bfs .lbt button{font-size:17px}#c_bfs .lbr{padding:1.1vh 24px;gap:20px;border-radius:20px}#c_bfs .lbk{font-size:clamp(18px,3vh,28px);min-width:34px}#c_bfs .lba{width:clamp(42px,6.4vh,64px);height:clamp(42px,6.4vh,64px);font-size:clamp(23px,3.6vh,36px)}#c_bfs .lbn{font-size:clamp(18px,3.2vh,30px)}#c_bfs .lbn small{font-size:16px}#c_bfs .lbp{font-size:clamp(22px,4.2vh,40px)}#c_bfs .lbu{font-size:19px}
+@media(max-width:480px){#c_board.sadlg .sab{padding:18px 14px;width:95%;max-height:92vh}}
 </style>
 <div id="cl" hidden></div>
 <script>
@@ -1894,15 +1902,27 @@ const GMS=[['all','All games'],['cw','Crossword'],['mem','Memory'],['fl','Letter
 const LVN={starters:'Pre A1 Starters',movers:'A1 Movers',flyers:'A2 Flyers',ket:'A2 Key',pet:'B1 Preliminary'};
 /* ISO week, e.g. 2026-W52: the same function is in warm-up.html */
 function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();return y+'-W'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')}
-function boardRows(docs,g,per){const W=isoWeek(),ks=g==='all'?['cw','mem','fl']:[g];
- return docs.map(x=>{const G=x.g||{};return{uid:x.uid,name:x.name||'?',cls:x.cls||'',lv:x.level||'',p:ks.reduce((s,k)=>s+(per==='week'?((G[k]||{}).w||{})[W]||0:(G[k]||{}).t||0),0)}}).filter(r=>r.p>0).sort((a,b)=>b.p-a.p)}
-function boardHTML(docs,o){const R=boardRows(docs,o.g,o.per),md=['🥇','🥈','🥉'];let rk=0,last=null;
- const btn=(a,k,n,on)=>`<button data-${a}="${k}" class="${on?'p':''}" style="margin:2px">${n}</button>`;
- return `<div class="row" style="flex-wrap:wrap;gap:4px">${GMS.map(([k,n])=>btn('bg',k,n,o.g===k)).join('')}</div>
- <div class="row" style="flex-wrap:wrap;gap:4px;margin:4px 0 8px">${btn('bp','week','This week',o.per==='week')}${btn('bp','all','All time',o.per==='all')}</div>`
- +(R.length?`<table style="width:100%;border-collapse:collapse">${R.map((r,i)=>{if(r.p!==last){rk=i+1;last=r.p}const me=r.uid===o.me;
-  return `<tr style="${me?'background:var(--okbg);font-weight:700':''}"><td style="padding:6px 8px;width:46px">${md[rk-1]||rk}</td><td style="padding:6px 8px">${esc(r.name)}${me?' (you)':''}${o.showLv&&r.lv?` <span class="mut" style="font-size:13px">${esc(LVN[r.lv]||r.lv)}</span>`:''}</td><td style="padding:6px 8px;text-align:right"><b>${r.p.toLocaleString('en-GB')}</b> pts</td></tr>`}).join('')}</table>`
- :`<p class="mut">No points yet${o.per==='week'?' this week':''}. Play Word games to get on the board!</p>`)}
+const boardKeys=g=>g==='all'?['cw','mem','fl']:[g];
+const boardWeek=(x,g,W)=>boardKeys(g).reduce((s,k)=>s+(((((x||{}).g||{})[k]||{}).w||{})[W]||0),0);
+/* rows in order; the same points give the same place */
+function boardRows(docs,g,per){const W=isoWeek();let rk=0,last=null;
+ return docs.map(x=>({uid:x.uid,name:x.name||'?',lv:x.level||'',p:per==='week'?boardWeek(x,g,W):boardKeys(g).reduce((s,k)=>s+(((x.g||{})[k]||{}).t||0),0)})).filter(r=>r.p>0).sort((a,b)=>b.p-a.p||a.name.localeCompare(b.name,'vi')).map((r,i)=>{if(r.p!==last){rk=i+1;last=r.p}r.rk=rk;return r})}
+/* each account always gets the same animal and colour; nothing is saved */
+const ANI=[...'🦊🐳🦉🐢🦋🐝🐼🐸🐧🦁🐯🐨🐰🐙🦄🐬🦔🐞🐥🦓🦒🐘🦜🐿'],ANC=['#FFD9B8','#BFE3F7','#DCCBF7','#C5EBCF','#CFDBFD','#FCE8A6','#F9CFDA','#BDEBE4'];
+function boardAni(uid){let h=5381;for(const c of String(uid))h=(h*33^c.charCodeAt(0))>>>0;return`<span class="lba" aria-hidden="true" style="background:${ANC[Math.floor(h/ANI.length)%ANC.length]}">${ANI[h%ANI.length]}</span>`}
+const boardTabs=o=>{const t=(a,l,on)=>`<div class="lbt">${l.map(([k,n])=>`<button data-${a}="${k}" aria-pressed="${on===k}">${n}</button>`).join('')}</div>`;return t('bp',[['week','This week'],['all','All time']],o.per)+t('bg',GMS,o.g)};
+/* o.base keeps the places from when this view was opened, so the arrow shows who went up since then */
+function boardList(docs,o){const R=boardRows(docs,o.g,o.per),k=[o.g,o.per,o.lv||''].join('|'),B=(o.base=o.base||{})[k]=(o.base[k]||Object.fromEntries(R.map(r=>[r.uid,r.rk])));
+ return R.length?`<ol class="lbl">${R.map(r=>{const me=r.uid===o.me,up=(B[r.uid]||0)-r.rk;
+  return`<li class="lbr${r.rk===1?' one':''}${me?' me':''}" data-u="${esc(r.uid)}"><span class="lbk">${r.rk}</span>${boardAni(r.uid)}<span class="lbn">${esc(r.name)}${me?'<i>You</i>':''}${o.showLv&&r.lv?`<small>${esc(LVN[r.lv]||r.lv)}</small>`:''}</span>${up>0?`<span class="lbu" title="${pl(up,'place')} up">▲ ${up}</span>`:''}<span class="lbp">${r.p.toLocaleString('en-GB')}</span></li>`}).join('')}</ol>`
+ :`<p class="mut">No points yet${o.per==='week'?' this week':''}. Play Word games to get on the board!</p>`}
+/* new points: put the new list in and let the cards slide from their old place */
+function boardSlide(el,html){const at={};el.querySelectorAll('[data-u]').forEach(e=>at[e.dataset.u]=e.getBoundingClientRect().top);el.innerHTML=html;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ el.querySelectorAll('[data-u]').forEach(e=>{const d=at[e.dataset.u]-e.getBoundingClientRect().top;if(d&&e.animate)e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:600,easing:'ease-in-out'})})}
+/* only the student sees this: this week next to their own last week */
+function boardMine(x,g){const a=boardWeek(x,g,isoWeek()),b=boardWeek(x,g,isoWeek(new Date(Date.now()-6048e5))),m=Math.max(a,b,1),bar=(n,v,c)=>`<div class="b ${c}"><span>${n}</span><i style="width:${v/m*100}%"></i><b>${v.toLocaleString('en-GB')}</b></div>`;
+ return`<div class="lbw"><h3>My week</h3>${bar('This week',a,'n')}${bar('Last week',b,'')}<p>${a>b?b?pl(a-b,'more point')+' than last week':'You have '+pl(a,'point')+' this week':a<b?pl(b-a,'more point')+' to reach your last week':a?'The same as last week':'Play Word games to get your first points'}</p></div>`}
 
 /* =================== STUDENT (own device, link with ?win=1&hs=...) =================== */
 if(STUDENT){
@@ -2200,7 +2220,7 @@ if(STUDENT){
    if(!d||!d.packId||(!d.on&&!CUR)){setSt('Waiting for your teacher...');return}
    if(!d.on){setSt('The class test has ended. Your work is still saved.');return}
    liveOpen(d)},e=>setSt(errVi(e)))}
- async function logout(){if(ownDraft()&&!await hubAsk('Your own work is not sent yet\nIf you log out now, you lose it.',{ok:'Log out',no:'Stay here',bad:1}))return;OWN=null;ownSave();await flushSoon();CUR=null;CURK='';if(unsub)unsub();if(hwUnsub)hwUnsub();if(libUnsub)libUnsub();if(lesUnsub)lesUnsub();if(recUnsub)recUnsub();if(ownUn)ownUn();prUn.forEach(f=>f());LES=[];await F.au.signOut(F.auth);
+ async function logout(){if(ownDraft()&&!await hubAsk('Your own work is not sent yet\nIf you log out now, you lose it.',{ok:'Log out',no:'Stay here',bad:1}))return;OWN=null;ownSave();await flushSoon();CUR=null;CURK='';brdClose();if(unsub)unsub();if(hwUnsub)hwUnsub();if(libUnsub)libUnsub();if(lesUnsub)lesUnsub();if(recUnsub)recUnsub();if(ownUn)ownUn();prUn.forEach(f=>f());LES=[];await F.au.signOut(F.auth);
   RL.ext.setStu({name:'',ans:{},sent:{},plays:{},t:0});try{localStorage.removeItem('rl_pub_v1')}catch(e){}location.reload()}
  if(!CFG){showLogin('This link is not correct. Ask your teacher for a new link.');return}
  box.hidden=false;box.innerHTML='<div class="box">Connecting...</div>';
@@ -2214,12 +2234,15 @@ if(STUDENT){
  let scLast='';const SK=()=>'wu_score_'+(ME?ME.uid:'');
  async function scoreSync(){if(!ME||!F)return;let raw='';try{raw=localStorage.getItem(SK())||''}catch(e){}if(!raw||raw===scLast)return;let g;try{g=JSON.parse(raw)}catch(e){return}if(!g||typeof g!=='object')return;
   try{await F.fs.setDoc(D('board',ME.uid),{uid:ME.uid,name:ME.name||ME.username||'',level:ME.level||'',cls:ME.className||'',g,at:Date.now()},{merge:true});scLast=raw}catch(e){}}
- async function showBoard(){const d=document.createElement('div');d.className='sadlg';d.id='c_board';const o={g:'all',per:'week',me:ME.uid};let docs=null,err='';
-  const paint=()=>{d.innerHTML=`<div class="sab"><h2>🏆 Leaderboard</h2><div class="mut" style="font-size:14px">${ME.level?esc(LVN[ME.level]||ME.level)+' students':'All students'} · points from Word games</div>${docs?boardHTML(docs,o):'<p class="mut">Loading...</p>'}${err?`<p class="err">${esc(err)}</p>`:''}<div class="row" style="margin-top:10px"><button id="bd_x">Close</button></div></div>`;
-   d.querySelector('#bd_x').onclick=()=>d.remove();d.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{o.g=b.dataset.bg;paint()});d.querySelectorAll('[data-bp]').forEach(b=>b.onclick=()=>{o.per=b.dataset.bp;paint()})};
-  document.body.appendChild(d);paint();await scoreSync();
-  try{const q=ME.level?F.fs.query(F.fs.collection(F.db,'board'),F.fs.where('level','==',ME.level)):F.fs.collection(F.db,'board');const qs=await F.fs.getDocs(q);docs=[];qs.forEach(x=>docs.push(x.data()))}catch(e){docs=[];err=e&&e.code==='permission-denied'?'The leaderboard is not ready yet. Ask your teacher.':errVi(e)}
-  if(document.body.contains(d))paint()}
+ let brdUn=null;const brdClose=()=>{if(brdUn)brdUn();brdUn=null;const d=document.getElementById('c_board');if(d)d.remove()};
+ function showBoard(){brdClose();const d=document.createElement('div');d.className='sadlg';d.id='c_board';const o={g:'all',per:'week',me:ME.uid};let docs=null;
+  d.innerHTML=`<div class="sab lb" role="dialog" aria-modal="true" aria-label="Leaderboard"><div class="lbh"><h2>🏆 Leaderboard</h2><span>${ME.level?esc(LVN[ME.level]||ME.level):'All students'}</span></div><div id="bd_t"></div><div id="bd_l"><p class="mut">Loading...</p></div><div id="bd_m"></div><p class="mut" style="font-size:14px">Points come only from Word games.</p><div class="row"><button class="red" id="bd_p">Play Word games</button><button id="bd_x">Close</button></div></div>`;
+  const q=x=>d.querySelector(x),list=()=>{if(!docs)return;boardSlide(q('#bd_l'),boardList(docs,o));q('#bd_m').innerHTML=boardMine(docs.find(x=>x.uid===ME.uid),o.g)},
+   tabs=()=>{q('#bd_t').innerHTML=boardTabs(o);d.querySelectorAll('[data-bg],[data-bp]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.bg?['g',b.dataset.bg]:['per',b.dataset.bp];o[k]=v;tabs();q(`[data-b${k==='g'?'g':'p'}="${v}"]`).focus();list()})};
+  q('#bd_x').onclick=brdClose;d.onkeydown=e=>{if(e.key==='Escape')brdClose()};q('#bd_p').onclick=()=>{const b=document.getElementById('c_game');if(b)b.click()};
+  document.body.appendChild(d);tabs();q('#bd_x').focus({preventScroll:true});scoreSync();
+  const c=F.fs.collection(F.db,'board');brdUn=F.fs.onSnapshot(ME.level?F.fs.query(c,F.fs.where('level','==',ME.level)):c,qs=>{docs=[];qs.forEach(x=>docs.push(x.data()));list()},
+   e=>{q('#bd_l').innerHTML=`<p class="err">${esc(e&&e.code==='permission-denied'?'The leaderboard is not ready yet. Ask your teacher.':errVi(e))}</p>`})}
  addEventListener('storage',e=>{if(ME&&(e.key===WK()||e.key===PK()))wordSync();if(ME&&e.key===SK())scoreSync()});addEventListener('focus',()=>{wordSync();scoreSync()});
  fb().then(()=>F.au.onAuthStateChanged(F.auth,async u=>{if(!u){ME=null;showLogin();return}
   try{const sd=await F.fs.getDoc(D('students',u.uid));if(!sd.exists()||sd.data().active===false){await F.au.signOut(F.auth);showLogin('This account is not ready or is locked. Ask your teacher.');return}
@@ -2313,7 +2336,7 @@ const copy=(t,el)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promis
 const genPw=()=>{const w='abcdefghjkmnpqrstuvwxyz',d='23456789';let s='';for(let i=0;i<4;i++)s+=w[Math.floor(Math.random()*w.length)];for(let i=0;i<4;i++)s+=d[Math.floor(Math.random()*d.length)];return s};
 function parseCfg(t){const g=k=>{const m=String(t).match(new RegExp('["\']?'+k+'["\']?\\s*:\\s*["\']([^"\']+)["\']'));return m?m[1]:''};const c={apiKey:g('apiKey'),projectId:g('projectId')};return c.apiKey&&c.projectId?c:null}
 function startAuth(){if(!CFG||authInit)return;authInit=true;AUTHERR='';
- fb().then(()=>F.au.onAuthStateChanged(F.auth,u=>{USER=u;AUTHK=true;calStop();LOADED.clear();if(lkUn){lkUn();lkUn=null;LKD={}}if(u){lookListen();loadStudents().then(hrSweep).catch(()=>{});loadTodo();probeRules();aiSync();markSweep();if(BC)bcLoop()}render()})).catch(e=>{authInit=false;AUTHERR=errVi(e);render()})}
+ fb().then(()=>F.au.onAuthStateChanged(F.auth,u=>{USER=u;AUTHK=true;calStop();brdStop();LOADED.clear();if(lkUn){lkUn();lkUn=null;LKD={}}if(u){lookListen();loadStudents().then(hrSweep).catch(()=>{});loadTodo();probeRules();aiSync();markSweep();if(BC)bcLoop()}render()})).catch(e=>{authInit=false;AUTHERR=errVi(e);render()})}
 function open(){box.hidden=false;startAuth();render()}
 window.addEventListener('rllink',()=>{if(!box.hidden&&USER&&$('c_lk'))render()});
 const how=(k,t)=>`<details class="how" data-k="${k}"><summary>How to use</summary>${t}</details>`;
@@ -3725,14 +3748,24 @@ function rvBind(){const d=PROF.rv&&PROF.rv[PROF.day],all=(a,f)=>box.querySelecto
  all('data-rvt',(b,v)=>b.oninput=()=>{d[v]=b.value;d.dirty=true});all('data-rva',(b,v)=>b.onclick=()=>rvHome(rvRows().filter(g=>rowId(g)===v)));
  $('rv_s').onclick=rvSave;$('rv_h').onclick=()=>rvHome(rvRows().filter(g=>g.cat==='focus'));$('rv_ai').onclick=e=>copy(rvText(true),e.target);$('rv_c').onclick=e=>copy(rvText(false),e.target)}
 /* teacher leaderboard page: every student's game points, by level */
-let BRD=null,BRDO={g:'all',per:'week',lv:'',err:''};
-async function boardLoad(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'board'));BRD=[];qs.forEach(x=>BRD.push(x.data()));BRDO.err=''}catch(e){BRD=[];BRDO.err=e.code==='permission-denied'?'Paste the security rules again (Settings > Security rules) so that game points can be saved and read.':errVi(e)}boardPaint()}
-function boardPaint(){const el=$('c_board');if(!el||!BRD)return;const lvs=[...new Set(BRD.map(x=>x.level||''))].sort((a,b)=>Object.keys(LVN).indexOf(a)-Object.keys(LVN).indexOf(b)),docs=BRD.filter(x=>!BRDO.lv||(x.level||'')===BRDO.lv);
- el.innerHTML=`<div class="row" style="align-items:center"><label>Level <select id="bd_lv"><option value="">All levels</option>${lvs.map(l=>`<option value="${esc(l)}"${l===BRDO.lv?' selected':''}>${esc(LVN[l]||l||'No level')}</option>`).join('')}</select></label><button id="bd_re">Refresh</button></div>
+let BRD=null,BRDO={g:'all',per:'week',lv:'',err:''},brdUn=null;
+const brdEl=id=>document.getElementById(id); /* the full-screen view is outside the page box, so $ cannot find it */
+const brdStop=()=>{if(brdUn)brdUn();brdUn=null;BRD=null;BRDO.base=null;BRDO.err='';const f=brdEl('c_bfs');if(f)f.remove()};
+const brdLvs=()=>[...new Set(BRD.map(x=>x.level||''))].sort((a,b)=>Object.keys(LVN).indexOf(a)-Object.keys(LVN).indexOf(b)),brdHTML=()=>boardList(BRD.filter(x=>!BRDO.lv||(x.level||'')===BRDO.lv),Object.assign(BRDO,{showLv:!BRDO.lv}));
+/* live: new points move the cards by themselves, on the page and on the full-screen view */
+function boardLoad(){if(brdUn)brdUn();let ks='';brdUn=F.fs.onSnapshot(F.fs.collection(F.db,'board'),qs=>{BRD=[];qs.forEach(x=>BRD.push(x.data()));BRDO.err='';const k=brdLvs().join('|'),el=$('bd_l');if(el&&k===ks)boardSlide(el,brdHTML());else boardPaint();ks=k;const f=brdEl('bf_l');if(f)boardSlide(f,brdHTML())},
+ e=>{brdUn=null;BRD=[];BRDO.err=e.code==='permission-denied'?'Paste the security rules again (Settings > Security rules) so that game points can be saved and read.':errVi(e);boardPaint()})}
+function brdTabs(el,again){el.innerHTML=boardTabs(BRDO);el.querySelectorAll('[data-bg],[data-bp]').forEach(b=>b.onclick=()=>{const g=b.dataset.bg;if(g)BRDO.g=g;else BRDO.per=b.dataset.bp;again();const n=brdEl(el.id);if(n)n.querySelector(g?`[data-bg="${g}"]`:`[data-bp="${BRDO.per}"]`).focus()})}
+function boardPaint(){const el=$('c_board');if(!el||!BRD)return;
+ el.innerHTML=`<div class="lb"><div class="row" style="align-items:center"><label>Level <select id="bd_lv"><option value="">All levels</option>${brdLvs().map(l=>`<option value="${esc(l)}"${l===BRDO.lv?' selected':''}>${esc(LVN[l]||l||'No level')}</option>`).join('')}</select></label><button id="bd_fs">Full screen</button>${BRDO.err?'<button id="bd_re">Try again</button>':''}</div>
  <div class="mut" style="font-size:14px;margin:6px 0">Students see the board for their own level from 🏆 Leaderboard on their home screen. Points come only from Word games, never from tests.${vi('Học sinh xem bảng của level mình ở nút 🏆 Leaderboard. Điểm chỉ lấy từ trò chơi, không lấy từ bài test.')}</div>
- ${BRDO.err?`<div class="err">${esc(BRDO.err)}</div>`:''}${boardHTML(docs,{g:BRDO.g,per:BRDO.per,me:'',showLv:!BRDO.lv})}`;
- $('bd_lv').onchange=e=>{BRDO.lv=e.target.value;boardPaint()};$('bd_re').onclick=()=>{el.innerHTML='<p class="mut">Loading...</p>';boardLoad()};
- el.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{BRDO.g=b.dataset.bg;boardPaint()});el.querySelectorAll('[data-bp]').forEach(b=>b.onclick=()=>{BRDO.per=b.dataset.bp;boardPaint()})}
+ <div id="bd_t"></div>${BRDO.err?`<div class="err">${esc(BRDO.err)}</div>`:`<div id="bd_l">${brdHTML()}</div>`}</div>`;
+ brdTabs($('bd_t'),boardPaint);$('bd_lv').onchange=e=>{BRDO.lv=e.target.value;boardPaint();$('bd_lv').focus()};$('bd_fs').onclick=boardFull;if($('bd_re'))$('bd_re').onclick=()=>{el.innerHTML='<p class="mut">Loading...</p>';boardLoad()}}
+/* big view for the class screen; where the browser has no full screen (iPhone) it still fills the page */
+function boardFull(){const d=document.createElement('div');d.id='c_bfs';d.tabIndex=-1;BRDO.base=null;
+ d.innerHTML=`<div class="lb"><div class="lbh"><h2>🏆 Leaderboard</h2><span>${esc(BRDO.lv?LVN[BRDO.lv]||BRDO.lv:'All levels')}</span><button id="bf_x">Close</button></div><div id="bf_t"></div><div id="bf_l"></div><p class="mut">Points come only from Word games. ▲ = places up since this screen was opened.</p></div>`;
+ document.body.appendChild(d);const paint=()=>{brdTabs(brdEl('bf_t'),paint);brdEl('bf_l').innerHTML=brdHTML()},fsc=()=>{if(!document.fullscreenElement)end()},end=()=>{document.removeEventListener('fullscreenchange',fsc);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});d.remove();boardPaint();const b=$('bd_fs');if(b)b.focus()};
+ paint();brdEl('bf_x').onclick=end;d.onkeydown=e=>{if(e.key==='Escape')end()};d.focus();if(d.requestFullscreen)d.requestFullscreen().then(()=>document.addEventListener('fullscreenchange',fsc)).catch(()=>{})}
 async function probeRules(){try{await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'profiles'),F.fs.limit(1)));await F.fs.getDoc(D('schedule','map'));await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'board'),F.fs.limit(1)));RULESOLD=false}catch(e){RULESOLD=e.code==='permission-denied'}render()}
 async function loadLib(){try{const [qs,pd]=await Promise.all([F.fs.getDocs(F.fs.collection(F.db,'packs')),F.fs.getDoc(D('sessions','practice'))]);prIndex(pd);LIB=[];qs.forEach(d=>LIB.push(Object.assign({id:d.id},d.data())));LIB.sort(SHF.order)}catch(e){hubToast(errVi(e),{bad:1});return}render()}
 async function uploadLocal(){const m=$('c_libm'),list=await RL.ext.listPacks();if(!list.length){m.textContent='There are no tests on this device yet.';return}
