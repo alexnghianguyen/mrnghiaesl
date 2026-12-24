@@ -356,14 +356,27 @@ Mở **Profile > Goals** để xem:
 
 - **Hours before Class hub**: thầy cô ước lượng số giờ đã học trước đây, gõ vào rồi bấm **Save**.
 - **Buổi học trên lịch**: buổi đã kết thúc của lớp đã ghép với học sinh (**Schedule > Link classes to students**) được cộng tự động theo giờ bắt đầu và kết thúc.
-- **Add a lesson**: thêm buổi không có trên lịch.
-- **... recorded: check or change**: bỏ tick buổi học sinh nghỉ, hoặc sửa số giờ. Xoá trống ô giờ để dùng lại giờ trên lịch.
+- Từng buổi học nằm ở tab **Lessons** (xem mục dưới): thêm buổi, bỏ tick buổi nghỉ, sửa số giờ.
 
 Lưu ý:
 
 - Đủ giờ không có nghĩa là đã đạt trình độ. Cambridge ghi đây chỉ là hướng dẫn. Giờ làm bài về nhà không được tính.
-- Lịch chỉ chép buổi học từ khoảng đầu tháng này. Class hub lưu lại giờ mỗi khi thầy cô đăng nhập hoặc mở một Profile, nên hãy mở ít nhất một lần sau buổi học cuối của tháng, trước khi sang tháng mới. Buổi bị sót thì thêm bằng **Add a lesson**.
+- Lịch chỉ chép buổi học từ khoảng đầu tháng này. Class hub lưu lại giờ mỗi khi thầy cô đăng nhập hoặc mở một Profile, nên hãy mở ít nhất một lần sau buổi học cuối của tháng, trước khi sang tháng mới. Buổi bị sót thì thêm bằng **Lessons > Add a lesson**.
 - Trong những ngày lịch còn giữ, xoá hoặc dời buổi trong Google Calendar thì giờ học cũng đổi theo. Các tháng trước không bị ảnh hưởng.
+
+## Danh sách buổi học và link ghi hình (Lessons)
+
+**Profile > Lessons** liệt kê từng buổi học của học sinh kèm link video. Video vẫn nằm trên Google Drive của thầy cô, Class hub chỉ lưu link.
+
+- **Add a lesson**: thêm buổi không có trên lịch. Bỏ tick **Counts** nếu học sinh nghỉ. Sửa số giờ nếu cần; xoá trống ô giờ để dùng lại giờ trên lịch.
+- **Video Google Meet** được gắn tự động theo giờ bắt đầu ghi (sớm hơn giờ học tối đa 30 phút, hoặc trong giờ học), thường trong khoảng 2 giờ sau buổi học. Nếu ghi làm nhiều đoạn thì hiện part 1, part 2. Nếu hai học sinh có buổi gần cùng giờ và máy không phân biệt được thì để trống, thầy cô tự dán link.
+- **Add link / Change**: dán link Teams, Zoom hoặc sửa link sai.
+- **Student can see it**: tick thì học sinh thấy video ở thẻ **Lesson recordings** trên trang của mình. Mặc định là không tick.
+- Muốn học sinh mở được, video trên Drive cũng phải được chia sẻ: mở video, bấm **Share > Anyone with the link**. Khi đó **ai có link cũng xem được**. Muốn chặn hẳn thì tắt chia sẻ trên Drive, vì bỏ tick chỉ gỡ link khỏi trang học sinh.
+
+**Bật lần đầu (nếu đã cài đồng bộ lịch từ trước):** vào **Schedule > Set up Google Calendar sync**, sao chép lại **cả** mã đồng bộ (`Code.gs`) **và** phần cài đặt (`appsscript.json`), dán đè, lưu, chạy lại hàm **caiDat** và cho phép quyền mới. Quyền này chỉ đọc tên file và thông tin chia sẻ trên Drive, không đọc nội dung video. Không cần dán lại Luật bảo mật.
+
+Chỉ tìm video từ khoảng đầu tháng này. Link được lưu lại mỗi khi thầy cô đăng nhập hoặc mở một Profile; video cũ hơn thì dán bằng tay.
 
 ## Bảng xếp hạng trò chơi (Leaderboard)
 

@@ -1,4 +1,4 @@
-// Đồng bộ lịch dạy từ Google Calendar sang Class hub. Chỉ đọc lịch, không bao giờ sửa lịch.
+// Đồng bộ lịch dạy từ Google Calendar sang Class hub, kèm link video buổi học trên Google Drive. Chỉ đọc, không bao giờ sửa lịch hay file.
 // Cách cài: mở Class hub > Schedule > "Set up Google Calendar sync". Hai dòng dưới được Class hub tự điền khi bấm "Copy the sync code".
 // Mã này chạy trong tài khoản Google của thầy cô, nên không cần và không chứa mật khẩu hay link lịch bí mật.
 const PROJECT_ID = '__PROJECT_ID__';
@@ -32,6 +32,43 @@ function dongBo() {
     } catch (e2) {}
     throw e;
   }
+  // Lỗi ở phần video không được làm hỏng phần lịch.
+  try {
+    const dau = khoang().dau;
+    ghiVideo({ files: docVideo(dau), from: dau.getTime(), syncedAt: Date.now(), err: '' });
+  } catch (e) {
+    console.log('Recordings: ' + e.message);
+    try { ghiVideo({ err: String(e.message || e).slice(0, 400), errAt: Date.now() }); } catch (e2) {}
+  }
+}
+
+/* ---------- tìm video buổi học trên Google Drive ---------- */
+// Chỉ đọc tên file và chế độ chia sẻ, không đọc nội dung video. Tên file không được chép sang Firebase.
+function docVideo(dau) {
+  if (typeof Drive === 'undefined') throw new Error('The settings (appsscript.json) are old.');
+  const ra = [];
+  let trang;
+  do {
+    const r = Drive.Files.list({ q: "mimeType contains 'video/' and 'me' in owners and trashed = false and createdTime > '" + dau.toISOString() + "'", fields: 'nextPageToken,files(id,name,permissions(type))', pageSize: 100, pageToken: trang });
+    (r.files || []).forEach(f => {
+      const s = gioVideo(f.name);
+      if (s) ra.push({ i: f.id, s: s, c: (String(f.name).match(/^[a-z]{3}-[a-z]{4}-[a-z]{3}(?= )/) || [''])[0], p: (f.permissions || []).some(x => x.type === 'anyone') ? 1 : 0 });
+    });
+    trang = r.nextPageToken;
+  } while (trang);
+  return ra.sort((a, b) => a.s - b.s);
+}
+
+// Giờ bắt đầu ghi nằm trong tên file Google Meet: "abc-defg-hij (2026-12-23 17:55 GMT+7)" hoặc "Tên buổi - 2026/12/16 17:45 GMT+07:00 - Recording"
+function gioVideo(ten) {
+  const m = String(ten).match(/(\d{4})[-\/](\d\d)[-\/](\d\d) (\d\d):(\d\d) GMT(?:([+-])(\d{1,2})(?::(\d\d))?)?/);
+  if (!m) return 0;
+  const lech = (m[6] === '-' ? -1 : 1) * ((+m[7] || 0) * 60 + (+m[8] || 0));
+  return Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) - lech * 60000;
+}
+
+function ghiVideo(o) {
+  goi(':commit', { writes: [{ update: { name: GOC + '/schedule/rec', fields: ma(o).mapValue.fields }, updateMask: { fieldPaths: Object.keys(o) } }] });
 }
 
 /* ---------- đọc Google Calendar ---------- */
