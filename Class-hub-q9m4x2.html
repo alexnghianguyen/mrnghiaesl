@@ -1865,11 +1865,11 @@ const calMeet=j=>{const n=/^https:\/\/meet\.google\.com\/[a-z-]+$/.test(j||'')?'
 /* =================== GAME LEADERBOARD (shared by the teacher and student screens) ===================
    Word games (warm-up.html) add points per game to localStorage wu_score_<uid>; the signed-in student page copies them to board/<uid>.
    A board document holds only the name, level, class and game points: never test results. */
-const GMS=[['all','All games'],['cw','Crossword'],['mem','Memory'],['fl','Letter Flower']];
+const GMS=[['all','All games'],['cw','Crossword'],['mem','Memory'],['fl','Letter Flower'],['sb','Spelling Bee']];
 const LVN={starters:'Pre A1 Starters',movers:'A1 Movers',flyers:'A2 Flyers',ket:'A2 Key',pet:'B1 Preliminary'};
 /* ISO week, e.g. 2026-W52: the same function is in warm-up.html */
 function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();return y+'-W'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')}
-const boardKeys=g=>g==='all'?['cw','mem','fl']:[g];
+const boardKeys=g=>g==='all'?['cw','mem','fl','sb']:[g];
 const boardWeek=(x,g,W)=>boardKeys(g).reduce((s,k)=>s+(((((x||{}).g||{})[k]||{}).w||{})[W]||0),0);
 /* rows in order; the same points give the same place */
 function boardRows(docs,g,per){const W=isoWeek();let rk=0,last=null;
@@ -3322,12 +3322,12 @@ const cChip=(w,l,t)=>`<span title="${esc(l==='X'?'Not in the CEFR lists':l)}${t?
 const cLegend=()=>CEFR6.concat('X').map(l=>`<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:13px"><i style="width:12px;height:12px;border-radius:3px;background:${CEFRC[l]};display:inline-block"></i>${l==='X'?'Not in the lists':l}</span>`).join('');
 /* vocabulary baseline from Word games, by CEFR level, plus the game history */
 function wordsCard(){const W=PROF.words||{},ws=Object.keys(W),PL=Object.values(PROF.plays||{}).filter(p=>p&&p.t).sort((a,b)=>b.t-a.t);
- const GN={cw:'Crossword',mem:'Memory',fl:'Letter Flower'},known=ws.filter(w=>(W[w]||{}).s||(W[w]||{}).r),help=ws.filter(w=>!(W[w]||{}).s&&!(W[w]||{}).r);
+ const GN={cw:'Crossword',mem:'Memory',fl:'Letter Flower',sb:'Spelling Bee'},known=ws.filter(w=>(W[w]||{}).s||(W[w]||{}).r),help=ws.filter(w=>!(W[w]||{}).s&&!(W[w]||{}).r);
  const ks=new Set(ws.map(w=>w.toLowerCase())),notyet=[...new Set(PL.flatMap(p=>(p.miss||[]).map(w=>String(w).toLowerCase())))].filter(w=>!ks.has(w));
  const lv={};ws.forEach(w=>lv[w]=cefrOf(w,(W[w]||{}).b));notyet.forEach(w=>lv[w]=cefrOf(w));
  const by=a=>{const o={};CEFR6.concat('X').forEach(l=>o[l]=[]);a.forEach(w=>o[lv[w]].push(w));Object.values(o).forEach(x=>x.sort());return o};
  const K=by(known),H=by(help),N=by(notyet);
- let h=`<div class="card"><h2>Word games baseline (CEFR)</h2><div class="mut" style="font-size:14px">Recorded when the student plays 🎮 Word games from the student page (logged in). <b>Known</b>: spelt correctly in Crossword or Letter Flower without Help, or matched in Memory. <b>Needs practice</b>: found only with Help. <b>Not yet</b>: met in a game but not found or matched yet; a word moves to Known when the student gets it later. Levels A1-B1 follow the Cambridge lists (Starters and Movers = A1, Flyers and Key = A2, Preliminary = B1); B2-C2 follow CEFR-J and Octanove C1/C2.</div>`;
+ let h=`<div class="card"><h2>Word games baseline (CEFR)</h2><div class="mut" style="font-size:14px">Recorded when the student plays 🎮 Word games from the student page (logged in). <b>Known</b>: spelt correctly in Crossword or Letter Flower without Help, spelt right first time in Spelling Bee, or matched in Memory. <b>Needs practice</b>: found only with Help, or right only on the second try in Spelling Bee. <b>Not yet</b>: met in a game but not found or matched yet; a word moves to Known when the student gets it later. Levels A1-B1 follow the Cambridge lists (Starters and Movers = A1, Flyers and Key = A2, Preliminary = B1); B2-C2 follow CEFR-J and Octanove C1/C2.</div>`;
  if(!ws.length&&!PL.length)return h+'<p class="mut">No games yet. After playing, the student opens the student page again and the record is sent.</p></div>';
  if(!CEFRL&&CEFRLE!=='x')h+='<div class="mut" style="font-size:14px">Loading CEFR levels...</div>';
  const tot=known.length||1;
@@ -3346,7 +3346,7 @@ function wordsCard(){const W=PROF.words||{},ws=Object.keys(W),PL=Object.values(P
  h+=`<div class="row" style="align-items:center;gap:14px"><label>Game <select data-pgf="gf"><option value="">All games</option>${Object.entries(GN).map(([k,n])=>`<option value="${k}"${k===f?' selected':''}>${n}</option>`).join('')}</select></label>
   <span><b>${PL.length}</b> games · ${mm(PL.reduce((a,p)=>a+(p.d||0),0))} in total · last game ${new Date(PL[0].t).toLocaleDateString('en-GB')}</span>
   <span class="mut">Points, last 4 weeks: ${wk.map((x,i)=>`${x.slice(5)} <b>${wp[i]}</b>`).join(' · ')}</span></div>`;
- const res=p=>p.g==='cw'?`${p.n||0}/${p.tot||0} words${p.help?`, Help ${p.help}×`:''}${p.fin?', finished':''}`:p.g==='mem'?`${p.n||0}/${p.tot||0} pairs, ${p.moves||0} moves${p.fin?', finished':''}`:`${p.n||0}/${p.tot||0} words${p.bonus?`, ${p.bonus} bonus`:''}${p.rank?`, ${esc(p.rank)}`:''}${p.help?`, Help ${p.help}×`:''}`;
+ const res=p=>p.g==='sb'?`${(p.it||[]).filter(x=>x.ok===1).length}/${p.tot||0} right first time${(p.it||[]).some(x=>x.ok===2)?`, ${(p.it||[]).filter(x=>x.ok===2).length} on 2nd try`:''}${(p.it||[]).some(x=>x.ok!==1&&x.a&&x.a.length)?'<div class="mut" style="font-size:13px">'+(p.it||[]).filter(x=>x.ok!==1&&x.a&&x.a.length).slice(0,6).map(x=>esc(x.a.join(', '))+' → <b>'+esc(x.w)+'</b>').join('; ')+'</div>':''}${(p.it||[]).some(x=>x.d||x.p||x.sl)?`<div class="mut" style="font-size:13px">Asked: definition ${(p.it||[]).reduce((a,x)=>a+(x.d?1:0),0)}×, part of speech ${(p.it||[]).reduce((a,x)=>a+(x.p?1:0),0)}×, slow ${(p.it||[]).reduce((a,x)=>a+(x.sl?1:0),0)}×</div>`:''}`:p.g==='cw'?`${p.n||0}/${p.tot||0} words${p.help?`, Help ${p.help}×`:''}${p.fin?', finished':''}`:p.g==='mem'?`${p.n||0}/${p.tot||0} pairs, ${p.moves||0} moves${p.fin?', finished':''}`:`${p.n||0}/${p.tot||0} words${p.bonus?`, ${p.bonus} bonus`:''}${p.rank?`, ${esc(p.rank)}`:''}${p.help?`, Help ${p.help}×`:''}`;
  h+=`<div class="tw"><table style="margin-top:8px"><tr><th>Date</th><th>Game</th><th>Words</th><th>Time</th><th>Points</th><th>Result</th><th>Not yet</th></tr>${L.slice(0,PROF.gn||30).map(p=>{const m=(p.miss||[]).filter(w=>!ks.has(String(w).toLowerCase()));return `<tr><td style="white-space:nowrap">${new Date(p.t).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${GN[p.g]||esc(p.g)}</td><td>${esc(p.src||'')}</td><td>${mm(p.d||0)}</td><td><b>${p.p||0}</b></td><td>${res(p)}</td><td>${m.slice(0,8).map(w=>cChip(w,cefrOf(w))).join('')}${m.length>8?` <span class="mut">+${m.length-8}</span>`:''}</td></tr>`}).join('')}</table></div>${L.length>(PROF.gn||30)?`<button id="pg_gn" style="margin-top:6px">Show more</button>`:''}`;
  return h+'</div>'}
 function goalView(s){const t=tgOf(s);
