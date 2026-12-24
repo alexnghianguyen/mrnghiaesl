@@ -58,9 +58,13 @@ Danh sách này nằm ở trang **Today**, tự tải khi mở. Bấm **Refresh*
 
 Thầy cô vẫn sửa lịch ở Google Calendar như bình thường. Khoảng 15 phút một lần, một đoạn mã nhỏ (Google Apps Script) chạy trong tài khoản Google của thầy cô đọc các lịch đã chọn và chép từ đầu tháng này đến khoảng 2 tháng tới sang Class hub. Đoạn mã chỉ có quyền **đọc** lịch. Miễn phí.
 
-**Xem lịch:** trang **Schedule** trình bày giống Google Calendar. Chọn **Day**, **Week** hoặc **Month**, bấm ‹ › để đổi ngày, **Today** để về hôm nay. Mỗi lịch có một màu; bỏ tick tên lịch ở cuối để ẩn. Bấm vào một buổi để xem chi tiết, vào Google Meet, hoặc chọn học sinh của lớp đó. Bấm vào ngày để mở riêng ngày đó. Muốn đổi giờ thì sửa trong Google Calendar.
+**Xem lịch:** trang **Schedule** trình bày giống Google Calendar. Chọn **Day**, **Week** hoặc **Month**, bấm ‹ › để đổi ngày, **Today** để về hôm nay. Mỗi lịch có một màu; bỏ tick tên lịch ở cuối để ẩn. Bấm vào một buổi để xem chi tiết, vào phòng học online, hoặc chọn học sinh của lớp đó. Bấm vào ngày để mở riêng ngày đó. Muốn đổi giờ thì sửa trong Google Calendar.
 
-**Ai thấy gì:** thầy cô thấy mọi buổi. Mỗi học sinh chỉ thấy ngày, giờ và nút Google Meet của chính mình ở thẻ **Your next lessons**, không thấy tên lớp. Phần mô tả trong Google Calendar không được chép (chỉ tìm link Google Meet trong đó), vì có thể chứa mật khẩu hay ghi chú riêng. Link Zoom và Teams không được chép.
+**Nút vào lớp:** buổi nào có link Google Meet hoặc Microsoft Teams trong Google Calendar thì có nút **Join Google Meet** hoặc **Join Microsoft Teams**. Thầy cô thấy nút ở thẻ **Your next lesson** trên trang **Today** và khi bấm vào buổi học trong **Schedule**. Học sinh thấy nút ở thẻ **Your next lessons**; từ một tiếng trước giờ học, thẻ này nằm trên cùng.
+
+Để thêm link Teams: mở buổi học trong Google Calendar, dán link vào ô mô tả hoặc địa điểm, bấm lưu (lớp lặp lại thì chọn áp dụng cho mọi buổi sau). Nút hiện sau khoảng 15 phút. Nếu buổi có cả hai link thì dùng Google Meet. Nếu thầy cô cài đồng bộ trước khi có nút Teams: bấm **Copy the sync code** và **Copy the settings** trong **Schedule**, dán đè lên mã cũ ở script.google.com rồi chạy lại **caiDat**.
+
+**Ai thấy gì:** thầy cô thấy mọi buổi. Mỗi học sinh chỉ thấy ngày, giờ và nút vào lớp của chính mình ở thẻ **Your next lessons**, không thấy tên lớp. Phần mô tả trong Google Calendar không được chép (chỉ tìm link Google Meet và Teams trong đó), vì có thể chứa mật khẩu hay ghi chú riêng. Mã vào phòng nằm sẵn trong link Teams, nên chỉ học sinh của lớp đó thấy link. Link Zoom không được chép.
 
 **Cài một lần, trên máy tính:**
 
@@ -115,6 +119,27 @@ Mọi chỗ chọn đề đi theo cùng một thứ tự: **Level → Exam → B
  Lúc bấm "Start sharing", học sinh nhận đúng Test và part đang mở. Sau đó thầy cô bấm part khác thì máy học sinh chỉ chuyển theo khi nút 🔗 **Link student screens** đang bật. Học sinh chỉ thấy và tự chuyển giữa các part của Test đang chọn.
 
 Khung **Student is working** luôn hiện part mà học sinh đang mở. Khung **All of Test** hiện các part của Test đó, part đang làm nằm trên cùng.
+
+## Học sinh tự luyện (Practice)
+
+Học sinh tự chọn một part trong kho đề và luyện ở level của mình, hoặc cao hơn 1-2 bậc CEFR. Hiện có Reading, Listening, Grammar và Vocabulary. Writing, Speaking, truyện và bài Listening không có âm thanh chưa có trong mục này.
+
+**Thầy cô mở sách (làm trước)**
+
+1. Mở **Share a test > Online library**. Mọi sách ban đầu đều đóng.
+2. Ở dòng của cuốn sách, bấm **Open for practice**, tick Test hoặc Unit cho học sinh luyện, rồi bấm **Save**. Đề nào để dành dạy hoặc thi thử thì để trống. Khung này ghi dung lượng đang dùng trong 1024 MB miễn phí.
+3. Muốn mở thêm hoặc đóng lại, bấm **Change**. Khi đóng, bản luyện bị xoá, còn bài học sinh đã làm vẫn được giữ.
+
+**Cài đặt cho từng em**: hồ sơ học sinh > tab **Practice** > **Change**.
+
+- **Practice level**: level hiện tại của em. Nếu chưa đặt, máy lấy theo Goals. Goals là kỳ thi mục tiêu nên có thể cao hơn sức thật; khi đó thầy cô nên đặt lại. Em chưa có level thì không thấy thẻ Practice.
+- Được luyện cao hơn 0, 1 hay 2 bậc (ban đầu là 2), và số part mỗi ngày (ban đầu là 2).
+
+**Học sinh** bấm **Choose a part** ở thẻ **Practice** trên trang chủ, chọn **Level → Exam → Book → Unit → Part** rồi bấm **Start**. Mỗi lần chỉ mở một part: nộp bài hoặc bỏ part đó thì mới mở part khác. Nộp xong, em chỉ thấy "Submitted", không thấy điểm, đúng/sai hay đáp án. Nếu còn bài về nhà, máy nhắc làm bài về nhà trước nhưng không khoá.
+
+**Xem kết quả**: hồ sơ học sinh > tab **Practice**. Bấm **See details** để xem từng câu. Kết quả này không tính vào Progress, Weak areas hay Next lesson. Điểm tính theo câu trả lời đầu tiên; câu sửa lại sau đó được ghi riêng ("then corrected").
+
+**Về đáp án**: bản luyện gửi xuống máy học sinh không có đáp án và lời thoại; máy của thầy cô chấm bằng đề gốc. Tuy vậy, đề phát trên lớp hoặc giao về nhà vẫn có đáp án đi kèm trong file, và học sinh rành kỹ thuật có thể tìm được.
 
 ## Chọn part cho buổi học (Today's parts)
 
