@@ -354,7 +354,13 @@ Mở **Profile > Goals** để xem:
 
 Đầu tab **Profile > Goals** có tổng số giờ học của học sinh, so với mốc giờ tích lũy của Cambridge cho CEFR goal đang chọn (A1 90-100, A2 180-200, B1 350-400, B2 500-600, C1 700-800, C2 1000-1200). Chỉ giáo viên xem được.
 
-- **Hours before Class hub**: thầy cô ước lượng số giờ đã học trước đây, gõ vào rồi bấm **Save**.
+- **Baseline results > Add a result**: nhập kết quả thi để tính giờ từ mức học sinh đã đạt, không đếm lại từ đầu.
+  - **Real exam**: gõ điểm tổng trên phiếu kết quả (Statement of Results).
+  - **Cambridge practice test**: gõ điểm từng kỹ năng, máy đổi sang thang điểm Cambridge (ước lượng). Điểm cách ngưỡng khoảng 3 điểm có nhắc cần kiểm tra lại.
+  - **Another test, or my own estimate**: tự chọn mức CEFR.
+  - Điểm quyết định mức, không phải tên bài thi: PET 145 là B1, PET 132 là A2. Kết quả mới nhất được dùng; bấm ô tròn ở cột **Used** để dùng kết quả khác.
+  - Khi có baseline, máy chỉ cộng các buổi học **sau** ngày của kết quả đó, rồi báo số giờ còn lại và số tuần ước tính theo nhịp học 4 tuần gần nhất.
+- **Hours before Class hub**: chỉ dùng khi chưa có baseline. Thầy cô ước lượng số giờ đã học trước đây, gõ vào rồi bấm **Save**.
 - **Buổi học trên lịch**: buổi đã kết thúc của lớp đã ghép với học sinh (**Schedule > Link classes to students**) được cộng tự động theo giờ bắt đầu và kết thúc.
 - Từng buổi học nằm ở tab **Lessons** (xem mục dưới): thêm buổi, bỏ tick buổi nghỉ, sửa số giờ.
 
