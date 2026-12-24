@@ -392,7 +392,7 @@ const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%
 /* typing vs pasting, per answer box: k = characters typed, p = number of pastes, pc = characters pasted */
 const typSus=(o,len)=>!!o&&o.pc>=20&&o.pc>=.3*Math.max(len||0,1);
 const typTxt=(o,len)=>o?`Typed ${o.k||0} characters${o.p?`, pasted ${o.p}× (${o.pc} characters)`:', no pasting'}`:'';
-function timerTxt(){if(!CTL.tmin)return '';if(!CTL.tend)return fmtT(CTL.tmin*60);const l=(CTL.tend-Date.now())/1000;return l>0?fmtT(l):'Time is up'}
+function timerTxt(){if(!CTL.tmin)return '';if(!CTL.tend)return fmtT(CTL.tmin*60);const l=(CTL.tend-Date.now())/1000;return l>0?fmtT(l):l>-600?'Time is up':''}
 function secStats(x){const A=STU.ans[SK(x)]||{},it=x.items;return{done:it.filter(i=>(A[i.n]||'')!=='').length,tot:it.length}}
 function thanks(){const d=document.createElement('div');d.className='sadlg';
  d.innerHTML=`<div class="sab" style="text-align:center"><div style="font-size:48px">🌟</div><h2>Thank you! You have finished.</h2><p>Well done for trying hard. Your work is saved.</p><p>You can have a rest now.</p><p><b>Have a good day!</b></p><button class="red" id="tyok">OK</button></div>`;
@@ -465,7 +465,7 @@ const PTOOL=[['fill','Colour','Tap a thing to colour it',PSV('<path d="M11 3 3.5
 const PTL=[['line','Line','Draw a line from a name to a person',PSV('<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M6.500 17.500 17.500 6.500"/>')],['pen','Draw','Draw the line by hand',PTOOL[1][3]],['rub','Rubber','Tap a line to take it away',PTOOL[4][3]]],ptools=s=>s.scene.lines?PTL:PTOOL;
 const picBar=s=>{const T=ptools(s);if(!T.some(t=>t[0]===PT.tool))PT.tool=T[0][0];return `<div class="ptl" id="ptl"><div class="ptt">${T.map(t=>`<button data-pt="${t[0]}" aria-pressed="${PT.tool===t[0]}" title="${t[2]}">${t[3]}<span>${t[1]}</span></button>`).join('')}<button id="pun" title="Take back the last thing you did">${PSV('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>')}<span>Undo</span></button></div>${s.scene.lines?'':`<div class="ptc" role="group" aria-label="Colours">${PCOL.map(c=>`<button data-pc="${c[0]}" aria-label="${c[0]}" aria-pressed="${PT.col===c[0]}" style="--c:${c[1]}"></button>`).join('')}</div>`}</div>`};
 /* what the student sees next to a question: which colour was used, never the name of the thing and never right or wrong */
-function picCard(s,it){const v=(STU.ans[SK(s)]||{})[it.n]||'';if(!v)return '<div class="sfn">Nothing on the picture yet.</div>';
+function picCard(s,it){const v=(STU.ans[SK(s)]||{})[it.n]||'';if(!v)return '<div class="sfn">Answer on the picture.</div>';
  const c=it.pic==='l'?'<b>✓ line</b>':it.pic==='c'?PCOL.filter(x=>new RegExp(': '+x[0]+'\\b').test(v)).map(x=>`<i class="pdot" style="background:${x[1]}"></i>`).join(''):`<b>${esc(v.split(' + ').map(x=>x.slice(x.lastIndexOf(': ')+2).replace(PEND,'✎')).join(', '))}</b>`;
  return `<div class="row">${c}<button data-psh="${esc(it.n)}">Show me</button></div>`}
 /* which thing a hand-drawn line belongs to: the one that holds most of its points */
@@ -510,8 +510,8 @@ function picBind(s,refresh){const svg=root.querySelector('#pgs svg.pic');if(!svg
  svg.addEventListener('pointerup',end(1));svg.addEventListener('pointercancel',end(0));
  /* stops iPad scrolling, and "Scribble" turning the Apple Pencil into typing, while drawing */
  ['touchstart','touchmove'].forEach(n=>svg.addEventListener(n,e=>{if(PDRAW.test(PT.tool)&&e.cancelable)e.preventDefault()},{passive:false}));
- /* a line needs both ends on the screen: show the whole picture */
- if(s.scene.lines){const vp=$('vp'),fit=()=>{if(!svg.isConnected){ro.disconnect();return}svg.style.maxWidth=Math.max(60,Math.min(100,(vp.clientHeight-4)*s.scene.w/s.scene.h/vp.clientWidth*100))+'%'},ro=new ResizeObserver(fit);ro.observe(vp)}
+ /* at 100% the whole picture is on the screen; on a phone only for lines, which need both ends */
+ if(s.scene.lines||innerWidth>700){const vp=$('vp'),fit=()=>{if(!svg.isConnected){ro.disconnect();return}svg.style.maxWidth=Math.max(60,Math.min(100,(vp.clientHeight-4)*s.scene.w/s.scene.h/vp.clientWidth*100))+'%'},ro=new ResizeObserver(fit);ro.observe(vp)}
  $('rp').addEventListener('click',e=>{const b=e.target.closest('[data-psh]');if(!b)return;if(innerWidth<=700)root.querySelector('.seg [data-pv=d]').click();const v=(STU.ans[k]||{})[b.dataset.psh]||'',l=R.filter(r=>v.split(' + ').some(x=>x.startsWith(r.name+': ')||s.scene.lines&&x.endsWith(': '+r.name))).map(r=>r.id),E=[...svg.querySelectorAll('[data-r]')].filter(x=>l.includes(x.getAttribute('data-r')));
   if(E[0])E[0].scrollIntoView({block:'center',inline:'center',behavior:'smooth'});E.forEach(x=>{x.classList.add('sh');setTimeout(()=>x.classList.remove('sh'),2400)})});
  ui()}
@@ -549,7 +549,7 @@ function renderStudent(){const s=SEC();if(LSN&&(!s||LSN.k!==SK(s)))lsnStop();
  ${pgn?`<div class="seg"><button data-pv="d" aria-pressed="${pv==='d'}">${s.scene?'Picture':'Test page'}</button><button data-pv="q" aria-pressed="${pv==='q'}">Questions</button></div>`:''}
  <div class="rs${pgn?'':' nop'}${s.scene?' pscn':''}" id="rs" data-pv="${pv}" style="grid-template-columns:${s.scene?Math.max(UI.w,64):UI.w}% 10px minmax(0,1fr)">
   <div class="lp"><div class="row zb"><button id="zo" title="Zoom out">-</button><input type="range" id="zr" min="50" max="300" step="5" value="${ZM.z}" style="flex:1;min-width:90px"><button id="zi" title="Zoom in">+</button><b id="zl" style="min-width:46px">${ZM.z}%</b><button id="z1">100%</button><button id="zm" ${s.scene?'hidden':''}>${ZM.one?'1 page per row':'2 pages per row'}</button></div>
-   ${s.scene?picBar(s):''}<div class="vp" id="vp"><div class="pg ${ZM.one||pgn<2?'one':''}" id="pgs" style="width:${ZM.z}%">${s.scene?picSVG(s,{cls:s.scene.lines?'ln':''}):(s.pages||[]).map(p=>`<img src="${p}" alt="test page" draggable="false">`).join('')}</div></div>${s.scene?'':'<div class="mut zbn" style="font-size:13px">Drag the page to move it. Ctrl + scroll also zooms.</div>'}</div>
+   ${s.scene?picBar(s):''}<div class="vp" id="vp"><div class="pg ${ZM.one||pgn<2?'one':''}" id="pgs" style="width:${ZM.z}%">${s.scene?picSVG(s,{cls:'ln'}):(s.pages||[]).map(p=>`<img src="${p}" alt="test page" draggable="false">`).join('')}</div></div>${s.scene?'':'<div class="mut zbn" style="font-size:13px">Drag the page to move it. Ctrl + scroll also zooms.</div>'}</div>
   <div class="dv" id="dv" title="Drag to resize"></div>
   <div class="rp" id="rp" style="--fs:${UI.fs}">
    <div id="lkn">${lkTop(s)}</div>${howTo(s,st)}
@@ -692,7 +692,8 @@ async function setAudio(sid,patch){const p=await DB.get(CTL.pack),x=p&&p.section
 async function removePack(id){const p=PACKS.find(x=>x.id===id);if(!p)return;if(!await hubAsk('Remove the book "'+bookOf(p)+'" from this device'+(window.CLOUD_LIB&&window.CLOUD_LIB.on()?' and from the online library':'')+'?\nStudents\' saved work is kept. To use the book again, load its .json file.',{ok:'Remove',bad:1}))return;
  await DB.del(id);window.dispatchEvent(new CustomEvent('rlpackdel',{detail:{id}}));PACKS=await DB.all();CTL.pack=PACKS[0]?PACKS[0].id:'';await pickPack(CTL.pack);if(PACK){CTL.test=testsOf()[0];CTL.sid=firstOfTest(CTL.test).id}ctlSave();flash('Removed: '+bookOf(p));render()}
 function normPack(p){if(!p)return p;p.sections.forEach(x=>{const k=skillOf(x),used=new Set((x.items||[]).map(i=>String(i.n==null?'':i.n)));(x.items||[]).forEach((it,i)=>{if(it.n==null||it.n===''){let n=i+1;while(used.has(String(n)))n+='+';it.n=n;used.add(String(n))}});(x.items||[]).forEach(it=>{if(it.type!=='self')return;if(k==='writing'){it.type='essay';it.prompt=it.prompt||it.q||it.text||''}else if(k==='speaking'){it.type='speak';it.q=it.q||it.prompt||it.text||''}})});return p}
-async function pickPack(id){PACK=id?normPack(await DB.get(id)):null;if(PACK&&!PACK.sections.find(s=>s.id===CTL.sid))CTL.sid=PACK.sections[0].id;if(PACK&&!WIN)CTL.test=testOf(SEC())}
+async function pickPack(id){if(!WIN&&PACK&&PACK.id!==id&&CTL.tend<Date.now())CTL.tend=0; /* a finished timer belongs to the test before */
+ PACK=id?normPack(await DB.get(id)):null;if(PACK&&!PACK.sections.find(s=>s.id===CTL.sid))CTL.sid=PACK.sections[0].id;if(PACK&&!WIN)CTL.test=testOf(SEC())}
 function firstOfTest(t){const l=PACK.sections.filter(x=>testOf(x)===t);return (bySkill(l)[0]||[0,l])[1][0]||l[0]}
 let HOW=0;
 const dotTxt=l=>l?'Student is working':STU.remote?'Disconnected or not active':'No student is working yet';
