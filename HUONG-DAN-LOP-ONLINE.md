@@ -350,6 +350,21 @@ Mở **Profile > Goals** để xem:
 - **Grammar progress**: máy gợi ý "Secure" khi học sinh đúng từ 80% trở lên và đã làm ít nhất 8 câu của unit. Thầy cô đổi được trạng thái. "Not learned yet" nghĩa là chưa có kết quả trong bộ này, không có nghĩa là học sinh chưa biết.
 - **Copy for lesson planning**: chọn một chủ đề từ vựng, bấm nút, rồi dán vào Claude để soạn bài cho đúng học sinh đó.
 
+## Giờ học (Study hours)
+
+Đầu tab **Profile > Goals** có tổng số giờ học của học sinh, so với mốc giờ tích lũy của Cambridge cho CEFR goal đang chọn (A1 90-100, A2 180-200, B1 350-400, B2 500-600, C1 700-800, C2 1000-1200). Chỉ giáo viên xem được.
+
+- **Hours before Class hub**: thầy cô ước lượng số giờ đã học trước đây, gõ vào rồi bấm **Save**.
+- **Buổi học trên lịch**: buổi đã kết thúc của lớp đã ghép với học sinh (**Schedule > Link classes to students**) được cộng tự động theo giờ bắt đầu và kết thúc.
+- **Add a lesson**: thêm buổi không có trên lịch.
+- **... recorded: check or change**: bỏ tick buổi học sinh nghỉ, hoặc sửa số giờ. Xoá trống ô giờ để dùng lại giờ trên lịch.
+
+Lưu ý:
+
+- Đủ giờ không có nghĩa là đã đạt trình độ. Cambridge ghi đây chỉ là hướng dẫn. Giờ làm bài về nhà không được tính.
+- Lịch chỉ chép buổi học từ khoảng đầu tháng này. Class hub lưu lại giờ mỗi khi thầy cô đăng nhập hoặc mở một Profile, nên hãy mở ít nhất một lần sau buổi học cuối của tháng, trước khi sang tháng mới. Buổi bị sót thì thêm bằng **Add a lesson**.
+- Trong những ngày lịch còn giữ, xoá hoặc dời buổi trong Google Calendar thì giờ học cũng đổi theo. Các tháng trước không bị ảnh hưởng.
+
 ## Bảng xếp hạng trò chơi (Leaderboard)
 
 Trong trò chơi, nút **Help** cho gợi ý theo bước: nghĩa hoặc chủ đề, nghe từ, rồi mới đến chữ cái. Không bao giờ hiện cả từ. Từ cần Help không được điểm và ghi vào **Needs practice**.
