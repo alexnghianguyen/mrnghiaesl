@@ -259,6 +259,20 @@ Trong **Results by day**, mở "Writing and recordings: ...". Dưới mỗi bài
 - Với bài ghi âm, bấm **Transcribe** để đổi giọng nói thành chữ.
 - Điểm, nhận xét, bản chép lời và bản nháp AI lưu ở vùng chỉ giáo viên đọc được. Điểm hiện ở cột Writing và Speaking, và có trong báo cáo ngày (.md). Học sinh làm tiếp bài thì điểm vẫn giữ nguyên.
 
+## Học sinh tự gửi bài (My own work)
+
+Học sinh gửi cho thầy cô đề của mình, hoặc ảnh bài Speaking, Writing đã làm ở sách hay app khác. Không cần dán lại Luật bảo mật.
+
+**Học sinh:** ở trang chủ, bấm **Add my work**, chọn **Writing** hoặc **Speaking**, dán đề vào ô chữ (tối đa 10.000 ký tự), bấm **Add pictures** để chụp hoặc chọn ảnh, rồi bấm **Send to my teacher**. Có thể gửi chỉ chữ, chỉ ảnh, hoặc cả hai. Mỗi lần gửi tối đa 6 ảnh. Trên máy tính có thể dán ảnh bằng Ctrl+V (Mac: Cmd+V). Nếu mất mạng, bài vẫn còn trên trang để bấm gửi lại; tải lại trang thì mất phần chưa gửi. Sau khi gửi, các em chỉ thấy "Sent" và ngày gửi, không thấy điểm.
+
+**Thầy cô:** bài mới hiện ở **Today > To do** với tên "Student's own work", và ở **Marking** theo ngày gửi, có nhãn **Own work**. Mở dòng "Own work: ..." để xem đề và ảnh; bấm vào ảnh để xem cỡ lớn.
+- Chấm bằng rubric và ghi nhận xét riêng như bài khác. Không có AI chấm nháp, vì AI ở đây không đọc được ảnh.
+- **Mark as seen**: đã xem, không chấm điểm.
+- **Message to the student**: chỉ khi bấm **Show to student** thì học sinh mới đọc được lời nhắn này. **Hide from student** để ẩn lại. Điểm và nhận xét riêng không bao giờ hiện cho học sinh.
+- **Delete**: xoá hẳn bài đó cùng ảnh, điểm và lời nhắn. Học sinh không tự xoá được.
+
+Điểm ở mục này không tính vào Progress, Weak areas và Lesson review, vì đề do học sinh tự chọn. Ảnh được thu nhỏ trước khi gửi và nằm trong Firestore, dùng chung 1 GB miễn phí với đề và bản ghi âm.
+
 ## AI helper - Trạm AI (chép lời và chấm nháp)
 
 Trạm AI là một Worker nhỏ trong tài khoản Cloudflare của thầy cô, dùng gói miễn phí. Chỉ tài khoản giáo viên gọi được trạm. Học sinh không thấy nút, điểm hay bản chép lời.
