@@ -104,7 +104,15 @@ Máy học sinh báo "còn kết nối" khoảng 8 giây một lần. Nếu hơn
 
 ## Chọn đề
 
-Ở màn hình giáo viên, chọn **Level**, rồi **Book**, rồi **Test** (hoặc Training). Bên dưới hiện các part, xếp theo kỹ năng. Lúc bấm "Start sharing", học sinh nhận đúng Test và part đang mở. Sau đó thầy cô bấm part khác thì máy học sinh chỉ chuyển theo khi nút 🔗 **Link student screens** đang bật. Học sinh chỉ thấy và tự chuyển giữa các part của Test đang chọn.
+Mọi chỗ chọn đề đi theo cùng một thứ tự: **Level → Exam → Book → Unit**, rồi tới các part xếp theo kỹ năng. Thứ tự này có ở **Teach in class**, **Homework** (Parts of books) và **Next lesson** trong hồ sơ học sinh. Bảng "Online library" ở **Share a test** cũng xếp như vậy.
+
+- Các file có tên dạng `Tên sách - Unit 3` hoặc `Tên sách - Test 2` được gộp thành một cuốn, ví dụ TOEIC 3rd Edition có 12 unit và Practice Test. Đây chỉ là cách hiển thị: file, bài làm và điểm không đổi.
+- Đề APTIS hiện ở cả B1 và B2. Đề không nhận ra được level nằm ở **Other**.
+- **Homework** mở sẵn kỳ thi mục tiêu của học sinh nếu kỳ thi đó đã có sách.
+
+**Bộ lọc** ở phía trên (Teach in class và Homework): **Type** (dạng bài: Skills practice, Grammar, Vocabulary, Pronunciation...), **Skill** (kỹ năng) và **Task** (cách làm: trắc nghiệm, gõ đáp án, viết, nói, vẽ và tô màu). Chỗ nào không có bài phù hợp thì mờ đi. Bấm **Clear filters** để bỏ lọc. Sách ghi "not checked yet" là sách online chưa mở trên máy này lần nào, mở một lần là máy biết trong sách có dạng bài gì.
+
+ Lúc bấm "Start sharing", học sinh nhận đúng Test và part đang mở. Sau đó thầy cô bấm part khác thì máy học sinh chỉ chuyển theo khi nút 🔗 **Link student screens** đang bật. Học sinh chỉ thấy và tự chuyển giữa các part của Test đang chọn.
 
 Khung **Student is working** luôn hiện part mà học sinh đang mở. Khung **All of Test** hiện các part của Test đó, part đang làm nằm trên cùng.
 
@@ -164,13 +172,15 @@ Thầy cô xem ở **Teach in class** hoặc **Marking > See details**: dòng **
 
 Hai nút đầu nằm trong nút **⋯** ở **Teach in class**.
 
-- **Update this book**: chọn sách cần sửa, bấm nút này rồi chọn file .json bản mới. Bản mới thay hẳn bản cũ, kể cả khi file mới có `id` khác, nên danh sách không bị trùng sách. Nếu đang bật Lớp online, bản mới tự được đưa lên hệ thống. Máy học sinh đang làm bài sẽ tự tải bản mới, câu trả lời đã làm vẫn giữ nguyên.
-- **Remove this book**: xoá sách đang chọn khỏi máy này. Nếu đang đăng nhập Lớp online, sách cũng bị xoá khỏi hệ thống. Bài làm đã lưu của học sinh vẫn giữ nguyên. Muốn dùng lại thì nạp lại file .json.
+- **Update this book** (hoặc **Update this unit** nếu sách gồm nhiều file): chọn sách và unit cần sửa, bấm nút này rồi chọn file .json bản mới. Bản mới thay hẳn bản cũ, kể cả khi file mới có `id` khác, nên danh sách không bị trùng sách. Nếu đang bật Lớp online, bản mới tự được đưa lên hệ thống. Máy học sinh đang làm bài sẽ tự tải bản mới, câu trả lời đã làm vẫn giữ nguyên.
+- **Remove this book** (hoặc **Remove this unit**, chỉ xoá unit đang mở): xoá sách đang chọn khỏi máy này. Nếu đang đăng nhập Lớp online, sách cũng bị xoá khỏi hệ thống. Bài làm đã lưu của học sinh vẫn giữ nguyên. Muốn dùng lại thì nạp lại file .json.
 - Trong **Share a test**, mục "Online library" có nút **Remove** cho từng sách, dùng để dọn những sách bị trùng nằm trên hệ thống.
 
 ## Viết đề (.json)
 
 Mỗi file là một cuốn sách. Có thể ghi rõ `"level":"A2"` và `"book":"KET Trainer 1"` ở đầu file. Nếu không ghi, Level lấy theo `exam` và tên sách lấy theo `title`. Test được đọc từ đầu tên mỗi part, ví dụ `"Test 1 - Reading Part 1"` hoặc `"Training 2 - Listening Part 3"`. Cũng có thể ghi rõ `"test":"Test 1"` và `"skill":"reading"` trong từng part.
+
+Một cuốn sách tách thành nhiều file thì đặt `"book"` theo dạng `"Tên sách - Unit 1"`, `"Tên sách - Unit 2"` để máy gộp lại. Muốn có dạng bài mới trong ô lọc **Type**, ghi `"type":"Phrasal verbs"` trong từng part (hoặc ở đầu file nếu cả file cùng một dạng). Một part có thể có nhiều dạng: `"type":["Grammar","Vocabulary"]`. Không ghi thì máy đoán theo tên part.
 
 
 File mẫu: `de-mau/PET-demo-4-ky-nang.json`. Mỗi part là một mục trong `sections`:
@@ -304,7 +314,7 @@ Mỗi lần học sinh rời trang bài làm hơn 1 giây (chuyển tab, mở �
 Dùng khi thầy cô muốn gom nhiều bài nhỏ, từ nhiều sách và nhiều kỹ năng, thành một bài về nhà vừa sức. Không cần dán lại Luật bảo mật.
 
 1. Mở **Homework**, chọn học sinh ở cột bên trái, bấm **Create a homework list** (hoặc nút cùng tên trong **Profile** của học sinh).
-2. Lọc theo kỹ năng nếu muốn, rồi bấm **+ Add** từ một trong ba nguồn:
+2. Bấm **+ Add** từ một trong ba nguồn (lọc theo dạng bài hoặc kỹ năng nếu muốn):
    - **Past mistakes**: các câu Reading, Listening học sinh chưa làm đúng.
    - **Parts of books**: bất kỳ Part nào. Nhãn "Same type as a weak area" là Part mà lần gần nhất học sinh đạt dưới 80%.
    - **Write my own**: mỗi dòng một câu. Reading và Listening ghi `câu hỏi | đáp án` hoặc `câu hỏi | a ; *b ; c` (dấu * trước đáp án đúng). Nút **Copy AI prompt** giúp soạn nhanh.
