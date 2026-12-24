@@ -1666,8 +1666,9 @@ if(STUDENT){
   if(nw.length)hubToast('Your teacher sent you some questions to think about. Look at question '+nw.map(q=>q.n).join(', ')+' again.',{act:'Look again',fn:()=>RL.ext.lookGo(nw[0].sid)});
   if(!box.hidden&&box.dataset.v==='home')showHome()}
  const lookHW=d=>d.hw&&HWS.find(h=>h.id===d.hw);
- function lookCard(){const l=LKS.map((d,i)=>({d,i,o:lookOpen(d)})).filter(x=>x.o.length&&(!x.d.hw||lookHW(x.d)));if(!l.length)return '';
-  return `<div class="card hsec"><h2>&#128269; Look again</h2><div class="mut">Your teacher has some questions to help you think. You can change your answer or keep it.${vi('Thầy cô gửi câu hỏi để em tự nghĩ lại. Em đổi hoặc giữ câu trả lời đều được.')}</div>${l.map(({d,i,o})=>`<div class="hwi"><b>${esc(oldT(d.packTitle||''))}</b><div class="mut">${pl(o.length,'question')} to look at again</div>${d.note?`<div style="white-space:pre-wrap;margin-top:4px"><b>From your teacher:</b> ${esc(d.note)}</div>`:''}<div class="row" style="margin-top:8px"><button class="p big" data-look="${i}">Look again</button></div></div>`).join('')}</div>`}
+ /* shown inside the Homework card, before the other tasks */
+ const lookList=()=>LKS.map((d,i)=>({d,i,o:lookOpen(d)})).filter(x=>x.o.length&&(!x.d.hw||lookHW(x.d)));
+ const lookItem=({d,i,o})=>`<div class="hwi"><b>&#128269; Look again · ${esc(oldT(d.packTitle||''))}</b><div class="mut">${pl(o.length,'question')} to look at again. You can change your answer or keep it.</div>${vi('Thầy cô gửi câu hỏi để em tự nghĩ lại. Em đổi hoặc giữ câu trả lời đều được.')}${d.note?`<div style="white-space:pre-wrap;margin-top:4px"><b>From your teacher:</b> ${esc(d.note)}</div>`:''}<div class="row" style="margin-top:8px"><button class="p big" data-look="${i}">Look again</button></div></div>`;
  function lookStart(d,b){const q=lookOpen(d)[0];if(!q)return showHome();const h=lookHW(d),x=d.lib&&LIBX.find(y=>y.id===d.packId);
   opening('questions',b,d.packId,h?h.rev:'',async()=>{RL.ext.lookGo();if(h)return openHW(h,q.sid);if(x)return openStory(x,q.sid);
    const same=CUR===d.packId;if(CUR)await flushSoon();await useAttempt(d.att,d.packId,null);LB=null;LK=d.id;
@@ -1691,11 +1692,11 @@ if(STUDENT){
   const hwi=({h,i,st})=>{const late=h.due&&Date.now()>h.due&&st.k!=='done',cur=HW&&HW.id===h.id;return `<div class="hwi"><b>${esc(oldT(h.packTitle))} · ${esc(oldT(h.test))}</b><div class="${st.k==='done'?'okt':late?'err':'mut'}">${esc(st.t)}${st.k==='done'&&st.at?' at '+esc(tm(st.at)):''}</div>
     <div class="mut">${(h.partNames||[]).map(x=>esc(oldT(x))).join(', ')}</div>${h.due?`<div class="${late?'err':''}">Due: ${esc(dueTxt(h.due))}</div>`:''}${h.note?`<div style="white-space:pre-wrap;margin-top:4px">${esc(h.note)}</div>`:''}
     <div class="row" style="margin-top:8px"><button class="p big" data-hw="${i}">${cur?'Go back to your work':st.k==='new'?'Start':st.k==='done'?'See or change your work':'Continue'}</button></div></div>`};
-  const hw=(todo.length?`<div><b>To do (${todo.length})</b></div>`+todo.map(hwi).join(''):`<div class="${dn.length?'okt':'mut'}">${dn.length?'You have submitted all your homework.':'You have no homework now.'}</div>`)
+  const lk=lookList(),nt=todo.length+lk.length,hw=(nt?`<div><b>To do (${nt})</b></div>`+lk.map(lookItem).join('')+todo.map(hwi).join(''):`<div class="${dn.length?'okt':'mut'}">${dn.length?'You have submitted all your homework.':'You have no homework now.'}</div>`)
    +(dn.length?`<details id="c_hwdn" style="margin-top:12px" ${opn?'open':''}><summary><b>Submitted (${dn.length})</b></summary>${dn.map(hwi).join('')}</details>`:'');
   box.innerHTML=`<div class="box home"><div class="row"><h1><span class="gr">Hello, ${esc(ME?ME.name:'')}</span></h1>${CUR?'<button id="c_hmx">Back to my work</button>':''}<button id="c_game">🎮 Word games</button><button id="c_brd">🏆 Leaderboard</button><button id="c_help1">Check my device and get help</button><button id="c_hmo">Log out</button></div>
-   <div class="mut" style="margin-top:-8px">${LIVE?'Your class test is open. You can start now.':todo.length?'Homework to do: '+todo.length+'. Do one task at a time. Your work saves itself, so you can take a break.':lookCard()?'Your teacher has some questions for you.':'You have nothing to do today.'}</div>
-   <div class="hgrid">${lookCard()}${(a=>LIVE||!todo.length?a:a.reverse())([`<div class="card hsec"><h2>📝 Class work</h2>${cls}</div>`,`<div class="card hsec"><h2>🏠 Homework</h2>${hw}</div>`]).join('')}${lesCard()}${LIBX.length?`<div class="card hsec"><h2>📚 Story library</h2><div class="mut">Listen, watch and read stories at your level. Then speak and write.</div><div><button class="p big" id="c_lib">Open the library</button></div></div>`:''}</div></div>`;if($('c_lib'))$('c_lib').onclick=showLib;
+   <div class="mut" style="margin-top:-8px">${LIVE?'Your class test is open. You can start now.':nt?'Homework to do: '+nt+'. Do one task at a time. Your work saves itself, so you can take a break.':'You have nothing to do today.'}</div>
+   <div class="hgrid">${(a=>LIVE||!nt?a:a.reverse())([`<div class="card hsec"><h2>📝 Class work</h2>${cls}</div>`,`<div class="card hsec"><h2>🏠 Homework</h2>${hw}</div>`]).join('')}${lesCard()}${LIBX.length?`<div class="card hsec"><h2>📚 Story library</h2><div class="mut">Listen, watch and read stories at your level. Then speak and write.</div><div><button class="p big" id="c_lib">Open the library</button></div></div>`:''}</div></div>`;if($('c_lib'))$('c_lib').onclick=showLib;
   $('c_hmo').onclick=logout;$('c_help1').onclick=showHelp;$('c_brd').onclick=showBoard;$('c_game').onclick=()=>window.open('warm-up.html#'+(ME&&ME.level?'lv='+ME.level+'&lock=1&':'')+'u='+encodeURIComponent(ME?ME.uid:''),'_blank');if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
   if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||CUR===LIVED.packId&&!HW&&!LB&&!LK){box.hidden=true;box.dataset.v='';return}const d=LIVED;opening('test',$('c_gocls'),d.packId,d.ver,()=>openTest(LIVED||d),showHome)};
   box.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>lookStart(LKS[+b.dataset.look],b));
@@ -1728,7 +1729,7 @@ if(STUDENT){
  const hwOpen=h=>HW&&HW.id===h.id&&(HW.rev||0)===(h.rev||0);
  async function openHW(h,sid){await flushSoon();setSt('Loading your homework...');
   const same=CUR===h.packId;await useAttempt(hwKey(ME.uid,h),h.packId,h);LB=null;
-  LS.set('rl_pub_v1',{pack:h.packId,test:h.test,sid:sid||(h.parts||[])[0]||'',parts:h.parts||null,free:1,plays:h.plays||2,reveal:0,hint:h.hint?1:0,...(sid?{go:Date.now()}:{}),pv:Date.now()});if(same)await RL.ext.reload();box.hidden=true;box.dataset.v='';
+  LS.set('rl_pub_v1',{pack:h.packId,test:h.test,sid:sid||(h.parts||[])[0]||'',parts:h.parts||null,free:1,plays:h.plays||2,reveal:0,hint:/^btvn-/.test(h.packId)?0:1,...(sid?{go:Date.now()}:{}),pv:Date.now()});if(same)await RL.ext.reload();box.hidden=true;box.dataset.v='';
   setSt('Homework: '+oldT(h.test)+(h.due?' · due '+dueTxt(h.due):''))}
  function listen(){unsub=F.fs.onSnapshot(D('sessions','live'),snap=>{const d=snap.data();LIVE=!!(d&&d.on&&d.packId);LIVED=LIVE?d:null;if(!box.hidden&&box.dataset.v==='home')showHome();
    if((HW||LB||LK||OPB)&&!(LIVE&&d.ctl&&d.ctl.link))return;/* homework, a library story or "Look again" is never interrupted unless the teacher turns the link on */
@@ -1778,7 +1779,7 @@ nav.onclick=e=>{const b=e.target.closest('button');if(b)goPage(b.dataset.nv)};
 new MutationObserver(()=>navPaint()).observe(box,{attributes:true,attributeFilter:['hidden']});
 {const f=LS.get('hub_fold'),set=v=>BD.classList.toggle('fold',v);set(f==null?innerWidth<1200:!!f);
  document.getElementById('sbt').onclick=()=>{if(innerWidth<=900){BD.classList.toggle('nvo');return}const v=!BD.classList.contains('fold');set(v);LS.set('hub_fold',v?1:0)}}
-let HWT=null,HWU='',HWSEL=new Set(),HWSK='',CLEAR=false,USER=null,STUDS=[],RES=null,DAY=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),LIB=null,RULESOLD=false,BC=!!LS.get(K_BC),UPPED='',LASTCTL='',bcBusy=false,bcMsg='',authInit=false;
+let HWT=null,HWLK=[],HWU='',HWSEL=new Set(),HWSK='',CLEAR=false,USER=null,STUDS=[],RES=null,DAY=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),LIB=null,RULESOLD=false,BC=!!LS.get(K_BC),UPPED='',LASTCTL='',bcBusy=false,bcMsg='',authInit=false;
 const DET=new Set();
 const rulesText=email=>`rules_version = '2';
 service cloud.firestore {
@@ -2237,7 +2238,8 @@ let LKD={},lkUn=null;const lookId=aid=>'look__'+aid;
 function lookListen(){if(lkUn)lkUn();LKD={};lkUn=F.fs.onSnapshot(F.fs.query(F.fs.collection(F.db,'homework'),F.fs.where('look','==',1)),qs=>{LKD={};qs.forEach(d=>{const x=d.data();LKD[x.att]=x});RL.ext.patch()},()=>{})}
 const lookGet=(aid,rk)=>{const d=LKD[aid];return !d?null:rk==='note'?d.note||'':(d.q||{})[rk]||null};
 /* "looked again" count of one piece of work, for Results by day */
-function lookSum(r){const d=LKD[attId(r)],q=Object.values(d&&d.q||{});if(!q.length)return '';const S=((r._raw||r).stu||{}).sent||{},n=q.filter(x=>{const y=(S[r.packId+'|'+x.sid]||{})[x.n];return y&&y.t>(x.st||0)}).length;return `<div class="${n===q.length?'okt':'mut'}">&#128269; Looked again: ${n} of ${q.length}</div>`}
+function lookN(r,d){const q=Object.values(d&&d.q||{}),S=((r._raw||r).stu||{}).sent||{};return{tot:q.length,n:q.filter(x=>{const y=(S[r.packId+'|'+x.sid]||{})[x.n];return y&&y.t>(x.st||0)}).length}}
+function lookSum(r){const {n,tot}=lookN(r,LKD[attId(r)]);return !tot?'':`<div class="${n===tot?'okt':'mut'}">&#128269; Looked again: ${n} of ${tot}</div>`}
 async function lookAct(op,o){if(!USER||!o.aid)return;const ref=D('homework',lookId(o.aid));
  try{if(navigator.onLine===false)throw{code:'auth/network-request-failed'};
   if(op==='del'){const d=LKD[o.aid],n=Object.keys(d&&d.q||{}).filter(k=>k!==o.rk).length;await(n?F.fs.setDoc(ref,{q:{[o.rk]:F.fs.deleteField()}},{merge:true}):F.fs.deleteDoc(ref));return}
@@ -2245,7 +2247,7 @@ async function lookAct(op,o){if(!USER||!o.aid)return;const ref=D('homework',look
   (o.l||[o]).forEach(i=>{const y=((S.sent||{})[o.sk]||{})[i.n];if(!y||RL.ext.ansKey(y.a)!==RL.ext.ansKey(i.a))throw{message:'The student has changed the answer to question '+i.n+'. Open the work again to see the new one.'};
    q[i.rk]={sid:o.sid,test:o.test,n:i.n,h:i.h,a:y.a,st:y.t||0,rt:((S.rec||{})[i.rk]||{}).t||0,pl:(S.plays||{})[o.sk]||0,at:Date.now()}});
   await F.fs.setDoc(ref,{look:1,uid:x.uid,att:o.aid,hw:x.hw||'',lib:x.lib?1:0,packId:x.packId,packTitle:x.packTitle||'',name:x.name||'',username:x.username||'',...(o.note!=null?{note:o.note}:{}),plays:o.plays,at:Date.now(),q},{merge:true});
-  hubToast('Sent to '+(x.name||'the student')+'. They see it on their home screen, or at once if this work is open.')}
+  hubToast('Sent to '+(x.name||'the student')+'. They see it in Homework, or at once if this work is open.')}
  catch(e){if(op==='del'){hubToast('Not saved. '+errVi(e),{bad:1});throw e}throw new Error(e.code?errVi(e):e.message||'Not sent. Please try again.')}}
 RL.ext.setReg({on:()=>!!USER,is:rgIs,mark:rgMark,also:(sk,n)=>RG.all[rgSrc(sk,n)]||[],act:rgAct,look:lookGet,lookAct});
 /* one-off per device: move every score that is still stored inside an attempt */
@@ -2411,13 +2413,14 @@ function hwCard(){const t=RL.ext.testSecs(),act=STUDS.filter(x=>x.active!==false
  if(!act.length)return '<div class="card mut">No students yet. Add a student on the Students page first.</div>';
  if(HWU&&!act.some(x=>x.uid===HWU))HWU='';if(!HWU&&act.length===1)HWU=act[0].uid;
  const S=L.map((h,i)=>{const st=hwState(h,h.att);return{h,i,st,late:h.due&&Date.now()>h.due&&st.k!=='done'}}),me=act.find(x=>x.uid===HWU),dr=HWB&&!HWB.edit?HWB:HWD;
- const cnt=l=>{const o=l.filter(x=>x.st.k!=='done'),q=o.filter(x=>x.late).length;return !HWT?'':!l.length?'No homework yet':o.length?o.length+' to do'+(q?` · <span class="err">${q} overdue</span>`:''):'All submitted'};
- const row=(u,n,l)=>`<button data-hws="${esc(u)}" ${u===HWU?'aria-current="true"':''}><b>${esc(n)}</b><span>${cnt(l)}</span></button>`;
+ const lkO=u=>HWLK.filter(d=>(u?d.uid===u:act.some(y=>y.uid===d.uid))&&(c=>c.n<c.tot)(lookN(d.r,d))).length,cnt=(l,u)=>{const k=lkO(u),o=l.filter(x=>x.st.k!=='done').concat(Array(k).fill({})),q=o.filter(x=>x.late).length;return !HWT?'':!l.length&&!k?'No homework yet':o.length?o.length+' to do'+(q?` · <span class="err">${q} overdue</span>`:''):'All submitted'};
+ const row=(u,n,l)=>`<button data-hws="${esc(u)}" ${u===HWU?'aria-current="true"':''}><b>${esc(n)}</b><span>${cnt(l,u)}</span></button>`;
  const one=({h,i,st,late})=>{const sm=h.att&&h.att.summary||{},ed=HWB&&HWB.edit&&HWB.edit.id===h.id;return `<div class="card hwk" data-hwi="${esc(h.id)}"><div class="row"><div style="flex:1;min-width:200px"><b>${me?'':esc(h.name)+' · '}${esc(oldT(h.packTitle))}${oldT(h.test)===LTEST?'':' · '+esc(oldT(h.test))}</b></div><span class="pc ${st.k==='done'&&st.t!=='Submitted late'?'hi':late||st.k==='done'?'lo':''}">${esc(st.t)}</span></div>
   <div class="mut">Given ${tm(h.createdAt)} · <span class="${late?'err':''}">${h.due?'due '+esc(dueTxt(h.due)):'no due date'}</span>${st.at?' · submitted '+tm(st.at):''}</div>
   <ul>${(h.partNames||[]).map(x=>`<li>${esc(oldT(x))}</li>`).join('')}</ul>${h.note?`<div class="mut">Note: ${esc(h.note)}</div>`:''}${sm.total||sm.hints?`<div class="mut">${[sm.total?'R/L: '+sm.right+'/'+sm.total+' correct':'',sm.hints?`&#128161; Opened ${pl(sm.hints,'hint')} in ${pl(sm.hintQ,'question')}`:''].filter(Boolean).join(' · ')}</div>`:''}
   <div class="row"><button class="p" data-hwe="${i}">${ed?'Continue editing':'Edit'}</button>${h.att?`<button data-hwv="${i}">See work</button>`:''}<details class="mn"><summary aria-label="More actions for this homework" title="More actions">⋯</summary><div><button data-hwdue="${i}">Change due date</button><button class="err" data-hwdel="${i}">Delete this homework</button></div></details></div></div>`};
  const mine=S.filter(x=>!me||x.h.uid===HWU),todo=mine.filter(x=>x.st.k!=='done'),dn=mine.filter(x=>x.st.k==='done');
+ const lks=HWLK.map((d,i)=>({d,i,c:lookN(d.r,d)})).filter(x=>x.c.tot&&act.some(y=>y.uid===x.d.uid)&&(!me||x.d.uid===HWU)),lkR=({d,i,c})=>`<div class="card hwk"><div class="row"><div style="flex:1;min-width:200px"><b>${me?'':esc(d.name)+' · '}&#128269; Look again · ${esc(oldT(d.packTitle||''))}</b></div><span class="pc ${c.n===c.tot?'hi':''}">Looked again: ${c.n} of ${c.tot}</span></div><div class="mut">Sent ${tm(d.at)}${d.note?' · Note: '+esc(d.note):''}</div><div class="row"><button data-hwlk="${i}">See work</button></div></div>`,lkT=lks.filter(x=>x.c.n<x.c.tot),lkD=lks.filter(x=>x.c.n>=x.c.tot);
  return `<div class="hwp"><nav class="hwl" aria-label="Choose a student">${act.length>1?row('','All students',S):''}${act.map(x=>row(x.uid,x.name,S.filter(y=>y.h.uid===x.uid))).join('')}</nav>
  <div class="hwm"><div class="card"><div class="row"><h2 style="flex:1;margin:0">${me?esc(me.name):'All students'}</h2><button class="p" id="c_hwb">${dr&&dr.list.length?'Continue the list ('+pl(dr.list.length,'task')+')':'Create a homework list'}</button><button id="c_hwl">Refresh</button></div>
   <details data-k="hwq" style="margin-top:12px"><summary><b>Quick homework from the open book</b></summary>
@@ -2426,13 +2429,14 @@ function hwCard(){const t=RL.ext.testSecs(),act=STUDS.filter(x=>x.active!==false
    <label>Due date <input type="date" id="c_hwd"></label><input id="c_hwn" placeholder="Note for the student (optional)" style="flex:1;min-width:180px"><button class="p" id="c_hwa">Give homework</button></div>`:'<p class="mut">Choose a test in Teach in class first.</p>'}</details>
   <div id="c_hwm" class="okt" role="status"></div></div>
   ${how('hw',`<b>Create a homework list</b>: collect small tasks from different books and skills, with a warm-up and instructions. <b>Quick homework</b>: choose a book and test in Teach in class, then tick the parts to do. <b>Edit</b>: change homework for one student; their answers are kept. Students open the same link and log in to see their homework, so you do not need to share a test.`)}
-  ${HWT?`<h2 class="hwh">To do (${todo.length})</h2>${todo.map(one).join('')||'<div class="mut">No homework is waiting.</div>'}${dn.length?`<details data-k="hwdn"><summary><b>Submitted (${dn.length})</b></summary><div class="hwm" style="margin-top:12px">${dn.map(one).join('')}</div></details>`:''}`:'<div class="card mut">Loading homework...</div>'}</div></div>`}
+  ${HWT?`<h2 class="hwh">To do (${todo.length+lkT.length})</h2>${lkT.map(lkR).join('')+todo.map(one).join('')||'<div class="mut">No homework is waiting.</div>'}${dn.length+lkD.length?`<details data-k="hwdn"><summary><b>Submitted (${dn.length+lkD.length})</b></summary><div class="hwm" style="margin-top:12px">${lkD.map(lkR).join('')+dn.map(one).join('')}</div></details>`:''}`:'<div class="card mut">Loading homework...</div>'}</div></div>`}
 function hwBind(){if(!$('c_hwl'))return;
  box.querySelectorAll('[data-hws]').forEach(b=>b.onclick=()=>{HWU=b.dataset.hws;render()});
  box.querySelectorAll('[data-hwe]').forEach(b=>b.onclick=()=>hwbEdit(HWT[+b.dataset.hwe]));
  box.querySelectorAll('[data-hwp]').forEach(c=>c.onchange=()=>{if(c.checked)HWSEL.add(c.dataset.hwp);else HWSEL.delete(c.dataset.hwp)});
  $('c_hwl').onclick=loadHWT;$('c_hwb').onclick=()=>{const a=STUDS.filter(x=>x.active!==false&&!x.archived),dr=HWB&&!HWB.edit?HWB:HWD;hwbOpen(HWU||(dr&&dr.list.length?dr.uid:a[0].uid))};if($('c_hwu'))$('c_hwu').onchange=e=>{HWU=e.target.value;render()};if($('c_hwa'))$('c_hwa').onclick=assignHW;
  box.querySelectorAll('[data-hwv]').forEach(b=>b.onclick=()=>{const h=HWT[+b.dataset.hwv];viewAttempt(Object.assign({},h.att,{name:h.name,uid:h.uid,packId:h.packId}))});
+ box.querySelectorAll('[data-hwlk]').forEach(b=>b.onclick=()=>viewAttempt(HWLK[+b.dataset.hwlk].r));
  box.querySelectorAll('[data-hwdue]').forEach(b=>b.onclick=async()=>{const h=HWT[+b.dataset.hwdue],cur=h.due?new Date(h.due-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10):'';
   const v=await hubAsk('New due date\n'+h.name+' · '+oldT(h.test)+'. Leave it empty for no due date.',{val:cur,type:'date',ok:'Save'});if(v===null)return;const due=v?new Date(v+'T23:59:59').getTime():null;
   try{await F.fs.updateDoc(D('homework',h.id),{due});await loadHWT()}catch(e){hubToast(errVi(e),{bad:1})}});
@@ -2446,8 +2450,8 @@ async function assignHW(){const m=$('c_hwm'),t=RL.ext.testSecs(),act=STUDS.filte
   await F.fs.addDoc(F.fs.collection(F.db,'homework'),{uid,name:st.name,username:st.username,packId:t.id,packTitle:t.book,test:t.test,parts:secs.map(x=>x.id),partNames:secs.map(x=>x.name),due:dv?new Date(dv+'T23:59:59').getTime():null,note:$('c_hwn').value.trim(),plays:t.plays,createdAt:Date.now()});
   ['c_hwn','c_hwd'].forEach(id=>{const e=$(id);if(e)e.value=''});await loadHWT();const m2=$('c_hwm');if(m2){m2.className='okt';m2.textContent='Homework given to '+st.name+'. Students open the link and log in to see it.'}}
  catch(e){m.className='err';m.textContent=errVi(e);const b=$('c_hwa');if(b)b.disabled=false}}
-async function loadHWT(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'homework'));const l=[];qs.forEach(d=>{if(!d.data().look)l.push(Object.assign({id:d.id},d.data()))});l.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
- await Promise.all([...l.map(async h=>{const a=await F.fs.getDoc(D('attempts',hwKey(h.uid,h)));h.att=a.exists()?Object.assign({_id:a.id},a.data()):null}),rgLoad()]);l.forEach(h=>rgApply(h.att));HWT=l}catch(e){hubToast(errVi(e),{bad:1});return}render()}
+async function loadHWT(){try{const qs=await F.fs.getDocs(F.fs.collection(F.db,'homework'));const l=[];const lk=[];qs.forEach(d=>(d.data().look?lk:l).push(Object.assign({id:d.id},d.data())));lk.sort((a,b)=>(b.at||0)-(a.at||0));l.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+ await Promise.all([...l.map(async h=>{const a=await F.fs.getDoc(D('attempts',hwKey(h.uid,h)));h.att=a.exists()?Object.assign({_id:a.id},a.data()):null}),...lk.map(async d=>{const a=await F.fs.getDoc(D('attempts',d.att));d.r=a.exists()?Object.assign({_id:a.id},a.data()):null}),rgLoad()]);l.forEach(h=>rgApply(h.att));HWT=l;HWLK=lk.filter(d=>d.r)}catch(e){hubToast(errVi(e),{bad:1});return}render()}
 /* ---------- Weak areas + Mistake bank (one student). Reads the saved attempts as they are; the teacher's decisions go to profiles/{uid} (teacher only).
    A part is weak when it scores under 60% in 2 of the last 3 times, and looks mastered at 80%+ in each of the last 3 times (the teacher confirms). ---------- */
 let PROF=null;
@@ -2698,7 +2702,7 @@ async function drillOpen(k){const p=profData(PROF.atts).find(x=>x.key===k),last=
  catch(e){PROF.drill={key:k,c:[],msg:errVi(e)}}render()}
 async function drillGo(){const d=PROF.drill,id=$('pf_dsel').value,s=STUDS.find(x=>x.uid===PROF.uid);$('pf_dgo').disabled=true;
  try{const pk=await RL.ext.getPack(d.pid),sec=pk&&pk.sections.find(x=>x.id===id);if(!sec)throw new Error('This part was not found in the book.');await uploadPack(pk,(i,n)=>pmsg('Uploading the test '+i+'/'+n+'...'));
-  await F.fs.addDoc(F.fs.collection(F.db,'homework'),{uid:s.uid,name:s.name,username:s.username,packId:pk.id,packTitle:d.book,test:testOfX(sec),parts:[id],partNames:[SKV[skOf(sec)]+' - '+ptOf(sec)],due:null,note:'Extra practice '+keyLbl(d.key),hint:1,plays:2,createdAt:Date.now()});
+  await F.fs.addDoc(F.fs.collection(F.db,'homework'),{uid:s.uid,name:s.name,username:s.username,packId:pk.id,packTitle:d.book,test:testOfX(sec),parts:[id],partNames:[SKV[skOf(sec)]+' - '+ptOf(sec)],due:null,note:'Extra practice '+keyLbl(d.key),plays:2,createdAt:Date.now()});
   PROF.drill=null;render();pmsg('"'+sec.title+'" is now homework for '+s.name+'. Results will go to the profile.')}catch(e){pmsg(errVi(e),1);const b=$('pf_dgo');if(b)b.disabled=false}}
 function wItem(w){const p=PROF.packs[w.pid],sec=p&&p.sections.find(x=>x.id===w.sid),it=sec&&sec.items.find(i=>String(i.n)===String(w.n));return{p,sec,it,key:it?(Array.isArray(it.key)?it.key.join(' / '):String(it.key==null?'':it.key)):(p===null?'(test removed)':'...')}}
 function wrongView(){const all=wrongList(PROF.atts);if(!all.length)return '<div class="card mut">There are no mistakes yet. Every multiple choice or gap-fill question the student gets wrong, in class or at home, is saved here.</div>';

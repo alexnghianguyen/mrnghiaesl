@@ -190,11 +190,11 @@ Mục đích: học sinh tự nhận ra, thầy cô không đưa đáp án.
 3. Ô **Short note** là lời nhận xét ngắn, ví dụ một điều em làm tốt. Học sinh sẽ đọc được.
 4. Muốn nhanh, bấm **Send guiding questions for ... wrong answers** ở cuối bảng để gửi câu hỏi có sẵn cho mọi câu sai của phần đó.
 
-Học sinh thấy ngay nếu đang mở bài, hoặc thấy thẻ **Look again** ở trang chủ. Em mở từng câu hỏi, đổi hoặc giữ câu trả lời, rồi bấm Submit. Em không thấy điểm hay đáp án. Câu Listening được nghe thêm một lần.
+Học sinh thấy ngay nếu đang mở bài, hoặc thấy mục **Look again** trong thẻ **Homework** ở trang chủ. Trang **Homework** của thầy cô cũng liệt kê bài đã gửi lại và số câu em đã xem lại. Em mở từng câu hỏi, đổi hoặc giữ câu trả lời, rồi bấm Submit. Em không thấy điểm hay đáp án. Câu Listening được nghe thêm một lần.
 
 Thầy cô thấy em đã mở mấy câu hỏi, có đổi câu trả lời không và trước đó trả lời gì. **Take back** để rút lại. Câu "you mark this" nằm chung phần với câu chấm tự động thì chưa gửi lại được.
 
-**Gợi ý trên lớp:** nút **💡 Hints** ở Teach in class (mặc định tắt). Bật thì mỗi câu có tối đa 3 gợi ý về cách làm. Bài **Mistake practice** và **Give practice** giao từ hồ sơ luôn có gợi ý.
+**Gợi ý trên lớp:** nút **💡 Hints** ở Teach in class (mặc định tắt). Bật thì mỗi câu có tối đa 3 gợi ý về cách làm. Ở bài về nhà, học sinh tự bấm **Hint** khi cần, kể cả bài giao nhanh và bài luyện từ hồ sơ. Riêng danh sách bài, thầy cô có thể bỏ tick **Allow 3 hints** ở từng bài.
 
 ## Chấm theo rubric
 
