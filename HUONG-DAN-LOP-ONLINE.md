@@ -118,6 +118,16 @@ Chọn một part Listening ở màn hình giáo viên. Bên dưới các nút p
 
 Âm thanh được lưu vào sách và tự đưa lên hệ thống. Với YouTube, học sinh thấy một khung video nhỏ và nút Play riêng. Số lần nghe vẫn bị giới hạn theo ô "Audio plays". Luật của YouTube không cho ẩn khung video hay tách lấy âm thanh, nên khung video vẫn hiện. Muốn học sinh chỉ nghe thì chọn video có hình tĩnh. Trong file .json có thể ghi `"youtube":"link"`, và thêm `"ytStart"`, `"ytEnd"` (số giây) nếu chỉ phát một đoạn.
 
+## Tô màu và viết lên tranh (YLE Listening Part 5)
+
+Học sinh nghe rồi làm ngay trên tranh:
+
+- **Colour**: chọn màu, chạm vào đồ vật để tô. **Type**: chạm vào chỗ viết được rồi gõ chữ. Máy tự chấm hai cách này.
+- **Pencil**: tô tay. **Pen**: viết tay bằng Apple Pencil hoặc ngón tay. Máy không chấm. Thầy cô xem tranh ở **Teach in class** hoặc **Marking > See details**, rồi bấm **✓ Correct** hoặc **✗ Wrong**.
+- **Rubber**: xoá một màu, một chữ hoặc một nét. **Undo**: quay lại một bước.
+
+Học sinh không thấy đúng sai, cũng không thấy tên đồ vật. Nếu em tô cả đồ vật đúng và đồ vật dễ nhầm của cùng một câu, máy tính là chưa đúng. Thầy cô vẫn có thể bấm **Count as correct**.
+
 ## Cập nhật hoặc gỡ sách
 
 Hai nút đầu nằm trong nút **⋯** ở **Teach in class**.
@@ -136,6 +146,7 @@ File mẫu: `de-mau/PET-demo-4-ky-nang.json`. Mỗi part là một mục trong `
 - Reading: `"kind":"reading"`, `"pages":[ảnh đề]`, câu hỏi dạng `{"n":1,"type":"choice","key":"A"}` hoặc `{"n":3,"type":"text","key":["exam","test"]}`.
 - Listening: giống Reading, thêm `"audio":"<link hoặc file mp3>"`.
 - Câu hỏi `"type":"self"` nằm trong part Writing sẽ tự hiện ô soạn thảo. Nằm trong part Speaking thì tự hiện nút thu âm.
+- Tô màu và viết lên tranh (YLE Listening Part 5): thêm `"scene":{"w":1400,"h":1663,"img":"ảnh nét, nền trong suốt","regions":[...]}`. Mỗi vùng là `{"id":"bird","name":"the bird on the hat","q":1,"d":"đường SVG","b":[x0,y0,x1,y1]}`, thêm `"w":1` nếu viết chữ được ở đó. Câu hỏi: `{"n":1,"type":"text","pic":"c","key":["the bird on the hat: blue"]}` (`"c"` là tô màu, `"w"` là viết chữ). `q` là câu mà vùng đó thuộc về, kể cả vùng dễ nhầm.
 - Writing: `"kind":"writing"`, câu hỏi `{"n":"W1","type":"essay","prompt":"đề bài","min":100}`.
 - Speaking: `"kind":"speaking"`, câu hỏi `{"n":"S1","type":"speak","q":"câu hỏi"}`. Có thể thêm thang câu hỏi cho bảng **Speaking prompts**: `"yn"` (câu Yes/No), `"or"` (câu chọn 1 trong 2), `"wh"` (câu hỏi ngắn), `"f"` (câu hỏi thêm), `"m"` (câu trả lời mẫu).
 
