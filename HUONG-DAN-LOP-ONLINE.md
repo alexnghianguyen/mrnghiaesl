@@ -110,13 +110,26 @@ Máy học sinh báo "còn kết nối" khoảng 8 giây một lần. Nếu hơn
 
 ## Chọn đề
 
-Mọi chỗ chọn đề đi theo cùng một thứ tự: **Level → Exam → Book → Unit**, rồi tới các part xếp theo kỹ năng. Thứ tự này có ở **Teach in class**, **Homework** (Parts of books) và **Next lesson** trong hồ sơ học sinh. Bảng "Online library" ở **Share a test** cũng xếp như vậy.
+Mọi chỗ chọn đề đi theo **lộ trình → chặng → sách → bài**, rồi tới các part xếp theo kỹ năng. Cách này có ở **Teach in class**, **Homework** (Parts of books) và **Next lesson** trong hồ sơ học sinh. Bảng "Online library" ở **Share a test** cũng xếp như vậy.
 
-- Các file có tên dạng `Tên sách - Unit 3` hoặc `Tên sách - Test 2` được gộp thành một cuốn, ví dụ TOEIC 3rd Edition có 12 unit và Practice Test. Đây chỉ là cách hiển thị: file, bài làm và điểm không đổi.
-- Đề APTIS hiện ở cả B1 và B2. Đề không nhận ra được level nằm ở **Other**.
-- **Homework** mở sẵn kỳ thi mục tiêu của học sinh nếu kỳ thi đó đã có sách.
+| Lộ trình | Các chặng |
+|---|---|
+| **Global Success** | Grade 4 đến Grade 12 |
+| **Cambridge** | Starters, Movers, Flyers, A2 KET, B1 PET, B2 FCE, C1 CAE |
+| **TOEIC** | Starter, Intermediate, Advanced |
+| **Stories** | Truyện nghe và đọc, theo level |
+| **The Natural Approach** | Cho học sinh không thi, theo level CEFR |
+| **More** | Grammar, APTIS và các đề khác |
 
-**Bộ lọc** ở phía trên (Teach in class và Homework): **Type** (dạng bài: Skills practice, Grammar, Vocabulary, Pronunciation...), **Skill** (kỹ năng) và **Task** (cách làm: trắc nghiệm, gõ đáp án, viết, nói, vẽ và tô màu). Chỗ nào không có bài phù hợp thì mờ đi. Bấm **Clear filters** để bỏ lọc. Sách ghi "not checked yet" là sách online chưa mở trên máy này lần nào, mở một lần là máy biết trong sách có dạng bài gì.
+- Chặng có viền nét đứt là chưa có bài. Chặng này tự có bài khi thầy cô nạp đề đúng level.
+- Trang mở sẵn chặng hợp với mục tiêu của học sinh. Ở Teach in class, đó là học sinh đang làm bài.
+- Trên mỗi bài: **Done** là đã làm, **to review** là có part cần ôn, **Next** là bài tiếp theo.
+- Các file có tên dạng `Tên sách - Unit 3` hoặc `Tên sách - Test 2` được gộp thành một cuốn. Đây chỉ là cách hiển thị: file, bài làm và điểm không đổi.
+- Bài giao tiếp cho lộ trình The Natural Approach: ghi `"exam":"The Natural Approach"` và `"level":"A2"` ở đầu file.
+- Ở Teach in class, bấm **Hide the test list** để thu gọn sau khi chọn đề, bấm **Change test** để mở lại.
+- Truyện không giao được trong Homework. Giao truyện ở tab **Study plan** của học sinh.
+
+**Bộ lọc**: bấm **Filter** (Teach in class và Homework) để lọc theo **Type** (dạng bài: Skills practice, Grammar, Vocabulary, Pronunciation...), **Skill** (kỹ năng) và **Task** (cách làm: trắc nghiệm, gõ đáp án, viết, nói, vẽ và tô màu). Chỗ nào không có bài phù hợp thì mờ đi. Bấm **Clear filters** để bỏ lọc. Sách ghi "not checked yet" là sách online chưa mở trên máy này lần nào, mở một lần là máy biết trong sách có dạng bài gì.
 
  Lúc bấm "Start sharing", học sinh nhận đúng Test và part đang mở. Sau đó thầy cô bấm part khác thì máy học sinh chỉ chuyển theo khi nút 🔗 **Link student screens** đang bật. Học sinh chỉ thấy và tự chuyển giữa các part của Test đang chọn.
 
@@ -465,6 +478,15 @@ Mở **Profile** của học sinh > **Progress**. Chỉ giáo viên xem được
 Cách tính: Reading và Listening lấy câu trả lời đầu tiên trong ngày, nên sửa đáp án ngay sau đó không che mất lỗi. Làm lại đúng đề cũ hiện chữ "again" và không tính vào xu hướng. Writing và Speaking lấy điểm rubric, tính vào ngày học sinh làm bài; chưa chấm thì hiện "To mark". Bài nộp trước khi có trang này chỉ còn kết quả của lần nộp cuối.
 
 **Stories** nằm ở khung riêng, không cộng vào điểm thi: số truyện, số từ ước tính, mức hiểu và thích do học sinh tự chọn. Bài Speaking và Writing theo dạng đề thi sau truyện vẫn tính vào hai kỹ năng đó khi thầy cô chấm (chọn **Homework and story library**).
+
+## Mục tiêu và lộ trình của từng học sinh
+
+Đầu tab **Profile > Study plan** cho thấy học sinh đang học để đạt gì. Chỉ giáo viên xem được.
+
+- **Mục tiêu và số ngày còn lại** tới kỳ thi. Bấm **Change goal** để đổi. Học sinh không thi thì chọn **No exam (communication)** và chọn CEFR.
+- **Các chặng**: dấu ✓ nghĩa là chặng nằm dưới mục tiêu, không có nghĩa là đã kiểm tra.
+- **Goals for ...**: từng kỹ năng có bao nhiêu part đã vững (steady) và còn lại part nào. Vững là đạt từ 80% trong 3 kết quả gần nhất ở lớp, hoặc thầy cô đánh dấu Secure.
+- **Next lessons**: phần cần ôn và bài tiếp theo. Bấm vào để giao.
 
 ## Hồ sơ điểm yếu và Kho câu sai
 
