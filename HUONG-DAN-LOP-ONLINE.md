@@ -135,24 +135,28 @@ Mọi chỗ chọn đề đi theo **lộ trình → chặng → sách → bài**
 
 Khung **Student is working** luôn hiện part mà học sinh đang mở. Khung **All of Test** hiện các part của Test đó, part đang làm nằm trên cùng.
 
-## Học sinh tự luyện (Practice)
+## Học sinh tự luyện (Practice tests)
 
-Học sinh tự chọn một part trong kho đề và luyện ở level của mình, hoặc cao hơn 1-2 bậc CEFR. Hiện có Reading, Listening, Grammar và Vocabulary. Writing, Speaking, truyện và bài Listening không có âm thanh chưa có trong mục này.
+Học sinh đăng nhập là thấy thẻ **Practice tests** trên trang chủ, tự chọn đề bất kỳ và làm cả đề. Đây là phần tự nguyện, không phải bài về nhà.
 
-**Thầy cô mở sách (làm trước)**
+**Thầy cô mở kho đề (làm một lần)**
 
-1. Mở **Share a test > Online library**. Mọi sách ban đầu đều đóng.
-2. Ở dòng của cuốn sách, bấm **Open for practice**, tick Test hoặc Unit cho học sinh luyện, rồi bấm **Save**. Đề nào để dành dạy hoặc thi thử thì để trống. Khung này ghi dung lượng đang dùng trong 1024 MB miễn phí.
-3. Muốn mở thêm hoặc đóng lại, bấm **Change**. Khi đóng, bản luyện bị xoá, còn bài học sinh đã làm vẫn được giữ.
+1. Mở **Share a test > Online library**, bấm **Open all tests**. Khung hỏi lại cho biết số sách sẽ mở và dung lượng đang dùng trong 1024 MB miễn phí.
+2. Để trang mở cho tới khi xong. Mất mạng hoặc hết lượt ghi miễn phí trong ngày thì lần sau thầy cô mở Class hub, máy tự làm tiếp.
+3. Đề nào để dành dạy hoặc thi thử, bấm **Keep for class**: học sinh không thấy đề đó nữa, bài em đã làm vẫn được giữ. Bấm **Change** để chọn từng Test hoặc Unit; ô không tick là để dành cho lớp.
 
-**Cài đặt cho từng em**: hồ sơ học sinh > tab **Practice** > **Change**.
+Đề tải lên sau đó tự mở. Không muốn vậy thì bấm **Stop opening new tests**. Khi kho gần đầy (khoảng 860 MB), máy dừng lại và báo; lúc đó thầy cô để dành bớt sách nặng hoặc xoá sách không dùng. Truyện nằm ở Story library; bài Listening không có âm thanh thì không mở.
 
-- **Practice level**: level hiện tại của em. Nếu chưa đặt, máy lấy theo Goals. Goals là kỳ thi mục tiêu nên có thể cao hơn sức thật; khi đó thầy cô nên đặt lại. Em chưa có level thì không thấy thẻ Practice.
-- Được luyện cao hơn 0, 1 hay 2 bậc (ban đầu là 2), và số part mỗi ngày (ban đầu là 2).
+**Học sinh** bấm **Choose a test**, chọn **Level → Exam → Book → Unit** (máy mở sẵn ở level của em, nhưng em chọn được mọi level), rồi bấm **Start the test**. Em chuyển qua lại giữa các part như bài về nhà. Bài tự lưu, hôm sau bấm **Continue** để làm tiếp. Xong thì bấm **Submit all**; còn câu trống thì máy nhắc trước khi nộp. Em ít thời gian có thể chỉ làm một part (**Do this part**). Nộp xong, em chỉ thấy "Submitted", không thấy điểm, đúng/sai hay đáp án.
 
-**Học sinh** bấm **Choose a part** ở thẻ **Practice** trên trang chủ, chọn **Level → Exam → Book → Unit → Part** rồi bấm **Start**. Mỗi lần chỉ mở một part: nộp bài hoặc bỏ part đó thì mới mở part khác. Nộp xong, em chỉ thấy "Submitted", không thấy điểm, đúng/sai hay đáp án. Nếu còn bài về nhà, máy nhắc làm bài về nhà trước nhưng không khoá.
+**Kết quả**
 
-**Xem kết quả**: hồ sơ học sinh > tab **Practice**. Bấm **See details** để xem từng câu. Kết quả này không tính vào Progress, Weak areas hay Next lesson. Điểm tính theo câu trả lời đầu tiên; câu sửa lại sau đó được ghi riêng ("then corrected").
+- Hồ sơ học sinh > tab **Practice** có từng đề đã làm; bấm **See details** để xem từng câu.
+- Kết quả cũng vào **Progress** và **Weak areas**, có ghi "practice". **Next lesson** và **Lesson review** thì không, vì em tự luyện có thể dùng nhiều gợi ý.
+- Điểm tính theo câu trả lời đầu tiên; câu sửa lại sau đó được ghi riêng ("then corrected").
+- Writing và Speaking vào danh sách chờ chấm với chữ **Practice**, xếp sau bài trên lớp và bài về nhà.
+
+**Cài đặt cho từng em** (không bắt buộc): hồ sơ học sinh > tab **Practice** > **Change**. Thầy cô đặt được level, chỉ cho luyện ở một số level, giới hạn số part mỗi ngày, hoặc tắt (**Off**). Ban đầu là mọi level, không giới hạn.
 
 **Về đáp án**: bản luyện gửi xuống máy học sinh không có đáp án và lời thoại; máy của thầy cô chấm bằng đề gốc. Tuy vậy, đề phát trên lớp hoặc giao về nhà vẫn có đáp án đi kèm trong file, và học sinh rành kỹ thuật có thể tìm được.
 
