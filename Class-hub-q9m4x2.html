@@ -1841,6 +1841,8 @@ const Q=new URLSearchParams(location.search),WIN=Q.get('win')==='1',EMU=Q.get('e
 const CDN='https://www.gstatic.com/firebasejs/13.5.1/';
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const K_CFG='cloud_cfg_v1',K_BC='cloud_bc_v1',K_PV='cloud_pv_v1';
+/* a share without a sign of life from the teacher's page for this long has ended (the teacher forgot to stop it) */
+const SHARE_MAX=30*60000,SHARE_BEAT=5*60000;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const box=document.getElementById('cl'),$=id=>box.querySelector('#'+id);
 const tm=t=>t?new Date(t).toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
@@ -1991,7 +1993,7 @@ function boardMine(x,g){const a=boardWeek(x,g,isoWeek()),b=boardWeek(x,g,isoWeek
 if(STUDENT){
  try{localStorage.setItem('hub_mod_v1','rl')}catch(e){}
  box.className='stu';
- let ME=null,CUR=null,CURK='',HW=null,LB=null,LIBX=[],LBA={},HWS=[],HWA={},LIVE=false,LIVED=null,LK='',LKS=[],LKA={},LKN=null,hwUnsub=null,LAST='',LASTW=0,LASTALL=0,STARTED=0,HAS=false,SEEN=0,chain=Promise.resolve(),busy=false,unsub=null,OPN=0,OPB=0;
+ let ME=null,CUR=null,CURK='',HW=null,LB=null,LIBX=[],LBA={},HWS=[],HWA={},LIVE=false,LIVED=null,LK='',LKS=[],LKA={},LKN=null,hwUnsub=null,LAST='',LASTW=0,LASTALL=0,STARTED=0,HAS=false,SEEN=0,RAW=null,LSIG='',BEAT0=0,JTOLD='',chain=Promise.resolve(),busy=false,unsub=null,OPN=0,OPB=0;
  const badge=document.createElement('div');badge.id='clbadge';badge.hidden=true;document.body.appendChild(badge);
  const setBadge=st=>{badge.hidden=false;document.body.classList.add('bd');badge.innerHTML=`<b>${esc(ME?ME.name:'')}</b><span id="clst">${esc(st)}</span><button id="clhw">Home</button><button id="clout">Log out</button>`;badge.querySelector('#clout').onclick=logout;badge.querySelector('#clhw').onclick=showHome};
  const setSt=t=>{const e=document.getElementById('clst');if(e)e.textContent=t;else setBadge(t)};
@@ -2095,7 +2097,19 @@ if(STUDENT){
   const t1=setTimeout(show,400),t2=setTimeout(()=>show(true),10000),t3=setInterval(()=>{const e=d&&d.querySelector('#op_n');if(e)e.textContent=DLN[id]?DLN[id]+'%':''},500),end=()=>{clearTimeout(t1);clearTimeout(t2);clearInterval(t3);if(d)d.remove();d=null};
   (async()=>{try{await downloadPack(id,ver);const run=chain.then(()=>n===OPN?fn():0);chain=run.catch(()=>{});await run}
    catch(e){if(n===OPN){hubToast('Could not open the '+what+': '+errVi(e),{bad:1});back()}}finally{end();if(OPB===n)OPB=0}})()}
- /* the teacher shares a test: it opens by itself, unless the student chose something else while it was downloading */
+ /* Class test: the student goes in with Join and the 4-digit code the teacher reads out. Joined = kept in this tab for this share only,
+    so loading the page again keeps the student in, but a new log in, a new tab or a new share asks again.
+    The code keeps students from going in by accident; it is not a lock, because the page itself can read it. */
+ const JK='cloud_join_v1',shId=d=>ME.uid+'|'+(d.sh||0),joined=d=>{try{return sessionStorage.getItem(JK)===shId(d)}catch(e){return JTOLD==='j'+shId(d)}};
+ const setJoin=d=>{JTOLD='j'+shId(d);try{sessionStorage.setItem(JK,shId(d))}catch(e){}};
+ /* BEAT0 = first sign of life seen: when it moves, the share is running, even if the clock of this device is wrong */
+ const liveNow=d=>!!(d&&d.on&&(d.packId||d.ctl&&(d.ctl.ask||d.ctl.back))&&(!d.beat||d.beat!==BEAT0||Date.now()-d.beat<SHARE_MAX));
+ function liveSet(){const on=liveNow(RAW);if(on===LIVE&&LIVED===(on?RAW:null))return;LIVE=on;LIVED=on?RAW:null;if(!box.hidden&&box.dataset.v==='home')showHome()}
+ function goClass(b){const d=LIVED;if(d.packId)return opening('test',b,d.packId,d.ver,()=>openTest(LIVED&&LIVED.packId===d.packId?LIVED:d),showHome);
+  LS.set('rl_pub_v1',HW||LB||LK?Object.assign({},LS.get('rl_pub_v1')||{},{ask:d.ctl.ask||null,back:d.ctl.back||null}):d.ctl);box.hidden=true;box.dataset.v='';setSt('Your teacher is asking the class a question')}
+ function joinGo(){const e=$('c_jc'),m=$('c_jm'),d=LIVED;if(!d)return;if(d.code){const v=e.value.replace(/\D/g,'');if(v!==String(d.code)){m.innerHTML=(v.length<4?'Type the 4 numbers of the code.'+vi('Em gõ đủ 4 số.'):'This code is not correct. Ask your teacher for the code.'+vi('Mã chưa đúng. Em hỏi lại thầy cô nhé.'));e.focus();e.select();return}}
+  setJoin(d);if(e)e.value='';goClass($('c_join'))}
+ /* the teacher changes the test or the part: students who joined follow, unless they chose something else while it was downloading */
  async function liveOpen(d){const n=OPN,lk=d.ctl&&d.ctl.link;try{if(d.packId!==CUR||HW||LB){setSt('Loading the test...');await downloadPack(d.packId,d.ver);if(!LIVED||LIVED.packId!==d.packId||(n!==OPN&&!lk))return}
    const run=chain.then(()=>openTest(d));chain=run.catch(()=>{});await run}catch(e){setSt('Could not load the test: '+errVi(e))}}
  /* the caller has downloaded the test already when it is not the open one */
@@ -2135,9 +2149,11 @@ if(STUDENT){
   chain=chain.then(async()=>{if(!HW||HW.id!==h.id||(HW.rev||0)===(h.rev||0))return;await downloadPack(h.packId,h.rev);await openHW(h);hubToast('Your teacher changed this homework. Your answers are still here.')}).catch(e=>setSt('Could not load your work: '+errVi(e)))}
  /* home screen after login: two sections, the live class test and homework */
  function showHome(){box.hidden=false;box.dataset.v='home';const inCls=CUR&&!HW&&!LB&&!LK,ct=LIVED&&LIVED.ctl&&LIVED.ctl.test;
-  const cls=LIVE?`<div class="okt">Your teacher is sharing a test</div><div><b>${esc(LIVED.packTitle||'')}</b>${ct?' · '+esc(ct):''}</div><div><button class="p big" id="c_gocls">${inCls?'Go back to the class test':'Start'}</button></div>`
+  const jo=$('c_jc'),jv=jo?jo.value:'',jf=jo&&document.activeElement===jo,jm=$('c_jm')?$('c_jm').innerHTML:'',ask=LIVE&&!joined(LIVED);
+  const cls=ask?`<div class="okt">Your teacher is sharing ${LIVED.packId?'a test':'questions'}</div>${LIVED.packId?`<div><b>${esc(LIVED.packTitle||'')}</b>${ct?' · '+esc(ct):''}</div>`:''}${LIVED.code?`<label for="c_jc">Are you in class now? Type the code from your teacher.${vi('Em đang học với thầy cô? Em gõ mã 4 số thầy cô đọc.')}</label>`:''}<div class="row">${LIVED.code?`<input id="c_jc" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-describedby="c_jm" style="width:120px;font-size:24px;letter-spacing:5px;text-align:center">`:''}<button class="p big" id="c_join">Join</button></div><div class="err" id="c_jm" role="alert"></div>`
+   :LIVE?`<div class="okt">Your teacher is sharing ${LIVED.packId?'a test':'questions'}</div><div><b>${esc(LIVED.packTitle||'')}</b>${ct?' · '+esc(ct):''}</div><div><button class="p big" id="c_gocls">${inCls?'Go back to the class test':'Start'}</button></div>`
    :inCls?`<div class="mut">The class test has ended. Your work is saved.</div><div><button class="big" id="c_gocls">See your last test again</button></div>`
-   :`<div class="mut">No test now. When your teacher shares a test, it opens by itself.</div>`;
+   :`<div class="mut">No test now. When your teacher shares a test, you can join it here.</div>`;
   const old=box.querySelector('#c_hwdn'),opn=!!(old&&old.open),rows=HWS.map((h,i)=>({h,i,st:hwState(h,HWA[h.id])})),todo=rows.filter(x=>x.st.k!=='done'),dn=rows.filter(x=>x.st.k==='done').sort((x,y)=>(y.st.at||0)-(x.st.at||0));
   const hwi=({h,i,st})=>{const late=h.due&&Date.now()>h.due&&st.k!=='done',cur=HW&&HW.id===h.id;return `<div class="hwi"><b>${esc(oldT(h.packTitle))} · ${esc(oldT(h.test))}</b><div class="${st.k==='done'?'okt':late?'err':'mut'}">${esc(st.t)}${st.k==='done'&&st.at?' at '+esc(tm(st.at)):''}</div>
     <div class="mut">${(h.partNames||[]).map(x=>esc(oldT(x))).join(', ')}</div>${h.due?`<div class="${late?'err':''}">Due: ${esc(dueTxt(h.due))}</div>`:''}${h.note?`<div style="white-space:pre-wrap;margin-top:4px">${esc(h.note)}</div>`:''}
@@ -2145,11 +2161,12 @@ if(STUDENT){
   const lk=lookList(),nt=todo.length+lk.length,hw=(nt?`<div><b>To do (${nt})</b></div>`+lk.map(lookItem).join('')+todo.map(hwi).join(''):`<div class="${dn.length?'okt':'mut'}">${dn.length?'You have submitted all your homework.':'You have no homework now.'}</div>`)
    +(dn.length?`<details id="c_hwdn" style="margin-top:12px" ${opn?'open':''}><summary><b>Submitted (${dn.length})</b></summary>${dn.map(hwi).join('')}</details>`:'');
   box.innerHTML=`<div class="box home"><div class="row"><h1><span class="gr">Hello, ${esc(ME?ME.name:'')}</span></h1>${CUR?'<button id="c_hmx">Back to my work</button>':''}<button id="c_game">🎮 Word games</button><button id="c_brd">🏆 Leaderboard</button><button id="c_help1">Check my device and get help</button><button id="c_hmo">Log out</button></div>
-   <div class="mut" style="margin-top:-8px">${LIVE?'Your class test is open. You can start now.':nt?'Homework to do: '+nt+'. Do one task at a time. Your work saves itself, so you can take a break.':'You have nothing to do today.'}</div>
+   <div class="mut" style="margin-top:-8px">${LIVE&&!ask?'Your class test is open. You can start now.':nt?'Homework to do: '+nt+'. Do one task at a time. Your work saves itself, so you can take a break.':'You have nothing to do today.'}</div>
    ${forYou(todo)}<div class="hgrid">${lesSoon()?lesCard():''}${(a=>LIVE||!nt?a:a.reverse())([`<div class="card hsec"><h2>📝 Class work</h2>${cls}</div>`,`<div class="card hsec"><h2>🏠 Homework</h2>${hw}</div>`]).join('')}${ownCard()}${lesSoon()?'':lesCard()}${recCard()}${LIBX.length?`<div class="card hsec"><h2>📚 Story library</h2><div class="mut">Listen, watch and read stories at your level. Then speak and write.</div><div><button class="p big" id="c_lib">Open the library</button></div></div>`:''}</div></div>`;if($('c_lib'))$('c_lib').onclick=showLib;$('c_own').onclick=showOwn;if($('c_prac'))$('c_prac').onclick=()=>showPrac();
   if($('c_fys'))$('c_fys').onclick=()=>{const x=fyStory().x;if(LB&&LB.id===x.id&&CUR===x.id){box.hidden=true;box.dataset.v='';return}opening('story',$('c_fys'),x.id,'',()=>openStory(x),showHome)};if($('c_fyh'))$('c_fyh').onclick=()=>{const b=box.querySelector('[data-hw="'+todo[0].i+'"]');if(b)b.click()};
   $('c_hmo').onclick=logout;$('c_help1').onclick=showHelp;$('c_brd').onclick=showBoard;$('c_game').onclick=()=>window.open('warm-up.html#'+(ME&&ME.level?'lv='+ME.level+'&lock=1&':'')+'u='+encodeURIComponent(ME?ME.uid:''),'_blank');if($('c_hmx'))$('c_hmx').onclick=()=>{box.hidden=true;box.dataset.v=''};
-  if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||CUR===LIVED.packId&&!HW&&!LB&&!LK){box.hidden=true;box.dataset.v='';return}const d=LIVED;opening('test',$('c_gocls'),d.packId,d.ver,()=>openTest(LIVED||d),showHome)};
+  if($('c_gocls'))$('c_gocls').onclick=()=>{if(!LIVE||LIVED.packId&&CUR===LIVED.packId&&!HW&&!LB&&!LK){box.hidden=true;box.dataset.v='';return}goClass($('c_gocls'))};
+  if($('c_join')){$('c_join').onclick=joinGo;const e=$('c_jc');if(e){e.onkeydown=x=>{if(x.key==='Enter')joinGo()};if(jo){e.value=jv;$('c_jm').innerHTML=jm;if(jf)e.focus()}}}
   box.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>lookStart(LKS[+b.dataset.look],b));
   box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const h=HWS[+b.dataset.hw];if(hwOpen(h)){box.hidden=true;box.dataset.v='';return}opening('homework',b,h.packId,h.rev,()=>openHW(h),showHome)})}
  /* My own work: the student sends a task and pictures. Only "Sent" is shown back, plus a message if the teacher chose to show one. */
@@ -2294,13 +2311,15 @@ if(STUDENT){
   const same=CUR===h.packId;await useAttempt(hwKey(ME.uid,h),h.packId,h);LB=null;
   LS.set('rl_pub_v1',{pack:h.packId,test:h.test,sid:sid||(h.parts||[])[0]||'',parts:h.parts||null,np:1,free:1,plays:h.plays||2,reveal:0,hint:/^btvn-/.test(h.packId)?0:1,...(sid?{go:Date.now()}:{}),pv:Date.now()});if(same)await RL.ext.reload();box.hidden=true;box.dataset.v='';
   setSt('Homework: '+oldT(h.test)+(h.due?' · due '+dueTxt(h.due):''))}
- function listen(){unsub=F.fs.onSnapshot(D('sessions','live'),snap=>{const d=snap.data();LIVE=!!(d&&d.on&&d.packId);LIVED=LIVE?d:null;if(!box.hidden&&box.dataset.v==='home')showHome();
-   if((HW||LB||LK||OPB)&&!(LIVE&&d.ctl&&d.ctl.link))return;/* homework, a library story or "Look again" is never interrupted unless the teacher turns the link on */
+ function listen(){setInterval(liveSet,30000);unsub=F.fs.onSnapshot(D('sessions','live'),snap=>{const d=snap.data();if(!RAW&&d)BEAT0=d.beat||0;RAW=d;liveSet();
+   const g=JSON.stringify(Object.assign({},d,{beat:0}));if(g===LSIG)return;LSIG=g;/* only a sign of life: nothing to do */
+   if(d&&d.on&&!joined(d)){if(LIVE){setSt('Your teacher is sharing a test. Open Home to join.');if(box.hidden&&JTOLD!==shId(d)){JTOLD=shId(d);hubToast('Your teacher is sharing a test. If you are in class, open Home and type the code.')}}else setSt('Waiting for your teacher...');return}
+   if((HW||LB||LK||OPB)&&!(LIVE&&d.ctl&&d.ctl.link))return;/* homework, a library story or "Look again" is never interrupted unless the student joined and the teacher turns the link on */
    if(d&&d.on&&!d.packId&&d.ctl){LS.set('rl_pub_v1',d.ctl);if(box.dataset.v==='home'){box.hidden=true;box.dataset.v=''}setSt('Your teacher is asking the class a question');return}
    if(!d||!d.packId||(!d.on&&!CUR)){setSt('Waiting for your teacher...');return}
    if(!d.on){setSt('The class test has ended. Your work is still saved.');return}
    liveOpen(d)},e=>setSt(errVi(e)))}
- async function logout(){if(ownDraft()&&!await hubAsk('Your own work is not sent yet\nIf you log out now, you lose it.',{ok:'Log out',no:'Stay here',bad:1}))return;OWN=null;ownSave();await flushSoon();CUR=null;CURK='';brdClose();if(unsub)unsub();if(hwUnsub)hwUnsub();if(libUnsub)libUnsub();if(lesUnsub)lesUnsub();if(recUnsub)recUnsub();if(ownUn)ownUn();prUn.forEach(f=>f());LES=[];await F.au.signOut(F.auth);
+ async function logout(){if(ownDraft()&&!await hubAsk('Your own work is not sent yet\nIf you log out now, you lose it.',{ok:'Log out',no:'Stay here',bad:1}))return;OWN=null;ownSave();try{sessionStorage.removeItem(JK)}catch(e){}await flushSoon();CUR=null;CURK='';brdClose();if(unsub)unsub();if(hwUnsub)hwUnsub();if(libUnsub)libUnsub();if(lesUnsub)lesUnsub();if(recUnsub)recUnsub();if(ownUn)ownUn();prUn.forEach(f=>f());LES=[];await F.au.signOut(F.auth);
   RL.ext.setStu({name:'',ans:{},sent:{},plays:{},t:0});try{localStorage.removeItem('rl_pub_v1')}catch(e){}location.reload()}
  if(!CFG){showLogin('This link is not correct. Ask your teacher for a new link.');return}
  box.hidden=false;box.innerHTML='<div class="box">Connecting...</div>';
@@ -2340,7 +2359,7 @@ let VIEW='home',AUTHK=false,AUTHERR='';const LOADED=new Set();
 nav.innerHTML=Object.keys(PG).map(k=>`<button data-nv="${k}" class="${k==='live'?'live':''}" title="${PG[k]}">${svg(k)}<span>${PG[k]}</span><i></i></button>`).join('');
 const atPage=()=>PROF?'stu':HWB&&HWB.on?'hw':VIEW;
 function navPaint(){const at=box.hidden?'teach':atPage(),n=TODO&&TODO.un?todoLists():null;nav.querySelectorAll('button').forEach(b=>{const k=b.dataset.nv;k===at?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(k==='live'){b.classList.toggle('on',BC&&!!USER);b.querySelector('span').textContent=b.title=BC&&USER?'Sharing a test':'Share a test'}
+  if(k==='live'){b.classList.toggle('on',BC&&!!USER);b.querySelector('span').textContent=b.title=BC&&USER?'Sharing'+(SH?' · code '+SH.code:' a test'):'Share a test'}
   b.querySelector('i').textContent=n&&k==='grade'&&n.un.length?n.un.length:n&&k==='hw'&&n.over.length?n.over.length:''})}
 async function goPage(v){BD.classList.remove('nvo');if(v==='game'){window.open('warm-up.html','_blank');return}if(v==='teach'){box.hidden=true;return}
  if(!(box.hidden&&atPage()===v)){if(!await dirtyOK())return;PROF=null;if(HWB)HWB.on=false;VIEW=v;box.scrollTop=0}open()}
@@ -2348,7 +2367,7 @@ nav.onclick=e=>{const b=e.target.closest('button');if(b)goPage(b.dataset.nv)};
 new MutationObserver(()=>navPaint()).observe(box,{attributes:true,attributeFilter:['hidden']});
 {const f=LS.get('hub_fold'),set=v=>BD.classList.toggle('fold',v);set(f==null?innerWidth<1200:!!f);
  document.getElementById('sbt').onclick=()=>{if(innerWidth<=900){BD.classList.toggle('nvo');return}const v=!BD.classList.contains('fold');set(v);LS.set('hub_fold',v?1:0)}}
-let HWT=null,HWLK=[],HWU='',HWSEL=new Set(),HWSK='',CLEAR=false,USER=null,STUDS=[],RES=null,DAY=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),LIB=null,RULESOLD=false,BC=!!LS.get(K_BC),UPPED='',LASTCTL='',bcBusy=false,bcMsg='',authInit=false;
+let HWT=null,HWLK=[],HWU='',HWSEL=new Set(),HWSK='',CLEAR=false,USER=null,STUDS=[],RES=null,DAY=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),LIB=null,RULESOLD=false,BC=!!LS.get(K_BC),SH=LS.get('cloud_share_v1')||null,UPPED='',LASTCTL='',bcBusy=false,bcMsg='',authInit=false;
 const DET=new Set();
 const rulesText=email=>`rules_version = '2';
 service cloud.firestore {
@@ -2425,7 +2444,7 @@ function hello(){const d=new Date(),h=d.getHours();return `<div class="hello"><h
 /* next steps, most pressing first: what is running, what is waiting, then what usually comes next */
 function nextPaint(){const el=$('c_next');if(!el)return;if(!TODO){el.innerHTML='<div class="mut">Looking for things to do...</div>';return}
  const L=[],act=STUDS.filter(x=>x.active!==false&&!x.archived),t=RL.ext.testSecs(),T=TODO.un?todoLists():{un:[],over:[],soon:[]},who=l=>{const n=[...new Set(l.map(x=>x.name))];return n.slice(0,2).join(', ')+(n.length>2?' and '+(n.length-2)+' more':'')};
- if(BC)L.push(['teach','Watch students work','Sharing a test'+(t?': '+t.book:''),()=>goPage('teach')]);
+ if(BC)L.push(['teach','Watch students work',(SH?'Class code '+SH.code:'Sharing a test')+(t?': '+t.book:''),()=>goPage('teach')]);
  if(T.un.length)L.push(['grade','Mark student work: '+T.un.length,'Start with '+T.un[0].r.name,()=>todoGrade(T.un[0].r)]);
  if(T.over.length)L.push(['hw',T.over.length+' overdue homework',who(T.over),()=>goPage('hw')]);
  if(T.soon.length)L.push(['hw',T.soon.length+' homework due soon',who(T.soon),()=>goPage('hw')]);
@@ -2487,10 +2506,10 @@ function render(){navPaint();if(box.hidden)return;let h=PROF||HWB&&HWB.on||VIEW=
   +sect('stu',`<div class="card"><details data-k="add" ${STUDS.some(x=>!x.archived)?'':'open'}><summary><b>Add a student</b></summary><div class="row" style="margin-top:10px"><input id="c_sn" placeholder="Full name"><input id="c_su" placeholder="Username (e.g. an.nguyen)" autocapitalize="off"><input id="c_sc" placeholder="Class (e.g. PET-T7)" style="width:130px"><input id="c_sp" placeholder="Password" value="${genPw()}" style="width:120px"><button class="p" id="c_sadd">Create account</button></div></details><div id="c_sm" class="err"></div></div>
   <div class="card">${STUDS.some(s=>!s.archived)?selBar('stu',[['lock','Lock'],['open','Unlock'],['rm','Remove from class',1]]):''}<table class="st"><tr class="hd"><th>Full name</th><th>Username</th><th>Class</th><th>Exam</th><th>Password</th><th>Status</th><th></th></tr>${STUDS.filter(s=>!s.archived).map(s=>`<tr><td>${selBox('stu',s.uid,esc(s.name))}</td><td><code>${esc(s.username)}</code></td><td>${esc(s.className)}</td><td>${tgOf(s).exam?esc(tgTxt(s)):`<button data-ed="${esc(s.uid)}">Choose</button>`}</td><td><code>${esc(s.pw||'')}</code></td><td>${s.active===false?'<span class="err">Locked</span>':'<span class="okt">Active</span>'}</td><td class="row"><button data-pf="${esc(s.uid)}">Profile</button><details class="mn"><summary aria-label="More actions for ${esc(s.name)}" title="More actions">⋯</summary><div><button data-pw="${esc(s.uid)}">Change password</button><button data-ed="${esc(s.uid)}">Edit details</button><button data-lk="${esc(s.uid)}">${s.active===false?'Unlock':'Lock for now'}</button><button data-ar="${esc(s.uid)}">Remove from class</button><button class="err" data-dl="${esc(s.uid)}">Delete for good</button></div></details></td></tr>`).join('')||'<tr><td colspan="7" class="mut">No students yet.</td></tr>'}</table>${STUDS.some(s=>s.archived)?`<details data-k="gone" style="margin-top:12px"><summary><b>Removed students (${STUDS.filter(s=>s.archived).length})</b></summary>${selBar('gone',[['back','Restore']])}<table style="margin-top:6px">${STUDS.filter(s=>s.archived).map(s=>`<tr><td>${selBox('gone',s.uid,esc(s.name))}</td><td><code>${esc(s.username)}</code></td><td>${esc(s.className)}</td><td class="row"><button data-pf="${esc(s.uid)}">Profile</button><button data-un="${esc(s.uid)}">Restore</button><button data-ed="${esc(s.uid)}">Edit details</button><button class="err" data-dl="${esc(s.uid)}">Delete for good</button></td></tr>`).join('')}</table><div class="mut">Removed students cannot log in. All their work and profiles are kept.</div></details>`:''}</div>
 `)
-  +sect('live',`<div class="card"><div class="row"><div style="flex:1;min-width:220px"><h2 style="margin:0">${(t=>t?esc(t.book)+' · '+esc(t.test):'No test chosen')(RL.ext.testSecs())}</h2><b id="c_bcm" class="${BC?'okt':'mut'}">${esc(bcMsg||(BC?'Sharing':'Not sharing'))}</b></div><button id="c_pick">Change test</button><button class="${BC?'':'p'}" id="c_bc">${BC?'Stop sharing':'Start sharing'}</button></div>
+  +sect('live',`<div class="card"><div class="row"><div style="flex:1;min-width:220px"><h2 style="margin:0">${(t=>t?esc(t.book)+' · '+esc(t.test):'No test chosen')(RL.ext.testSecs())}</h2><b id="c_bcm" class="${BC?'okt':'mut'}">${esc(bcMsg||(BC?'Sharing':'Not sharing'))}</b></div><button id="c_pick">Change test</button><button class="${BC?'':'p'}" id="c_bc">${BC?'Stop sharing':'Start sharing'}</button></div>${BC&&SH?`<div class="row" style="margin-top:12px;background:var(--chip);border-radius:16px;padding:10px 16px"><span>Class code</span><b id="c_code" style="font-size:36px;letter-spacing:7px;line-height:1.2">${esc(SH.code)}</b><span class="mut" style="flex:1;min-width:220px">Read this code to your student. They type it and click Join. You get a new code each time you start sharing.</span></div>`:''}
    <div class="row" style="margin-top:14px"><label>Watch live <select id="c_wu"><option value="">${actS.length===1?'Automatic (class of 1 student)':'Choose a student'}</option>${actS.map(x=>`<option value="${esc(x.uid)}" ${x.uid===WUID?'selected':''}>${esc(x.name)} (${esc(x.username)})</option>`).join('')}</select></label>${WOFF?'<button id="c_wr">Watch again</button>':''}<span class="mut" id="c_wm">${esc(wMsg())}</span></div>
    <div class="row" style="margin-top:10px"><button id="c_lk" aria-pressed="${RL.ext.linked()}" class="${RL.ext.linked()?'p':''}">&#128279; Link student screens: <b>${RL.ext.linked()?'ON':'OFF'}</b></button><button id="c_lkc" title="${esc(link)}">Copy the student link</button></div></div>
-  ${how('live','<p style="margin:0 0 6px">(1) Choose a test in Teach in class, or click "Open" in the online library below. (2) Click "Start sharing". (3) Send the link to your students on Zalo. The link never changes, so you send it only once. Students open it, log in and choose a part.</p><p style="margin:0 0 6px">When you start sharing, students get the test you have open. After that, you can look at other tests without changing their screens, unless you turn on <b>&#128279; Link</b>. If you open a student\'s work or another test, the link turns off by itself. Students who are doing homework stay there unless the link is on. Work saves itself every few seconds.</p><p style="margin:0">While you are sharing, Teach in class shows the work of the student you are watching in real time. If their device loses the connection, the status changes to "Disconnected".</p>')}
+  ${how('live','<p style="margin:0 0 6px">(1) Choose a test in Teach in class, or click "Open" in the online library below. (2) Click "Start sharing". (3) Send the link to your students on Zalo. The link never changes, so you send it only once. Students open it and log in. (4) Read the 4-digit class code to them. They type it on Home and click Join.</p><p style="margin:0 0 6px">When you start sharing, students who join get the test you have open. Nobody goes in without the code. If you forget to stop, the share ends 30 minutes after you close this page. After that, you can look at other tests without changing their screens, unless you turn on <b>&#128279; Link</b>. If you open a student\'s work or another test, the link turns off by itself. Students who are doing homework stay there, unless they joined and the link is on. Work saves itself every few seconds.</p><p style="margin:0">While you are sharing, Teach in class shows the work of the student you are watching in real time. If their device loses the connection, the status changes to "Disconnected".</p>')}
   <div class="card"><div class="row"><h2 style="flex:1">Online library</h2><button id="c_lib">${LIB?'Refresh':'Show the list of tests'}</button><button id="c_libup">Upload the tests on this device</button></div>
    <p class="mut" style="margin:0">Load a .json file once on any device and it is saved online. On other devices, just click "Open".</p><div id="c_libm" class="okt"></div>
    ${LIB?`${LIB.length?selBar('live',DELACT):''}<div class="tw"><table><tr><th>Path</th><th>Stage</th><th>Book</th><th>Unit</th><th>Size</th><th>Updated</th><th>Practice</th><th></th></tr>${LIB.map((x,i)=>[x,i,SHF.place(x)]).map(([x,i,P])=>`<tr><td>${selBox('live',x.id,esc(SHF.where(x)[0][0]),x.title||x.book)}</td><td>${esc([...new Set((W=>W.filter(w=>w[0]===W[0][0]).map(w=>w[1]))(SHF.where(x)))].join(', '))}</td><td>${esc(P.book)}</td><td>${esc(SHF.units(x))}</td><td>${(x.size/1048576).toFixed(1)} MB</td><td>${tm(x.updatedAt)}</td><td>${prCan(x)?`${prCell(x)}<button data-pro="${i}">${PRB.some(b=>b.id===x.id)?'Change':'Open for practice'}</button>`:'<span class="mut">-</span>'}</td><td><button data-op="${i}">Open</button> <button data-rm="${i}" title="Delete this book from the online library">Remove</button></td></tr>`).join('')||'<tr><td colspan="8" class="mut">There are no tests online yet.</td></tr>'}</table></div>`:''}</div>`)
@@ -2528,7 +2547,7 @@ function bind(){if($('c_rt'))$('c_rt').onclick=()=>{startAuth();render()};
  box.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>delStudent(STUDS.find(x=>x.uid===b.dataset.dl)));
  box.querySelectorAll('[data-un]').forEach(b=>b.onclick=async()=>{const s=STUDS.find(x=>x.uid===b.dataset.un);if(!s)return;try{await F.fs.updateDoc(D('students',s.uid),{archived:false,active:true});await loadStudents()}catch(e){hubToast(errVi(e),{bad:1})}});
  if($('c_lk'))$('c_lk').onclick=()=>RL.ext.setLink(!RL.ext.linked());
-  $('c_bc').onclick=()=>{BC=!BC;LS.set(K_BC,BC);if(BC){RL.ext.publish(true);LASTCTL='';UPPED='';bcLoop()}else stopBc();render()};
+  $('c_bc').onclick=()=>{BC=!BC;LS.set(K_BC,BC);if(BC){shNew();RL.ext.publish(true);LASTCTL='';UPPED='';bcLoop()}else stopBc();render()};
  $('c_wu').onchange=e=>{WUID=e.target.value;LS.set('cloud_watch_v1',WUID);WOFF=false;watchTick(true);render()};if($('c_wr'))$('c_wr').onclick=()=>{WOFF=false;watchTick(true);render()};
  hwBind();libBind();calPaint();$('c_calc').onclick=e=>calCopy(e.target,'dong-bo-lich.gs');$('c_calj').onclick=e=>calCopy(e.target,'appsscript.json');
  $('c_rr').onclick=()=>{DAY=$('c_day').value||DAY;loadResults()};$('c_day').onchange=()=>{DAY=$('c_day').value||DAY;loadResults()};
@@ -2745,10 +2764,16 @@ async function changePw(s){if(!s)return;const np=await hubAsk('New password for 
  try{const sa=await secAuth(),c=await F.au.signInWithEmailAndPassword(sa,mail(s.username),s.pw);await F.au.updatePassword(c.user,np);await F.au.signOut(sa);await F.fs.updateDoc(D('students',s.uid),{pw:np});await loadStudents()}catch(e){hubToast(errVi(e),{bad:1})}}
 /* mirror the teacher's Reading and Listening controls to Firestore while broadcasting */
 const setBcMsg=(t,ok)=>{bcMsg=t;const e=$('c_bcm');if(e){e.textContent=t;e.className=ok?'okt':'err'}};
-async function bcTick(){if(!BC||!USER||bcBusy)return;const ctl=LS.get('rl_pub_v1');if(!ctl||(!ctl.pack&&!ctl.ask&&!ctl.back)){setBcMsg('Choose a test in Teach in class first.',false);return}
+/* one share = {id, code, beat}: a new random code each time. beat = last time the page wrote to Firestore; students see the share as ended after SHARE_MAX without it */
+function shNew(){const n=new Uint32Array(1);crypto.getRandomValues(n);SH={id:Date.now(),code:String(n[0]%10000).padStart(4,'0'),beat:Date.now()};LS.set('cloud_share_v1',SH)}
+const shBeat=t=>{SH.beat=t;LS.set('cloud_share_v1',SH)};
+/* the page was closed or the computer slept for a long time: end the old share, never start it again */
+async function shEnd(){BC=false;LS.set(K_BC,false);await stopBc();hubToast('The last share has ended by itself. Click Start sharing for a new one.');render()}
+async function bcTick(){if(!BC||!USER||bcBusy)return;if(!SH||Date.now()-SH.beat>SHARE_MAX)return shEnd();const ctl=LS.get('rl_pub_v1');if(!ctl||(!ctl.pack&&!ctl.ask&&!ctl.back)){setBcMsg('Choose a test in Teach in class first.',false);return}
  bcBusy=true;try{if(ctl.pack&&UPPED!==ctl.pack){const p=await RL.ext.getPack(ctl.pack);if(!p)throw new Error('This test is not on this device.');setBcMsg('Uploading the test...',true);
    UPVER=await uploadPack(p,(i,n)=>setBcMsg('Uploading the test '+i+'/'+n+'...',true));UPPED=ctl.pack;LASTCTL='';setBcMsg('Sharing: '+(p.title||p.id),true)}
-  const s=JSON.stringify(ctl);if(s!==LASTCTL){const p=RL.ext.pack();await F.fs.setDoc(D('sessions','live'),{on:true,packId:ctl.pack,packTitle:p&&p.id===ctl.pack?p.title||'':'',ver:ctl.pack?UPVER||'':'',ctl,updatedAt:Date.now()});LASTCTL=s}}
+  const s=JSON.stringify(ctl),now=Date.now();if(s!==LASTCTL){const p=RL.ext.pack();await F.fs.setDoc(D('sessions','live'),{on:true,packId:ctl.pack,packTitle:p&&p.id===ctl.pack?p.title||'':'',ver:ctl.pack?UPVER||'':'',ctl,sh:SH.id,code:SH.code,beat:now,updatedAt:now});LASTCTL=s;shBeat(now)}
+  else if(now-SH.beat>SHARE_BEAT){await F.fs.updateDoc(D('sessions','live'),{beat:now});shBeat(now)}}
  catch(e){setBcMsg(errVi(e),false)}finally{bcBusy=false}}
 /* 1-on-1 live view: mirror the watched student's attempt onto the teacher's main screen */
 let WUID=LS.get('cloud_watch_v1')||'',WOFF=false,wUnsub=null,wKey='',wSeen=0,wName='';
