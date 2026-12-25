@@ -34,8 +34,8 @@ Nút ☰ thu gọn menu. Màu giao diện và chế độ tối nằm ở cuối
 ## Mỗi buổi học
 
 1. **Chọn đề**: ở **Teach in class**, bấm **⋯ > Load test file** (file .json), hoặc ở **Share a test**, mục **Online library**, bấm **Open**. Đề nạp từ file sẽ tự được lưu lên hệ thống, nên lần sau và ở máy khác không cần nạp lại.
-2. Mở **Share a test**, bấm **Start sharing**, rồi bấm **Copy the student link** và gửi qua Zalo. Link không đổi, chỉ cần gửi một lần.
-3. Học sinh đăng nhập. Học sinh bấm nút **⋮⋮⋮** ở góc dưới để chọn part:
+2. Mở **Share a test**, bấm **Start sharing**. Một **mã lớp 4 số** ngẫu nhiên hiện ra (cũng có ở menu bên trái). Bấm **Copy the student link** và gửi qua Zalo. Link không đổi, chỉ cần gửi một lần; mã thì mới mỗi lần chia sẻ.
+3. Học sinh đăng nhập và vào trang Home. Thầy cô đọc mã, học sinh gõ mã ở ô **Class work** rồi bấm **Join**. Em không bấm Join thì không bị đưa vào đề. Tải lại trang thì vẫn ở trong đề; đăng nhập lại thì gõ mã lại. Nếu quên bấm **Stop sharing**, lần chia sẻ tự kết thúc sau 30 phút kể từ khi đóng trang giáo viên. Trong đề, học sinh bấm nút **⋮⋮⋮** ở góc dưới để chọn part:
    - **Reading / Listening**: chọn đáp án, rồi bấm Submit để nộp. Trên điện thoại, bấm **Test page** hoặc **Questions** để chuyển qua lại. Nộp xong, máy báo còn mấy câu trống và gợi ý phần tiếp theo. Học sinh chỉ thấy chữ "Submitted", không thấy đúng/sai hay điểm. Kết quả chỉ thầy cô xem được.
    - **Writing**: viết vào ô soạn thảo. Có thể chọn phông chữ, cỡ chữ, chữ đậm, nghiêng, gạch chân, danh sách, căn lề. Số từ được đếm tự động. Viết xong bấm Submit.
    - **Speaking**: bấm **Record**, nói, rồi bấm **Stop**. Học sinh có thể nghe lại hoặc ghi lại, rồi bấm Submit.
@@ -386,7 +386,7 @@ Học sinh làm bài ở nhà bằng cùng link và tài khoản. Thầy cô kh�
 Lưu ý:
 - Bài về nhà lưu riêng với bài làm trên lớp (kể cả khi cùng đề). Trong "Results by day" bài về nhà có nhãn **HW**.
 - Quá hạn học sinh vẫn nộp được, hệ thống chỉ ghi "Submitted late". Không giới hạn thời gian làm bài.
-- Học sinh đang làm bài về nhà thì không bị kéo sang bài trên lớp, trừ khi thầy cô đang phát bài và bật 🔗 **Link** (bài về nhà vẫn được lưu). Vẫn nên bấm **Stop sharing** sau mỗi buổi học.
+- Học sinh đang làm bài về nhà thì không bị kéo sang bài trên lớp, trừ khi em đã bấm **Join** và thầy cô bật 🔗 **Link** (bài về nhà vẫn được lưu). Vẫn nên bấm **Stop sharing** sau mỗi buổi học.
 - Lần đầu dùng tính năng này: dán lại Luật bảo mật (Settings > Security rules > Copy the rules > Firebase > Firestore Database > Rules > Publish).
 
 ## Chỉnh sửa bài về nhà đã giao
