@@ -3231,44 +3231,40 @@ const PLV=[['Red',0,'--lv1'],['Yellow',40,'--lv2'],['Green',60,'--lv3'],['Purple
 /* one part in one session = 100 small squares, filled column by column; the empty ones keep a light tint, so the level shows even at 0% */
 function partSq(c,label){const a=Math.round(c.p),l=plv(c.p),d=(f,t)=>Array.from({length:t-f},(_,k)=>{const j=f+k;return `M${Math.floor(j/10)*5} ${j%10*5}h4v4h-4z`}).join('');
  return `<svg class="psq" width="54" height="54" viewBox="0 0 49 49" role="img" aria-label="${esc(label+': '+a+'%, '+l[0].toLowerCase())}" style="${c.again?'opacity:.45':''}"><path d="${d(0,a)}" fill="var(${l[2]})"/><path d="${d(a,100)}" fill="var(${l[2]})" opacity=".2"/></svg>`}
-/* ---------- Next lesson: which parts to do in class and which to give as homework (owner, 2026-12-24; teacher only).
-   Homework = 80% or more in each of the last 3 class results. All other parts stay in class, the weakest first.
-   Good results can fade: under 60% at home, or 3 times at home in a row, brings the part back to class. Nothing is sent by itself. ---------- */
-const NL={ok:80,low:60,n:3};
+/* ---------- Next lesson: which parts to do in class and which to give as homework (teacher only).
+   Every part goes to a column by its colour (owner, 2026-12-25): red or yellow = class, green or purple = homework. The latest result decides, in class or at home;
+   a part that was red or yellow in 2 of the last 3 class results stays in class after one good result. Nothing is sent by itself. ---------- */
+const NL={low:60,n:3};
 /* one score per day, counted like the squares in Progress */
 function nlDays(L){const M={};L.forEach(g=>(M[g.day]=M[g.day]||[]).push(g));return Object.keys(M).sort().map(d=>{const u=M[d];return{d,t:Math.max(...u.map(g=>g.t)),p:u.some(g=>g.man)?u.reduce((a,g)=>a+g.pct,0)/u.length:u.reduce((a,g)=>a+g.r,0)/u.reduce((a,g)=>a+g.tot,0)*100}})}
-/* to = 'c' class or 'h' homework; weak = needs work with the teacher; st(key) = the status the teacher set in Weak areas */
+/* to = 'c' class or 'h' homework; st(key) = the status the teacher set in Weak areas */
 function nlSplit(all,ex,st){const M={};all.forEach(g=>{if(!SK4.includes(g.sk)||/^ngu-phap-cefr-/.test(g.pid||'')||g.lib||g.pct==null||g.again||ex&&g.key.split('|')[0]!==ex)return;(M[g.key]=M[g.key]||[]).push(g)});
- return Object.entries(M).map(([key,L])=>{const c=nlDays(L.filter(g=>!g.hw)),t0=c.length?c[c.length-1].t:0,h=nlDays(L.filter(g=>g.hw&&g.t>t0)),l=c.slice(-NL.n),bad=h.filter(x=>x.p<NL.low).pop(),n=l.filter(x=>x.p<NL.low).length,
-  x={key,sk:key.split('|')[1],l,h,t:Math.max(t0,...h.map(y=>y.t)),avg:l.length?l.reduce((a,y)=>a+y.p,0)/l.length:h[h.length-1].p,to:'c',weak:true};
+ return Object.entries(M).map(([key,L])=>{const c=nlDays(L.filter(g=>!g.hw)),t0=c.length?c[c.length-1].t:0,h=nlDays(L.filter(g=>g.hw&&g.t>t0)),l=c.slice(-NL.n),z=h[h.length-1]||l[l.length-1],cl=plv(z.p)[0].toLowerCase(),n=l.filter(x=>x.p<NL.low).length,
+  x={key,sk:key.split('|')[1],l,h,t:z.t,avg:h.length&&z.p<NL.low?z.p:l.length?l.reduce((a,y)=>a+y.p,0)/l.length:z.p,to:'c'};
   if(st&&st(key)==='weak')x.why='You marked it as weak';
-  else if(bad){x.why='Under 60% at home, look at it together';x.avg=bad.p}
-  else if(l.some(y=>y.p<NL.ok))x.why=n>1?'Under 60% in '+n+' of the last '+pl(l.length,'result'):n?'Under 60% once in the last '+pl(l.length,'result'):'Not yet 80% every time';
-  else{x.weak=false;if(l.length<NL.n)x.why=l.length?'Good so far, but only '+pl(l.length,'class result'):'No class result yet';else if(h.length>=NL.n)x.why='Done '+h.length+' times at home, check it in class';else{x.to='h';x.why='80% or more, 3 times in a row'}}
+  else if(n>1)x.why='Red or yellow in '+n+' of the last '+pl(l.length,'class result');
+  else if(z.p<NL.low)x.why=h.length?'The last homework is '+cl+', look at it together':'The last result is '+cl;
+  else{x.to='h';x.why=h.length>=NL.n?'Done '+h.length+' times at home, check it in class soon':'The last result is '+cl}
   return x})}
 /* the first n, from different skills when possible */
 function nlMix(L,n){const o=[],r=L.slice();while(o.length<n&&r.length){const i=r.findIndex(x=>!o.some(y=>y.sk===x.sk));o.push(r.splice(Math.max(0,i),1)[0])}return o}
-/* at most 3 parts in class (one place is for a check or a part with few results) and 2 at home (the ones not done for the longest time) */
-function nlPlan(S){const A=S.filter(x=>x.to==='c'&&x.weak).sort((a,b)=>a.avg-b.avg),B=S.filter(x=>x.to==='c'&&!x.weak).sort((a,b)=>b.h.length-a.h.length||a.t-b.t),b=B.slice(0,Math.max(1,3-A.length));
- return{c:nlMix(A,3-b.length).concat(b),h:nlMix(S.filter(x=>x.to==='h').sort((a,b)=>a.t-b.t),2)}}
-/* the plan on screen: the suggestion plus the parts the teacher moved (kept until the profile is closed) */
-function nlNow(all,ex){const S=nlSplit(all,ex,k=>pOver(k).st),P=nlPlan(S),m=PROF.nl=PROF.nl||{},at=x=>m[x.key]||(P.c.includes(x)?'c':P.h.includes(x)?'h':'-'),
- o=[...P.c,...P.h,...S.filter(x=>!P.c.includes(x)&&!P.h.includes(x)).sort((a,b)=>a.avg-b.avg)];return{c:o.filter(x=>at(x)==='c'),h:o.filter(x=>at(x)==='h'),r:o.filter(x=>at(x)==='-'),moved:Object.keys(m).some(k=>S.some(x=>x.key===k)),ready:S.some(x=>x.to==='h')}}
+/* ticked for this time: the 3 weakest parts in class and 2 at home (the ones not done for the longest time) */
+function nlPlan(S){const c=S.filter(x=>x.to==='c').sort((a,b)=>a.avg-b.avg),h=S.filter(x=>x.to==='h').sort((a,b)=>a.t-b.t);return{c:nlMix(c,3),h:nlMix(h,2),all:[c,h]}}
+/* the two columns: ticked parts first. PROF.nl = parts the teacher moved, PROF.nlt = ticks the teacher changed (kept until the profile is closed) */
+function nlNow(all,ex){const S=nlSplit(all,ex,k=>pOver(k).st),P=nlPlan(S),m=PROF.nl=PROF.nl||{},tk=PROF.nlt=PROF.nlt||{},on=[...P.c,...P.h],o=[...on,...P.all.flat().filter(x=>!on.includes(x))];o.forEach(x=>x.on=tk[x.key]!=null?tk[x.key]:on.includes(x));
+ const at=x=>m[x.key]||x.to;return{c:o.filter(x=>at(x)==='c'),h:o.filter(x=>at(x)==='h'),moved:S.some(x=>x.key in m||x.key in tk)}}
 const nlName=k=>SKV[k.split('|')[1]]+' '+oldT(k.split('|')[2]);
-function nlCard(all,ex){const N=nlNow(all,ex);if(!N.c.length&&!N.h.length&&!N.r.length)return '';
+function nlCard(all,ex){const N=nlNow(all,ex);if(!N.c.length&&!N.h.length)return '';
  const chip=(y,w)=>`<span class="pc" style="background:none;border:1px solid var(--line)" title="${esc(w+', '+dayVi(y.d)+', '+plv(y.p)[0].toLowerCase())}"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:var(${plv(y.p)[2]})"></i>${Math.round(y.p)}%${w==='Homework'?' at home':''}</span>`,
-  btn=(x,to,t)=>`<button data-nl="${to}${esc(x.key)}" aria-label="${esc(t+': '+nlName(x.key))}">${t}</button>`,
-  row=(x,c)=>`<div class="hwi" style="margin-top:8px"><div class="row"><b style="flex:1;min-width:140px">${esc(nlName(x.key))}</b>${c!=='c'?btn(x,'c',c==='h'?'To class':'In class'):''}${c!=='h'?btn(x,'h',c==='c'?'To homework':'Homework'):''}${c!=='-'?btn(x,'-','Skip'):''}</div><div>${x.l.map(y=>chip(y,'Class')).join('')}${x.h.slice(-3).map(y=>chip(y,'Homework')).join('')}</div><div class="mut" style="font-size:14px">${esc(x.why)}</div></div>`,
-  many=L=>L.length>3?'<div class="mut" style="margin-top:8px">That is a lot for one time. Two or three parts are enough.</div>':'',
-  col=(t,L,c,none,go)=>`<div style="min-width:0"><h3 style="margin:0">${t} <span class="mut" style="font-weight:400">${pl(L.length,'part')}</span></h3>${L.map(x=>row(x,c)).join('')||`<div class="mut" style="margin-top:8px">${none}</div>`}${many(L)}${L.length?`<button class="p" data-nlgo="${c}" style="margin-top:12px">${go}</button>`:''}</div>`;
+  row=(x,c)=>{const n=nlName(x.key),t=c==='h'?'To class':'To homework';return `<div class="hwi" style="margin-top:8px"><div class="row"><label style="flex:1;min-width:140px"><input type="checkbox" data-nlt="${esc(x.key)}" ${x.on?'checked':''}> <b>${esc(n)}</b></label><button data-nl="${c==='h'?'c':'h'}${esc(x.key)}" aria-label="${esc(t+': '+n)}">${t}</button></div><div>${x.l.map(y=>chip(y,'Class')).join('')}${x.h.slice(-3).map(y=>chip(y,'Homework')).join('')}</div><div class="mut" style="font-size:14px">${esc(x.why)}</div></div>`},
+  col=(t,L,c,none,go)=>{const n=L.filter(x=>x.on).length;return `<div style="min-width:0"><h3 style="margin:0">${t} <span class="mut" style="font-weight:400">${pl(L.length,'part')}</span></h3>${L.length?`<div class="row" style="margin-top:8px"><button class="p" data-nlgo="${c}" ${n?'':'disabled'}>${go}</button><span class="mut">${n} ticked</span></div>${n>3?'<div class="mut" style="margin-top:8px">That is a lot for one time. Two or three parts are enough.</div>':''}`:''}${L.map(x=>row(x,c)).join('')||`<div class="mut" style="margin-top:8px">${none}</div>`}</div>`};
  return `<div class="card" id="nl"><div class="row"><h2 style="flex:1;margin:0">Next lesson: ${esc(EXN[ex]||oldT(ex))}</h2>${N.moved?'<button data-nlr>Back to the suggestion</button>':''}</div>
-  <div class="mut" style="font-size:14px;margin:6px 0 12px">Homework: 80% or more in the last 3 class results. The other parts stay in class, the weakest first. You can move every part. The student does not see this.</div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px">${col('In class',N.c,'c','No part needs work in class now. Try a full test or a harder task.','Choose a test for class')}${col('Homework',N.h,'h',N.ready?'No part here.':'No part is ready for homework yet. You can give a few past mistakes with "Create a homework list".','Make the homework')}</div>
-  ${N.r.length?`<details data-k="nlr" style="margin-top:12px"><summary><b>Other parts (${N.r.length})</b></summary>${N.r.map(x=>row(x,'-')).join('')}</details>`:''}</div>`}
-function nlBind(){const e=$('nl');if(!e)return;e.querySelectorAll('[data-nl]').forEach(b=>b.onclick=()=>{PROF.nl[b.dataset.nl.slice(1)]=b.dataset.nl[0];render()});const r=e.querySelector('[data-nlr]');if(r)r.onclick=()=>{PROF.nl={};render()};
+  <div class="mut" style="font-size:14px;margin:6px 0 12px">Parts are sorted by colour: red and yellow go to class, green and purple go to homework. The ticked parts are for this time. You can move or tick every part. The student does not see this.</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px">${col('In class',N.c,'c','No part is red or yellow now. Try a full test or a harder task.','Choose a test for class')}${col('Homework',N.h,'h','No part is green or purple yet. You can give a few past mistakes with "Create a homework list".','Make the homework')}</div></div>`}
+function nlBind(){const e=$('nl');if(!e)return;e.querySelectorAll('[data-nl]').forEach(b=>b.onclick=()=>{const k=b.dataset.nl.slice(1);PROF.nl[k]=b.dataset.nl[0];PROF.nlt[k]=true;render()});e.querySelectorAll('[data-nlt]').forEach(b=>b.onchange=()=>{PROF.nlt[b.dataset.nlt]=b.checked;render()});const r=e.querySelector('[data-nlr]');if(r)r.onclick=()=>{PROF.nl={};PROF.nlt={};render()};
  e.querySelectorAll('[data-nlgo]').forEach(b=>b.onclick=()=>nlPick(b.dataset.nlgo))}
 /* find the parts in a book, tests the student has not done first. Class: one test for the lesson. Homework: a test for each part. */
-async function nlPick(to,ks,ex0,at){const P=PROF,uid=P.uid,s=STUDS.find(x=>x.uid===uid)||{},all=resList(P.atts),ex=ex0||P.nlx,keys=ks||nlNow(all,ex)[to].map(x=>x.key),cls=to==='c',done=hwbDone({atts:P.atts}),given=new Set(),T={},C={};
+async function nlPick(to,ks,ex0,at){const P=PROF,uid=P.uid,s=STUDS.find(x=>x.uid===uid)||{},all=resList(P.atts),ex=ex0||P.nlx,keys=ks||nlNow(all,ex)[to].filter(x=>x.on).map(x=>x.key),cls=to==='c',done=hwbDone({atts:P.atts}),given=new Set(),T={},C={};
  const d=modal(`<h2>${cls?'Choose a test for class':'Make the homework'}: ${esc(s.name||'')}</h2><div id="nl_b"><div class="mut">Loading books...</div></div><div id="nl_m" role="status"></div><div class="row" style="margin-top:12px"><button class="p" id="nl_ok" disabled>${cls?'Open this test in class':'Add to the homework list'}</button><button data-x>Cancel</button></div>`),q=i=>d.querySelector('#'+i),say=(t,bad)=>{q('nl_m').textContent=t;q('nl_m').className=bad?'err':'okt'};
  let books=[],pid='',p=null,test='';
  try{const qs=await F.fs.getDocs(F.fs.query(F.fs.collection(F.db,'homework'),F.fs.where('uid','==',uid)));qs.forEach(x=>{const h=x.data();if(!h.look)(h.parts||[]).forEach(i=>{const o=srcOf(h.packId,i);given.add(o.pid+'|'+o.sid)})})}catch(e){}
@@ -3847,8 +3843,6 @@ async function hwbBook(){const H=HWB;if(!H.pid)return;try{const p=await hwbPack(
 /* wrong answers not yet put right, one row per part of a test */
 function hwbWrong(H){const G={};wrongList(H.atts||[]).filter(w=>!w.ok).forEach(w=>{const k=w.pid+'|'+w.sid,g=G[k]=G[k]||{pid:w.pid,sid:w.sid,title:w.title,book:'',pk:w.pk,ns:[],t:0};g.book=g.book||w.book;g.ns.push(String(w.n));g.t=Math.max(g.t,w.lastT||0)});return Object.values(G).sort((a,b)=>b.t-a.t)}
 const hwbDone=H=>{const s=new Set();(H.atts||[]).forEach(a=>{const st=(a.stu||{}).sent||{};Object.keys(st).forEach(x=>{const i=x.indexOf('|'),o=srcOf(x.slice(0,i),x.slice(i+1));if(Object.keys(st[x]||{}).length)s.add(o.pid+'|'+o.sid)})});return s};
-/* parts under 80% the last time: practise them in class first */
-const hwbNeed=H=>new Set(profData(H.atts||[]).filter(p=>p.occ[p.occ.length-1].pct<80).map(p=>p.key));
 const hwbN=H=>H.list.reduce((n,x)=>n+x.sec.items.filter(i=>x.ns.has(String(i.n))).length,0)+(H.warm?H.warm.items.length:0);
 async function hwbAdd(pid,sid,ns){const H=HWB;try{const p=await hwbPack(pid),os=p.sections.find(x=>x.id===sid);if(!os)throw new Error('This part was not found in the book.');
   const old=H.list.find(x=>x.pid===pid&&x.sid===sid),all=os.items.map(i=>String(i.n)),want=ns?all.filter(n=>ns.includes(n)):all;if(!want.length)throw new Error('These questions are no longer in the book.');
@@ -3893,7 +3887,7 @@ function hwbView(){const H=HWB,s=STUDS.find(x=>x.uid===H.uid)||{name:'',username
  const ok=sk=>!H.sk||sk===H.sk,inL=(p,i)=>H.list.some(x=>x.pid===p&&x.sid===i);let src='';
  if(H.tab==='w'){const G=hwbWrong(H).filter(g=>ok(g.pk.split('|')[1]));src=G.map(g=>`<div class="hwi"><b>${esc(SKV[g.pk.split('|')[1]]||'')} · ${esc(g.title)}</b><div class="mut">${esc(g.book)}</div><div class="row"><span style="flex:1">${g.ns.length} wrong: ${esc(g.ns.join(', '))}</span><button data-bw="${esc(g.pid+'|'+g.sid)}">${inL(g.pid,g.sid)?'Added':'+ Add'}</button></div></div>`).join('')
    ||`<div class="mut">${H.sk==='writing'||H.sk==='speaking'?'Writing and Speaking have no automatic mistakes. Choose tasks in "Parts of books" or "Write my own".':'There are no uncorrected mistakes. Choose tasks in "Parts of books" or "Write my own".'}</div>`}
- else if(H.tab==='s'){const p=H.packs[H.pid],done=hwbDone(H),need=hwbNeed(H),rdy=new Set(nlSplit(resList(H.atts)).filter(x=>x.to==='h').map(x=>x.key));src=SHF.ui(hwbSf(H),H.books,hwbSfo(H));
+ else if(H.tab==='s'){const p=H.packs[H.pid],done=hwbDone(H),sp=nlSplit(resList(H.atts)),need=new Set(sp.filter(x=>x.to==='c').map(x=>x.key)),rdy=new Set(sp.filter(x=>x.to==='h').map(x=>x.key));src=SHF.ui(hwbSf(H),H.books,hwbSfo(H));
   const pb=p&&H.books.find(b=>b.id===H.pid),pp=pb&&SHF.place(pb);
   if(p&&(!pp||pp.lv.includes(H.sf.lv)&&pp.ex===H.sf.ex)){const ex=exOf({exam:p.exam||p.level||'',packTitle:p.title}),L=p.sections.filter(x=>testOfX(x)===H.test&&SK4.includes(skOf(x))&&SHF.hit(x,p,H.sf)).map(x=>({x,nd:need.has(ex+'|'+skOf(x)+'|'+ptOf(x)),rd:rdy.has(ex+'|'+skOf(x)+'|'+ptOf(x)),dn:done.has(p.id+'|'+x.id)})).sort((a,b)=>b.rd-a.rd||a.nd-b.nd);
    const one=({x,nd,rd,dn})=>`<div class="hwi"><div class="row"><span style="flex:1"><b>${esc(hwbNm(x))}</b> <span class="mut">${pl(x.items.length,'question')}</span>${rd?' <span class="pc hi">Ready for homework</span>':nd?' <span class="pc lo">Better in class for now</span>':''}${dn?' <span class="pc">Done before</span>':''}</span><button data-bs="${esc(x.id)}">${inL(p.id,x.id)?'Added':'+ Add'}</button></div></div>`;
