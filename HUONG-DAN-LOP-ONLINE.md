@@ -8,15 +8,15 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
 
 ## Menu bên trái
 
-- **Share a test**: bắt đầu hoặc dừng phát, theo dõi học sinh, link học sinh, đề trên hệ thống. Khi đang phát, nút này chuyển sang màu xanh lá.
-- **Today**: trang mở đầu tiên, gợi ý tối đa 4 việc nên làm tiếp và danh sách việc cần làm. Nếu đang phát bài, Class hub mở thẳng **Teach in class**.
+- **Classwork**: nơi duy nhất để cho học sinh làm đề, có hai phần **Practice test** và **Simulation test** (thi thử). Ở đây cũng có người đang làm bài (**Working now**), **Small goals** và **Online library**. Khi đang chia sẻ đề trên lớp, nút này hiện mã lớp.
+- **Today**: trang mở đầu tiên, gợi ý tối đa 4 việc nên làm tiếp và danh sách việc cần làm. Nếu đang chia sẻ đề trên lớp, Class hub mở thẳng **Test screen**.
 - **Schedule**: lịch dạy theo ngày, tuần hoặc tháng, lấy từ Google Calendar.
-- **Teach in class**: màn hình chính, nơi chọn đề, bấm part và xem câu trả lời.
 - **Marking**: kết quả theo ngày, bài viết, ghi âm, rubric. Con số bên cạnh là số bài chưa chấm.
 - **Homework**: giao, xem và chỉnh sửa bài của từng học sinh. Con số bên cạnh là số bài quá hạn.
 - **Story library**: nạp bộ truyện, dán link phim, xem học sinh đã học gì.
 - **Exam guide**: tra cứu thông tin kỳ thi (cấu trúc, cách chấm, mức điểm, chiến thuật), chỉ giáo viên thấy.
 - **Students**: tài khoản và hồ sơ. Đổi mật khẩu, khoá, gỡ, xoá nằm trong nút **⋯** cạnh tên.
+- **Test screen** (màn hình đề) không nằm trong menu. Mở từ **Classwork > Open the test screen**. Dùng để nạp file, gắn âm thanh, xem từng part và đáp án, chiếu lên máy thứ hai.
 - **Settings**: sao lưu, trạm AI, luật bảo mật, đăng xuất.
 
 Nút ☰ thu gọn menu. Màu giao diện và chế độ tối nằm ở cuối menu. Màu mặc định là "Gemini".
@@ -34,8 +34,8 @@ Nút ☰ thu gọn menu. Màu giao diện và chế độ tối nằm ở cuối
 
 ## Mỗi buổi học
 
-1. **Chọn đề**: ở **Teach in class**, bấm **⋯ > Load test file** (file .json), hoặc ở **Share a test**, mục **Online library**, bấm **Open**. Đề nạp từ file sẽ tự được lưu lên hệ thống, nên lần sau và ở máy khác không cần nạp lại.
-2. Mở **Share a test**, bấm **Start sharing**. Một **mã lớp 4 số** ngẫu nhiên hiện ra (cũng có ở menu bên trái). Bấm **Copy the student link** và gửi qua Zalo. Link không đổi, chỉ cần gửi một lần; mã thì mới mỗi lần chia sẻ.
+1. **Mở đề**: vào **Classwork > Practice test**, chọn **Exam**, bấm **Open** ở đề cần dạy (hoặc gõ tên đề vào ô tìm). Đề mới thì nạp file .json ở **màn hình đề (Test screen)**: **⋯ > Load test file**. Đề đã nạp tự lưu lên hệ thống, nên lần sau và ở máy khác không cần nạp lại.
+2. Trong cửa sổ vừa mở, chọn part (hoặc **Whole test**) và chọn học sinh, rồi bấm **Start now**. Một **mã 4 số** hiện ra. Bấm **Copy the student link** và gửi qua Zalo. Link không đổi, chỉ cần gửi một lần; mã thì mỗi lần chia sẻ một khác. Muốn giao về nhà thì chọn **Due** nếu cần, rồi bấm **Assign for home**: học sinh thấy bài ở Home, không cần mã.
 3. Học sinh đăng nhập và vào trang Home. Thầy cô đọc mã, học sinh gõ mã ở ô **Class work** rồi bấm **Join**. Em không bấm Join thì không bị đưa vào đề. Tải lại trang thì vẫn ở trong đề; đăng nhập lại thì gõ mã lại. Nếu quên bấm **Stop sharing**, lần chia sẻ tự kết thúc sau 30 phút kể từ khi đóng trang giáo viên. Trong đề, học sinh bấm nút **⋮⋮⋮** ở góc dưới để chọn part:
    - **Reading / Listening**: chọn đáp án, rồi bấm Submit để nộp. Trên điện thoại, bấm **Test page** hoặc **Questions** để chuyển qua lại. Nộp xong, máy báo còn mấy câu trống và gợi ý phần tiếp theo. Học sinh chỉ thấy chữ "Submitted", không thấy đúng/sai hay điểm. Kết quả chỉ thầy cô xem được.
    - **Writing**: viết vào ô soạn thảo. Có thể chọn phông chữ, cỡ chữ, chữ đậm, nghiêng, gạch chân, danh sách, căn lề. Số từ được đếm tự động. Viết xong bấm Submit.
@@ -44,7 +44,7 @@ Nút ☰ thu gọn menu. Màu giao diện và chế độ tối nằm ở cuối
 5. **Cuối buổi**: mở **Marking**. Kết quả hôm nay tự tải; muốn xem ngày khác thì đổi ngày. Mỗi học sinh có một dòng điểm Reading/Listening theo từng part, số từ bài Writing và số bản ghi Speaking.
    - Bấm "Writing and recordings" để đọc bài viết, bấm **Play**, hoặc **Download** ghi âm.
    - Bấm **Export day report (.md)** để tải một file tổng hợp cả lớp.
-   - Bấm **See details** để mở bài của một em ở **Teach in class**, kèm bảng đáp án và nút **Export .md**.
+   - Bấm **See details** để mở bài của một em ở Test screen, kèm bảng đáp án và nút **Export .md**.
    - **Delete**: xoá bài của học sinh (nút này cũng có ở **Today > To do**, mục Work to mark). Một dòng chứa bài của cả cuốn sách qua nhiều buổi, nên cửa sổ hiện ra cho thầy cô tick từng part. Các part nộp trong ngày đang xem đã được tick sẵn; muốn xoá hết thì tick **All parts**. Câu trả lời, điểm, nhận xét và ghi âm của part đó bị xoá hẳn, không lấy lại được. Đề vẫn còn và học sinh làm lại được; bài về nhà quay lại mục To do của học sinh.
    - **Select all / Delete selected / Delete all**: có ở Marking, Today (Work to mark), Homework, Online library, Story library và **Results you added** trong hồ sơ. Tick từng dòng hoặc tick **Select all**, rồi bấm nút trên thanh; luôn có cửa sổ hỏi lại. Với bài làm, mặc định chỉ xoá các part nộp trong ngày ghi ở cửa sổ; muốn xoá cả part của ngày khác thì chọn **Delete all parts, also from other days**. Xoá bài làm là xoá hẳn, không lấy lại được. Ở **Students**, tick nhiều em để **Lock**, **Unlock**, **Remove from class** hoặc **Restore**; xoá hẳn tài khoản vẫn làm từng em.
    - **Chấm lại câu hợp lệ**: trong bảng đáp án, dưới mỗi câu bị chấm sai có nút **Count as correct**. Bấm nút này khi câu trả lời của học sinh cũng đúng. Điểm được tính lại ở Marking, Homework, Progress, Weak areas, Lesson review và Mistake bank. Bấm tiếp **Accept from all students** nếu muốn mọi học sinh trả lời như vậy ở câu đó đều được tính đúng, kể cả bài đã nộp và bài sau này. Bấm **Undo** để chấm sai trở lại. Học sinh không thấy thay đổi này. Đề gốc và bài làm của học sinh giữ nguyên.
@@ -99,19 +99,42 @@ Mở **Settings**, bấm **Download backup** để tải một file .json gồm 
 - File không có mật khẩu học sinh, nhưng có thông tin riêng của các em. Cất ở nơi chỉ thầy cô mở được.
 - Nếu mất mạng giữa chừng, máy báo lỗi và không tạo file.
 
-## Theo dõi trực tiếp (lớp 1 kèm 1)
+## Theo dõi trực tiếp
 
-Trong **Share a test**, khi đang phát, chọn học sinh ở ô **Watch live**. Nếu chỉ có một học sinh đang hoạt động, app tự chọn em đó. Màn hình chính của thầy cô sẽ hiện bài của học sinh theo thời gian thực, như khi học sinh ngồi cạnh:
+Mở **Classwork**. Ai đang làm bài sẽ hiện ở khung **Working now**, dù là bài trên lớp, bài về nhà, thi thử hay tự luyện. Mỗi em có part và câu đang làm, loại bài và số lần rời trang. Bấm **Watch** để xem kỹ. Thông tin đến chậm vài giây.
 
-- part và câu đang làm (ô trạng thái ở góc trên, ví dụ "Student is working · Reading Part 1, question 3"),
-- câu trả lời, bài viết, bản ghi âm,
-- số lần rời bài, và thông tin gõ hay dán.
+Trong trang **Watch**, thầy cô thấy:
 
-Máy học sinh báo "còn kết nối" khoảng 8 giây một lần. Nếu hơn 25 giây không có tín hiệu, ví dụ học sinh tắt trang hoặc mất mạng, ô trạng thái chuyển sang **Disconnected or not active**. Khi thầy cô bấm "See details" bài của học sinh khác, app tạm dừng theo dõi. Bấm **Watch again** để tiếp tục.
+- từng câu đúng hay sai ngay khi học sinh làm; bấm vào một câu để xem câu trả lời, đáp án, thời gian làm và số lần đổi câu trả lời,
+- với bài thi thử: còn bao nhiêu phút,
+- khung **Your notes**: với mỗi part, bấm **Done well** hoặc **Not yet**, và ghi điều nhận thấy. Chỉ thầy cô thấy. Ghi chú nằm trong hồ sơ học sinh, đầu tab **Weak areas**.
+
+Bấm **See the test page and all answers** để mở cả trang đề, bài viết và bản ghi âm. Nếu ô trạng thái ghi **Disconnected or not active** thì học sinh đã tắt trang hoặc mất mạng.
+
+## Thi thử (Simulation test)
+
+Bài thi thử giống thi thật: mỗi bài (paper) có đồng hồ riêng, không có gợi ý, hết giờ thì tự nộp và khoá. Hiện có cho **A2 Key** và **B1 Preliminary**.
+
+1. Mở **Classwork > Simulation test**, bấm **Open** ở một đề, rồi chọn bài thi (Reading, Writing, Listening...) và học sinh. Đề thiếu part, thiếu câu hoặc thiếu file âm thanh thì không thi thử được; máy ghi rõ lý do. Listening dùng link YouTube cũng không được.
+2. Bấm **Start now** để lấy mã đọc cho học sinh, hoặc **Assign for home** để giao về nhà.
+3. Phần Listening tự phát và không dừng được. Trong **More choices**, chọn mỗi đoạn phát mấy lần: có file đã đọc sẵn hai lần, nên thử nghe trước.
+4. Speaking do thầy cô hỏi trực tiếp: bấm **Speaking with the student**, hỏi xong thì bấm **Type marks** để nhập điểm.
+5. Writing: bấm **Mark Writing** để chấm.
+
+**Học sinh không thấy điểm** cho tới khi thầy cô bấm **Show the result to the student**. Khi đó em thấy điểm và thời gian, không thấy đáp án. Bấm **Hide the result** để ẩn lại. Part yếu có thể giao tiếp bằng nút **Send ... as small goals**.
+
+Máy đếm số lần học sinh rời trang, nhưng không chặn được ứng dụng khác. Nếu em tắt máy giữa chừng, đồng hồ vẫn chạy; bài được gửi khi em mở lại Class hub.
+
+## Mục tiêu nhỏ (Small goals)
+
+Mỗi mục tiêu là một part, làm trong 4 bước: chuẩn bị, làm bài, xem lại, tự đánh giá. Không có đồng hồ, có gợi ý, và học sinh không thấy đáp án hay điểm.
+
+- Giao từ một đề: trong cửa sổ của đề ở **Classwork > Practice test**, mở **More choices**, chọn **As small goals**, sửa câu mục tiêu nếu muốn.
+- Chọn part từ nhiều đề, và xem từng mục tiêu ra sao: mở khung **Small goals** ở trang Classwork.
 
 ## Chọn đề
 
-Mọi chỗ chọn đề đi theo **lộ trình → chặng → sách → bài**, rồi tới các part xếp theo kỹ năng. Cách này có ở **Teach in class**, **Homework** (Parts of books) và **Next lesson** trong hồ sơ học sinh. Bảng "Online library" ở **Share a test** cũng xếp như vậy.
+Mọi chỗ chọn đề đi theo **lộ trình → chặng → sách → bài**, rồi tới các part xếp theo kỹ năng. Cách này có ở **Test screen**, **Homework** (Parts of books) và **Next lesson** trong hồ sơ học sinh. Bảng **Online library** ở **Classwork** cũng xếp như vậy.
 
 | Lộ trình | Các chặng |
 |---|---|
@@ -123,16 +146,16 @@ Mọi chỗ chọn đề đi theo **lộ trình → chặng → sách → bài**
 | **More** | Grammar, APTIS và các đề khác |
 
 - Chặng có viền nét đứt là chưa có bài. Chặng này tự có bài khi thầy cô nạp đề đúng level.
-- Trang mở sẵn chặng hợp với mục tiêu của học sinh. Ở Teach in class, đó là học sinh đang làm bài.
+- Trang mở sẵn chặng hợp với mục tiêu của học sinh. Ở Test screen, đó là học sinh đang làm bài.
 - Trên mỗi bài: **Done** là đã làm, **to review** là có part cần ôn, **Next** là bài tiếp theo.
 - Các file có tên dạng `Tên sách - Unit 3` hoặc `Tên sách - Test 2` được gộp thành một cuốn. Đây chỉ là cách hiển thị: file, bài làm và điểm không đổi.
 - Bài giao tiếp cho lộ trình The Natural Approach: ghi `"exam":"The Natural Approach"` và `"level":"A2"` ở đầu file.
-- Ở Teach in class, bấm **Hide the test list** để thu gọn sau khi chọn đề, bấm **Change test** để mở lại.
+- Ở Test screen, bấm **Hide the test list** để thu gọn sau khi chọn đề, bấm **Change test** để mở lại.
 - Truyện không giao được trong Homework. Giao truyện ở tab **Study plan** của học sinh.
 
-**Bộ lọc**: bấm **Filter** (Teach in class và Homework) để lọc theo **Type** (dạng bài: Skills practice, Grammar, Vocabulary, Pronunciation...), **Skill** (kỹ năng) và **Task** (cách làm: trắc nghiệm, gõ đáp án, viết, nói, vẽ và tô màu). Chỗ nào không có bài phù hợp thì mờ đi. Bấm **Clear filters** để bỏ lọc. Sách ghi "not checked yet" là sách online chưa mở trên máy này lần nào, mở một lần là máy biết trong sách có dạng bài gì.
+**Bộ lọc**: bấm **Filter** (Test screen và Homework) để lọc theo **Type** (dạng bài: Skills practice, Grammar, Vocabulary, Pronunciation...), **Skill** (kỹ năng) và **Task** (cách làm: trắc nghiệm, gõ đáp án, viết, nói, vẽ và tô màu). Chỗ nào không có bài phù hợp thì mờ đi. Bấm **Clear filters** để bỏ lọc. Sách ghi "not checked yet" là sách online chưa mở trên máy này lần nào, mở một lần là máy biết trong sách có dạng bài gì.
 
- Lúc bấm "Start sharing", học sinh nhận đúng Test và part đang mở. Sau đó thầy cô bấm part khác thì máy học sinh chỉ chuyển theo khi nút 🔗 **Link student screens** đang bật. Học sinh chỉ thấy và tự chuyển giữa các part của Test đang chọn.
+ Khi bấm **Start now**, học sinh nhận đúng Test và part đã chọn. Sau đó thầy cô bấm part khác thì máy học sinh chỉ chuyển theo khi nút 🔗 **Link student screens** đang bật. Học sinh chỉ thấy và tự chuyển giữa các part của Test đang chọn.
 
 Khung **Student is working** luôn hiện part mà học sinh đang mở. Khung **All of Test** hiện các part của Test đó, part đang làm nằm trên cùng.
 
@@ -142,7 +165,7 @@ Học sinh đăng nhập là thấy thẻ **Practice tests** trên trang chủ, 
 
 **Thầy cô mở kho đề (làm một lần)**
 
-1. Mở **Share a test > Online library**, bấm **Open all tests**. Khung hỏi lại cho biết số sách sẽ mở và dung lượng đang dùng trong 1024 MB miễn phí.
+1. Mở **Classwork > Practice test > Online library**, bấm **Open all tests**. Khung hỏi lại cho biết số sách sẽ mở và dung lượng đang dùng trong 1024 MB miễn phí.
 2. Để trang mở cho tới khi xong. Mất mạng hoặc hết lượt ghi miễn phí trong ngày thì lần sau thầy cô mở Class hub, máy tự làm tiếp.
 3. Đề nào để dành dạy hoặc thi thử, bấm **Keep for class**: học sinh không thấy đề đó nữa, bài em đã làm vẫn được giữ. Bấm **Change** để chọn từng Test hoặc Unit; ô không tick là để dành cho lớp.
 
@@ -166,7 +189,7 @@ Học sinh đăng nhập là thấy thẻ **Practice tests** trên trang chủ, 
 Dùng để chia một đề dài thành phần nhỏ, mỗi buổi làm vài part. Bảng này chỉ hiện với bài trên lớp có hơn 3 part. Bài về nhà, truyện và "Look again" mở như cũ.
 
 - **Học sinh** mở đề thì thấy bảng **Today's parts**: tick part muốn làm rồi bấm **Start**. Màn hình chỉ còn các part đã tick. Giữa buổi, học sinh bấm **Today's parts** ở góc trên để đổi (trên điện thoại, nút nằm trong **⋮⋮⋮**). Tick hơn 3 part thì có lời nhắc nhẹ, nhưng vẫn làm được.
-- **Thầy cô** bấm **Choose parts** ở **Teach in class**, tick rồi bấm **Use these parts**. Khi đang phát, mọi học sinh mở đề đó đều nhận danh sách này. Học sinh đang nghe, đang ghi âm hoặc đang gõ thì màn hình đổi sau khi em làm xong. Bấm **Let the student choose** để học sinh tự tick lại.
+- **Thầy cô** bấm **Choose parts** ở **Test screen**, tick rồi bấm **Use these parts**. Khi đang phát, mọi học sinh mở đề đó đều nhận danh sách này. Học sinh đang nghe, đang ghi âm hoặc đang gõ thì màn hình đổi sau khi em làm xong. Bấm **Let the student choose** để học sinh tự tick lại.
 - Ai chọn sau cùng thì dùng danh sách của người đó. Dòng **Today's parts** cạnh nút cho biết hôm nay làm part nào và ai chọn.
 - Bỏ tick một part không xoá bài đã làm. Part đã nộp chỉ ghi "Submitted", không có điểm.
 - Sang buổi khác, máy hỏi lại từ đầu. Trong **Choose parts**, mục **Parts in earlier lessons** ghi các part của những buổi trước.
@@ -194,7 +217,7 @@ Học sinh làm ngay trên tranh:
 
 Khi bấm **Submit**, bài nộp là bức tranh. Máy không chấm, thầy cô chấm tay:
 
-1. Mở tranh ở **Teach in class**, ở **Marking > See details**, hoặc ở mục **Work to mark** trên trang To do.
+1. Mở tranh ở **Test screen**, ở **Marking > See details**, hoặc ở mục **Work to mark** trên trang Today.
 2. Đáp án hiện bằng chữ ngay trên tranh, cạnh đúng chỗ. Bấm **Hide answers** để ẩn. Học sinh không thấy đáp án.
 3. Dưới tranh, bấm **✓** hoặc **✗** cho từng câu, hoặc **All correct**. Điểm được tính sau khi chấm.
 4. **Save as image** tải tranh của học sinh về máy (không kèm đáp án).
@@ -211,15 +234,15 @@ Dùng cho mọi part có trang sách, trừ bài làm trên tranh (đã có bộ
 
 Ghi chú tự lưu theo từng part. Đây không phải câu trả lời, nên không được chấm và không ảnh hưởng đến điểm.
 
-Thầy cô xem ở **Teach in class** hoặc **Marking > See details**: dòng **The student's notes**, bấm **Show notes**. Học sinh được báo là thầy cô xem được ghi chú.
+Thầy cô xem ở **Test screen** hoặc **Marking > See details**: dòng **The student's notes**, bấm **Show notes**. Học sinh được báo là thầy cô xem được ghi chú.
 
 ## Cập nhật hoặc gỡ sách
 
-Hai nút đầu nằm trong nút **⋯** ở **Teach in class**.
+Hai nút đầu nằm trong nút **⋯** ở **Test screen**.
 
 - **Update this book** (hoặc **Update this unit** nếu sách gồm nhiều file): chọn sách và unit cần sửa, bấm nút này rồi chọn file .json bản mới. Bản mới thay hẳn bản cũ, kể cả khi file mới có `id` khác, nên danh sách không bị trùng sách. Nếu đang bật Lớp online, bản mới tự được đưa lên hệ thống. Máy học sinh đang làm bài sẽ tự tải bản mới, câu trả lời đã làm vẫn giữ nguyên.
 - **Remove this book** (hoặc **Remove this unit**, chỉ xoá unit đang mở): xoá sách đang chọn khỏi máy này. Nếu đang đăng nhập Lớp online, sách cũng bị xoá khỏi hệ thống. Bài làm đã lưu của học sinh vẫn giữ nguyên. Muốn dùng lại thì nạp lại file .json.
-- Trong **Share a test**, mục "Online library" có nút **Remove** cho từng sách, dùng để dọn những sách bị trùng nằm trên hệ thống.
+- Trong **Classwork > Practice test**, khung **Online library** có nút **Remove** cho từng sách, dùng để dọn những sách bị trùng nằm trên hệ thống.
 
 ## Viết đề (.json)
 
@@ -262,7 +285,7 @@ Phần của thầy cô, ở menu **Story library**:
 
 1. Bấm **Load a story set (.json)** và chọn file. Làm một lần là mọi máy đều thấy. Nạp lại file mới thì link phim thầy cô đã dán và truyện đang ẩn vẫn giữ nguyên.
 2. Dán link phim từ nguồn chính thức vào cột **Film link**. Phim mở ở tab mới, Class hub không chứa phim. Truyện chưa có link thì bước Xem phim tự ẩn với học sinh.
-3. **Open to teach** mở truyện ở mục **Teach in class**. Nút **⋯** có **Hide from students** và **Remove from library**. Gỡ truyện không xoá bài học sinh đã làm.
+3. **Open to teach** mở truyện ở mục **Test screen**. Nút **⋯** có **Hide from students** và **Remove from library**. Gỡ truyện không xoá bài học sinh đã làm.
 4. Bảng **What students have done** cho biết mỗi em làm được mấy bước, chấm "Liked it" và "Understood it" mấy điểm trên 5. Nếu em chấm "Liked it" từ 2 trở xuống hai truyện liền, trang nhắc nên đổi phim hoặc hạ mức.
 
 Phần của học sinh: ở trang chủ bấm **Open the library**. Máy đọc truyện thành tiếng bằng giọng tiếng Anh có sẵn của trình duyệt, có nút lùi, tới và Slow. Bài viết và ghi âm nằm ở mục **Marking** như các đề khác. Rời trang để xem phim không bị tính "Left the page".
@@ -276,7 +299,7 @@ Mỗi kỳ thi một trang, chỉ tài khoản giáo viên thấy. Hiện có 12
 - **Estimate a score**: (A2 Key đến C2 Proficiency) nhập điểm từng kỹ năng của một đề luyện Cambridge chính thức để xem điểm và grade ước tính. Bấm **Show the plan for this score** để xem nên tập trung vào đâu với học viên ở mức đó. Các điểm nhập ở đây không được lưu.
 - **Strategy by level**: chọn mức của học viên để xem nên tập trung vào đâu, bỏ bớt gì, và khi nào là đủ. Starters, Movers, Flyers không đổi điểm ra khiên, vì Cambridge đổi mốc khiên theo từng đề.
 - **My notes**: ghi chú riêng của thầy cô, nhớ bấm **Save notes**.
-- **Open the tests**: mở kệ đề của kỳ thi đó trong Teach in class.
+- **Open the tests**: mở kệ đề của kỳ thi đó trong Test screen.
 
 Đầu trang có ngày kiểm tra thông tin. Quá 6 tháng, trang nhắc kiểm tra lại. Nội dung nằm trong file `exam-guide.json`; thêm kỳ thi mới chỉ cần thêm vào file này.
 
@@ -290,14 +313,14 @@ Bấm **Speaking prompts** ở dòng Speaking, cạnh các nút part. Nếu Test
 - Khi thầy cô bấm một part Speaking của đề, bảng gợi ý tự chọn đúng kỳ thi và Part (đoán từ tên sách hoặc trường "exam" và chữ "Part 2" trong tên part).
 - **Câu hỏi ngược**: mỗi Part có danh sách câu để học sinh hỏi lại thầy cô, như một bạn cùng thi. Bấm **Show the ask-back questions**, máy học sinh hiện thẻ "Now ask your teacher". Học sinh bấm câu nào thì máy đọc to câu đó, và bảng của thầy cô hiện "The student has just asked: ...". Trên máy riêng của học sinh, việc này cần đang mở một đề (để lưu được câu đã chọn).
 - **My questions**: có thể gắn câu vào một Part và thêm câu hỏi ngược (mỗi dòng một câu). Tự gõ câu, hoặc bấm "Copy AI prompt", dán vào Claude, rồi copy câu trả lời của AI dán lại và bấm "Add to list". Câu được lưu trên máy này để dùng lại.
-- Nút 🔊 đọc to câu trên máy của thầy cô. Nút **Show** đưa câu lên màn hình học sinh, có nút Listen và Slowly để các em nghe lại bao nhiêu lần cũng được. Muốn chiếu lên máy riêng của học sinh thì bắt đầu **Share a test**. Ô "Student devices read the question aloud" cho máy học sinh tự đọc câu khi câu hiện lên.
+- Nút 🔊 đọc to câu trên máy của thầy cô. Nút **Show** đưa câu lên màn hình học sinh, có nút Listen và Slowly để các em nghe lại bao nhiêu lần cũng được. Muốn chiếu lên máy riêng của học sinh thì chia sẻ đề trước (**Classwork > Open > Start now**). Ô "Student devices read the question aloud" cho máy học sinh tự đọc câu khi câu hiện lên.
 - Mỗi câu có số lần đã hỏi, để thầy cô biết câu nào đã lặp lại đủ.
 
 ## Xem lại câu này (câu hỏi dẫn dắt)
 
 Mục đích: học sinh tự nhận ra, thầy cô không đưa đáp án.
 
-1. Mở bài của học sinh (**Marking > See details**, hoặc theo dõi trực tiếp ở **Teach in class**).
+1. Mở bài của học sinh (**Marking > See details**, hoặc theo dõi trực tiếp ở **Test screen**).
 2. Ở câu đã nộp, bấm **🔍 Look again**. Máy điền sẵn 5 câu hỏi dẫn dắt theo dạng bài (chọn đáp án, điền từ, nghe, viết, nói). Mỗi dòng là một câu: tiếng Anh, dấu " | ", rồi tiếng Việt. Thầy cô bỏ bớt, sửa hoặc viết thêm. Nếu có chứa đáp án, máy hỏi lại trước khi gửi.
 3. Ô **Short note** là lời nhận xét ngắn, ví dụ một điều em làm tốt. Học sinh sẽ đọc được.
 4. Muốn nhanh, bấm **Send guiding questions for ... wrong answers** ở cuối bảng để gửi câu hỏi có sẵn cho mọi câu sai của phần đó.
@@ -306,7 +329,7 @@ Học sinh thấy ngay nếu đang mở bài, hoặc thấy mục **Look again**
 
 Thầy cô thấy em đã mở mấy câu hỏi, có đổi câu trả lời không và trước đó trả lời gì. **Take back** để rút lại. Câu "you mark this" nằm chung phần với câu chấm tự động thì chưa gửi lại được.
 
-**Gợi ý trên lớp:** nút **💡 Hints** ở Teach in class (mặc định tắt). Bật thì mỗi câu có tối đa 3 gợi ý về cách làm. Ở bài về nhà, học sinh tự bấm **Hint** khi cần, kể cả bài giao nhanh và bài luyện từ hồ sơ. Riêng danh sách bài, thầy cô có thể bỏ tick **Allow 3 hints** ở từng bài.
+**Gợi ý trên lớp:** nút **💡 Hints** ở Test screen (mặc định tắt). Bật thì mỗi câu có tối đa 3 gợi ý về cách làm. Ở bài về nhà, học sinh tự bấm **Hint** khi cần, kể cả bài giao nhanh và bài luyện từ hồ sơ. Riêng danh sách bài, thầy cô có thể bỏ tick **Allow 3 hints** ở từng bài.
 
 ## Chấm theo rubric
 
@@ -394,12 +417,14 @@ Danh sách đang soạn được giữ khi mở trang khác, nhưng sẽ mất n
 
 ## Giao nhanh một Test về nhà
 
-Học sinh làm bài ở nhà bằng cùng link và tài khoản. Thầy cô không cần phát bài.
+Học sinh làm bài ở nhà bằng cùng link và tài khoản. Thầy cô không cần chia sẻ đề trên lớp.
 
-1. Ở **Teach in class**, chọn sách và Test (giống khi phát bài).
+Cách nhanh nhất là **Classwork > Open > Assign for home**. Cách dưới đây dùng khi đang mở sẵn một đề.
+
+1. Ở Test screen, chọn sách và Test.
 2. Mở **Homework**, bấm mở **Quick homework from the open book**. Tick các phần cần làm, chọn học sinh, chọn hạn nộp nếu muốn, ghi lời dặn nếu muốn, bấm **Give homework**.
-3. Học sinh mở link, đăng nhập. Màn hình chính có 2 phần: **Bài trên lớp** (bài thầy cô đang phát) và **Homework**. Bài về nhà chia thành **To do** (hiện sẵn) và **Submitted** (bấm để mở, có giờ nộp). Khi đang làm bài, bấm **Home** ở góc trên để quay lại màn hình này. Học sinh bấm "Start". Bài làm tự lưu, tắt máy rồi mở lại vẫn làm tiếp được.
-4. Bài đã giao tự tải, chia thành **To do** và **Submitted**, có trạng thái: Chưa làm, Đang làm (bao nhiêu phần đã nộp), Đã nộp, Nộp muộn. "See work" mở bài ở **Teach in class**. Nút ⋯ có "Change due date" và "Delete this homework".
+3. Học sinh mở link, đăng nhập. Màn hình chính có 2 phần: **Bài trên lớp** (ô gõ mã lớp) và **Homework**. Bài về nhà chia thành **To do** (hiện sẵn) và **Submitted** (bấm để mở, có giờ nộp). Khi đang làm bài, bấm **Home** ở góc trên để quay lại màn hình này. Học sinh bấm "Start". Bài làm tự lưu, tắt máy rồi mở lại vẫn làm tiếp được.
+4. Bài đã giao tự tải, chia thành **To do** và **Submitted**, có trạng thái: Chưa làm, Đang làm (bao nhiêu phần đã nộp), Đã nộp, Nộp muộn. "See work" mở bài ở **Test screen**. Nút ⋯ có "Change due date" và "Delete this homework".
 
 Lưu ý:
 - Bài về nhà lưu riêng với bài làm trên lớp (kể cả khi cùng đề). Trong "Results by day" bài về nhà có nhãn **HW**.
