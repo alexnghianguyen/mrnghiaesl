@@ -490,6 +490,11 @@ Mở **Profile** của học sinh > **Progress**. Chỉ giáo viên xem được
 - **Biểu đồ cột**: điểm mỗi kỹ năng theo từng buổi. Buổi không học kỹ năng đó thì để trống.
 - **Each part**: mỗi Part trong mỗi buổi là một hình vuông 100 ô nhỏ, mỗi ô là 1%, bên dưới là số câu đúng trên tổng số câu. Có 4 mức màu: đỏ là dưới 40%, vàng là từ 40 đến 59%, xanh lá là từ 60 đến 79%, tím là từ 80%. Cột cuối cho biết 3 lần gần nhất: thấp lặp lại, lên xuống thất thường, đang lên, đang xuống, hay cao và ổn định.
 - **Add a result**: tự nhập điểm cho bài học sinh làm trên giấy hoặc bài app chưa có dữ liệu. Chọn ngày, kỳ thi, kỹ năng, Part, rồi gõ điểm (ví dụ 5 out of 5). **Save and add another** để nhập tiếp Part sau. Có thể bấm thẳng vào một ô trong bảng **Each part** để thêm hoặc sửa. Nếu app đã có điểm của Part đó trong ngày, thầy cô chọn dùng điểm mới hay tính cả hai. Điểm tự nhập có chữ "by you", được tính vào Progress, Weak areas và Lesson review. Sửa hoặc xoá ở khung **Results you added**.
+- **Test scores**: máy gộp các Part của cùng một đề (dù làm ở nhiều buổi) và đổi sang điểm Cambridge, cho A2 Key và B1 Preliminary. Lần làm đầu tiên được tính, câu bỏ trống tính là sai.
+  - Kỹ năng còn thiếu Part (**Not done**) hoặc chưa chấm (**To mark**) thì chưa có điểm. Đủ bốn kỹ năng mới có điểm cả đề và grade.
+  - **Type marks**: gõ điểm một kỹ năng làm trên giấy hoặc thi nói trực tiếp. Ở đây có ô đánh dấu sách là đề luyện chính thức của Cambridge; sách khác chỉ có **Rough estimate**.
+  - **Show the plan**: mở chiến thuật cho mức điểm đó trong Exam guide. **Save as baseline**: lưu làm baseline để tính giờ học.
+  - Starters, Movers, Flyers chỉ hiện số câu đúng, không đổi ra khiên, vì ngưỡng khiên của Cambridge thay đổi theo từng đề.
 - **Bộ lọc**: chọn tháng, 3 tháng gần nhất hoặc tất cả; bài trên lớp, bài về nhà và truyện, hoặc tất cả; và kỳ thi.
 
 Cách tính: Reading và Listening lấy câu trả lời đầu tiên trong ngày, nên sửa đáp án ngay sau đó không che mất lỗi. Làm lại đúng đề cũ hiện chữ "again" và không tính vào xu hướng. Writing và Speaking lấy điểm rubric, tính vào ngày học sinh làm bài; chưa chấm thì hiện "To mark". Bài nộp trước khi có trang này chỉ còn kết quả của lần nộp cuối.
