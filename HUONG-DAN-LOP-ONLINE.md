@@ -15,6 +15,7 @@ Chi phí: 0đ với gói miễn phí Spark của Firebase. Nếu chưa kết n�
 - **Marking**: kết quả theo ngày, bài viết, ghi âm, rubric. Con số bên cạnh là số bài chưa chấm.
 - **Homework**: giao, xem và chỉnh sửa bài của từng học sinh. Con số bên cạnh là số bài quá hạn.
 - **Story library**: nạp bộ truyện, dán link phim, xem học sinh đã học gì.
+- **Exam guide**: tra cứu thông tin kỳ thi (cấu trúc, cách chấm, mức điểm, chiến thuật), chỉ giáo viên thấy.
 - **Students**: tài khoản và hồ sơ. Đổi mật khẩu, khoá, gỡ, xoá nằm trong nút **⋯** cạnh tên.
 - **Settings**: sao lưu, trạm AI, luật bảo mật, đăng xuất.
 
@@ -265,6 +266,18 @@ Phần của thầy cô, ở menu **Story library**:
 4. Bảng **What students have done** cho biết mỗi em làm được mấy bước, chấm "Liked it" và "Understood it" mấy điểm trên 5. Nếu em chấm "Liked it" từ 2 trở xuống hai truyện liền, trang nhắc nên đổi phim hoặc hạ mức.
 
 Phần của học sinh: ở trang chủ bấm **Open the library**. Máy đọc truyện thành tiếng bằng giọng tiếng Anh có sẵn của trình duyệt, có nút lùi, tới và Slow. Bài viết và ghi âm nằm ở mục **Marking** như các đề khác. Rời trang để xem phim không bị tính "Left the page".
+
+## Tra cứu kỳ thi (Exam guide)
+
+Mỗi kỳ thi một trang, chỉ tài khoản giáo viên thấy. Hiện có A2 Key.
+
+- Bấm các nút trên đầu trang để nhảy tới từng phần: cấu trúc đề, cách chấm, mức grade, chiến thuật, từ vựng, ngày thi, link chính thức.
+- **Search all exams**: gõ một từ, ví dụ *spelling*, để tìm trong mọi trang.
+- **Estimate a score**: nhập điểm 4 kỹ năng của một đề luyện Cambridge chính thức để xem điểm và grade ước tính. Bấm **Show the plan for this score** để xem nên tập trung vào đâu với học viên ở mức đó. Các điểm nhập ở đây không được lưu.
+- **My notes**: ghi chú riêng của thầy cô, nhớ bấm **Save notes**.
+- **Open the tests**: mở kệ đề của kỳ thi đó trong Teach in class.
+
+Đầu trang có ngày kiểm tra thông tin. Quá 6 tháng, trang nhắc kiểm tra lại. Nội dung nằm trong file `exam-guide.json`; thêm kỳ thi mới chỉ cần thêm vào file này.
 
 ## Gợi ý Speaking cho giám khảo
 

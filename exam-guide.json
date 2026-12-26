@@ -1,0 +1,637 @@
+{
+ "v": 1,
+ "later": [
+  [
+   "Cambridge",
+   [
+    "Pre A1 Starters",
+    "A1 Movers",
+    "A2 Flyers",
+    "B1 Preliminary (PET)",
+    "B2 First (FCE)"
+   ]
+  ],
+  [
+   "Other exams",
+   [
+    "APTIS",
+    "IELTS",
+    "TOEIC"
+   ]
+  ],
+  [
+   "School",
+   [
+    "School programme"
+   ]
+  ]
+ ],
+ "exams": [
+  {
+   "id": "KET",
+   "name": "A2 Key (KET)",
+   "group": "Cambridge",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Level",
+         "A2"
+        ],
+        [
+         "Pass",
+         "120 points or more"
+        ],
+        [
+         "Length",
+         "About 1 h 40 min"
+        ],
+        [
+         "Skills",
+         "4, 25% each"
+        ]
+       ]
+      },
+      {
+       "warn": "**Paper-based A2 Key ends after the December 2027 session.** The digital exam continues. A2 Key for Schools stays on paper and on computer."
+      },
+      {
+       "ul": [
+        "**Papers:** Reading and Writing, Listening, Speaking.",
+        "**Format:** digital or paper. Speaking is face to face, in pairs.",
+        "**Two versions, same level and format:** A2 Key for Schools uses topics for school-age learners. A2 Key is designed for adults.",
+        "**Fee in Vietnam:** 1,145,000 to 1,850,000 VND for A2 Key for Schools. Cambridge Vietnam gives this for reference only, so ask the exam centre."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Reading and Writing: 60 minutes, 32 questions, 60 marks"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "Marks",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Six short texts (signs, messages, emails): choose A, B or C",
+         "6",
+         "6",
+         "The main message"
+        ],
+        [
+         "2",
+         "Match seven questions to three short texts on one topic",
+         "7",
+         "7",
+         "Finding specific information"
+        ],
+        [
+         "3",
+         "One long text: choose A, B or C",
+         "5",
+         "5",
+         "Main ideas and some detail"
+        ],
+        [
+         "4",
+         "Text with gaps: choose A, B or C",
+         "6",
+         "6",
+         "Mostly vocabulary, a little grammar"
+        ],
+        [
+         "5",
+         "Email with gaps: write one word",
+         "6",
+         "6",
+         "Grammar words; spelling must be correct"
+        ],
+        [
+         "6",
+         "Write an email or note, 25 words or more",
+         "1",
+         "15",
+         "Covering three points clearly"
+        ],
+        [
+         "7",
+         "Write a story from three pictures, 35 words or more",
+         "1",
+         "15",
+         "Telling a simple story"
+        ]
+       ]
+      },
+      {
+       "p": "Cambridge suggests about 40 minutes for Parts 1 to 5 and 20 minutes for Parts 6 and 7."
+      },
+      {
+       "h": "Listening: about 30 minutes, 25 questions, 25 marks"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Five short recordings: choose the right picture",
+         "5",
+         "Specific information"
+        ],
+        [
+         "2",
+         "One speaker: complete notes with one word, number, date or time",
+         "5",
+         "Writing down details"
+        ],
+        [
+         "3",
+         "One conversation: choose A, B or C",
+         "5",
+         "Detail, opinions and attitudes"
+        ],
+        [
+         "4",
+         "Five short recordings: choose A, B or C",
+         "5",
+         "The main idea"
+        ],
+        [
+         "5",
+         "One longer conversation: match two lists",
+         "5",
+         "Simple details"
+        ]
+       ]
+      },
+      {
+       "p": "Students hear every recording twice. On paper, they have 6 minutes at the end to copy their answers. In the digital exam, they have 2 minutes to check."
+      },
+      {
+       "h": "Speaking: 8 to 10 minutes per pair, 45 marks"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Time",
+         "What happens"
+        ],
+        [
+         "1",
+         "3 to 4 minutes",
+         "The examiner asks about personal details and everyday topics, then says \"Tell me something about...\""
+        ],
+        [
+         "2",
+         "5 to 6 minutes",
+         "The two students talk about five pictures: what they like, what they do not like, and why. The examiner then asks more questions on the same topic"
+        ]
+       ]
+      },
+      {
+       "p": "A group of three takes 13 to 15 minutes. One examiner asks the questions, the other listens, and both give marks."
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "h": "Writing: each task out of 15"
+      },
+      {
+       "p": "Each criterion is marked from 0 to 5, in whole marks. This is a summary; the handbook has the full scale."
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "Band 5",
+         "Band 3"
+        ],
+        [
+         "Content",
+         "Everything is relevant; the reader has all the information",
+         "Small omissions or irrelevant points; the reader has most of the information"
+        ],
+        [
+         "Organisation",
+         "Connected and coherent, with basic linking words and a few other cohesive devices",
+         "Connected with very common linking words"
+        ],
+        [
+         "Language",
+         "Everyday vocabulary mostly right; good control of simple grammar; errors do not hide the meaning",
+         "Basic vocabulary; some control of simple grammar; errors sometimes hide the meaning"
+        ]
+       ]
+      },
+      {
+       "h": "Speaking: out of 45"
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "Mark",
+         "Counts",
+         "Band 5 in short"
+        ],
+        [
+         "Grammar and Vocabulary",
+         "0 to 5",
+         "x 2",
+         "Good control of simple grammar; enough words for everyday topics"
+        ],
+        [
+         "Pronunciation",
+         "0 to 5",
+         "x 2",
+         "Mostly easy to understand"
+        ],
+        [
+         "Interactive Communication",
+         "0 to 5",
+         "x 2",
+         "Keeps a simple exchange going with very little help"
+        ],
+        [
+         "Global Achievement",
+         "0 to 5",
+         "x 3",
+         "Manages everyday situations and makes longer sentences, with some hesitation"
+        ]
+       ]
+      },
+      {
+       "p": "Examiners mark the whole test, not each part, and mark each student individually. Half marks are possible."
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "Grades"
+      },
+      {
+       "t": [
+        [
+         "Overall score",
+         "Grade",
+         "CEFR level on the certificate"
+        ],
+        [
+         "140 to 150",
+         "A",
+         "B1"
+        ],
+        [
+         "133 to 139",
+         "B",
+         "A2"
+        ],
+        [
+         "120 to 132",
+         "C",
+         "A2"
+        ],
+        [
+         "100 to 119",
+         "Level A1 (not a pass)",
+         "A1"
+        ],
+        [
+         "80 to 99",
+         "No grade",
+         "No certificate; the score is on the Statement of Results"
+        ]
+       ]
+      },
+      {
+       "p": "The overall score is the average of the four skills. Cambridge gives the grade for the whole exam only. Each skill gets a score, not a grade, and no skill has a minimum score."
+      },
+      {
+       "h": "Marks for each grade in a practice test"
+      },
+      {
+       "t": [
+        [
+         "Skill",
+         "Out of",
+         "Level A1 (100)",
+         "Grade C (120)",
+         "Grade B (133)",
+         "Grade A (140)"
+        ],
+        [
+         "Reading",
+         "30",
+         "13",
+         "20",
+         "about 25",
+         "28"
+        ],
+        [
+         "Writing",
+         "30",
+         "12",
+         "18",
+         "about 23",
+         "26"
+        ],
+        [
+         "Listening",
+         "25",
+         "11",
+         "17",
+         "about 21",
+         "23"
+        ],
+        [
+         "Speaking",
+         "45",
+         "18",
+         "27",
+         "about 36",
+         "41"
+        ]
+       ]
+      },
+      {
+       "p": "Cambridge publishes the marks for 100, 120 and 140. The Grade B column is our estimate between those points. Use the table only with official Cambridge practice tests."
+      },
+      {
+       "calc": "KET"
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "Nobody needs full marks. These plans show where the next marks are easiest to win for each student. They are teaching suggestions based on the marking rules, not Cambridge advice."
+      },
+      {
+       "h": "What a student can lose and still reach the grade"
+      },
+      {
+       "t": [
+        [
+         "Skill",
+         "Grade C",
+         "Grade B",
+         "Grade A"
+        ],
+        [
+         "Reading (30)",
+         "10 marks",
+         "about 5",
+         "2"
+        ],
+        [
+         "Writing (30)",
+         "12 marks",
+         "about 7",
+         "4"
+        ],
+        [
+         "Listening (25)",
+         "8 marks",
+         "about 4",
+         "2"
+        ],
+        [
+         "Speaking (45)",
+         "18 marks",
+         "about 9",
+         "4"
+        ]
+       ]
+      },
+      {
+       "h": "Where the points are"
+      },
+      {
+       "ul": [
+        "**Band 3 in every Writing and Speaking criterion** already gives 18/30 and 27/45: exactly the pass mark in both skills.",
+        "**One band higher in every Writing criterion** adds about 15 points to Writing, or 4 points to the overall score.",
+        "**One band higher in every Speaking criterion** adds about 13 points to Speaking, or 3 points to the overall score.",
+        "**One more correct answer** adds about 3 points in Listening and 2.5 points in Reading."
+       ]
+      },
+      {
+       "strat": [
+        {
+         "n": "Below 100",
+         "min": 0,
+         "aim": "Build English first. It is too early for exam practice.",
+         "foc": [
+          "Easy stories and listening that the student understands and enjoys.",
+          "Short talks about family, school, food and free time."
+         ],
+         "lite": [
+          "Full practice tests. One test every two or three months is enough to check."
+         ],
+         "exam": [
+          "Wait with the exam booking. A1 Movers or A2 Flyers materials may suit a younger student better."
+         ],
+         "stop": "Start exam tasks when the student understands most of an A2 story without help."
+        },
+        {
+         "n": "100 to 119",
+         "min": 100,
+         "aim": "Reach 120 with the parts that are easiest to win.",
+         "foc": [
+          "**Writing 6 and 7:** cover all three points or all three pictures in short, clear sentences. This protects the Content mark.",
+          "**Speaking 1 and 2:** answer in a sentence, add \"because...\", and ask \"What about you?\".",
+          "**Listening 1 and 5, Reading 1 and 2:** short, everyday information."
+         ],
+         "lite": [
+          "Reading 5: do the gaps the student knows, write a guess for the rest, and move on.",
+          "Reading 3: answer the clear questions first."
+         ],
+         "exam": [
+          "A possible pass in Reading: 5 + 5 + 3 + 4 + 3 = 20 out of 30.",
+          "A possible pass in Listening: 4 + 3 + 3 + 3 + 4 = 17 out of 25.",
+          "Keep the last 20 minutes for Writing, even if some Reading questions are only guesses."
+         ],
+         "stop": "If two official practice tests give 123 or more, the student is ready. Do not wait for perfect grammar."
+        },
+        {
+         "n": "120 to 132",
+         "min": 120,
+         "aim": "Make the pass safe. Grade B follows when the weaker skill comes up.",
+         "foc": [
+          "**The lowest skill first.** The overall score is an average, and a low skill usually has more easy marks left.",
+          "**Writing:** join ideas with *so*, *because*, *then* and *when* to move from Band 3 to Band 4.",
+          "**Speaking:** say two sentences each time and react to the partner.",
+          "**Listening 3 and 4:** listen for opinions and the main idea, not for single words."
+         ],
+         "lite": [
+          "Rare words and long grammar lists.",
+          "The hardest one or two questions in Reading 3 and 4."
+         ],
+         "exam": [
+          "Around Grade B, Reading can look like this: 6 + 6 + 4 + 5 + 4 = 25 out of 30.",
+          "Read the Writing answer once for verbs and once for spelling."
+         ],
+         "stop": "A steady Grade C at A2 is a real result. If more tests make the student tired, go back to stories and conversation."
+        },
+        {
+         "n": "133 to 139",
+         "min": 133,
+         "aim": "Keep Grade B. Try for Grade A only if it comes easily.",
+         "foc": [
+          "**Speaking and Writing:** more detail and more varied words. These skills have the most room.",
+          "**Careful mistakes:** look at wrong answers and find the type that comes back, such as spelling or prices and times."
+         ],
+         "lite": [
+          "Extra full tests. At this level they show little that is new."
+         ],
+         "exam": [
+          "Grade A allows only about 2 mistakes in Reading and 2 in Listening, so one bad day changes the grade.",
+          "Check Reading 5 and Listening 2 for spelling."
+         ],
+         "stop": "Compare the cost: the work needed for Grade A at A2 also moves the student towards B1 Preliminary."
+        },
+        {
+         "n": "140 or more",
+         "min": 140,
+         "aim": "The student is already working at B1.",
+         "foc": [
+          "Start B1 Preliminary materials.",
+          "Longer stories, opinions and reasons."
+         ],
+         "lite": [
+          "A2 Key practice. One test before the exam day is enough to remember the format."
+         ],
+         "exam": [
+          "Work calmly and check the answers. Nothing new is needed."
+         ],
+         "stop": "Ask if the student still needs A2 Key, or if B1 Preliminary is the better exam to book."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "p": "**Topics in the handbook:** clothes; daily life; entertainment and media; food and drink; health, medicine and exercise; hobbies and leisure; house and home; language; people; personal feelings, opinions and experiences; personal identification; places and buildings; school and study; services; shopping; social interaction; sport; the natural world; transport; travel and holidays; weather."
+      },
+      {
+       "gram": "ket"
+      },
+      {
+       "words": "ket"
+      },
+      {
+       "p": "Cambridge says the word list is a guide, not a complete list. American spelling is accepted if it is used consistently."
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Reading 1 to 4:** check why the other options are wrong, not only why one is right.",
+        "**Reading 5:** read the whole sentence first, then write one word and check the spelling.",
+        "**Writing 6:** cover all three points. A missing point lowers the Content mark.",
+        "**Writing 7:** write about all three pictures. Tip: tell the story aloud before writing it.",
+        "**Listening 2:** words that are spelled out must be spelled correctly, and so must common words.",
+        "**Listening, all parts:** never leave a blank. Wrong answers lose no marks.",
+        "**Speaking 1:** avoid one-word answers. Add a reason or an example.",
+        "**Speaking 2:** talk to the partner and ask questions back. Ideas are not marked; language and interaction are.",
+        "**Tip for 1-to-1 classes:** play the partner in the discussion, then change to the examiner for the follow-up questions."
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "Bring original photo ID that is still valid, plus pens and pencils. A clear bottle of water is allowed. Bags and phones are not.",
+        "Students may ask the examiner to repeat a question. It does not affect the score.",
+        "Digital results come 5 to 10 working days after the exam. Paper results normally take 4 to 6 weeks.",
+        "The certificate does not expire, but each school or organisation decides how long it accepts one.",
+        "Exam dates and fees come from the exam centre."
+       ]
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "About A2 Key and A2 Key for Schools",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/"
+        ],
+        [
+         "Exam format",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/"
+        ],
+        [
+         "Preparation: sample tests, lesson plans, Speaking videos",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/preparation/"
+        ],
+        [
+         "A2 Key handbook for teachers (PDF, 2024)",
+         "https://www.cambridgeenglish.org/Images/610842-a2-key-handbook-for-teachers.pdf"
+        ],
+        [
+         "A2 Key for Schools handbook for teachers (PDF, 2024)",
+         "https://www.cambridgeenglish.org/images/168174-cambridge-english-key-for-schools-handbook-for-teachers.pdf"
+        ],
+        [
+         "Vocabulary list (PDF, August 2025)",
+         "https://www.cambridgeenglish.org/Images/506886-a2-key-2020-vocabulary-list.pdf"
+        ],
+        [
+         "Converting practice test scores (PDF)",
+         "https://www.cambridgeenglish.org/images/210434-converting-practice-test-scores-to-cambridge-english-scale-scores.pdf"
+        ],
+        [
+         "Results and grades",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/results/"
+        ],
+        [
+         "Information for candidates (PDF)",
+         "https://www.cambridgeenglish.org/vn/Images/557749-a2-key-information-for-candidates.pdf"
+        ],
+        [
+         "A2 Key for Schools in Vietnam: fee range",
+         "https://www.cambridgeenglish.org/vn/exams-and-tests/key-for-schools/"
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  }
+ ]
+}
