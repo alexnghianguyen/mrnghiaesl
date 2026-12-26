@@ -312,6 +312,8 @@ const SHF=(()=>{
  return{place,where:whereB,isAt,goal,ix,part,on,fit,hit,shelf,sync,at,flt,ui,bind,order,units,SKL,LV}})();
 /* a click elsewhere closes an open "more" menu */
 document.addEventListener('click',e=>{document.querySelectorAll('details.mn[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.mn>div button'))d.open=false})});
+/* an open "more" menu always stays inside the screen (it opens to the left of its button, which can be near the left edge on a phone) */
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.matches||!d.matches('details.mn'))return;const m=d.querySelector(':scope>div');if(!m)return;m.style.transform='';const r=m.getBoundingClientRect(),x=r.left<8?8-r.left:Math.min(0,document.documentElement.clientWidth-8-r.right);if(x)m.style.transform=`translateX(${Math.round(x)}px)`},true);
 /* grammar labels: gp (on a question, or on a part for all its questions) = unit id of cefr-targets.json such as "a2-u3", or a short name; one or a list. out:1 = the student writes or says an own sentence */
 const gpList=(it,x)=>[].concat(it.gp||x.gp||[]).map(v=>String(v).trim()).filter(Boolean),gpOf=(it,x)=>{const g=gpList(it,x);return g.length?{gp:g}:{}};
 const gpSum=x=>{const gp={},out=[];(x.items||[]).forEach(i=>{const g=gpList(i,x);if(g.length){gp[i.n]=g;if(i.out||x.out)out.push(String(i.n))}});return Object.keys(gp).length?{gp,...(out.length?{out}:{})}:{}};
