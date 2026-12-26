@@ -269,11 +269,12 @@ Phần của học sinh: ở trang chủ bấm **Open the library**. Máy đọc
 
 ## Tra cứu kỳ thi (Exam guide)
 
-Mỗi kỳ thi một trang, chỉ tài khoản giáo viên thấy. Hiện có A2 Key.
+Mỗi kỳ thi một trang, chỉ tài khoản giáo viên thấy. Hiện có 12 trang: Starters, Movers, Flyers, A2 Key, B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency, APTIS, IELTS, TOEIC và chương trình phổ thông lớp 3 đến 12.
 
 - Bấm các nút trên đầu trang để nhảy tới từng phần: cấu trúc đề, cách chấm, mức grade, chiến thuật, từ vựng, ngày thi, link chính thức.
 - **Search all exams**: gõ một từ, ví dụ *spelling*, để tìm trong mọi trang.
-- **Estimate a score**: nhập điểm 4 kỹ năng của một đề luyện Cambridge chính thức để xem điểm và grade ước tính. Bấm **Show the plan for this score** để xem nên tập trung vào đâu với học viên ở mức đó. Các điểm nhập ở đây không được lưu.
+- **Estimate a score**: (A2 Key đến C2 Proficiency) nhập điểm từng kỹ năng của một đề luyện Cambridge chính thức để xem điểm và grade ước tính. Bấm **Show the plan for this score** để xem nên tập trung vào đâu với học viên ở mức đó. Các điểm nhập ở đây không được lưu.
+- **Strategy by level**: chọn mức của học viên để xem nên tập trung vào đâu, bỏ bớt gì, và khi nào là đủ. Starters, Movers, Flyers không đổi điểm ra khiên, vì Cambridge đổi mốc khiên theo từng đề.
 - **My notes**: ghi chú riêng của thầy cô, nhớ bấm **Save notes**.
 - **Open the tests**: mở kệ đề của kỳ thi đó trong Teach in class.
 

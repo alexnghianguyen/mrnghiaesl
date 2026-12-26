@@ -1,31 +1,1270 @@
 {
  "v": 1,
- "later": [
-  [
-   "Cambridge",
-   [
-    "Pre A1 Starters",
-    "A1 Movers",
-    "A2 Flyers",
-    "B2 First (FCE)"
-   ]
-  ],
-  [
-   "Other exams",
-   [
-    "APTIS",
-    "IELTS",
-    "TOEIC"
-   ]
-  ],
-  [
-   "School",
-   [
-    "School programme"
-   ]
-  ]
- ],
+ "later": [],
  "exams": [
+  {
+   "id": "STARTERS",
+   "name": "Pre A1 Starters",
+   "group": "Cambridge",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Level",
+         "Pre A1"
+        ],
+        [
+         "Result",
+         "1 to 5 shields a paper"
+        ],
+        [
+         "Length",
+         "About 45 min"
+        ],
+        [
+         "Papers",
+         "3"
+        ]
+       ]
+      },
+      {
+       "warn": "**There is no pass or fail.** Every child gets a certificate with 1 to 5 shields for each paper."
+      },
+      {
+       "ul": [
+        "**Papers:** Listening, Reading and Writing, Speaking.",
+        "**Format:** paper, with a face-to-face Speaking test. Cambridge also has a digital version. Ask the centre which one it offers.",
+        "**For:** children in primary school who are starting English.",
+        "**Fee in Vietnam:** 850,000 to 1,400,000 VND, for reference only."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Listening: about 20 minutes, 20 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Draw lines from names to people in a picture",
+         "5",
+         "Names and simple descriptions"
+        ],
+        [
+         "2",
+         "Write a name or a number",
+         "5",
+         "Spelling and numbers"
+        ],
+        [
+         "3",
+         "Choose the right picture: A, B or C",
+         "5",
+         "Specific information"
+        ],
+        [
+         "4",
+         "Colour things in a picture",
+         "5",
+         "Words, colours and prepositions"
+        ]
+       ]
+      },
+      {
+       "p": "The child hears every recording twice."
+      },
+      {
+       "h": "Reading and Writing: 20 minutes, 25 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Tick or cross: does the sentence match the picture?",
+         "5",
+         "Reading single words"
+        ],
+        [
+         "2",
+         "Write *yes* or *no* about one big picture",
+         "5",
+         "Reading sentences"
+        ],
+        [
+         "3",
+         "Put the letters in order to make a word",
+         "5",
+         "Spelling"
+        ],
+        [
+         "4",
+         "Fill the gaps in a text with words from a box",
+         "5",
+         "Reading a short text"
+        ],
+        [
+         "5",
+         "Answer questions about a picture story with one word",
+         "5",
+         "Reading questions and writing words"
+        ]
+       ]
+      },
+      {
+       "h": "Speaking: 3 to 5 minutes"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "What happens"
+        ],
+        [
+         "1",
+         "The child points to things in a big picture and puts small picture cards on it"
+        ],
+        [
+         "2",
+         "The examiner asks about the big picture and says \"Tell me about...\""
+        ],
+        [
+         "3",
+         "The examiner asks about some of the small cards"
+        ],
+        [
+         "4",
+         "The examiner asks about the child: age, family, school, things the child likes"
+        ]
+       ]
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "h": "Listening and Reading and Writing"
+      },
+      {
+       "ul": [
+        "Each correct answer gives marks. A wrong answer does not take marks away, so an empty space is always the worst choice.",
+        "**Spelling must be correct in Reading and Writing.** In Listening, a small spelling mistake is often accepted in Part 2 if the word was not spelled out on the recording."
+       ]
+      },
+      {
+       "h": "Speaking: three criteria, 0 to 5 each"
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "What helps the child"
+        ],
+        [
+         "Vocabulary",
+         "Uses the words needed; short answers are enough"
+        ],
+        [
+         "Pronunciation",
+         "Words can mostly be understood"
+        ],
+        [
+         "Interaction",
+         "Answers without a long wait, and asks for help if needed"
+        ]
+       ]
+      },
+      {
+       "p": "The child speaks alone with one examiner. A person who speaks the child's language first brings the child in and explains what will happen. The examiner may repeat or make a question easier."
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "Shields, not grades"
+      },
+      {
+       "t": [
+        [
+         "Result",
+         "What it means"
+        ],
+        [
+         "5 shields in one paper",
+         "The child did very well in that skill"
+        ],
+        [
+         "3 or 4 shields",
+         "The child does most of the tasks at this level"
+        ],
+        [
+         "1 or 2 shields",
+         "The child took part and needs more time with English in that skill"
+        ],
+        [
+         "15 shields in total",
+         "The most a child can get (3 papers x 5)"
+        ]
+       ]
+      },
+      {
+       "p": "The words in the right column are our short explanation for parents. The certificate lists shields for each paper, so it shows the strongest and the weakest skill."
+      },
+      {
+       "warn": "**Do not turn practice marks into shields.** Cambridge says the marks needed for each shield change a little from one test version to the next."
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "A young child does best when the exam feels like a game. Choose a plan by how much of an official practice test the child gets right. The four groups are our own teaching suggestion, not Cambridge advice, and they do not predict shields."
+      },
+      {
+       "strat": [
+        {
+         "n": "Under half right",
+         "min": 0,
+         "aim": "Meet the words in games and stories. The exam can wait.",
+         "foc": [
+          "Colours, animals, food, toys, family, the body, clothes, numbers 1 to 20.",
+          "Understanding: \"Point to...\", \"Put the ... on the ...\", \"Colour the ...\".",
+          "The alphabet by ear, one short game each lesson."
+         ],
+         "lite": [
+          "Spelling lists.",
+          "Full practice tests."
+         ],
+         "exam": [
+          "Do one part as a game, not the whole test."
+         ],
+         "stop": "Book the exam when the child enjoys most tasks and understands the instructions.",
+         "h": "Choose how the student does in practice tests"
+        },
+        {
+         "n": "Half to 70%",
+         "min": 50,
+         "aim": "Win the parts that need listening and pointing.",
+         "foc": [
+          "**Listening 1, 3 and 4:** names, pictures, colours.",
+          "**Reading 1 and 2:** look at the picture first, then the sentence.",
+          "**Speaking 1 and 4:** pointing and personal questions."
+         ],
+         "lite": [
+          "Reading 5: a guess is fine when the word is hard to spell."
+         ],
+         "exam": [
+          "Never leave a space empty.",
+          "In Speaking, one clear word is a good answer."
+         ],
+         "stop": "Two calm practice tests are enough. After that, return to stories."
+        },
+        {
+         "n": "70% to 85%",
+         "min": 70,
+         "aim": "Make spelling safe for a small group of very common words.",
+         "foc": [
+          "**Listening 2:** letters and numbers read aloud. Practise *a, e, i, g, j* and 13 or 30.",
+          "**Reading 3 and 5:** words from the word list that can be drawn.",
+          "**Speaking 2:** two or three things to say about a picture."
+         ],
+         "lite": [
+          "Grammar explanations."
+         ],
+         "exam": [
+          "Copy words from the box in Reading 4 letter by letter."
+         ],
+         "stop": "The child is ready. More tests bring little."
+        },
+        {
+         "n": "Over 85%",
+         "min": 85,
+         "aim": "Keep it light and look ahead to Movers.",
+         "foc": [
+          "Stories with past events, read aloud with pictures.",
+          "Longer answers: \"It is a ... and it is ...\"."
+         ],
+         "lite": [
+          "Starters practice. One test just before the exam is enough."
+         ],
+         "exam": [
+          "Check spelling at the end."
+         ],
+         "stop": "Start A1 Movers topics now."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "gram": "starters"
+      },
+      {
+       "words": "starters"
+      },
+      {
+       "p": "The test only uses words from the word list. American words and spelling are accepted."
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Listening 1:** one name on the page is extra and is not used.",
+        "**Listening 2:** practise spelling names by ear. The letters are read out.",
+        "**Listening 4:** the same thing appears several times in the picture, so the place matters: *under*, *next to*, *in front of*.",
+        "**Reading 2:** one small detail makes the sentence wrong. Teach the child to touch the thing in the picture.",
+        "**Reading 4:** some words in the box are not needed.",
+        "**Reading 5:** one word is enough. A longer answer gives more chances to make a mistake.",
+        "**Speaking:** teach \"Sorry, I don't understand\" and \"Can you say that again, please?\""
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "Results normally come 4 to 6 weeks after a paper exam. The centre then receives the certificates.",
+        "The certificate does not expire.",
+        "Children should bring pencils, and coloured pencils for the colouring task if the test has one. Ask the centre what it provides.",
+        "Dates and fees come from the exam centre. The fee range above is what Cambridge Vietnam shows for reference."
+       ]
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "About Pre A1 Starters",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/starters/"
+        ],
+        [
+         "Exam format",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/starters/format/"
+        ],
+        [
+         "Preparation: sample tests and activities",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/starters/preparation/"
+        ],
+        [
+         "Handbook for teachers (PDF, 2024)",
+         "https://www.cambridgeenglish.org/Images/357180-starters-movers-and-flyers-handbook-for-teachers-2024.pdf"
+        ],
+        [
+         "Word list (PDF, 2025)",
+         "https://www.cambridgeenglish.org/Images/506166-starters-movers-flyers-word-list-2025.pdf"
+        ],
+        [
+         "Sample papers, volume 1 (PDF)",
+         "https://www.cambridgeenglish.org/Images/722535-cambridge-english-young-learners-sample-papers-volume-1.pdf"
+        ],
+        [
+         "Sample papers, volume 2 (PDF)",
+         "https://www.cambridgeenglish.org/Images/722536-cambridge-english-young-learners-sample-papers-volume-2.pdf"
+        ],
+        [
+         "Questions and answers for parents (PDF)",
+         "https://www.cambridgeenglish.org/Images/467355-pre-a1-starters-faqs.pdf"
+        ],
+        [
+         "Young learners: results",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/results/young-learners/"
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "MOVERS",
+   "name": "A1 Movers",
+   "group": "Cambridge",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Level",
+         "A1"
+        ],
+        [
+         "Result",
+         "1 to 5 shields a paper"
+        ],
+        [
+         "Length",
+         "About 1 hour"
+        ],
+        [
+         "Papers",
+         "3"
+        ]
+       ]
+      },
+      {
+       "warn": "**There is no pass or fail.** Every child gets a certificate with 1 to 5 shields for each paper."
+      },
+      {
+       "ul": [
+        "**Papers:** Listening, Reading and Writing, Speaking.",
+        "**Format:** paper, with a face-to-face Speaking test. Cambridge also has a digital version. Ask the centre which one it offers.",
+        "**The big step from Starters:** the past simple, comparing things, and writing short sentences.",
+        "**Fee in Vietnam:** 940,000 to 1,450,000 VND, for reference only."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Listening: about 25 minutes, 25 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Draw lines from names to people in a picture",
+         "5",
+         "Names and descriptions"
+        ],
+        [
+         "2",
+         "Write words or numbers in a form or notes",
+         "5",
+         "Writing down details"
+        ],
+        [
+         "3",
+         "Match two sets of pictures",
+         "5",
+         "Specific information in a longer talk"
+        ],
+        [
+         "4",
+         "Choose the right picture: A, B or C",
+         "5",
+         "Specific information"
+        ],
+        [
+         "5",
+         "Colour things and write one word in a picture",
+         "5",
+         "Words, colours and places"
+        ]
+       ]
+      },
+      {
+       "p": "The child hears every recording twice."
+      },
+      {
+       "h": "Reading and Writing: 30 minutes, 35 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Match words to short definitions and copy the word",
+         "5",
+         "Understanding definitions"
+        ],
+        [
+         "2",
+         "Choose the best answer in a conversation",
+         "6",
+         "Short exchanges"
+        ],
+        [
+         "3",
+         "Fill the gaps in a story from a box, then choose a title",
+         "6",
+         "Reading a story"
+        ],
+        [
+         "4",
+         "Fill the gaps in a factual text: choose from three words",
+         "5",
+         "Simple grammar"
+        ],
+        [
+         "5",
+         "Complete sentences about a story with one, two or three words",
+         "7",
+         "Reading a longer story"
+        ],
+        [
+         "6",
+         "Look at a picture: complete sentences, answer questions, write two sentences",
+         "6",
+         "Writing about a picture"
+        ]
+       ]
+      },
+      {
+       "p": "In Part 6 the first two questions give 1 mark each and the last four give up to 2 marks each, so this part is worth 10 marks."
+      },
+      {
+       "h": "Speaking: 5 to 7 minutes"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "What happens"
+        ],
+        [
+         "1",
+         "The child finds four differences between two pictures"
+        ],
+        [
+         "2",
+         "The examiner starts a story in pictures and the child continues it"
+        ],
+        [
+         "3",
+         "Four pictures: the child says which one is different and why"
+        ],
+        [
+         "4",
+         "The examiner asks about the child: school, weekends, friends, hobbies"
+        ]
+       ]
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "h": "Listening and Reading and Writing"
+      },
+      {
+       "ul": [
+        "Each correct answer gives marks. A wrong answer does not take marks away, so an empty space is always the worst choice.",
+        "**Spelling must be correct in Reading and Writing.** In Listening, a small spelling mistake is often accepted in Part 2 if the word was not spelled out on the recording."
+       ]
+      },
+      {
+       "h": "Speaking: three criteria, 0 to 5 each"
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "What helps the child"
+        ],
+        [
+         "Vocabulary and Grammar",
+         "Enough words, and simple sentences that are mostly clear"
+        ],
+        [
+         "Pronunciation",
+         "Words can mostly be understood"
+        ],
+        [
+         "Interaction",
+         "Answers without a long wait and needs little help"
+        ]
+       ]
+      },
+      {
+       "p": "The child speaks alone with one examiner. A person who speaks the child's language first brings the child in and explains what will happen. The examiner may repeat or make a question easier."
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "Shields, not grades"
+      },
+      {
+       "t": [
+        [
+         "Result",
+         "What it means"
+        ],
+        [
+         "5 shields in one paper",
+         "The child did very well in that skill"
+        ],
+        [
+         "3 or 4 shields",
+         "The child does most of the tasks at this level"
+        ],
+        [
+         "1 or 2 shields",
+         "The child took part and needs more time with English in that skill"
+        ],
+        [
+         "15 shields in total",
+         "The most a child can get (3 papers x 5)"
+        ]
+       ]
+      },
+      {
+       "p": "The words in the right column are our short explanation for parents. The certificate lists shields for each paper, so it shows the strongest and the weakest skill."
+      },
+      {
+       "warn": "**Do not turn practice marks into shields.** Cambridge says the marks needed for each shield change a little from one test version to the next."
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "A young child does best when the exam feels like a game. Choose a plan by how much of an official practice test the child gets right. The four groups are our own teaching suggestion, not Cambridge advice, and they do not predict shields."
+      },
+      {
+       "strat": [
+        {
+         "n": "Under half right",
+         "min": 0,
+         "aim": "Build A1 English with stories. The exam can wait.",
+         "foc": [
+          "Stories in the past, with pictures and repeated sentences.",
+          "Daily routines, places in town, weather, health, numbers to 100.",
+          "Comparing: *bigger, taller, more dangerous*."
+         ],
+         "lite": [
+          "Full practice tests.",
+          "Lists of irregular verbs."
+         ],
+         "exam": [
+          "Do one part as a game, not the whole test."
+         ],
+         "stop": "Book the exam when the child can follow a short story in the past.",
+         "h": "Choose how the student does in practice tests"
+        },
+        {
+         "n": "Half to 70%",
+         "min": 50,
+         "aim": "Win the parts with pictures and short answers.",
+         "foc": [
+          "**Listening 1, 3 and 4.**",
+          "**Reading 1:** the word is on the page. Copy it correctly.",
+          "**Reading 2:** learn natural answers to everyday questions.",
+          "**Speaking 1 and 4:** \"Here it is red, but here it is blue.\""
+         ],
+         "lite": [
+          "Reading 5: do the clear sentences and guess the others."
+         ],
+         "exam": [
+          "Never leave a space empty.",
+          "In Speaking 2, one short sentence for each picture is enough."
+         ],
+         "stop": "Two calm practice tests are enough. After that, return to stories."
+        },
+        {
+         "n": "70% to 85%",
+         "min": 70,
+         "aim": "Turn half marks into full marks.",
+         "foc": [
+          "**Reading 6:** write complete sentences with a verb. Four questions here can give 2 marks each.",
+          "**Reading 5:** take the words from the text and use no more than three.",
+          "**Listening 2:** spelling and numbers."
+         ],
+         "lite": [
+          "Long explanations of tenses."
+         ],
+         "exam": [
+          "Read the story title question last. It asks about the whole text."
+         ],
+         "stop": "The child is ready. More tests bring little."
+        },
+        {
+         "n": "Over 85%",
+         "min": 85,
+         "aim": "Keep it light and look ahead to Flyers.",
+         "foc": [
+          "Longer stories, and telling a story from three to five pictures.",
+          "Reasons: \"because...\", \"so...\"."
+         ],
+         "lite": [
+          "Movers practice. One test just before the exam is enough."
+         ],
+         "exam": [
+          "Check spelling and capital letters at the end."
+         ],
+         "stop": "Start A2 Flyers topics now."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "gram": "movers"
+      },
+      {
+       "words": "movers"
+      },
+      {
+       "p": "Movers can also use every word on the Starters list. American words and spelling are accepted."
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Listening 3:** the speaker often mentions two possible pictures and then chooses one. Wait for the end.",
+        "**Listening 5:** one instruction asks the child to write a word, not only to colour.",
+        "**Reading 1:** copy the whole answer, with *a* or *an* if it is there.",
+        "**Reading 4:** the answers are grammar words such as *was, them, than, because*.",
+        "**Reading 5:** the child should not change the words from the story.",
+        "**Reading 6:** the last two sentences are free. \"The boy is eating a sandwich\" is a complete, safe model.",
+        "**Speaking 2:** the child does not need a clever story. Say what people are doing in each picture.",
+        "**Speaking 3:** any sensible reason is correct."
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "Results normally come 4 to 6 weeks after a paper exam. The centre then receives the certificates.",
+        "The certificate does not expire.",
+        "Children should bring pencils, and coloured pencils for the colouring task if the test has one. Ask the centre what it provides.",
+        "Dates and fees come from the exam centre. The fee range above is what Cambridge Vietnam shows for reference."
+       ]
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "About A1 Movers",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/movers/"
+        ],
+        [
+         "Exam format",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/movers/format/"
+        ],
+        [
+         "Preparation: sample tests and activities",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/movers/preparation/"
+        ],
+        [
+         "Handbook for teachers (PDF, 2024)",
+         "https://www.cambridgeenglish.org/Images/357180-starters-movers-and-flyers-handbook-for-teachers-2024.pdf"
+        ],
+        [
+         "Word list (PDF, 2025)",
+         "https://www.cambridgeenglish.org/Images/506166-starters-movers-flyers-word-list-2025.pdf"
+        ],
+        [
+         "Sample papers, volume 1 (PDF)",
+         "https://www.cambridgeenglish.org/Images/722535-cambridge-english-young-learners-sample-papers-volume-1.pdf"
+        ],
+        [
+         "Sample papers, volume 2 (PDF)",
+         "https://www.cambridgeenglish.org/Images/722536-cambridge-english-young-learners-sample-papers-volume-2.pdf"
+        ],
+        [
+         "Questions and answers for parents (PDF)",
+         "https://www.cambridgeenglish.org/Images/467356-a1-movers-faqs.pdf"
+        ],
+        [
+         "Young learners: results",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/results/young-learners/"
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "FLYERS",
+   "name": "A2 Flyers",
+   "group": "Cambridge",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Level",
+         "A2"
+        ],
+        [
+         "Result",
+         "1 to 5 shields a paper"
+        ],
+        [
+         "Length",
+         "About 1 h 15 min"
+        ],
+        [
+         "Papers",
+         "3"
+        ]
+       ]
+      },
+      {
+       "warn": "**There is no pass or fail.** Every child gets a certificate with 1 to 5 shields for each paper."
+      },
+      {
+       "ul": [
+        "**Papers:** Listening, Reading and Writing, Speaking.",
+        "**Format:** paper, with a face-to-face Speaking test. Cambridge also has a digital version. Ask the centre which one it offers.",
+        "**Same level as A2 Key,** but with topics and pictures for children. A2 Key for Schools suits teenagers better.",
+        "**Fee in Vietnam:** 1,010,000 to 1,550,000 VND, for reference only."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Listening: about 25 minutes, 25 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Draw lines from names to people in a picture",
+         "5",
+         "Names and descriptions"
+        ],
+        [
+         "2",
+         "Write words or numbers in a form or notes",
+         "5",
+         "Writing down details"
+        ],
+        [
+         "3",
+         "Match two sets of pictures",
+         "5",
+         "Specific information in a longer talk"
+        ],
+        [
+         "4",
+         "Choose the right picture: A, B or C",
+         "5",
+         "Specific information"
+        ],
+        [
+         "5",
+         "Colour things and write words in a picture",
+         "5",
+         "Words, colours and places"
+        ]
+       ]
+      },
+      {
+       "p": "The child hears every recording twice."
+      },
+      {
+       "h": "Reading and Writing: 40 minutes, 44 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Match words to definitions and copy the word",
+         "10",
+         "Understanding definitions"
+        ],
+        [
+         "2",
+         "Choose the best answers in a conversation from a list",
+         "5",
+         "Short exchanges"
+        ],
+        [
+         "3",
+         "Fill the gaps in a story from a box, then choose a title",
+         "6",
+         "Reading a story"
+        ],
+        [
+         "4",
+         "Fill the gaps in a factual text: choose from three words",
+         "10",
+         "Grammar and vocabulary"
+        ],
+        [
+         "5",
+         "Complete sentences about a story with one to four words",
+         "7",
+         "Reading a longer story"
+        ],
+        [
+         "6",
+         "Fill the gaps in a letter or diary, with no words to choose from",
+         "5",
+         "Grammar and vocabulary"
+        ],
+        [
+         "7",
+         "Write a story from three pictures, 20 words or more",
+         "1",
+         "Writing a story"
+        ]
+       ]
+      },
+      {
+       "p": "The story in Part 7 is worth 5 marks."
+      },
+      {
+       "h": "Speaking: 7 to 9 minutes"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "What happens"
+        ],
+        [
+         "1",
+         "The child listens to the examiner and says what is different in the picture"
+        ],
+        [
+         "2",
+         "The child answers questions from a card, then asks the examiner questions"
+        ],
+        [
+         "3",
+         "The examiner starts a story in pictures and the child continues it"
+        ],
+        [
+         "4",
+         "The examiner asks about the child: school, holidays, birthdays, family"
+        ]
+       ]
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "h": "Listening and Reading and Writing"
+      },
+      {
+       "ul": [
+        "Each correct answer gives marks. A wrong answer does not take marks away, so an empty space is always the worst choice.",
+        "**Spelling must be correct in Reading and Writing.** In Listening, a small spelling mistake is often accepted in Part 2 if the word was not spelled out on the recording."
+       ]
+      },
+      {
+       "h": "Speaking: three criteria, 0 to 5 each"
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "What helps the child"
+        ],
+        [
+         "Vocabulary and Grammar",
+         "Enough words for the task, and simple sentences with good control"
+        ],
+        [
+         "Pronunciation",
+         "Clear words and natural stress"
+        ],
+        [
+         "Interaction",
+         "Answers quickly, asks questions, and needs little help"
+        ]
+       ]
+      },
+      {
+       "p": "The child speaks alone with one examiner. A person who speaks the child's language first brings the child in and explains what will happen. The examiner may repeat or make a question easier."
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "Shields, not grades"
+      },
+      {
+       "t": [
+        [
+         "Result",
+         "What it means"
+        ],
+        [
+         "5 shields in one paper",
+         "The child did very well in that skill"
+        ],
+        [
+         "3 or 4 shields",
+         "The child does most of the tasks at this level"
+        ],
+        [
+         "1 or 2 shields",
+         "The child took part and needs more time with English in that skill"
+        ],
+        [
+         "15 shields in total",
+         "The most a child can get (3 papers x 5)"
+        ]
+       ]
+      },
+      {
+       "p": "The words in the right column are our short explanation for parents. The certificate lists shields for each paper, so it shows the strongest and the weakest skill."
+      },
+      {
+       "warn": "**Do not turn practice marks into shields.** Cambridge says the marks needed for each shield change a little from one test version to the next."
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "A young child does best when the exam feels like a game. Choose a plan by how much of an official practice test the child gets right. The four groups are our own teaching suggestion, not Cambridge advice, and they do not predict shields."
+      },
+      {
+       "strat": [
+        {
+         "n": "Under half right",
+         "min": 0,
+         "aim": "Build A2 English with stories. The exam can wait.",
+         "foc": [
+          "Longer stories in the past, with *when, while, because, so*.",
+          "Time, dates, the environment, jobs, travel, health.",
+          "Asking questions: *What time...? How much...? Where...?*"
+         ],
+         "lite": [
+          "Full practice tests.",
+          "Reading 6 and other gaps without choices."
+         ],
+         "exam": [
+          "Do one part as a game, not the whole test."
+         ],
+         "stop": "A1 Movers can be a happier goal this year.",
+         "h": "Choose how the student does in practice tests"
+        },
+        {
+         "n": "Half to 70%",
+         "min": 50,
+         "aim": "Win the parts with pictures and with words on the page.",
+         "foc": [
+          "**Listening 1, 3 and 4.**",
+          "**Reading 1:** ten questions, and every answer is on the page.",
+          "**Reading 2 and 3:** choose from a list.",
+          "**Speaking 1 and 4.**"
+         ],
+         "lite": [
+          "Reading 6: fill the clear gaps and guess the others."
+         ],
+         "exam": [
+          "Never leave a space empty.",
+          "In Reading 7, write three short sentences, one for each picture."
+         ],
+         "stop": "Two calm practice tests are enough. After that, return to stories."
+        },
+        {
+         "n": "70% to 85%",
+         "min": 70,
+         "aim": "Add the marks in writing and in longer texts.",
+         "foc": [
+          "**Reading 7:** who, where, what happened, how they felt. Use *then, so, because*.",
+          "**Reading 5:** take the words from the text and use no more than four.",
+          "**Listening 2:** spelling, times and dates.",
+          "**Speaking 2:** practise asking questions from a card."
+         ],
+         "lite": [
+          "Rare words.",
+          "Long lists of exercises on one tense."
+         ],
+         "exam": [
+          "Keep about 8 minutes for the story and the last check."
+         ],
+         "stop": "The child is ready. More tests bring little."
+        },
+        {
+         "n": "Over 85%",
+         "min": 85,
+         "aim": "Keep it light and look ahead to A2 Key for Schools or B1.",
+         "foc": [
+          "Books and films the child chooses.",
+          "Longer stories with a beginning, a problem and an end."
+         ],
+         "lite": [
+          "Flyers practice. One test just before the exam is enough."
+         ],
+         "exam": [
+          "Check names, spelling and verb endings in the story."
+         ],
+         "stop": "Start B1 Preliminary for Schools topics, or A2 Key for Schools if the child is a teenager."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "gram": "flyers"
+      },
+      {
+       "words": "flyers"
+      },
+      {
+       "p": "Flyers can also use every word on the Starters and Movers lists. American words and spelling are accepted."
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Listening 5:** listen for the place first, then the colour. Two things in the picture look alike.",
+        "**Reading 1:** some words on the page are extra.",
+        "**Reading 2:** read the answer after the gap too. It often decides.",
+        "**Reading 5:** the child should not change the words from the story.",
+        "**Reading 6:** one word for each gap. Look at the words just before and after it.",
+        "**Reading 7:** a story in the past or in the present continuous can both get full marks. Keep one of them all the way.",
+        "**Speaking 1:** answer with the difference: \"In my picture the clock is square.\"",
+        "**Speaking 2:** the child must ask questions as well. This is the part children practise least."
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "Results normally come 4 to 6 weeks after a paper exam. The centre then receives the certificates.",
+        "The certificate does not expire.",
+        "Children should bring pencils, and coloured pencils for the colouring task if the test has one. Ask the centre what it provides.",
+        "Dates and fees come from the exam centre. The fee range above is what Cambridge Vietnam shows for reference."
+       ]
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "About A2 Flyers",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/flyers/"
+        ],
+        [
+         "Exam format",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/flyers/format/"
+        ],
+        [
+         "Preparation: sample tests and activities",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/flyers/preparation/"
+        ],
+        [
+         "Handbook for teachers (PDF, 2024)",
+         "https://www.cambridgeenglish.org/Images/357180-starters-movers-and-flyers-handbook-for-teachers-2024.pdf"
+        ],
+        [
+         "Word list (PDF, 2025)",
+         "https://www.cambridgeenglish.org/Images/739104-starters-movers-flyers-word-list-2025.pdf"
+        ],
+        [
+         "Sample papers, volume 1 (PDF)",
+         "https://www.cambridgeenglish.org/Images/722535-cambridge-english-young-learners-sample-papers-volume-1.pdf"
+        ],
+        [
+         "Sample papers, volume 2 (PDF)",
+         "https://www.cambridgeenglish.org/Images/722536-cambridge-english-young-learners-sample-papers-volume-2.pdf"
+        ],
+        [
+         "Questions and answers for parents (PDF)",
+         "https://www.cambridgeenglish.org/Images/467357-a2-flyers-faqs.pdf"
+        ],
+        [
+         "Young learners: results",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/results/young-learners/"
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
   {
    "id": "KET",
    "name": "A2 Key (KET)",
@@ -1226,6 +2465,4025 @@
          "https://www.cambridgeenglish.org/vn/exams-and-tests/preliminary-for-schools/"
         ]
        ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "FCE",
+   "name": "B2 First (FCE)",
+   "group": "Cambridge",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Level",
+         "B2"
+        ],
+        [
+         "Pass",
+         "160 points or more"
+        ],
+        [
+         "Length",
+         "About 3 h 30 min"
+        ],
+        [
+         "Scores",
+         "5, 20% each"
+        ]
+       ]
+      },
+      {
+       "ul": [
+        "**Papers:** Reading and Use of English, Writing, Listening, Speaking. Reading and Use of English is one paper with two scores.",
+        "**Format:** digital or paper. Speaking is face to face, in pairs.",
+        "**Two versions, same level and format:** B2 First for Schools uses topics for teenagers.",
+        "**Fee in Vietnam:** 2,025,000 to 2,750,000 VND for B2 First, for reference only."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Reading and Use of English: 1 h 15 min, 52 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "Marks",
+         "Score"
+        ],
+        [
+         "1",
+         "Text with gaps: choose A, B, C or D",
+         "8",
+         "8",
+         "Reading"
+        ],
+        [
+         "2",
+         "Text with gaps: write one word",
+         "8",
+         "8",
+         "Use of English"
+        ],
+        [
+         "3",
+         "Text with gaps: change the word given",
+         "8",
+         "8",
+         "Use of English"
+        ],
+        [
+         "4",
+         "Rewrite a sentence with a key word, two to five words",
+         "6",
+         "12",
+         "Use of English"
+        ],
+        [
+         "5",
+         "One long text: choose A, B, C or D",
+         "6",
+         "12",
+         "Reading"
+        ],
+        [
+         "6",
+         "Put sentences back into a text",
+         "6",
+         "12",
+         "Reading"
+        ],
+        [
+         "7",
+         "Match statements to people or sections",
+         "10",
+         "10",
+         "Reading"
+        ]
+       ]
+      },
+      {
+       "p": "Reading has 42 marks and Use of English has 28. The student reads 2,200 to 2,500 words in all."
+      },
+      {
+       "h": "Writing: 1 h 20 min, 2 tasks, 40 marks"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Length"
+        ],
+        [
+         "1",
+         "Essay, no choice: use the two ideas given and add one of your own",
+         "140 to 190 words"
+        ],
+        [
+         "2",
+         "Choose one: article, email or letter, review, or report. In the Schools version a story can replace the report, and one question is about a set book",
+         "140 to 190 words"
+        ]
+       ]
+      },
+      {
+       "h": "Listening: about 40 minutes, 30 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Eight short recordings: choose A, B or C",
+         "8",
+         "Main idea, attitude, purpose"
+        ],
+        [
+         "2",
+         "One speaker: complete sentences with one to three words",
+         "10",
+         "Specific information"
+        ],
+        [
+         "3",
+         "Five speakers: match each one to a statement",
+         "5",
+         "Main idea and attitude"
+        ],
+        [
+         "4",
+         "One interview: choose A, B or C",
+         "7",
+         "Opinion, detail, main idea"
+        ]
+       ]
+      },
+      {
+       "p": "Students hear every recording twice."
+      },
+      {
+       "h": "Speaking: 14 minutes per pair, 60 marks"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Time",
+         "What happens"
+        ],
+        [
+         "1",
+         "2 minutes",
+         "Questions about the student"
+        ],
+        [
+         "2",
+         "4 minutes",
+         "Each student compares two photos for 1 minute, then answers a short question about the partner's photos"
+        ],
+        [
+         "3",
+         "4 minutes",
+         "The pair discusses a question with five ideas, then decides something together"
+        ],
+        [
+         "4",
+         "4 minutes",
+         "A discussion on the same topic"
+        ]
+       ]
+      },
+      {
+       "p": "A group of three takes 20 minutes."
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "h": "Writing: each task out of 20"
+      },
+      {
+       "p": "Four criteria, 0 to 5 each, in whole marks. This is a summary; the handbook has the full scale."
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "Band 5",
+         "Band 3"
+        ],
+        [
+         "Content",
+         "Everything is relevant; the reader has all the information",
+         "Small gaps or irrelevant points; the reader has most of the information"
+        ],
+        [
+         "Communicative Achievement",
+         "The style fits the task; simple and more difficult ideas are clear",
+         "The style holds the reader's attention; simple ideas are clear"
+        ],
+        [
+         "Organisation",
+         "Well organised, with a good range of ways to connect ideas",
+         "Generally well organised, with different linking words"
+        ],
+        [
+         "Language",
+         "A range of words, some less common; simple and complex grammar with control; errors do not get in the way",
+         "Everyday words used well, rarer words sometimes wrong; good control of simple grammar and some complex grammar"
+        ]
+       ]
+      },
+      {
+       "h": "Speaking: out of 60"
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "Mark",
+         "Counts"
+        ],
+        [
+         "Grammar and Vocabulary",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Discourse Management",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Pronunciation",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Interactive Communication",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Global Achievement",
+         "0 to 5",
+         "x 4"
+        ]
+       ]
+      },
+      {
+       "p": "Half marks are possible in Speaking. In Use of English the spelling must be correct. In Listening Part 2 a small spelling mistake is accepted."
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "Grades"
+      },
+      {
+       "t": [
+        [
+         "Overall score",
+         "Grade",
+         "CEFR level on the certificate"
+        ],
+        [
+         "180 to 190",
+         "A",
+         "C1"
+        ],
+        [
+         "173 to 179",
+         "B",
+         "B2"
+        ],
+        [
+         "160 to 172",
+         "C",
+         "B2"
+        ],
+        [
+         "140 to 159",
+         "Level B1 (not a pass)",
+         "B1"
+        ],
+        [
+         "122 to 139",
+         "No grade",
+         "No certificate; the score is on the Statement of Results"
+        ]
+       ]
+      },
+      {
+       "p": "The overall score is the average of five scores: Reading, Use of English, Writing, Listening and Speaking. No paper has a minimum score. "
+      },
+      {
+       "h": "Marks for each grade in a practice test"
+      },
+      {
+       "t": [
+        [
+         "Paper",
+         "Out of",
+         "Level B1 (140)",
+         "Grade C (160)",
+         "Grade B (173)",
+         "Grade A (180)"
+        ],
+        [
+         "Reading",
+         "42",
+         "16",
+         "24",
+         "about 33",
+         "37"
+        ],
+        [
+         "Use of English",
+         "28",
+         "11",
+         "18",
+         "about 22",
+         "24"
+        ],
+        [
+         "Writing",
+         "40",
+         "16",
+         "24",
+         "about 31",
+         "34"
+        ],
+        [
+         "Listening",
+         "30",
+         "12",
+         "18",
+         "about 24",
+         "27"
+        ],
+        [
+         "Speaking",
+         "60",
+         "24",
+         "36",
+         "about 48",
+         "54"
+        ]
+       ]
+      },
+      {
+       "p": "Cambridge publishes the marks for the pass, for Grade A and for the level below. The Grade B column is our estimate between those points. Use the table only with official Cambridge practice tests."
+      },
+      {
+       "calc": "FCE"
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "Nobody needs full marks. These plans show where the next marks are easiest to win for each student. They are teaching suggestions based on the marking rules, not Cambridge advice."
+      },
+      {
+       "h": "What a student can lose and still reach the grade"
+      },
+      {
+       "t": [
+        [
+         "Paper",
+         "Grade C",
+         "Grade B",
+         "Grade A"
+        ],
+        [
+         "Reading (42)",
+         "18 marks",
+         "about 9",
+         "5"
+        ],
+        [
+         "Use of English (28)",
+         "10 marks",
+         "about 6",
+         "4"
+        ],
+        [
+         "Writing (40)",
+         "16 marks",
+         "about 9",
+         "6"
+        ],
+        [
+         "Listening (30)",
+         "12 marks",
+         "about 6",
+         "3"
+        ],
+        [
+         "Speaking (60)",
+         "24 marks",
+         "about 12",
+         "6"
+        ]
+       ]
+      },
+      {
+       "h": "Where the points are"
+      },
+      {
+       "ul": [
+        "**Band 3 in every Writing and Speaking criterion** gives 24/40 and 36/60: exactly the pass mark in both papers.",
+        "**One band higher in every Writing criterion** adds about 16 points to Writing, or 3 points to the overall score.",
+        "**One band higher in every Speaking criterion** adds about 13 points to Speaking, or 3 points to the overall score.",
+        "**One more mark** adds about 3 points in Use of English, 2 in Listening and 1 or 2 in Reading.",
+        "In Reading, Parts 5 and 6 give 2 marks for each answer. They are worth more time than Part 1."
+       ]
+      },
+      {
+       "strat": [
+        {
+         "n": "Below 140",
+         "min": 0,
+         "aim": "Build B1 English first. B1 Preliminary is a better next step.",
+         "foc": [
+          "Stories, videos and conversations at B1.",
+          "Giving an opinion with a reason and an example."
+         ],
+         "lite": [
+          "Full B2 tests.",
+          "Sentence rewriting."
+         ],
+         "exam": [
+          "Wait with the B2 booking."
+         ],
+         "stop": "Come back to B2 tasks when B1 Preliminary practice tests give about 150."
+        },
+        {
+         "n": "140 to 159",
+         "min": 140,
+         "aim": "Reach 160 with the parts that are easiest to win.",
+         "foc": [
+          "**Writing 1:** a clear plan, both ideas given, one own idea, a short ending.",
+          "**Speaking 2:** compare the photos and answer the question printed above them.",
+          "**Reading 7 and 5:** find the place in the text, then decide.",
+          "**Listening 1 and 3:** the main idea, not every word."
+         ],
+         "lite": [
+          "Use of English 4: write what you know. Half of a correct answer still gives 1 mark.",
+          "Reading 6: do the clear gaps, then move on."
+         ],
+         "exam": [
+          "A possible pass in Reading: 5 + 8 + 6 + 5 = 24 out of 42.",
+          "A possible pass in Use of English: 5 + 5 + 8 = 18 out of 28.",
+          "A possible pass in Listening: 5 + 6 + 3 + 4 = 18 out of 30."
+         ],
+         "stop": "If two official practice tests give 163 or more, the student is ready."
+        },
+        {
+         "n": "160 to 172",
+         "min": 160,
+         "aim": "Make the pass safe, then bring up the weakest paper.",
+         "foc": [
+          "**The lowest score first,** because the overall score is an average.",
+          "**Writing 2:** choose one or two task types early and practise those.",
+          "**Use of English 3:** learn word families met in reading.",
+          "**Listening 2:** write exactly the words that are heard."
+         ],
+         "lite": [
+          "Rare idioms.",
+          "The last gaps in Reading 1."
+         ],
+         "exam": [
+          "Plan each Writing task for a few minutes and check for five.",
+          "Use of English: give one answer only. Two answers get no mark."
+         ],
+         "stop": "A steady Grade C at B2 is a real result. If tests make the student tired, return to books, films and conversation."
+        },
+        {
+         "n": "173 to 179",
+         "min": 173,
+         "aim": "Keep Grade B. Try for Grade A only if it comes easily.",
+         "foc": [
+          "**Writing:** the right style for the reader, and different ways to connect ideas.",
+          "**Speaking 3 and 4:** react to the partner before adding a new idea."
+         ],
+         "lite": [
+          "Extra full tests."
+         ],
+         "exam": [
+          "Grade A allows about 5 lost marks in Reading and 3 in Listening."
+         ],
+         "stop": "Compare the cost: the same work also moves the student towards C1 Advanced."
+        },
+        {
+         "n": "180 or more",
+         "min": 180,
+         "aim": "The student is already working at C1.",
+         "foc": [
+          "Start C1 Advanced materials.",
+          "Longer articles, podcasts and lectures the student chooses."
+         ],
+         "lite": [
+          "B2 practice. One test before the exam day is enough."
+         ],
+         "exam": [
+          "Work calmly and check the answers."
+         ],
+         "stop": "Ask if C1 Advanced is the better exam to book."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "p": "Cambridge does not publish a word list or a grammar list for this level. The list below is our own summary of what the tasks often need."
+      },
+      {
+       "ul": [
+        "**Part 1:** collocations, fixed phrases, phrasal verbs, words with similar meanings.",
+        "**Part 2:** articles, prepositions, auxiliary verbs, relative pronouns, linking words.",
+        "**Part 3:** prefixes and suffixes, negative forms, plurals. Most answers are nouns, adjectives or adverbs.",
+        "**Part 4:** passive, reported speech, conditionals, comparatives, *wish*, *have something done*, modal verbs, phrasal verbs."
+       ]
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Use of English 2:** read the whole text first. A gap often needs a small grammar word. A short form such as *don't* counts as two words.",
+        "**Use of English 3:** ask if the meaning is negative. Many lost marks come from a missing *un-* or *in-*.",
+        "**Use of English 4:** never change the key word, and count the words.",
+        "**Reading 6:** look for *this, they, however, another* before and after the gap.",
+        "**Writing 1:** the third idea must be the student's own. Without it, the content is not complete.",
+        "**Writing:** a learned text rarely fits the question. Practise planning, not memorising.",
+        "**Listening 2:** the words are heard in the same order as the sentences.",
+        "**Speaking 2:** compare; do not describe one photo and then the other.",
+        "**Speaking 3:** discuss ideas for two minutes before deciding. The examiner gives the decision question later."
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "Digital results come 5 to 10 working days after the exam. Paper results normally take 4 to 6 weeks.",
+        "Paper certificates come later: about 3 to 4 weeks after a digital exam and 7 to 10 weeks after a paper exam.",
+        "The certificate does not expire, but each school or organisation decides how long it accepts one.",
+        "No dictionaries. Speaking is face to face, in pairs, and may be on another day."
+       ]
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "About B2 First",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/"
+        ],
+        [
+         "Exam format",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/"
+        ],
+        [
+         "Preparation: sample tests and lesson plans",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/preparation/"
+        ],
+        [
+         "B2 First handbook for teachers (PDF)",
+         "https://www.cambridgeenglish.org/Images/167791-b2-first-handbook.pdf"
+        ],
+        [
+         "B2 First for Schools handbook for teachers (PDF)",
+         "https://www.cambridgeenglish.org/Images/167792-b2-first-for-schools-handbook.pdf"
+        ],
+        [
+         "Converting practice test scores (PDF)",
+         "https://www.cambridgeenglish.org/images/210434-converting-practice-test-scores-to-cambridge-english-scale-scores.pdf"
+        ],
+        [
+         "Results and grades",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/results/"
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "CAE",
+   "name": "C1 Advanced (CAE)",
+   "group": "Cambridge",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Level",
+         "C1"
+        ],
+        [
+         "Pass",
+         "180 points or more"
+        ],
+        [
+         "Length",
+         "About 3 h 55 min"
+        ],
+        [
+         "Scores",
+         "5, 20% each"
+        ]
+       ]
+      },
+      {
+       "ul": [
+        "**Papers:** Reading and Use of English, Writing, Listening, Speaking. Reading and Use of English is one paper with two scores.",
+        "**Format:** digital or paper. Speaking is face to face, in pairs.",
+        "**Often used for:** university and work. Each organisation sets its own score.",
+        "**Fee in Vietnam:** 3,650,000 to 4,050,000 VND, for reference only."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Reading and Use of English: 1 h 30 min, 56 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "Marks",
+         "Score"
+        ],
+        [
+         "1",
+         "Text with gaps: choose A, B, C or D",
+         "8",
+         "8",
+         "Reading"
+        ],
+        [
+         "2",
+         "Text with gaps: write one word",
+         "8",
+         "8",
+         "Use of English"
+        ],
+        [
+         "3",
+         "Text with gaps: change the word given",
+         "8",
+         "8",
+         "Use of English"
+        ],
+        [
+         "4",
+         "Rewrite a sentence with a key word, three to six words",
+         "6",
+         "12",
+         "Use of English"
+        ],
+        [
+         "5",
+         "One long text: choose A, B, C or D",
+         "6",
+         "12",
+         "Reading"
+        ],
+        [
+         "6",
+         "Four short texts: compare the writers' opinions",
+         "4",
+         "8",
+         "Reading"
+        ],
+        [
+         "7",
+         "Put paragraphs back into a text",
+         "6",
+         "12",
+         "Reading"
+        ],
+        [
+         "8",
+         "Match statements to sections",
+         "10",
+         "10",
+         "Reading"
+        ]
+       ]
+      },
+      {
+       "p": "Reading has 50 marks and Use of English has 28. The student reads 3,000 to 3,500 words in all."
+      },
+      {
+       "h": "Writing: 1 h 30 min, 2 tasks, 40 marks"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Length"
+        ],
+        [
+         "1",
+         "Essay, no choice: discuss two of the points given, say which is more important and why",
+         "220 to 260 words"
+        ],
+        [
+         "2",
+         "Choose one of three: letter or email, proposal, report, review",
+         "220 to 260 words"
+        ]
+       ]
+      },
+      {
+       "h": "Listening: about 40 minutes, 30 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Three short conversations: choose A, B or C",
+         "6",
+         "Attitude, agreement, purpose"
+        ],
+        [
+         "2",
+         "One speaker: complete sentences",
+         "8",
+         "Specific information"
+        ],
+        [
+         "3",
+         "One interview: choose A, B, C or D",
+         "6",
+         "Attitude and opinion"
+        ],
+        [
+         "4",
+         "Five speakers: two matching tasks at the same time",
+         "10",
+         "Main idea and attitude"
+        ]
+       ]
+      },
+      {
+       "p": "Students hear every recording twice. In Part 2 the spelling should be correct."
+      },
+      {
+       "h": "Speaking: 15 minutes per pair, 75 marks"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Time",
+         "What happens"
+        ],
+        [
+         "1",
+         "2 minutes",
+         "Questions about the student"
+        ],
+        [
+         "2",
+         "4 minutes",
+         "Each student speaks for 1 minute about two of three pictures, then comments on the partner's pictures"
+        ],
+        [
+         "3",
+         "4 minutes",
+         "The pair discusses a question with written ideas, then decides something together"
+        ],
+        [
+         "4",
+         "5 minutes",
+         "A discussion on the same topic"
+        ]
+       ]
+      },
+      {
+       "p": "A group of three takes 23 minutes."
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "h": "Writing: each task out of 20"
+      },
+      {
+       "p": "Four criteria, 0 to 5 each, in whole marks. Band 3 at C1 is about the same quality as Band 5 at B2. This is a summary; the handbook has the full scale."
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "Band 5",
+         "Band 3"
+        ],
+        [
+         "Content",
+         "Everything is relevant; the reader has all the information",
+         "Small gaps or irrelevant points; the reader has most of the information"
+        ],
+        [
+         "Communicative Achievement",
+         "Complex ideas are clear and the style fits the task fully",
+         "The style fits the task; simple and complex ideas are clear"
+        ],
+        [
+         "Organisation",
+         "A well-organised whole; connections are flexible",
+         "Well organised, with a good range of ways to connect ideas"
+        ],
+        [
+         "Language",
+         "A wide range with precise, less common words; full control; errors are only slips",
+         "Some less common words used well; simple and complex grammar with control; errors do not get in the way"
+        ]
+       ]
+      },
+      {
+       "h": "Speaking: out of 75"
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "Mark",
+         "Counts"
+        ],
+        [
+         "Grammatical Resource",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Lexical Resource",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Discourse Management",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Pronunciation",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Interactive Communication",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Global Achievement",
+         "0 to 5",
+         "x 5"
+        ]
+       ]
+      },
+      {
+       "p": "Half marks are possible in Speaking."
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "Grades"
+      },
+      {
+       "t": [
+        [
+         "Overall score",
+         "Grade",
+         "CEFR level on the certificate"
+        ],
+        [
+         "200 to 210",
+         "A",
+         "C2"
+        ],
+        [
+         "193 to 199",
+         "B",
+         "C1"
+        ],
+        [
+         "180 to 192",
+         "C",
+         "C1"
+        ],
+        [
+         "160 to 179",
+         "Level B2 (not a pass)",
+         "B2"
+        ],
+        [
+         "142 to 159",
+         "No grade",
+         "No certificate; the score is on the Statement of Results"
+        ]
+       ]
+      },
+      {
+       "p": "The overall score is the average of five scores: Reading, Use of English, Writing, Listening and Speaking. No paper has a minimum score. "
+      },
+      {
+       "h": "Marks for each grade in a practice test"
+      },
+      {
+       "t": [
+        [
+         "Paper",
+         "Out of",
+         "Level B2 (160)",
+         "Grade C (180)",
+         "Grade B (193)",
+         "Grade A (200)"
+        ],
+        [
+         "Reading",
+         "50",
+         "23",
+         "32",
+         "about 39",
+         "43"
+        ],
+        [
+         "Use of English",
+         "28",
+         "11",
+         "16",
+         "about 21",
+         "23"
+        ],
+        [
+         "Writing",
+         "40",
+         "16",
+         "24",
+         "about 31",
+         "34"
+        ],
+        [
+         "Listening",
+         "30",
+         "13",
+         "18",
+         "about 23",
+         "26"
+        ],
+        [
+         "Speaking",
+         "75",
+         "30",
+         "45",
+         "about 59",
+         "66"
+        ]
+       ]
+      },
+      {
+       "p": "Cambridge publishes the marks for the pass, for Grade A and for the level below. The Grade B column is our estimate between those points. Use the table only with official Cambridge practice tests."
+      },
+      {
+       "calc": "CAE"
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "Nobody needs full marks. These plans show where the next marks are easiest to win for each student. They are teaching suggestions based on the marking rules, not Cambridge advice."
+      },
+      {
+       "h": "What a student can lose and still reach the grade"
+      },
+      {
+       "t": [
+        [
+         "Paper",
+         "Grade C",
+         "Grade B",
+         "Grade A"
+        ],
+        [
+         "Reading (50)",
+         "18 marks",
+         "about 11",
+         "7"
+        ],
+        [
+         "Use of English (28)",
+         "12 marks",
+         "about 7",
+         "5"
+        ],
+        [
+         "Writing (40)",
+         "16 marks",
+         "about 9",
+         "6"
+        ],
+        [
+         "Listening (30)",
+         "12 marks",
+         "about 7",
+         "4"
+        ],
+        [
+         "Speaking (75)",
+         "30 marks",
+         "about 16",
+         "9"
+        ]
+       ]
+      },
+      {
+       "h": "Where the points are"
+      },
+      {
+       "ul": [
+        "**Band 3 in every Writing and Speaking criterion** gives 24/40 and 45/75: exactly the pass mark in both papers.",
+        "**One band higher in every Writing criterion** adds about 16 points to Writing, or 3 points to the overall score.",
+        "**One band higher in every Speaking criterion** adds about 14 points to Speaking, or 3 points to the overall score.",
+        "**One more mark** adds about 3 points in Use of English, 2 or 3 in Listening and 2 in Reading.",
+        "Just over half of Use of English (16 of 28) is enough for the pass in that score. Do not let it take all the study time."
+       ]
+      },
+      {
+       "strat": [
+        {
+         "n": "Below 160",
+         "min": 0,
+         "aim": "Build B2 English first. B2 First is a better next step.",
+         "foc": [
+          "Books, podcasts and films at B2 that the student enjoys.",
+          "Essays and discussions at B2."
+         ],
+         "lite": [
+          "Full C1 tests."
+         ],
+         "exam": [
+          "Wait with the C1 booking."
+         ],
+         "stop": "Come back to C1 tasks when B2 First practice tests give about 173."
+        },
+        {
+         "n": "160 to 179",
+         "min": 160,
+         "aim": "Reach 180 with the parts that are easiest to win.",
+         "foc": [
+          "**Writing 1:** two points, a clear choice, reasons, in a fairly formal style.",
+          "**Speaking 2:** answer both questions and say how sure you are: *might, seems to*.",
+          "**Reading 5 and 8:** find the place in the text, then decide.",
+          "**Listening 1 and 2:** opinions, and exact words."
+         ],
+         "lite": [
+          "Use of English 4: write what you know. Half of a correct answer still gives 1 mark.",
+          "Reading 7: do the clear gaps, then move on."
+         ],
+         "exam": [
+          "A possible pass in Reading: 5 + 8 + 4 + 8 + 7 = 32 out of 50.",
+          "A possible pass in Use of English: 5 + 4 + 7 = 16 out of 28.",
+          "A possible pass in Listening: 4 + 5 + 3 + 6 = 18 out of 30."
+         ],
+         "stop": "If two official practice tests give 183 or more, the student is ready."
+        },
+        {
+         "n": "180 to 192",
+         "min": 180,
+         "aim": "Make the pass safe, then bring up the weakest paper.",
+         "foc": [
+          "**The lowest score first,** because the overall score is an average.",
+          "**Writing 2:** choose one or two task types. Proposals and reports have a clear shape that is easy to learn.",
+          "**Listening 4:** do one task in the first listening and the other in the second."
+         ],
+         "lite": [
+          "Rare idioms.",
+          "Very formal phrases the student does not really control."
+         ],
+         "exam": [
+          "Use of English: give one answer only.",
+          "Plan each Writing task for a few minutes and check for five."
+         ],
+         "stop": "A steady Grade C at C1 is a real result and opens most doors that ask for C1. Check the score the student really needs."
+        },
+        {
+         "n": "193 to 199",
+         "min": 193,
+         "aim": "Keep Grade B. Try for Grade A only if it comes easily.",
+         "foc": [
+          "**Writing:** exact words and flexible organisation.",
+          "**Speaking 3 and 4:** build on the partner's idea."
+         ],
+         "lite": [
+          "Extra full tests."
+         ],
+         "exam": [
+          "Grade A allows about 7 lost marks in Reading and 4 in Listening."
+         ],
+         "stop": "Grade A shows C2, but few places ask for it. Ask what the student will use it for."
+        },
+        {
+         "n": "200 or more",
+         "min": 200,
+         "aim": "The student is already working at C2.",
+         "foc": [
+          "C2 Proficiency tasks, or English for the student's own field."
+         ],
+         "lite": [
+          "C1 practice. One test before the exam day is enough."
+         ],
+         "exam": [
+          "Work calmly and check the answers."
+         ],
+         "stop": "Ask if another exam is needed at all."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "p": "Cambridge does not publish a word list or a grammar list for this level. The list below is our own summary of what the tasks often need."
+      },
+      {
+       "ul": [
+        "**Part 1:** collocations, fixed phrases, small differences between similar words.",
+        "**Part 2:** linking words, prepositions, pronouns, and parts of fixed phrases.",
+        "**Part 3:** prefixes, suffixes and two changes in one word, for example *predict* to *unpredictable*.",
+        "**Part 4:** inversion, mixed conditionals, *no matter, in spite of, would rather*, passive reporting, longer phrasal verbs.",
+        "**Writing and Speaking:** ways to sound careful or sure: *tends to, is likely to, there is little doubt that*."
+       ]
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Reading 6:** underline each writer's opinion on each question first. The question often asks who agrees or disagrees.",
+        "**Reading 7:** one paragraph is extra. Look for names, time and *this, such, yet*.",
+        "**Use of English 4:** a short form such as *don't* counts as two words. The key word cannot change.",
+        "**Writing 1:** use two of the three points only. Three points make the essay thin.",
+        "**Writing 1:** the opinions given are there to help. Say them in other words.",
+        "**Listening 3:** four choices, so read them before the recording starts.",
+        "**Speaking 2:** only two of the three pictures. Compare and guess; do not describe everything.",
+        "**Speaking 3:** the pair does not have to talk about every idea."
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "Digital results come 5 to 10 working days after the exam. Paper results normally take 4 to 6 weeks.",
+        "Paper certificates come later: about 3 to 4 weeks after a digital exam and 7 to 10 weeks after a paper exam.",
+        "The certificate does not expire, but each school or organisation decides how long it accepts one.",
+        "No dictionaries. Speaking is face to face, in pairs, and may be on another day."
+       ]
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "About C1 Advanced",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/advanced/"
+        ],
+        [
+         "Exam format",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/advanced/format/"
+        ],
+        [
+         "Preparation: sample tests and lesson plans",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/advanced/preparation/"
+        ],
+        [
+         "C1 Advanced handbook for teachers (PDF)",
+         "https://www.cambridgeenglish.org/Images/167804-c1-advanced-handbook.pdf"
+        ],
+        [
+         "Converting practice test scores (PDF)",
+         "https://www.cambridgeenglish.org/images/210434-converting-practice-test-scores-to-cambridge-english-scale-scores.pdf"
+        ],
+        [
+         "Results and grades",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/results/"
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "CPE",
+   "name": "C2 Proficiency (CPE)",
+   "group": "Cambridge",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Level",
+         "C2"
+        ],
+        [
+         "Pass",
+         "200 points or more"
+        ],
+        [
+         "Length",
+         "About 4 hours"
+        ],
+        [
+         "Scores",
+         "5, 20% each"
+        ]
+       ]
+      },
+      {
+       "ul": [
+        "**Papers:** Reading and Use of English, Writing, Listening, Speaking. Reading and Use of English is one paper with two scores.",
+        "**Format:** digital or paper. Speaking is face to face, in pairs.",
+        "**The highest Cambridge exam.** A 180 to 199 result still gives a C1 certificate.",
+        "**Fee in Vietnam:** 3,950,000 to 4,150,000 VND, for reference only."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Reading and Use of English: 1 h 30 min, 53 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "Marks",
+         "Score"
+        ],
+        [
+         "1",
+         "Text with gaps: choose A, B, C or D",
+         "8",
+         "8",
+         "Reading"
+        ],
+        [
+         "2",
+         "Text with gaps: write one word",
+         "8",
+         "8",
+         "Use of English"
+        ],
+        [
+         "3",
+         "Text with gaps: change the word given",
+         "8",
+         "8",
+         "Use of English"
+        ],
+        [
+         "4",
+         "Rewrite a sentence with a key word, three to eight words",
+         "6",
+         "12",
+         "Use of English"
+        ],
+        [
+         "5",
+         "One long text: choose A, B, C or D",
+         "6",
+         "12",
+         "Reading"
+        ],
+        [
+         "6",
+         "Put paragraphs back into a text",
+         "7",
+         "14",
+         "Reading"
+        ],
+        [
+         "7",
+         "Match statements to sections",
+         "10",
+         "10",
+         "Reading"
+        ]
+       ]
+      },
+      {
+       "p": "Reading has 44 marks and Use of English has 28. The student reads about 3,000 words in all."
+      },
+      {
+       "h": "Writing: 1 h 30 min, 2 tasks, 40 marks"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Length"
+        ],
+        [
+         "1",
+         "Essay, no choice: sum up and judge the main ideas of two short texts, and add your own view",
+         "240 to 280 words"
+        ],
+        [
+         "2",
+         "Choose one of three: article, letter, report, review",
+         "280 to 320 words"
+        ]
+       ]
+      },
+      {
+       "h": "Listening: about 40 minutes, 30 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "What it tests"
+        ],
+        [
+         "1",
+         "Three short recordings: choose A, B or C",
+         "6",
+         "Attitude, main idea, purpose"
+        ],
+        [
+         "2",
+         "One speaker: complete sentences with one to three words",
+         "9",
+         "Specific information"
+        ],
+        [
+         "3",
+         "One interview or discussion: choose A, B, C or D",
+         "5",
+         "Opinion and attitude"
+        ],
+        [
+         "4",
+         "Five speakers: two matching tasks at the same time",
+         "10",
+         "Main idea and attitude"
+        ]
+       ]
+      },
+      {
+       "p": "Students hear every recording twice."
+      },
+      {
+       "h": "Speaking: 16 minutes per pair, 75 marks"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Time",
+         "What happens"
+        ],
+        [
+         "1",
+         "2 minutes",
+         "Questions about the student"
+        ],
+        [
+         "2",
+         "4 minutes",
+         "The pair reacts to one or more pictures, then makes a decision together"
+        ],
+        [
+         "3",
+         "10 minutes",
+         "Each student speaks alone for 2 minutes from a card with a question, then both discuss the topic"
+        ]
+       ]
+      },
+      {
+       "p": "A group of three takes 24 minutes."
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "h": "Writing: each task out of 20"
+      },
+      {
+       "p": "Four criteria, 0 to 5 each, in whole marks. Band 3 at C2 is about the same quality as Band 5 at C1. This is a summary; the handbook has the full scale."
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "Band 5",
+         "Band 3"
+        ],
+        [
+         "Content",
+         "Everything is relevant; the reader has all the information",
+         "Small gaps or irrelevant points; the reader has most of the information"
+        ],
+        [
+         "Communicative Achievement",
+         "Complete command of the style; complex ideas are clear and convincing",
+         "Complex ideas are clear and the style fits the task fully"
+        ],
+        [
+         "Organisation",
+         "A very strong whole; organisation helps the reader without being noticed",
+         "A well-organised whole; connections are flexible"
+        ],
+        [
+         "Language",
+         "A wide range, natural and exact; errors are only slips",
+         "A range with precise, less common words; control and flexibility; errors are rare"
+        ]
+       ]
+      },
+      {
+       "p": "Length is a guide. Cambridge does not take marks away for length alone, but a very short text may miss content and a very long one may lose the point."
+      },
+      {
+       "h": "Speaking: out of 75"
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "Mark",
+         "Counts"
+        ],
+        [
+         "Grammatical Resource",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Lexical Resource",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Discourse Management",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Pronunciation",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Interactive Communication",
+         "0 to 5",
+         "x 2"
+        ],
+        [
+         "Global Achievement",
+         "0 to 5",
+         "x 5"
+        ]
+       ]
+      },
+      {
+       "p": "Half marks are possible in Speaking."
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "Grades"
+      },
+      {
+       "t": [
+        [
+         "Overall score",
+         "Grade",
+         "CEFR level on the certificate"
+        ],
+        [
+         "220 to 230",
+         "A",
+         "C2"
+        ],
+        [
+         "213 to 219",
+         "B",
+         "C2"
+        ],
+        [
+         "200 to 212",
+         "C",
+         "C2"
+        ],
+        [
+         "180 to 199",
+         "Level C1 (not a pass)",
+         "C1"
+        ],
+        [
+         "162 to 179",
+         "No grade",
+         "No certificate; the score is on the Statement of Results"
+        ]
+       ]
+      },
+      {
+       "p": "The overall score is the average of five scores: Reading, Use of English, Writing, Listening and Speaking. No paper has a minimum score. "
+      },
+      {
+       "h": "Marks for each grade in a practice test"
+      },
+      {
+       "t": [
+        [
+         "Paper",
+         "Out of",
+         "Level C1 (180)",
+         "Grade C (200)",
+         "Grade B (213)",
+         "Grade A (220)"
+        ],
+        [
+         "Reading",
+         "44",
+         "22",
+         "28",
+         "about 33",
+         "36"
+        ],
+        [
+         "Use of English",
+         "28",
+         "13",
+         "17",
+         "about 20",
+         "22"
+        ],
+        [
+         "Writing",
+         "40",
+         "16",
+         "24",
+         "about 31",
+         "34"
+        ],
+        [
+         "Listening",
+         "30",
+         "14",
+         "18",
+         "about 22",
+         "24"
+        ],
+        [
+         "Speaking",
+         "75",
+         "30",
+         "45",
+         "about 59",
+         "66"
+        ]
+       ]
+      },
+      {
+       "p": "Cambridge publishes the marks for the pass, for Grade A and for the level below. The Grade B column is our estimate between those points. Use the table only with official Cambridge practice tests."
+      },
+      {
+       "calc": "CPE"
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "Nobody needs full marks. These plans show where the next marks are easiest to win for each student. They are teaching suggestions based on the marking rules, not Cambridge advice."
+      },
+      {
+       "h": "What a student can lose and still reach the grade"
+      },
+      {
+       "t": [
+        [
+         "Paper",
+         "Grade C",
+         "Grade B",
+         "Grade A"
+        ],
+        [
+         "Reading (44)",
+         "16 marks",
+         "about 11",
+         "8"
+        ],
+        [
+         "Use of English (28)",
+         "11 marks",
+         "about 8",
+         "6"
+        ],
+        [
+         "Writing (40)",
+         "16 marks",
+         "about 9",
+         "6"
+        ],
+        [
+         "Listening (30)",
+         "12 marks",
+         "about 8",
+         "6"
+        ],
+        [
+         "Speaking (75)",
+         "30 marks",
+         "about 16",
+         "9"
+        ]
+       ]
+      },
+      {
+       "h": "Where the points are"
+      },
+      {
+       "ul": [
+        "**Band 3 in every Writing and Speaking criterion** gives 24/40 and 45/75: exactly the pass mark in both papers.",
+        "**One band higher in every Writing criterion** adds about 16 points to Writing, or 3 points to the overall score.",
+        "**One more mark** adds about 4 points in Use of English, 3 in Listening and 2 or 3 in Reading.",
+        "In Reading, Parts 5 and 6 are worth 26 of the 44 marks."
+       ]
+      },
+      {
+       "strat": [
+        {
+         "n": "Below 180",
+         "min": 0,
+         "aim": "Build C1 English first. C1 Advanced is a better next step.",
+         "foc": [
+          "Books, talks and articles the student really wants to read or hear.",
+          "Writing for a real reader, with feedback."
+         ],
+         "lite": [
+          "Full C2 tests."
+         ],
+         "exam": [
+          "Wait with the C2 booking."
+         ],
+         "stop": "Come back to C2 tasks when C1 Advanced practice tests give about 193."
+        },
+        {
+         "n": "180 to 199",
+         "min": 180,
+         "aim": "Reach 200 with the parts that are easiest to win.",
+         "foc": [
+          "**Writing 1:** find the main idea of each text, say both in your own words, judge them, add a view.",
+          "**Speaking 3:** two minutes on one question, with two or three developed points.",
+          "**Reading 5 and 6:** 2 marks for each answer.",
+          "**Listening 2 and 4.**"
+         ],
+         "lite": [
+          "Use of English 4: write what you know. Half of a correct answer still gives 1 mark.",
+          "Very rare words."
+         ],
+         "exam": [
+          "A possible pass in Reading: 5 + 8 + 8 + 7 = 28 out of 44.",
+          "A possible pass in Use of English: 5 + 5 + 7 = 17 out of 28.",
+          "A possible pass in Listening: 4 + 5 + 3 + 6 = 18 out of 30."
+         ],
+         "stop": "If two official practice tests give 203 or more, the student is ready."
+        },
+        {
+         "n": "200 to 212",
+         "min": 200,
+         "aim": "Make the pass safe, then bring up the weakest paper.",
+         "foc": [
+          "**The lowest score first,** because the overall score is an average.",
+          "**Writing 2:** choose one or two task types and read good real examples.",
+          "**Speaking 2:** move from reaction to decision together."
+         ],
+         "lite": [
+          "Lists of idioms. Natural and exact is better than rare."
+         ],
+         "exam": [
+          "Use of English: give one answer only.",
+          "Keep ten minutes to check both texts."
+         ],
+         "stop": "Every pass shows C2, and the grade changes little for most people. This can be the end of exam work."
+        },
+        {
+         "n": "213 to 219",
+         "min": 213,
+         "aim": "Keep Grade B. Try for Grade A only for a personal reason.",
+         "foc": [
+          "**Writing:** a voice of the student's own, and exact words."
+         ],
+         "lite": [
+          "Extra full tests."
+         ],
+         "exam": [
+          "Grade A allows about 8 lost marks in Reading and 6 in Listening."
+         ],
+         "stop": "The certificate shows C2 with Grade A, B or C."
+        },
+        {
+         "n": "220 or more",
+         "min": 220,
+         "aim": "Nothing more to prove in this exam.",
+         "foc": [
+          "English for the student's own field, reading and writing for pleasure."
+         ],
+         "lite": [
+          "Practice tests. One before the exam day is enough."
+         ],
+         "exam": [
+          "Work calmly and check the answers."
+         ],
+         "stop": "After this, use English instead of studying for tests."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "p": "Cambridge does not publish a word list or a grammar list for this level. The list below is our own summary of what the tasks often need."
+      },
+      {
+       "ul": [
+        "**Part 1:** fixed phrases, idioms, and words that go together in only one way.",
+        "**Part 2:** grammar words inside long sentences and fixed phrases.",
+        "**Part 3:** word families with two or three changes.",
+        "**Part 4:** changes to the whole sentence: noun phrases, inversion, idioms with a grammar change.",
+        "**Writing 1:** ways to report an idea and judge it: *the writer claims, this overlooks, a fairer view is*."
+       ]
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Reading 6:** one paragraph is extra. Read the text without the gaps first to see its line of thought.",
+        "**Use of English 4:** the meaning must stay the same. Check it again after counting the words.",
+        "**Writing 1:** do not copy phrases from the texts. Summing up in the student's own words is the task.",
+        "**Writing 1:** the summary and the opinion can be mixed. They do not need separate paragraphs.",
+        "**Listening 4:** read both lists before the recording and decide which one to answer first.",
+        "**Speaking 3:** the ideas on the card are only help. The student can use others.",
+        "**Speaking:** asking for the question again is fine. Long silence is not."
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "Digital results come 5 to 10 working days after the exam. Paper results normally take 4 to 6 weeks.",
+        "Paper certificates come later: about 3 to 4 weeks after a digital exam and 7 to 10 weeks after a paper exam.",
+        "The certificate does not expire, but each school or organisation decides how long it accepts one.",
+        "No dictionaries. Speaking is face to face, in pairs, and may be on another day."
+       ]
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "About C2 Proficiency",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/proficiency/"
+        ],
+        [
+         "Exam format",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/proficiency/format/"
+        ],
+        [
+         "Preparation: sample tests and lesson plans",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/proficiency/preparation/"
+        ],
+        [
+         "C2 Proficiency handbook for teachers (PDF)",
+         "https://www.cambridgeenglish.org/Images/168194-c2-proficiency-teachers-handbook.pdf"
+        ],
+        [
+         "Converting practice test scores (PDF)",
+         "https://www.cambridgeenglish.org/images/210434-converting-practice-test-scores-to-cambridge-english-scale-scores.pdf"
+        ],
+        [
+         "Results and grades",
+         "https://www.cambridgeenglish.org/exams-and-tests/qualifications/results/"
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "APTIS",
+   "name": "APTIS ESOL General",
+   "group": "Other exams",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Level",
+         "A1 to C"
+        ],
+        [
+         "Pass",
+         "No pass or fail"
+        ],
+        [
+         "Length",
+         "About 2 h 42 min"
+        ],
+        [
+         "Parts",
+         "Core + 4 skills"
+        ]
+       ]
+      },
+      {
+       "ul": [
+        "**Five parts:** Core (grammar and vocabulary), Reading, Listening, Writing, Speaking. All on a computer.",
+        "**Speaking:** the student talks to the computer. An examiner marks the recording later.",
+        "**Other versions:** Aptis for Teens, for Teachers, and Advanced (B1 to C2). This page is about General.",
+        "**Fee in Vietnam:** about 2,000,000 VND in 2026. This comes from a test preparation site, so check with the test centre."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Core: 25 minutes, 50 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions"
+        ],
+        [
+         "Grammar",
+         "Complete a sentence: choose from three words",
+         "25"
+        ],
+        [
+         "Vocabulary",
+         "Similar words, definitions, sentences, and words that go together: 5 sets of 5, with 10 choices each",
+         "25"
+        ]
+       ]
+      },
+      {
+       "h": "Reading: 35 minutes"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Useful for level"
+        ],
+        [
+         "1",
+         "Choose a word for each gap in five simple sentences",
+         "A1"
+        ],
+        [
+         "2",
+         "Put six sentences in order, twice",
+         "A2"
+        ],
+        [
+         "3",
+         "Match seven statements to four people",
+         "B1"
+        ],
+        [
+         "4",
+         "Long text of about 750 words: match seven paragraphs to eight headings",
+         "B2"
+        ]
+       ]
+      },
+      {
+       "h": "Listening: 40 minutes, each recording can be played twice"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Useful for level"
+        ],
+        [
+         "1",
+         "Short messages: choose the information you hear",
+         "A1 to A2"
+        ],
+        [
+         "2",
+         "Four speakers: match each one to a statement",
+         "B1"
+        ],
+        [
+         "3",
+         "A man and a woman: who has each opinion, the man, the woman or both?",
+         "B1 to B2"
+        ],
+        [
+         "4",
+         "Longer talks: choose what the speaker means",
+         "B2"
+        ]
+       ]
+      },
+      {
+       "h": "Writing: 50 minutes"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Length",
+         "Time to use"
+        ],
+        [
+         "1",
+         "Five short answers to messages",
+         "1 to 5 words each",
+         "3 minutes"
+        ],
+        [
+         "2",
+         "Fill in a form with a short text",
+         "20 to 30 words",
+         "7 minutes"
+        ],
+        [
+         "3",
+         "Three answers in a group chat",
+         "30 to 40 words each",
+         "10 minutes"
+        ],
+        [
+         "4",
+         "Two emails about the same problem: one to a friend, one formal",
+         "40 to 50 and 120 to 150 words",
+         "30 minutes"
+        ]
+       ]
+      },
+      {
+       "h": "Speaking: about 12 minutes"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Time to speak"
+        ],
+        [
+         "1",
+         "Three questions about the student",
+         "30 seconds each"
+        ],
+        [
+         "2",
+         "Describe a photo and answer two questions",
+         "45 seconds each"
+        ],
+        [
+         "3",
+         "Compare two photos and answer two questions",
+         "45 seconds each"
+        ],
+        [
+         "4",
+         "Three questions on one general topic, 1 minute to prepare",
+         "2 minutes in all"
+        ]
+       ]
+      },
+      {
+       "p": "The level shown for each part is a guide to its difficulty."
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "ul": [
+        "**Core, Reading and Listening** are marked by computer. A wrong answer does not take marks away.",
+        "**Writing and Speaking** are marked by trained examiners.",
+        "**Each part gets a score from 0 to 50.** This is a scale score, not the number of correct answers.",
+        "**The Core score has no level,** but it matters. When a skill is just below a level border, a strong Core score can move that skill up."
+       ]
+      },
+      {
+       "h": "What examiners look for"
+      },
+      {
+       "t": [
+        [
+         "Skill",
+         "What helps"
+        ],
+        [
+         "Writing",
+         "Answer the task, keep to the word limit, correct basic grammar, linked sentences, and a clear difference between the informal and the formal email"
+        ],
+        [
+         "Speaking",
+         "Stay on the topic, keep speaking for the time given, clear pronunciation, linked ideas, enough grammar and words"
+        ]
+       ]
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "Where each level starts (score out of 50)"
+      },
+      {
+       "t": [
+        [
+         "Skill",
+         "A1",
+         "A2",
+         "B1",
+         "B2",
+         "C"
+        ],
+        [
+         "Listening",
+         "8",
+         "16",
+         "24",
+         "34",
+         "42"
+        ],
+        [
+         "Reading",
+         "8",
+         "16",
+         "26",
+         "38",
+         "46"
+        ],
+        [
+         "Writing",
+         "6",
+         "18",
+         "26",
+         "40",
+         "48"
+        ],
+        [
+         "Speaking",
+         "4",
+         "16",
+         "26",
+         "41",
+         "48"
+        ]
+       ]
+      },
+      {
+       "p": "These are the borders for Aptis General after the 2020 change. The General test does not separate C1 from C2."
+      },
+      {
+       "h": "The overall level"
+      },
+      {
+       "p": "The overall level is the rounded average of the four skill levels, not of the marks. The student must take all four skills."
+      },
+      {
+       "t": [
+        [
+         "Listening",
+         "Reading",
+         "Writing",
+         "Speaking",
+         "Overall"
+        ],
+        [
+         "A2",
+         "A2",
+         "A2",
+         "B1",
+         "A2"
+        ],
+        [
+         "A2",
+         "A2",
+         "B1",
+         "B1",
+         "B1"
+        ],
+        [
+         "A2",
+         "B1",
+         "B1",
+         "B1",
+         "B1"
+        ]
+       ]
+      },
+      {
+       "warn": "**The total out of 200 does not decide the level.** Two students with the same total can have different levels."
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "Nobody needs full marks. These plans are teaching suggestions based on the marking rules, not official advice. The levels below are the student's usual level now."
+      },
+      {
+       "h": "Where the level comes from"
+      },
+      {
+       "ul": [
+        "**Two skills at B1 and two at A2 already give B1 overall.** Choose the two or three skills that are closest to the border.",
+        "**Extra marks inside a level change nothing** in the overall level. Moving one skill over a border can change it.",
+        "**The Core part is 25 minutes that can lift all four skills.** It is worth regular, short practice."
+       ]
+      },
+      {
+       "strat": [
+        {
+         "n": "A1",
+         "min": 0,
+         "aim": "Reach A2 in the two easiest skills.",
+         "foc": [
+          "**Reading 1 and 2, Listening 1.**",
+          "**Speaking 1:** three simple sentences for each question.",
+          "**Writing 1 and 2.**"
+         ],
+         "lite": [
+          "Reading 4, Listening 4.",
+          "The formal email: write a few clear sentences only."
+         ],
+         "exam": [
+          "Answer every question. There is no penalty for a guess."
+         ],
+         "stop": "Do not book for B1 yet. Stories and easy conversation bring more than tests.",
+         "h": "Choose the student's level now"
+        },
+        {
+         "n": "A2",
+         "min": 1,
+         "aim": "Reach B1 overall: B1 in two or three skills.",
+         "foc": [
+          "**Speaking 2 and 3:** who, where, what, then a reason. Speak until the time ends.",
+          "**Writing 3:** answer all three people, 30 to 40 words each.",
+          "**Writing 4:** a friendly email and a polite email about the same problem.",
+          "**Reading 3, Listening 2.**"
+         ],
+         "lite": [
+          "Reading 4: match the clear headings, guess the others.",
+          "Listening 4."
+         ],
+         "exam": [
+          "Spend 30 of the 50 Writing minutes on Part 4.",
+          "Use the preparation minute in Speaking 4 for three ideas, one for each question."
+         ],
+         "stop": "When two skills are safely above 26 and the others are near 24, the student is ready to book."
+        },
+        {
+         "n": "B1",
+         "min": 2,
+         "aim": "Make B1 safe. Go for B2 only if the student needs it.",
+         "foc": [
+          "**Reading:** B2 starts at 38. Part 4 is the key.",
+          "**Listening:** B2 starts at 34, the lowest B2 border of the four.",
+          "**Writing 4:** two different styles, 120 to 150 words in the formal email.",
+          "**Core:** words that go together."
+         ],
+         "lite": [
+          "Speaking 1 and Writing 1. They are already easy marks."
+         ],
+         "exam": [
+          "For B2 overall, two skills at B2 and two at B1 should be enough by the same rounding rule."
+         ],
+         "stop": "If the target is B1 and three skills are safe, stop here."
+        },
+        {
+         "n": "B2 or above",
+         "min": 3,
+         "aim": "Keep B2. C needs very high scores.",
+         "foc": [
+          "**Speaking 4:** two full minutes with an opinion, an example and a result.",
+          "**Writing 4:** natural tone for each reader."
+         ],
+         "lite": [
+          "Extra full tests."
+         ],
+         "exam": [
+          "C starts at 42 in Listening and 48 in Speaking and Writing."
+         ],
+         "stop": "If the student needs C1, Aptis Advanced, C1 Advanced or IELTS shows it better."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "p": "The British Council does not publish an official word list for Aptis. The list below is our own summary of what the tasks often need."
+      },
+      {
+       "ul": [
+        "**Grammar:** tenses, conditionals, modal verbs, passive, comparatives, linking words.",
+        "**Vocabulary:** pairs such as *make a decision, heavy rain, birthday card*.",
+        "**Writing 4:** informal: *I can't believe it! How about...?* Formal: *I am writing to... I would suggest...*",
+        "**Speaking:** *In this picture... They are probably... I prefer... because...*"
+       ]
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Vocabulary:** one word can be used once only in a set. Do the sure ones first.",
+        "**Reading 2:** the first sentence is given. Look for *he, this, then, after that*.",
+        "**Reading 3:** the same person can be the answer more than once.",
+        "**Reading 4:** one heading is extra. Read the headings before the text.",
+        "**Listening:** use the second playing every time. Nobody gets extra marks for listening once.",
+        "**Writing 1:** one to five words. No full sentences needed.",
+        "**Writing 3:** no more than 40 words. Extra words bring extra mistakes.",
+        "**Writing 4:** do not write the same email twice. The reader and the style change.",
+        "**Speaking:** no examiner reacts, so practise speaking to a screen with a timer."
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "Results come 48 to 72 hours after the test, without weekends and public holidays.",
+        "Each student gets one original certificate, issued within 10 days of the test.",
+        "The British Council recommends that organisations accept results for up to two years.",
+        "A score below A1 gets a report, not a certificate.",
+        "A re-mark must be asked for within eight weeks. The fee is 1,000,000 VND for General."
+       ]
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "Results in Vietnam: times, certificate, re-mark",
+         "https://www.britishcouncil.vn/en/exam/aptis/results"
+        ],
+        [
+         "How Aptis scoring works (PDF)",
+         "https://www.britishcouncil.org/sites/default/files/aptis_scoring_system_v2.1.pdf"
+        ],
+        [
+         "Look up a result",
+         "https://aptistests.vn/tra-cuu"
+        ],
+        [
+         "Fee, from a test preparation site",
+         "https://prepedu.com/vi/blog/le-phi-thi-aptis"
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "IELTS",
+   "name": "IELTS",
+   "group": "Other exams",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Level",
+         "Band 0 to 9"
+        ],
+        [
+         "Pass",
+         "No pass or fail"
+        ],
+        [
+         "Length",
+         "2 h 45 min"
+        ],
+        [
+         "Skills",
+         "4, 25% each"
+        ]
+       ]
+      },
+      {
+       "warn": "**In Vietnam, IELTS has been on computer only since 30 March 2025.** Speaking is still face to face with an examiner."
+      },
+      {
+       "ul": [
+        "**Academic:** for university study. **General Training:** for work, school or moving to another country.",
+        "Listening and Speaking are the same in both. Reading and Writing are different.",
+        "**One Skill Retake:** the student can repeat one skill within 60 days of the first test.",
+        "**Fee in Vietnam:** 4,664,000 VND. One Skill Retake: 2,940,000 VND. Checked with the British Council page in December 2026."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Listening: about 30 minutes, 40 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "What students hear"
+        ],
+        [
+         "1",
+         "A conversation about everyday needs, for example a booking"
+        ],
+        [
+         "2",
+         "One person speaking about an everyday topic, for example a place"
+        ],
+        [
+         "3",
+         "A conversation in study or training, up to four people"
+        ],
+        [
+         "4",
+         "One person speaking about an academic subject"
+        ]
+       ]
+      },
+      {
+       "p": "Every recording is played **once only**. Accents are British, Australian, New Zealand and North American."
+      },
+      {
+       "h": "Reading: 60 minutes, 40 questions"
+      },
+      {
+       "t": [
+        [
+         "Version",
+         "Texts",
+         "Words in all"
+        ],
+        [
+         "Academic",
+         "Three long texts from books, magazines and newspapers",
+         "2,150 to 2,750"
+        ],
+        [
+         "General Training",
+         "Section 1: short everyday texts. Section 2: texts about work. Section 3: one longer text",
+         "2,150 to 2,375"
+        ]
+       ]
+      },
+      {
+       "h": "Writing: 60 minutes, 2 tasks"
+      },
+      {
+       "t": [
+        [
+         "Task",
+         "Academic",
+         "General Training",
+         "Length",
+         "Time to use"
+        ],
+        [
+         "1",
+         "Describe a chart, table, map or process",
+         "Write a letter",
+         "150 words or more",
+         "20 minutes"
+        ],
+        [
+         "2",
+         "Essay on an opinion, argument or problem",
+         "Essay, in a slightly more personal style",
+         "250 words or more",
+         "40 minutes"
+        ]
+       ]
+      },
+      {
+       "p": "**Task 2 counts twice as much as Task 1.**"
+      },
+      {
+       "h": "Speaking: 11 to 14 minutes"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Time",
+         "What happens"
+        ],
+        [
+         "1",
+         "4 to 5 minutes",
+         "Questions about familiar topics"
+        ],
+        [
+         "2",
+         "3 to 4 minutes",
+         "One minute to prepare, then speak for up to 2 minutes from a card"
+        ],
+        [
+         "3",
+         "4 to 5 minutes",
+         "A discussion of more general ideas on the same topic"
+        ]
+       ]
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "p": "Writing and Speaking each have four criteria. In each skill, the four count the same."
+      },
+      {
+       "h": "Writing: what separates the bands"
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "Band 5",
+         "Band 6",
+         "Band 7"
+        ],
+        [
+         "Task (Task 1 or Task 2)",
+         "Only part of the task is covered well; ideas are limited",
+         "The task is covered; some points need more support",
+         "All parts are covered, with a clear position or overview"
+        ],
+        [
+         "Coherence and Cohesion",
+         "Some organisation; linking words are missing or used too much",
+         "Clear progress; links are sometimes mechanical",
+         "Logical order; a range of links used flexibly"
+        ],
+        [
+         "Lexical Resource",
+         "Limited words, repeated often",
+         "Enough words for the task; some wrong choices",
+         "Some less common words and a sense of style"
+        ],
+        [
+         "Grammatical Range and Accuracy",
+         "Simple sentences are best; complex ones often go wrong",
+         "A mix of simple and complex; errors rarely hide the meaning",
+         "A variety of complex sentences; many sentences without errors"
+        ]
+       ]
+      },
+      {
+       "h": "Speaking: what separates the bands"
+      },
+      {
+       "t": [
+        [
+         "Criterion",
+         "Band 5",
+         "Band 6",
+         "Band 7"
+        ],
+        [
+         "Fluency and Coherence",
+         "Keeps going, with repetition and slow speech",
+         "Willing to speak at length; sometimes loses the thread",
+         "Speaks at length without clear effort"
+        ],
+        [
+         "Lexical Resource",
+         "Enough for familiar topics; little flexibility",
+         "Can discuss topics at length; meaning is clear",
+         "Flexible, with some less common words"
+        ],
+        [
+         "Grammatical Range and Accuracy",
+         "Simple sentences are fairly correct",
+         "A mix of sentences with limited flexibility",
+         "Many sentences without errors"
+        ],
+        [
+         "Pronunciation",
+         "Some features of Band 6",
+         "Can be understood without much effort",
+         "Some features of Band 8"
+        ]
+       ]
+      },
+      {
+       "p": "This is a summary of the public band descriptors."
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "Correct answers and bands, out of 40"
+      },
+      {
+       "t": [
+        [
+         "Listening and Academic Reading",
+         "Band 5",
+         "Band 6",
+         "Band 7",
+         "Band 8"
+        ],
+        [
+         "Listening",
+         "16",
+         "23",
+         "30",
+         "35"
+        ],
+        [
+         "Academic Reading",
+         "15",
+         "23",
+         "30",
+         "35"
+        ]
+       ]
+      },
+      {
+       "t": [
+        [
+         "General Training Reading",
+         "Band 4",
+         "Band 5",
+         "Band 6",
+         "Band 7"
+        ],
+        [
+         "Correct answers",
+         "15",
+         "23",
+         "30",
+         "35"
+        ]
+       ]
+      },
+      {
+       "p": "These are average numbers published by IELTS. The exact number changes a little from test to test."
+      },
+      {
+       "h": "The overall band"
+      },
+      {
+       "p": "The overall band is the average of the four skills, rounded to the nearest half band. An average ending in .25 goes up to the next half band, and .75 goes up to the next whole band."
+      },
+      {
+       "t": [
+        [
+         "To get overall",
+         "The four skill bands must add up to"
+        ],
+        [
+         "4.0",
+         "15"
+        ],
+        [
+         "5.0",
+         "19"
+        ],
+        [
+         "5.5",
+         "21"
+        ],
+        [
+         "6.0",
+         "23"
+        ],
+        [
+         "6.5",
+         "25"
+        ],
+        [
+         "7.0",
+         "27"
+        ]
+       ]
+      },
+      {
+       "p": "Example: Listening 6.5, Reading 6.0, Writing 5.0, Speaking 5.5 add up to 23. The average is 5.75, so the overall band is 6.0."
+      },
+      {
+       "h": "IELTS and CEFR, roughly"
+      },
+      {
+       "t": [
+        [
+         "Band",
+         "CEFR level"
+        ],
+        [
+         "4.0 to 5.0",
+         "B1"
+        ],
+        [
+         "5.5 to 6.5",
+         "B2"
+        ],
+        [
+         "7.0 to 8.0",
+         "C1"
+        ],
+        [
+         "8.5 to 9.0",
+         "C2"
+        ]
+       ]
+      },
+      {
+       "p": "IELTS says there is no exact match. Band 5, for example, is on the border between B1 and B2."
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "Nobody needs full marks. These plans are teaching suggestions based on the marking rules, not official advice."
+      },
+      {
+       "h": "Where the points are"
+      },
+      {
+       "ul": [
+        "**Two more half bands anywhere** raise the sum by 1, and often lift the overall band by a half. Choose the skills where a half band is nearest.",
+        "**Listening and Reading usually move first,** because each correct answer counts and no examiner has to be convinced.",
+        "**From Band 6 to Band 7 in Listening** a student needs about 7 more correct answers. In Writing, the same step needs better language in every criterion.",
+        "**Check the requirement.** Some universities ask for a minimum in each skill as well as the overall band."
+       ]
+      },
+      {
+       "strat": [
+        {
+         "n": "Below 4.0",
+         "min": 0,
+         "aim": "Build general English first.",
+         "foc": [
+          "Stories, conversations and easy videos at A2 and B1.",
+          "Speaking about familiar topics."
+         ],
+         "lite": [
+          "Full IELTS tests.",
+          "Band 7 word lists."
+         ],
+         "exam": [
+          "Do not book yet."
+         ],
+         "stop": "Start IELTS tasks when the student can follow a B1 story and write a simple page.",
+         "h": "Choose the student's overall band now"
+        },
+        {
+         "n": "4.0 to 5.0",
+         "min": 4,
+         "aim": "Reach 5.5: the four bands add up to 21.",
+         "foc": [
+          "**Listening 1 and 2:** names, numbers, places. About 16 to 20 correct answers in all.",
+          "**Reading:** do the first two texts well.",
+          "**Speaking 1 and 2:** longer answers with a reason and an example.",
+          "**Writing 2:** a clear opinion in four short paragraphs."
+         ],
+         "lite": [
+          "The hardest Reading text: guess at the end.",
+          "Long, learned sentences for Writing."
+         ],
+         "exam": [
+          "Answer all 40 questions in Listening and Reading. There is no penalty.",
+          "Write Task 2 first if time is a problem. It counts twice."
+         ],
+         "stop": "Plan in months, not weeks. One retake every few weeks rarely changes the band."
+        },
+        {
+         "n": "5.5 to 6.0",
+         "min": 5.5,
+         "aim": "Reach 6.5: the four bands add up to 25.",
+         "foc": [
+          "**Listening and Reading at 6.5 to 7.0:** about 26 to 30 correct answers.",
+          "**Writing 2:** answer every part of the question and explain each idea.",
+          "**Writing 1 Academic:** an overview with the two or three main features.",
+          "**Speaking 3:** give reasons, compare, and say what may change."
+         ],
+         "lite": [
+          "Rare idioms.",
+          "Describing every number in a chart."
+         ],
+         "exam": [
+          "Example that works: 7.0 + 6.5 + 5.5 + 6.0 = 25, overall 6.5."
+         ],
+         "stop": "Many study programmes ask for 6.0 or 6.5. If the student has the band that is needed, stop."
+        },
+        {
+         "n": "6.5 to 7.0",
+         "min": 6.5,
+         "aim": "Protect the strong skills, raise one weak skill.",
+         "foc": [
+          "**Writing:** fewer errors in ordinary sentences. Band 7 needs many sentences without errors.",
+          "**Speaking:** natural linking and self-correction without long pauses.",
+          "**Reading:** difficult question types such as headings and Yes / No / Not Given."
+         ],
+         "lite": [
+          "More full tests every week."
+         ],
+         "exam": [
+          "If one skill is a half band short, One Skill Retake costs less than a full test."
+         ],
+         "stop": "Ask if the last half band has a real use."
+        },
+        {
+         "n": "7.5 or more",
+         "min": 7.5,
+         "aim": "Keep the level. The rest is exam calm.",
+         "foc": [
+          "Reading and listening in the student's own field.",
+          "Feedback on a few essays by a careful reader."
+         ],
+         "lite": [
+          "Task types already mastered."
+         ],
+         "exam": [
+          "One or two practice tests on a computer before the day."
+         ],
+         "stop": "Very few places ask for more than 7.5."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "p": "IELTS does not publish a word list. The list below is our own summary of what the tasks often need."
+      },
+      {
+       "ul": [
+        "**Task 1 Academic:** change and comparison: *rose slightly, twice as many as, remained stable*.",
+        "**Task 1 letters:** *I am writing to..., I would be grateful if..., Let me know if...*",
+        "**Task 2:** reasons, results, conditions, giving way to another view: *although, as a result, unless*.",
+        "**Speaking 2:** past tenses for stories, *used to*, and feelings.",
+        "**Speaking 3:** *tend to, may lead to, compared with the past*."
+       ]
+      },
+      {
+       "p": "Topics that return often: education, work, technology, environment, health, cities, media."
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Listening:** once only. Use the pauses to read the next questions.",
+        "**Listening and Reading:** respect the word limit in the instructions, and check spelling.",
+        "**Reading:** *False* means the text says the opposite. *Not Given* means the text does not say.",
+        "**Reading:** the questions of one type usually follow the order of the text. Headings do not.",
+        "**Writing 1 Academic:** no opinion and no reasons that are not in the chart.",
+        "**Writing 1 letter:** cover all three points and keep one tone.",
+        "**Writing 2:** a learned essay is easy to recognise and can lower the score.",
+        "**Writing:** students type, so practise typing. There is a word counter on the screen.",
+        "**Speaking 2:** use the minute to write key words, not sentences."
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "Results are online within 2 days for IELTS on Computer in Vietnam.",
+        "Results are normally accepted for two years.",
+        "A re-mark must be asked for within six weeks. The fee is 2,268,000 VND, and the student gets it back if a band goes up.",
+        "A One Skill Retake result comes 3 to 5 days after the new test. The student can use the old or the new report.",
+        "Speaking can be on the same day or up to 7 days before or after the other papers."
+       ]
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "Test format",
+         "https://www.cambridgeenglish.org/exams-and-tests/ielts/test-format/"
+        ],
+        [
+         "IELTS and the CEFR",
+         "https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr"
+        ],
+        [
+         "Correct answers and bands (IDP)",
+         "https://ielts.com.au/australia/results/band-score-calculation"
+        ],
+        [
+         "Computer only in Vietnam (British Council)",
+         "https://www.britishcouncil.vn/en/exam/ielts/exams-information"
+        ],
+        [
+         "Fees in Vietnam (British Council)",
+         "https://www.britishcouncil.vn/en/exam/ielts-and-other-services-fees"
+        ],
+        [
+         "Results in Vietnam (British Council)",
+         "https://www.britishcouncil.vn/en/exam/ielts/results"
+        ],
+        [
+         "One Skill Retake",
+         "https://takeielts.britishcouncil.org/results/one-skill-retake"
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "TOEIC",
+   "name": "TOEIC",
+   "group": "Other exams",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Level",
+         "A1 to C1"
+        ],
+        [
+         "Pass",
+         "No pass or fail"
+        ],
+        [
+         "Listening and Reading",
+         "10 to 990"
+        ],
+        [
+         "Length",
+         "About 2 hours"
+        ]
+       ]
+      },
+      {
+       "ul": [
+        "**Two separate tests:** Listening and Reading (L&R), and Speaking and Writing (S&W). In Vietnam, \"4 skills\" means both.",
+        "**The English of work:** offices, travel, meetings, emails, shopping.",
+        "**Check which one is needed.** Many universities and employers ask for L&R only; others ask for all four skills.",
+        "**Fee in Vietnam (IIG, November 2026):** L&R 1,330,000 VND for students and 1,500,000 VND for others. S&W 2,175,000 VND."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Listening: about 45 minutes, 100 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions"
+        ],
+        [
+         "1",
+         "Photos: choose the sentence that fits, A, B, C or D",
+         "6"
+        ],
+        [
+         "2",
+         "A question or statement: choose the best reply, A, B or C",
+         "25"
+        ],
+        [
+         "3",
+         "13 conversations with 3 questions each",
+         "39"
+        ],
+        [
+         "4",
+         "10 talks with 3 questions each",
+         "30"
+        ]
+       ]
+      },
+      {
+       "p": "Every recording is played **once only**."
+      },
+      {
+       "h": "Reading: 75 minutes, 100 questions"
+      },
+      {
+       "t": [
+        [
+         "Part",
+         "Task",
+         "Questions",
+         "Time to use"
+        ],
+        [
+         "5",
+         "Complete a sentence",
+         "30",
+         "About 10 minutes"
+        ],
+        [
+         "6",
+         "Complete four short texts",
+         "16",
+         "About 8 to 10 minutes"
+        ],
+        [
+         "7",
+         "Single texts",
+         "29",
+         "About 55 minutes for all of Part 7"
+        ],
+        [
+         "7",
+         "Sets of two or three texts",
+         "25",
+         ""
+        ]
+       ]
+      },
+      {
+       "p": "The times are our suggestion. The test gives one 75-minute block."
+      },
+      {
+       "h": "Speaking: about 20 minutes, 11 questions"
+      },
+      {
+       "t": [
+        [
+         "Questions",
+         "Task",
+         "Prepare",
+         "Speak"
+        ],
+        [
+         "1 to 2",
+         "Read a text aloud",
+         "45 seconds",
+         "45 seconds"
+        ],
+        [
+         "3 to 4",
+         "Describe a picture",
+         "45 seconds",
+         "30 seconds"
+        ],
+        [
+         "5 to 7",
+         "Answer questions on one topic",
+         "3 seconds",
+         "15, 15 and 30 seconds"
+        ],
+        [
+         "8 to 10",
+         "Answer questions about a schedule or notice",
+         "45 seconds to read",
+         "15, 15 and 30 seconds"
+        ],
+        [
+         "11",
+         "Give an opinion",
+         "15 seconds",
+         "60 seconds"
+        ]
+       ]
+      },
+      {
+       "h": "Writing: about 60 minutes, 8 questions"
+      },
+      {
+       "t": [
+        [
+         "Questions",
+         "Task",
+         "Time"
+        ],
+        [
+         "1 to 5",
+         "Write one sentence about a picture with two given words",
+         "8 minutes in all"
+        ],
+        [
+         "6 to 7",
+         "Answer an email",
+         "10 minutes each"
+        ],
+        [
+         "8",
+         "Write an opinion essay, usually 300 words or more",
+         "30 minutes"
+        ]
+       ]
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "ul": [
+        "**L&R:** only correct answers count. A wrong answer does not take marks away.",
+        "**The score is not a percentage.** The number of correct answers is changed to a scale of 5 to 495 for each section.",
+        "**A small change can be chance.** ETS says a score can move by about 25 points in each section without any change in the student's English.",
+        "**S&W:** each has a score from 0 to 200, given by trained markers."
+       ]
+      },
+      {
+       "t": [
+        [
+         "Speaking and Writing task",
+         "Marks"
+        ],
+        [
+         "Speaking 1 to 10",
+         "0 to 3 each"
+        ],
+        [
+         "Speaking 11",
+         "0 to 5"
+        ],
+        [
+         "Writing 1 to 5",
+         "0 to 3 each"
+        ],
+        [
+         "Writing 6 to 7",
+         "0 to 4 each"
+        ],
+        [
+         "Writing 8",
+         "0 to 5"
+        ]
+       ]
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "The lowest score for each level"
+      },
+      {
+       "t": [
+        [
+         "Level",
+         "Listening",
+         "Reading",
+         "Speaking",
+         "Writing"
+        ],
+        [
+         "A1",
+         "60",
+         "60",
+         "50",
+         "30"
+        ],
+        [
+         "A2",
+         "110",
+         "115",
+         "90",
+         "70"
+        ],
+        [
+         "B1",
+         "275",
+         "275",
+         "120",
+         "120"
+        ],
+        [
+         "B2",
+         "400",
+         "385",
+         "160",
+         "150"
+        ],
+        [
+         "C1",
+         "490",
+         "455",
+         "180",
+         "180"
+        ]
+       ]
+      },
+      {
+       "p": "These are the numbers from ETS. A student needs the score **in each skill**. A total of 550 with Listening 350 and Reading 200 is not B1 in Reading."
+      },
+      {
+       "t": [
+        [
+         "Level",
+         "Listening + Reading together"
+        ],
+        [
+         "A2",
+         "225"
+        ],
+        [
+         "B1",
+         "550"
+        ],
+        [
+         "B2",
+         "785"
+        ],
+        [
+         "C1",
+         "945"
+        ]
+       ]
+      },
+      {
+       "p": "The second table is our own sum of the two skills."
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "Nobody needs full marks. These plans are teaching suggestions based on the marking rules, not official advice. The scores are Listening and Reading together."
+      },
+      {
+       "h": "Where the points are"
+      },
+      {
+       "ul": [
+        "**Parts 1, 2 and 5** have short questions. Marks come fastest here for most students.",
+        "**Part 7 has 54 questions.** Many students do not finish. Time saved in Part 5 is worth real points here.",
+        "**Listening usually grows first.** For B1 or B2 the student must also reach the Reading border."
+       ]
+      },
+      {
+       "strat": [
+        {
+         "n": "Below 300",
+         "min": 0,
+         "aim": "Build everyday English first.",
+         "foc": [
+          "Easy stories, conversations and videos.",
+          "Words for people, places, time, travel and shopping.",
+          "**Parts 1 and 2** as listening practice."
+         ],
+         "lite": [
+          "Part 7 with two or three texts.",
+          "Grammar rules without context."
+         ],
+         "exam": [
+          "Answer every question, also when it is a guess."
+         ],
+         "stop": "Full tests help little at this stage. One every two or three months is enough.",
+         "h": "Choose the student's Listening and Reading score"
+        },
+        {
+         "n": "300 to 545",
+         "min": 300,
+         "aim": "Reach 550: 275 in each skill.",
+         "foc": [
+          "**Part 2:** the first word of the question: *who, when, why*.",
+          "**Part 5:** word forms, tenses, prepositions.",
+          "**Part 3 and 4:** the first question about place, job or topic.",
+          "**Part 7:** short texts: emails, notices, adverts."
+         ],
+         "lite": [
+          "Sets of three texts: answer only the easy questions.",
+          "Rare words."
+         ],
+         "exam": [
+          "Do not stop at a hard question. In Part 5, about 20 seconds each.",
+          "In the last minute, mark an answer for every empty question."
+         ],
+         "stop": "When two full tests give about 600, the student has a safe distance from the border."
+        },
+        {
+         "n": "550 to 780",
+         "min": 550,
+         "aim": "Reach 785: Listening 400 and Reading 385.",
+         "foc": [
+          "**Part 7:** finish all texts. Read the questions first, then find the place.",
+          "**Part 6:** the sentence to add. Read the sentence before and after.",
+          "**Part 3 and 4:** what the speaker means, and questions with a chart."
+         ],
+         "lite": [
+          "Part 1: it has only 6 questions."
+         ],
+         "exam": [
+          "Part 5 and 6 together in 20 minutes or less."
+         ],
+         "stop": "Many jobs and universities ask for 550 to 700. If the student has it, use the time for speaking."
+        },
+        {
+         "n": "785 to 940",
+         "min": 785,
+         "aim": "Raise the lower section only.",
+         "foc": [
+          "**Reading speed** with real articles and emails.",
+          "**Listening** at natural speed, once only."
+         ],
+         "lite": [
+          "Part 5 lists of rules."
+         ],
+         "exam": [
+          "Look at the errors of the last two tests and work on one type."
+         ],
+         "stop": "Gains get small here: 25 points can be chance."
+        },
+        {
+         "n": "945 or more",
+         "min": 945,
+         "aim": "Nothing more to prove in L&R.",
+         "foc": [
+          "Speaking and Writing for real work."
+         ],
+         "lite": [
+          "Practice tests."
+         ],
+         "exam": [
+          "Rest well before the test."
+         ],
+         "stop": "If proof of C1 is needed in all skills, look at S&W, IELTS or C1 Advanced."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "p": "ETS does not publish a word list. The list below is our own summary of what the tasks often need."
+      },
+      {
+       "ul": [
+        "**Topics:** offices, hiring, meetings, orders and delivery, money, travel, hotels, restaurants, repairs, health.",
+        "**Part 5:** nouns, verbs, adjectives and adverbs in the right place; verb forms; prepositions; linking words; pronouns.",
+        "**Part 2:** polite requests and indirect answers: *\"Where is the report?\" \"Maria has it.\"*",
+        "**Part 7:** other ways to say the same thing: *purchase* and *buy*, *employee* and *staff*."
+       ]
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Part 1:** a sentence with a correct noun but a wrong action is the usual trap.",
+        "**Part 2:** an answer that repeats a sound from the question is often wrong.",
+        "**Part 3 and 4:** read the three questions before the recording. The answers usually come in the same order.",
+        "**Part 5:** look at the choices first. If they are forms of one word, the grammar decides.",
+        "**Part 6:** one question in each text asks for a full sentence.",
+        "**Part 7:** questions about two texts need one fact from each.",
+        "**Speaking 3 to 4:** place, people, actions, one guess. 30 seconds is about four or five sentences.",
+        "**Speaking 8 to 10:** read the notice aloud in full sentences.",
+        "**Writing 1 to 5:** one correct sentence with both words. Keep it simple."
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "For the computer L&R test, the scores appear on the screen at the end. The paper report takes about 5 to 10 working days.",
+        "The 4-skills report takes about 16 days.",
+        "The report is normally accepted for two years. ETS does not print a report again after two years.",
+        "Students need their ID, and a student card for the lower fee."
+       ]
+      },
+      {
+       "p": "The times come from a test preparation site that describes IIG. Check them with IIG before booking."
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "TOEIC Listening and Reading handbook (PDF, ETS)",
+         "https://www.fr.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf"
+        ],
+        [
+         "TOEIC 4 skills handbook (PDF, ETS)",
+         "https://www.de.ets.org/content/dam/ets-org/de/pdfs/toeic/toeic-4-skills-tests-examinee-handbook.pdf"
+        ],
+        [
+         "TOEIC scores and CEFR (PDF, ETS)",
+         "https://www.ets.org/pdfs/toeic/toeic-mapping-cefr-reference.pdf"
+        ],
+        [
+         "Fees in Vietnam, from a test preparation site",
+         "https://prepedu.com/vi/blog/le-phi-thi-toeic"
+        ],
+        [
+         "Results in Vietnam, from a test preparation site",
+         "https://prepedu.com/vi/blog/tra-diem-toeic"
+        ]
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SCHOOL",
+   "name": "School programme (Grades 3 to 12)",
+   "group": "School",
+   "checked": "2026-12-26",
+   "s": [
+    [
+     "At a glance",
+     [
+      {
+       "f": [
+        [
+         "Grade 5",
+         "Level 1 (A1)"
+        ],
+        [
+         "Grade 9",
+         "Level 2 (A2)"
+        ],
+        [
+         "Grade 12",
+         "Level 3 (B1)"
+        ],
+        [
+         "Marks",
+         "0 to 10"
+        ]
+       ]
+      },
+      {
+       "warn": "**One set of textbooks for the whole country since the 2026-2027 school year:** Kết nối tri thức với cuộc sống (Decision 3588/QĐ-BGDĐT). The English books of this set are Global Success."
+      },
+      {
+       "ul": [
+        "English is a required subject from Grade 3 to Grade 12.",
+        "**Coming:** English becomes a required subject from Grade 1 in the 2028-2029 school year.",
+        "**This page is for the national programme.** Each province and school sets its own test papers, so ask for the school's own test outline."
+       ]
+      }
+     ]
+    ],
+    [
+     "Papers and parts",
+     [
+      {
+       "h": "Lessons and words"
+      },
+      {
+       "t": [
+        [
+         "Stage",
+         "Grades",
+         "Lessons a year",
+         "Level at the end",
+         "New words, about"
+        ],
+        [
+         "Primary",
+         "3 to 5",
+         "140",
+         "Level 1 (A1)",
+         "600 to 700"
+        ],
+        [
+         "Lower secondary",
+         "6 to 9",
+         "105",
+         "Level 2 (A2)",
+         "800 to 1,000"
+        ],
+        [
+         "Upper secondary",
+         "10 to 12",
+         "105",
+         "Level 3 (B1)",
+         "600 to 800"
+        ]
+       ]
+      },
+      {
+       "p": "A student who finishes Grade 12 should know about 2,500 words. Primary school gives most time to listening and speaking."
+      },
+      {
+       "h": "Global Success, Grades 3 to 5"
+      },
+      {
+       "t": [
+        [
+         "Grade",
+         "Units"
+        ],
+        [
+         "3",
+         "1. Hello, 2. Our names, 3. Our friends, 4. Our bodies, 5. My hobbies, 6. Our school, 7. Classroom instructions, 8. My school things, 9. Colours, 10. Break time activities, 11. My family, 12. Jobs, 13. My house, 14. My bedroom, 15. At the dining table, 16. My pets, 17. Our toys, 18. Playing and doing, 19. Outdoor activities, 20. At the zoo"
+        ],
+        [
+         "4",
+         "1. My friends, 2. Time and daily routines, 3. My week, 4. My birthday party, 5. Things we can do, 6. Our school facilities, 7. Our timetables, 8. My favourite subjects, 9. Our sports day, 10. Our summer holidays, 11. My home, 12. Jobs, 13. Appearance, 14. Daily activities, 15. My family's weekends, 16. Weather, 17. In the city, 18. At the shopping centre, 19. The animal world, 20. At summer camp"
+        ],
+        [
+         "5",
+         "1. All about me, 2. Our homes, 3. My foreign friends, 4. Our free-time activities, 5. My future job, 6. Our school rooms, 7. Our favourite school activities, 8. In our classroom, 9. Our outdoor activities, 10. Our school trip, 11. Family time, 12. Our Tet holiday, 13. Our special days, 14. Staying healthy, 15. Our health, 16. Seasons and the weather, 17. Stories for children, 18. Means of transport, 19. Places of interest, 20. Our summer holidays"
+        ]
+       ]
+      },
+      {
+       "h": "Global Success, Grades 6 to 9"
+      },
+      {
+       "t": [
+        [
+         "Grade",
+         "Units"
+        ],
+        [
+         "6",
+         "1. My new school, 2. My house, 3. My friends, 4. My neighbourhood, 5. Natural wonders of Viet Nam, 6. Our Tet holiday, 7. Television, 8. Sports and games, 9. Cities of the world, 10. Our houses in the future, 11. Our greener world, 12. Robots"
+        ],
+        [
+         "7",
+         "1. Hobbies, 2. Healthy living, 3. Community service, 4. Music and arts, 5. Food and drink, 6. A visit to a school, 7. Traffic, 8. Films, 9. Festivals around the world, 10. Energy sources, 11. Travelling in the future, 12. English-speaking countries"
+        ],
+        [
+         "8",
+         "1. Leisure time, 2. Life in the countryside, 3. Teenagers, 4. Ethnic groups of Viet Nam, 5. Our customs and traditions, 6. Lifestyles, 7. Environmental protection, 8. Shopping, 9. Natural disasters, 10. Communication in the future, 11. Science and technology, 12. Life on other planets"
+        ],
+        [
+         "9",
+         "1. Local community, 2. City life, 3. Healthy living for teens, 4. Remembering the past, 5. Our experiences, 6. Vietnamese lifestyle: then and now, 7. Natural wonders of the world, 8. Tourism, 9. World Englishes, 10. Planet Earth, 11. Electronic devices, 12. Career choices"
+        ]
+       ]
+      },
+      {
+       "h": "Global Success, Grades 10 to 12"
+      },
+      {
+       "t": [
+        [
+         "Grade",
+         "Units"
+        ],
+        [
+         "10",
+         "1. Family life, 2. Humans and the environment, 3. Music, 4. For a better community, 5. Inventions, 6. Gender equality, 7. Viet Nam and international organisations, 8. New ways to learn, 9. Protecting the environment, 10. Ecotourism"
+        ],
+        [
+         "11",
+         "1. A long and healthy life, 2. The generation gap, 3. Cities of the future, 4. ASEAN and Viet Nam, 5. Global warming, 6. Preserving our heritage, 7. Education options for school-leavers, 8. Becoming independent, 9. Social issues, 10. The ecosystem"
+        ],
+        [
+         "12",
+         "1. Life stories we admire, 2. A multicultural world, 3. Green living, 4. Urbanisation, 5. The world of work, 6. Artificial intelligence, 7. The world of mass media, 8. Wildlife conservation, 9. Career paths, 10. Lifelong learning"
+        ]
+       ]
+      },
+      {
+       "h": "Grade 10 entrance exam"
+      },
+      {
+       "ul": [
+        "**2027:** Vietnamese, Maths and a third subject. Each province chooses the third subject and announces it by 31 March 2027.",
+        "**Foreign language for 2027:** already chosen or planned in Ha Noi, Ho Chi Minh City, Hai Phong, Da Nang, Bac Ninh, Nghe An, Hung Yen, Quang Ninh and Ninh Binh.",
+        "**Tay Ninh:** English was the third subject in 2026, 60 minutes, multiple choice. We found no announcement for 2027 yet on 26 December 2026.",
+        "**From 2028:** two subjects only, Vietnamese and Maths.",
+        "The number of questions and the task types are different in each province. Use the paper from the student's own province."
+       ]
+      },
+      {
+       "h": "Grade 12 graduation exam: 50 minutes, 40 questions"
+      },
+      {
+       "t": [
+        [
+         "Task",
+         "Questions",
+         "Marks"
+        ],
+        [
+         "Fill the gaps in a notice",
+         "6",
+         "1.5"
+        ],
+        [
+         "Fill the gaps in a leaflet or advert",
+         "6",
+         "1.5"
+        ],
+        [
+         "Put sentences in order: conversation, letter, paragraph",
+         "5",
+         "1.25"
+        ],
+        [
+         "Fill the gaps in a text with phrases or sentences",
+         "5",
+         "1.25"
+        ],
+        [
+         "Reading text 1",
+         "8",
+         "2"
+        ],
+        [
+         "Reading text 2",
+         "10",
+         "2.5"
+        ]
+       ]
+      },
+      {
+       "p": "This was the 2026 pattern, the same as in 2025. All questions are multiple choice and give 0.25 marks each. There is no Listening, Speaking or Writing. English is one of the subjects students can choose."
+      }
+     ]
+    ],
+    [
+     "Marking",
+     [
+      {
+       "h": "The mark for one term, Grades 6 to 12"
+      },
+      {
+       "t": [
+        [
+         "Mark",
+         "Counts"
+        ],
+        [
+         "Regular marks in class",
+         "x 1 each"
+        ],
+        [
+         "Mid-term test",
+         "x 2"
+        ],
+        [
+         "End-of-term test",
+         "x 3"
+        ]
+       ]
+      },
+      {
+       "p": "Term mark = (all regular marks + 2 x mid-term + 3 x end of term) / (number of regular marks + 5)."
+      },
+      {
+       "p": "Year mark = (Term 1 + 2 x Term 2) / 3. **Term 2 counts twice.**"
+      },
+      {
+       "p": "Example: regular marks 7, 8, 8, 7, mid-term 6, end of term 7. (30 + 12 + 21) / 9 = 7.0."
+      }
+     ]
+    ],
+    [
+     "Grades and scores",
+     [
+      {
+       "h": "Year result, Grades 6 to 12"
+      },
+      {
+       "t": [
+        [
+         "Result",
+         "What the student needs"
+        ],
+        [
+         "Tốt (Good)",
+         "Every subject 6.5 or more, and at least 6 subjects 8.0 or more"
+        ],
+        [
+         "Khá (Fair)",
+         "Every subject 5.0 or more, and at least 6 subjects 6.5 or more"
+        ],
+        [
+         "Đạt (Pass)",
+         "At least 6 subjects 5.0 or more, and no subject below 3.5"
+        ],
+        [
+         "Chưa đạt (Not yet)",
+         "The other cases"
+        ]
+       ]
+      },
+      {
+       "p": "Subjects with comments only, not marks, must also be passed. So English at 6.5 is enough for *Tốt* if six other subjects are at 8.0."
+      },
+      {
+       "h": "Graduation exam: marks and correct answers"
+      },
+      {
+       "t": [
+        [
+         "Mark",
+         "Correct answers out of 40"
+        ],
+        [
+         "5",
+         "20"
+        ],
+        [
+         "6.5",
+         "26"
+        ],
+        [
+         "8",
+         "32"
+        ],
+        [
+         "9",
+         "36"
+        ]
+       ]
+      },
+      {
+       "p": "In 2026 the average mark in English was 5.07, and about half of the students were below 5. A mark of 6.5 is already well above the average."
+      },
+      {
+       "h": "Certificates and the graduation exam"
+      },
+      {
+       "p": "A draft rule for 2027 lets a student skip the English paper with one of 23 certificates, for example IELTS 4.0, B1 Preliminary, Aptis B1, or TOEIC with Listening 275, Reading 275, Speaking 120 and Writing 120. **It was still a draft on 30 November 2026.** Universities set their own rules for changing certificates into marks."
+      }
+     ]
+    ],
+    [
+     "Strategy by level",
+     [
+      {
+       "p": "Nobody needs full marks. These plans are teaching suggestions based on the marking rules, not official advice."
+      },
+      {
+       "h": "Where the marks are"
+      },
+      {
+       "ul": [
+        "**The end-of-term test counts x 3 and Term 2 counts twice.** The weeks before the last test of the year matter most for the mark.",
+        "**Regular marks are the easiest to raise:** prepare a short talk, a poster or a notebook in time.",
+        "**In the graduation exam, reading decides.** The two long texts give 4.5 of the 10 marks, and the gap texts are reading too."
+       ]
+      },
+      {
+       "strat": [
+        {
+         "n": "Below 5",
+         "min": 0,
+         "aim": "Reach 5 calmly, without cramming.",
+         "foc": [
+          "The words of the current unit, met again in short, easy stories.",
+          "Regular marks: be ready for one short speaking task.",
+          "Graduation exam: notice and leaflet, then the easy questions in Reading text 1."
+         ],
+         "lite": [
+          "Rare grammar and sentence rewriting.",
+          "Pronunciation and stress questions beyond the common words."
+         ],
+         "exam": [
+          "Answer everything. In multiple choice there is no penalty.",
+          "20 correct answers out of 40 give a 5."
+         ],
+         "stop": "When marks are steady at 5 to 6, spend the extra time on listening and reading for pleasure.",
+         "h": "Choose the student's usual English mark"
+        },
+        {
+         "n": "5 to 6.4",
+         "min": 5,
+         "aim": "Reach 6.5, the border that matters for the year result.",
+         "foc": [
+          "The grammar point of each unit, inside a text.",
+          "Reading for the main idea and for words in context.",
+          "Putting sentences in order: *first, then, this, however*."
+         ],
+         "lite": [
+          "Long lists of tests from other provinces."
+         ],
+         "exam": [
+          "26 correct answers out of 40 give 6.5.",
+          "Do the gap texts first, then the shorter reading text."
+         ],
+         "stop": "6.5 keeps the way to *Tốt* open."
+        },
+        {
+         "n": "6.5 to 7.9",
+         "min": 6.5,
+         "aim": "Reach 8 if English is one of the student's six strong subjects.",
+         "foc": [
+          "Collocations and phrasal verbs from the reading texts.",
+          "Questions about what the writer means.",
+          "Writing: complete sentences and a clear paragraph, for school tests."
+         ],
+         "lite": [
+          "Exercises on grammar the student already controls."
+         ],
+         "exam": [
+          "32 correct answers out of 40 give an 8.",
+          "Keep about 20 minutes for the two reading texts."
+         ],
+         "stop": "If other subjects bring the six marks of 8.0, English at 7 is fine."
+        },
+        {
+         "n": "8 or more",
+         "min": 8,
+         "aim": "Use school English as a base for a wider goal.",
+         "foc": [
+          "Books, videos and conversation at B1 and above.",
+          "One certificate if the student needs it: B1 Preliminary, B2 First or IELTS."
+         ],
+         "lite": [
+          "More school tests."
+         ],
+         "exam": [
+          "Check for careless mistakes in the easy questions."
+         ],
+         "stop": "The step from 9 to 10 costs a lot and changes little."
+        }
+       ]
+      }
+     ]
+    ],
+    [
+     "Language",
+     [
+      {
+       "p": "Main themes in the national programme:"
+      },
+      {
+       "t": [
+        [
+         "Stage",
+         "Themes"
+        ],
+        [
+         "Primary",
+         "Me and my friends, my school, my family, the world around me"
+        ],
+        [
+         "Lower secondary",
+         "Our communities, our heritage, our world, visions of the future"
+        ],
+        [
+         "Upper secondary",
+         "Our lives, our society, our environment, our future"
+        ]
+       ]
+      },
+      {
+       "p": "Grammar that returns often in school tests (our own summary):"
+      },
+      {
+       "ul": [
+        "**Grades 6 and 7:** present simple and continuous, past simple, comparatives, *will, should, must*, linking words.",
+        "**Grades 8 and 9:** past continuous, conditionals 1 and 2, reported speech, relative clauses, *wish*, *-ing* and *to* verbs.",
+        "**Grades 10 to 12:** present perfect, passive, all relative clauses, participle clauses, reported speech, linking words, word forms."
+       ]
+      },
+      {
+       "p": "Nearest Cambridge lists for words: Movers and Flyers for primary, A2 Key for Grades 6 to 9, B1 Preliminary for Grades 10 to 12. This is our own match."
+      }
+     ]
+    ],
+    [
+     "Teaching notes",
+     [
+      {
+       "ul": [
+        "**Work with the unit topic, not only with the exercises.** A short story on the same topic gives the words again in context.",
+        "**Ask the student for the school's test outline** two or three weeks before each test.",
+        "**Listening is in school tests** in many schools, but not in the graduation exam.",
+        "**Sentence order tasks:** find the opening sentence first, then the pairs that must be together.",
+        "**Gap texts:** read the whole notice once. Two or three gaps are about meaning, not grammar.",
+        "**Long texts:** the questions about one word or one detail are faster than the question about the main idea. Do those first.",
+        "**A student who feels weak at school English** often knows more than the marks show. Use easy reading to bring confidence back."
+       ]
+      }
+     ]
+    ],
+    [
+     "Exam day and results",
+     [
+      {
+       "ul": [
+        "School tests: two in each term, mid-term and end of term. The school gives the dates.",
+        "Grade 10 entrance: each province gives the dates, usually in early June. Ho Chi Minh City plans 1 and 2 June 2027.",
+        "The rules for the 2027 graduation exam were still a draft when this page was checked. Check again in spring 2027."
+       ]
+      }
+     ]
+    ],
+    [
+     "Official links",
+     [
+      {
+       "links": [
+        [
+         "National English programme, Grades 3 to 12 (English translation, PDF)",
+         "https://www.britishcouncil.org/sites/default/files/english_language_grade_3_12_2018-eng_translation.pdf"
+        ],
+        [
+         "One set of textbooks from 2026-2027 (Nhân Dân)",
+         "https://nhandan.vn/post-933311.html"
+        ],
+        [
+         "English from Grade 1 (Tiền Phong)",
+         "https://tienphong.vn/hoc-sinh-lop-1-bat-buoc-hoc-tieng-anh-tu-nam-hoc-2028-2029-post1899658.tpo"
+        ],
+        [
+         "Year results, Grades 10 to 12 (Circular 22/2021)",
+         "https://hoatieu.vn/cach-xep-loai-hoc-luc-cap-3-201800"
+        ],
+        [
+         "Grade 10 entrance in 2027 and 2028",
+         "https://cafef.vn/thi-vao-lop-10-nam-2027-van-giu-nguyen-3-mon-188261223134916803.chn"
+        ],
+        [
+         "Third subject by province, 2027",
+         "https://vietnamnet.vn/nhieu-tinh-chot-mon-thi-thu-ba-vao-lop-10-nam-2027-2588309.html"
+        ],
+        [
+         "Tay Ninh, Grade 10 entrance 2026",
+         "https://huongnghiep.hocmai.vn/tuyen-sinh-vao-10/tay-ninh"
+        ],
+        [
+         "Graduation exam in English, 2026 pattern",
+         "https://luatminhkhue.vn/moi-cau-trong-de-thi-mon-tieng-anh-thptqg-la-bao-nhieu-diem.aspx"
+        ],
+        [
+         "English marks in 2026 (Giáo dục Việt Nam)",
+         "https://giaoduc.net.vn/pho-diem-thi-mon-tieng-anh-thpt-nam-2026-so-diem-10-tang-hon-gap-doi-so-voi-nam-2025-post261015.gd"
+        ],
+        [
+         "Certificates in the 2027 draft rule",
+         "https://baovanhoa.vn/thi-tot-nghiep-thpt-2027-23-chung-chi-ngoai-ngu-nao-giup-thi-sinh-duoc-mien-thi.html"
+        ]
+       ]
+      },
+      {
+       "p": "The Ministry's own site was not checked for every rule. Some links are news and education sites."
       }
      ]
     ]
