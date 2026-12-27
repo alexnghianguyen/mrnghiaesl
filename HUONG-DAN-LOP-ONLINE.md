@@ -34,7 +34,7 @@ Nút ☰ thu gọn menu. Màu giao diện và chế độ tối nằm ở cuối
 
 ## Mỗi buổi học
 
-1. **Mở đề**: vào **Classwork > Practice test**, chọn **Exam**, bấm **Open** ở đề cần dạy (hoặc gõ tên đề vào ô tìm). Đề mới thì nạp file .json ở **màn hình đề (Test screen)**: **⋯ > Load test file**. Đề đã nạp tự lưu lên hệ thống, nên lần sau và ở máy khác không cần nạp lại.
+1. **Mở đề**: vào **Classwork > Practice test**, bấm kỳ thi, bấm tên sách, rồi bấm **Open** ở đề cần dạy (hoặc gõ tên đề vào ô tìm). Đề mới thì nạp file .json ở **màn hình đề (Test screen)**: **⋯ > Load test file**. Đề đã nạp tự lưu lên hệ thống, nên lần sau và ở máy khác không cần nạp lại.
 2. Trong cửa sổ vừa mở, chọn part (hoặc **Whole test**) và chọn học sinh, rồi bấm **Start now**. Một **mã 4 số** hiện ra. Bấm **Copy the student link** và gửi qua Zalo. Link không đổi, chỉ cần gửi một lần; mã thì mỗi lần chia sẻ một khác. Muốn giao về nhà thì chọn **Due** nếu cần, rồi bấm **Assign for home**: học sinh thấy bài ở Home, không cần mã.
 3. Học sinh đăng nhập và vào trang Home. Thầy cô đọc mã, học sinh gõ mã ở ô **Class work** rồi bấm **Join**. Em không bấm Join thì không bị đưa vào đề. Tải lại trang thì vẫn ở trong đề; đăng nhập lại thì gõ mã lại. Nếu quên bấm **Stop sharing**, lần chia sẻ tự kết thúc sau 30 phút kể từ khi đóng trang giáo viên. Trong đề, học sinh bấm nút **⋮⋮⋮** ở góc dưới để chọn part:
    - **Reading / Listening**: chọn đáp án, rồi bấm Submit để nộp. Trên điện thoại, bấm **Test page** hoặc **Questions** để chuyển qua lại. Nộp xong, máy báo còn mấy câu trống và gợi ý phần tiếp theo. Học sinh chỉ thấy chữ "Submitted", không thấy đúng/sai hay điểm, trừ khi thầy cô bật **Self-check**. Kết quả chỉ thầy cô xem được.
@@ -117,9 +117,10 @@ Bài thi thử giống thi thật: mỗi bài (paper) có đồng hồ riêng, k
 
 1. Mở **Classwork > Simulation test**, bấm **Open** ở một đề, rồi chọn bài thi (Reading, Writing, Listening...) và học sinh. Đề thiếu part, thiếu câu hoặc thiếu file âm thanh thì không thi thử được; máy ghi rõ lý do. Listening dùng link YouTube cũng không được.
 2. Bấm **Start now** để lấy mã đọc cho học sinh, hoặc **Assign for home** để giao về nhà.
-3. Phần Listening tự phát và không dừng được. Trong **More choices**, chọn mỗi đoạn phát mấy lần: có file đã đọc sẵn hai lần, nên thử nghe trước.
-4. Speaking do thầy cô hỏi trực tiếp: bấm **Speaking with the student**, hỏi xong thì bấm **Type marks** để nhập điểm.
-5. Writing: bấm **Mark Writing** để chấm.
+3. **Cho thêm giờ**: chọn **Extra time** trong cửa sổ của đề trước khi phát, hoặc bấm **+5 min** / **+10 min** ở màn hình **Watch** và ở danh sách **Tests given** khi em đang làm. Đồng hồ của em đổi ngay. Với Listening, giờ thêm nằm ở cuối, sau khi nghe xong. Bài đã nộp thì không thêm giờ được.
+4. Phần Listening tự phát và không dừng được. Trong **More choices**, chọn mỗi đoạn phát mấy lần: có file đã đọc sẵn hai lần, nên thử nghe trước.
+5. Speaking do thầy cô hỏi trực tiếp: bấm **Speaking with the student**, hỏi xong thì bấm **Type marks** để nhập điểm.
+6. Writing: bấm **Mark Writing** để chấm.
 
 **Học sinh không thấy điểm** cho tới khi thầy cô bấm **Show the result to the student**. Khi đó em thấy điểm và thời gian, không thấy đáp án. Bấm **Hide the result** để ẩn lại. Part yếu có thể giao tiếp bằng nút **Send ... as small goals**.
 
@@ -134,22 +135,24 @@ Mỗi mục tiêu là một part, làm trong 4 bước: chuẩn bị, làm bài,
 
 ## Chọn đề
 
-Mọi chỗ chọn đề đi theo **lộ trình → chặng → sách → bài**, rồi tới các part xếp theo kỹ năng. Cách này có ở **Test screen**, **Homework** (Parts of books) và **Next lesson** trong hồ sơ học sinh. Bảng **Online library** ở **Classwork** cũng xếp như vậy.
+Mọi chỗ chọn đề đi theo **kỳ thi → sách → bài**, rồi tới các part xếp theo kỹ năng. Trong mỗi kỳ thi, sách xếp từ level CEFR thấp nhất đến cao nhất. Cách này có ở **Classwork**, **Test screen**, **Homework** (Parts of books) và **Next lesson** trong hồ sơ học sinh. Bảng **Online library** ở **Classwork** cũng xếp như vậy.
 
-| Lộ trình | Các chặng |
+| Kỳ thi | Thứ tự level |
 |---|---|
+| **Cambridge YLE** | Pre A1 Starters, A1 Movers, A2 Flyers |
+| **Cambridge** | A2 KET, B1 PET, B2 FCE, C1 CAE |
+| **IELTS** | theo CEFR |
+| **TOEIC** | Starter (A1-A2), Intermediate (B1), Advanced (B2-C1) |
 | **Global Success** | Grade 4 đến Grade 12 |
-| **Cambridge** | Starters, Movers, Flyers, A2 KET, B1 PET, B2 FCE, C1 CAE |
-| **TOEIC** | Starter, Intermediate, Advanced |
-| **Stories** | Truyện nghe và đọc, theo level |
-| **The Natural Approach** | Cho học sinh không thi, theo level CEFR |
-| **More** | Grammar, APTIS và các đề khác |
+| **Aptis** | theo CEFR |
+| **More** | Grammar, Stories, The Natural Approach và các đề khác |
 
-- Chặng có viền nét đứt là chưa có bài. Chặng này tự có bài khi thầy cô nạp đề đúng level.
-- Trang mở sẵn chặng hợp với mục tiêu của học sinh. Ở Test screen, đó là học sinh đang làm bài.
+- Ở **Classwork**, sách có nhiều test hiện thành một dòng. Bấm tên sách để thấy các test, rồi bấm **Open**.
+- Level chưa có sách ghi ở dòng "No tests yet". Level tự hiện khi thầy cô nạp đề đúng level.
+- Trang mở sẵn kỳ thi hợp với mục tiêu của học sinh. Ở Test screen, đó là học sinh đang làm bài.
 - Trên mỗi bài: **Done** là đã làm, **to review** là có part cần ôn, **Next** là bài tiếp theo.
 - Các file có tên dạng `Tên sách - Unit 3` hoặc `Tên sách - Test 2` được gộp thành một cuốn. Đây chỉ là cách hiển thị: file, bài làm và điểm không đổi.
-- Bài giao tiếp cho lộ trình The Natural Approach: ghi `"exam":"The Natural Approach"` và `"level":"A2"` ở đầu file.
+- Bài giao tiếp cho mục The Natural Approach: ghi `"exam":"The Natural Approach"` và `"level":"A2"` ở đầu file.
 - Ở Test screen, bấm **Hide the test list** để thu gọn sau khi chọn đề, bấm **Change test** để mở lại.
 - Truyện không giao được trong Homework. Giao truyện ở tab **Study plan** của học sinh.
 
@@ -177,7 +180,7 @@ Học sinh đăng nhập là thấy thẻ **Practice tests** trên trang chủ, 
 
 - Hồ sơ học sinh > tab **Practice** có từng đề đã làm; bấm **See details** để xem từng câu.
 - Kết quả cũng vào **Progress** và **Weak areas**, có ghi "practice". **Next lesson** và **Lesson review** thì không, vì em tự luyện có thể dùng nhiều gợi ý.
-- Điểm tính theo câu trả lời đầu tiên; câu sửa lại sau đó được ghi riêng ("then corrected").
+- Điểm tính theo câu trả lời đầu tiên; câu sửa lại sau đó được ghi riêng ("+1 with support").
 - Writing và Speaking vào danh sách chờ chấm với chữ **Practice**, xếp sau bài trên lớp và bài về nhà.
 
 **Cài đặt cho từng em** (không bắt buộc): hồ sơ học sinh > tab **Practice** > **Change**. Thầy cô đặt được level, chỉ cho luyện ở một số level, giới hạn số part mỗi ngày, hoặc tắt (**Off**). Ban đầu là mọi level, không giới hạn.
@@ -351,7 +354,7 @@ Bật ở đâu:
 
 Trả lời xong một câu, em bấm **Check my answer**. Câu điền từ và câu có 4 lựa chọn trở lên được kiểm tra 2 lần, câu 3 lựa chọn 1 lần. Câu đúng/sai chỉ có câu hỏi dẫn dắt (nếu thầy cô chọn hiện đáp án thì được 1 lần). Writing, Speaking, bài tô vẽ và truyện không có nút này. Ở small goals, nút chỉ hiện từ bước 3 (Look again). Bài Listening được nghe thêm một lần sau lần "Not yet" đầu tiên của phần đó.
 
-**Progress** và **Weak areas** tính câu trả lời ở lần kiểm tra đầu tiên. Bảng kết quả của thầy cô ghi số lần kiểm tra và câu trả lời đầu tiên. Câu thầy cô đã bấm **Accept from all students** cũng được báo là đúng.
+**Kết quả thật là câu trả lời đầu tiên.** Từ lần thứ hai trở đi, câu đúng được tính là có hỗ trợ và ghi riêng, ví dụ **3 / 6 correct · +2 with support**: 3 câu đúng ngay lần đầu, 2 câu đúng sau khi được hỗ trợ. Điểm, mức (Level), **Progress** và **Weak areas** chỉ dựa vào câu trả lời đầu tiên. Quy tắc này áp dụng cho mọi bài Reading và Listening, kể cả bài cũ và bài không bật Self-check. Bảng kết quả còn ghi số lần kiểm tra và câu trả lời đầu tiên của từng câu. Câu thầy cô đã bấm **Accept from all students** cũng được báo là đúng.
 
 ## Chấm theo rubric
 
