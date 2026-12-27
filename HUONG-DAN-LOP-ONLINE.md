@@ -37,7 +37,7 @@ Nút ☰ thu gọn menu. Màu giao diện và chế độ tối nằm ở cuối
 1. **Mở đề**: vào **Classwork > Practice test**, bấm kỳ thi, bấm tên sách, rồi bấm **Open** ở đề cần dạy (hoặc gõ tên đề vào ô tìm). Đề mới thì nạp file .json ở **màn hình đề (Test screen)**: **⋯ > Load test file**. Đề đã nạp tự lưu lên hệ thống, nên lần sau và ở máy khác không cần nạp lại.
 2. Trong cửa sổ vừa mở, chọn part (hoặc **Whole test**) và chọn học sinh, rồi bấm **Start now**. Một **mã 4 số** hiện ra. Bấm **Copy the student link** và gửi qua Zalo. Link không đổi, chỉ cần gửi một lần; mã thì mỗi lần chia sẻ một khác. Muốn giao về nhà thì chọn **Due** nếu cần, rồi bấm **Assign for home**: học sinh thấy bài ở Home, không cần mã.
 3. Học sinh đăng nhập và vào trang Home. Thầy cô đọc mã, học sinh gõ mã ở ô **Class work** rồi bấm **Join**. Em không bấm Join thì không bị đưa vào đề. Tải lại trang thì vẫn ở trong đề; đăng nhập lại thì gõ mã lại. Nếu quên bấm **Stop sharing**, lần chia sẻ tự kết thúc sau 30 phút kể từ khi đóng trang giáo viên. Trong đề, học sinh bấm nút **⋮⋮⋮** ở góc dưới để chọn part:
-   - **Reading / Listening**: chọn đáp án, rồi bấm Submit để nộp. Trên điện thoại, bấm **Test page** hoặc **Questions** để chuyển qua lại. Nộp xong, máy báo còn mấy câu trống và gợi ý phần tiếp theo. Học sinh chỉ thấy chữ "Submitted", không thấy đúng/sai hay điểm. Kết quả chỉ thầy cô xem được.
+   - **Reading / Listening**: chọn đáp án, rồi bấm Submit để nộp. Trên điện thoại, bấm **Test page** hoặc **Questions** để chuyển qua lại. Nộp xong, máy báo còn mấy câu trống và gợi ý phần tiếp theo. Học sinh chỉ thấy chữ "Submitted", không thấy đúng/sai hay điểm, trừ khi thầy cô bật **Self-check**. Kết quả chỉ thầy cô xem được.
    - **Writing**: viết vào ô soạn thảo. Có thể chọn phông chữ, cỡ chữ, chữ đậm, nghiêng, gạch chân, danh sách, căn lề. Số từ được đếm tự động. Viết xong bấm Submit.
    - **Speaking**: bấm **Record**, nói, rồi bấm **Stop**. Học sinh có thể nghe lại hoặc ghi lại, rồi bấm Submit.
 4. Bài làm và file ghi âm tự lưu vài giây một lần. Nếu mất mạng, bài được giữ trên máy học sinh và ô trạng thái ghi "No internet. Your work is on this device...". Học sinh cứ làm tiếp. Khi có mạng, bài tự gửi lên. Nếu đã đóng trang, học sinh mở lại link và đăng nhập **trên cùng máy, cùng trình duyệt đó** thì bài sẽ được gửi. Khi đang mất mạng thì chưa mở lại được trang.
@@ -180,7 +180,7 @@ Học sinh đăng nhập là thấy thẻ **Practice tests** trên trang chủ, 
 
 - Hồ sơ học sinh > tab **Practice** có từng đề đã làm; bấm **See details** để xem từng câu.
 - Kết quả cũng vào **Progress** và **Weak areas**, có ghi "practice". **Next lesson** và **Lesson review** thì không, vì em tự luyện có thể dùng nhiều gợi ý.
-- Điểm tính theo câu trả lời đầu tiên; câu sửa lại sau đó được ghi riêng ("then corrected").
+- Điểm tính theo câu trả lời đầu tiên; câu sửa lại sau đó được ghi riêng ("+1 with support").
 - Writing và Speaking vào danh sách chờ chấm với chữ **Practice**, xếp sau bài trên lớp và bài về nhà.
 
 **Cài đặt cho từng em** (không bắt buộc): hồ sơ học sinh > tab **Practice** > **Change**. Thầy cô đặt được level, chỉ cho luyện ở một số level, giới hạn số part mỗi ngày, hoặc tắt (**Off**). Ban đầu là mọi level, không giới hạn.
@@ -333,6 +333,28 @@ Học sinh thấy ngay nếu đang mở bài, hoặc thấy mục **Look again**
 Thầy cô thấy em đã mở mấy câu hỏi, có đổi câu trả lời không và trước đó trả lời gì. **Take back** để rút lại. Câu "you mark this" nằm chung phần với câu chấm tự động thì chưa gửi lại được.
 
 **Gợi ý trên lớp:** nút **💡 Hints** ở Test screen (mặc định tắt). Bật thì mỗi câu có tối đa 3 gợi ý về cách làm. Ở bài về nhà, học sinh tự bấm **Hint** khi cần, kể cả bài giao nhanh và bài luyện từ hồ sơ. Riêng danh sách bài, thầy cô có thể bỏ tick **Allow 3 hints** ở từng bài.
+
+## Học sinh tự kiểm tra (Self-check)
+
+Mặc định **tắt**. Thầy cô bật khi cần và chọn học sinh thấy gì:
+
+| Lựa chọn | Học sinh thấy |
+|---|---|
+| **Off** | Chỉ thấy "Submitted" như trước |
+| **Guiding questions only** | Câu hỏi dẫn dắt, không báo đúng hay sai |
+| **Right or not yet** | Đúng hoặc chưa đúng, kèm câu hỏi dẫn dắt, không có đáp án |
+| **Right or not yet, then the answer** | Như trên, và hiện đáp án khi em hết lượt kiểm tra mà vẫn sai |
+
+Bật ở đâu:
+
+- **Bài trên lớp, bài về nhà, small goals**: ô **Self-check** trong cửa sổ của đề (Classwork). Đang dạy thì đổi ngay ở **Test screen**.
+- **Danh sách bài về nhà và bài đã giao**: ô **Self-check** cạnh **Due date** (bấm **Edit** với bài đã giao).
+- **Practice tests**: Classwork > Practice test > Online library, dùng chung cho mọi đề tự luyện. Ở đây không có lựa chọn hiện đáp án. Lần bật đầu tiên máy cần chuẩn bị một lúc, thầy cô để trang mở.
+- **Simulation**: không bao giờ có.
+
+Trả lời xong một câu, em bấm **Check my answer**. Câu điền từ và câu có 4 lựa chọn trở lên được kiểm tra 2 lần, câu 3 lựa chọn 1 lần. Câu đúng/sai chỉ có câu hỏi dẫn dắt (nếu thầy cô chọn hiện đáp án thì được 1 lần). Writing, Speaking, bài tô vẽ và truyện không có nút này. Ở small goals, nút chỉ hiện từ bước 3 (Look again). Bài Listening được nghe thêm một lần sau lần "Not yet" đầu tiên của phần đó.
+
+**Kết quả thật là câu trả lời đầu tiên.** Từ lần thứ hai trở đi, câu đúng được tính là có hỗ trợ và ghi riêng, ví dụ **3 / 6 correct · +2 with support**: 3 câu đúng ngay lần đầu, 2 câu đúng sau khi được hỗ trợ. Điểm, mức (Level), **Progress** và **Weak areas** chỉ dựa vào câu trả lời đầu tiên. Quy tắc này áp dụng cho mọi bài Reading và Listening, kể cả bài cũ và bài không bật Self-check. Bảng kết quả còn ghi số lần kiểm tra và câu trả lời đầu tiên của từng câu. Câu thầy cô đã bấm **Accept from all students** cũng được báo là đúng.
 
 ## Chấm theo rubric
 
