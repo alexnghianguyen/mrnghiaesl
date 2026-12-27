@@ -117,9 +117,10 @@ Bài thi thử giống thi thật: mỗi bài (paper) có đồng hồ riêng, k
 
 1. Mở **Classwork > Simulation test**, bấm **Open** ở một đề, rồi chọn bài thi (Reading, Writing, Listening...) và học sinh. Đề thiếu part, thiếu câu hoặc thiếu file âm thanh thì không thi thử được; máy ghi rõ lý do. Listening dùng link YouTube cũng không được.
 2. Bấm **Start now** để lấy mã đọc cho học sinh, hoặc **Assign for home** để giao về nhà.
-3. Phần Listening tự phát và không dừng được. Trong **More choices**, chọn mỗi đoạn phát mấy lần: có file đã đọc sẵn hai lần, nên thử nghe trước.
-4. Speaking do thầy cô hỏi trực tiếp: bấm **Speaking with the student**, hỏi xong thì bấm **Type marks** để nhập điểm.
-5. Writing: bấm **Mark Writing** để chấm.
+3. **Cho thêm giờ**: chọn **Extra time** trong cửa sổ của đề trước khi phát, hoặc bấm **+5 min** / **+10 min** ở màn hình **Watch** và ở danh sách **Tests given** khi em đang làm. Đồng hồ của em đổi ngay. Với Listening, giờ thêm nằm ở cuối, sau khi nghe xong. Bài đã nộp thì không thêm giờ được.
+4. Phần Listening tự phát và không dừng được. Trong **More choices**, chọn mỗi đoạn phát mấy lần: có file đã đọc sẵn hai lần, nên thử nghe trước.
+5. Speaking do thầy cô hỏi trực tiếp: bấm **Speaking with the student**, hỏi xong thì bấm **Type marks** để nhập điểm.
+6. Writing: bấm **Mark Writing** để chấm.
 
 **Học sinh không thấy điểm** cho tới khi thầy cô bấm **Show the result to the student**. Khi đó em thấy điểm và thời gian, không thấy đáp án. Bấm **Hide the result** để ẩn lại. Part yếu có thể giao tiếp bằng nút **Send ... as small goals**.
 
